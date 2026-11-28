@@ -1035,7 +1035,7 @@ def regime_section(inp: dict) -> dict:
               + (f", ~{near['typical_days']:.0f} typical days" if near.get("typical_days") is not None else "")
               + f") would make it `{near['to']}`.")
     if out["bridge_agrees"] is False:
-        c += f" ⚠ The Markets bridge last published `{bridge_key}` — republish it from the Markets dashboard."
+        c += f" ⚠ The Markets bridge last published `{bridge_key}` — republish it (run the Markets Bridge Publish workflow, or open the Markets dashboard)."
     if failed:
         c = (f"⚠ DATA FAILURE — Level-1 inputs missing ({', '.join(reg.get('missing_inputs') or [])}). "
              + (f"Holding the last confirmed regime `{reg.get('held_from')}`; nothing here is new information "
@@ -2333,6 +2333,24 @@ def alerts_section(inp: dict) -> list[dict]:
 
 # ── Data health ────────────────────────────────────────────────────────────
 
+def markets_bridge_row(pub: Optional[str], session: date, wall: date, notes: Optional[str] = None) -> dict:
+    """N99 (2026-11-28): the Markets bridge is fresh only when published after THIS session's close (the
+    nightly Markets Bridge Publish job) — not "UTC date within a calendar day", which passed a morning
+    browser publish and failed a Friday file on Monday for the wrong reason."""
+    try:
+        import market_time as _mt
+        pub_et = _mt.to_et(datetime.fromisoformat(str(pub).replace("Z", "+00:00"))).date().isoformat() if pub else None
+        nightly = str(notes or "").startswith("auto-published by the nightly")   # a browser tab can stamp
+        fresh = bool(pub) and nightly and _mt.generated_after_close(pub, session)  # cached morning inputs
+    except Exception:
+        pub_et, fresh = ((str(pub)[:10] if pub else None), False)
+    return {"input": "Markets bridge", "asof": pub_et, "age_days": _age_days(pub_et, wall),
+            "status": "MISSING" if not pub else ("OK" if fresh else "STALE"),
+            "note": "" if (fresh or not pub) else
+            (f"published {pub} — not the nightly job's publish after the {session} close (only that file counts; "
+             "a browser publish may carry cached inputs)")}
+
+
 def data_health(inp: dict) -> list[dict]:
     today = inp["session"]
     wall = inp["now_et"].date()
@@ -2384,7 +2402,7 @@ def data_health(inp: dict) -> list[dict]:
     add("Flow map summary", (fm_.get("published_at") or "")[:10] or None, 1, ref=wall,
         note="" if fm_ else "not published yet (Money_Flow publish v1.1)")
     mk = inp.get("markets") or {}
-    add("Markets bridge", (mk.get("published_at") or "")[:10] or None, 1, ref=wall)
+    out.append(markets_bridge_row(mk.get("published_at"), today, wall, mk.get("notes")))
     b = inp.get("swing") or {}
     add("Swing brief", b.get("date"), 0 if not b.get("date") or b.get("date") <= today.isoformat() else 9,
         "" if not b.get("date") or b.get("date") <= today.isoformat() else "run after the close — scans this session")
@@ -3589,6 +3607,20 @@ def selftest() -> dict:
                 f.append(f"short real flip should sit at the +{BAND} band edge: {sr}")
         if rg["bridge_agrees"] is not False or "republish" not in rg["conclusion"]:
             f.append("bridge disagreement must be named")
+        # N99: Markets bridge freshness keys on the session close (Fri 2026-11-27 closed at 13:00 ET)
+        _s, _w = date(2026, 11, 27), date(2026, 11, 30)
+        _n = "auto-published by the nightly Markets Bridge workflow (no browser)"
+        _cases = [("2026-11-27T13:34:25+00:00", _n, "STALE"), ("2026-11-27T23:45:00+00:00", _n, "OK"),
+                  ("2026-11-28T04:40:00+00:00", _n, "OK"), ("2026-11-25T23:45:00+00:00", _n, "STALE"),
+                  ("2026-11-27T18:15:00+00:00", _n, "STALE"), ("2026-11-27T18:31:00+00:00", _n, "OK"),
+                  ("2026-11-27T23:45:00+00:00", "auto-published on Markets Dashboard render", "STALE"),
+                  (None, _n, "MISSING")]
+        for _p, _nt, _want in _cases:
+            _got = markets_bridge_row(_p, _s, _w, _nt)["status"]
+            if _got != _want:
+                f.append(f"N99: Markets bridge published {_p} for session {_s} must be {_want}, got {_got}")
+        if markets_bridge_row("2026-11-28T00:30:00+00:00", _s, _w, _n)["asof"] != "2026-11-27":
+            f.append("N99: the bridge's as-of date is its ET date, not its UTC date")
         if b["portfolio"].get("active") or any("ledger" in w.lower() for w in b["conclusions"]["weekend"]):
             f.append("a 2-month-old ledger must be UNUSED: never in the weekend list or authorized items")
         if "Authorized today: TLT" in " ".join(b["headline"]):

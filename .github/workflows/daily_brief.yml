@@ -30,7 +30,7 @@ name: Consolidated Daily Brief
 
 on:
   workflow_run:
-    workflows: ["Swing Desk Brief"]
+    workflows: ["Swing Desk Brief", "Markets Bridge Publish"]   # N99: re-run once the bridge lands
     types: [completed]
   schedule:
     - cron: '15 2 * * 2-6'    # 10:15 PM EDT / 9:15 PM EST, Mon-Fri sessions
@@ -86,6 +86,13 @@ jobs:
           swing = any(meta_ok(m) for m in glob.glob("logs/swing/*_brief.meta.json")
                       if os.path.basename(m)[:10] >= d)
           daily = meta_ok(f"logs/summaries/{d}_daily.meta.json")
+          # N99: the Markets bridge counts once published after the session's close (nightly job)
+          try:
+              _mk = json.load(open("data/markets_summary.json"))
+              bridge = (str(_mk.get("notes", "")).startswith("auto-published by the nightly")
+                        and mt.generated_after_close(_mk.get("published_at"), session))
+          except Exception:
+              bridge = False
 
           def complete():
               try:
@@ -98,7 +105,8 @@ jobs:
               m = b.get("model", {}) or {}
               # a brief whose model book is still waiting on this session's
               # closes is NOT complete: the 10:15 PM fallback re-runs it
-              return sw >= d and lg == d and bool(m.get("available")) and not m.get("pending")
+              mk = (dh.get("Markets bridge") or {}).get("status") == "OK"     # N99: published after the close
+              return sw >= d and lg == d and bool(m.get("available")) and not m.get("pending") and mk
           done = complete()
           if event == "workflow_dispatch":
               ok, why = True, "manual dispatch"
@@ -106,10 +114,11 @@ jobs:
               ok, why = False, f"a complete brief for {d} already exists"
           elif event == "schedule":
               ok, why = True, f"fallback: no complete brief for {d} yet (daily log {daily}, swing {swing})"
-          elif daily and swing:
+          elif daily and swing and bridge:
               ok, why = True, f"inputs for {d} are ready"
           else:
-              ok, why = False, f"waiting for inputs for {d} (daily log {daily}, swing {swing})"
+              # the 02:15 UTC fallback builds whatever is there (a stale bridge then raises DATA_FAIL)
+              ok, why = False, f"waiting for inputs for {d} (daily log {daily}, swing {swing}, markets bridge {bridge})"
           print(f"::notice::{'RUN' if ok else 'SKIP'} — {why}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"proceed={'true' if ok else 'false'}\n")

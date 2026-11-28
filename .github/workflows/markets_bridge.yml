@@ -1,0 +1,128 @@
+name: Markets Bridge Publish
+
+# fix_status N99: publish data/markets_summary.json every trading evening without a browser.
+# Runs the Markets dashboard's own assessment from a read-only checkout of the Markets repo.
+# Session-keyed gate (N94): a late firing after midnight ET counts for the previous session.
+#   22:40 UTC = 6:40 PM EDT, 23:40 UTC = 6:40 PM EST; whichever fires first in the window does the work.
+
+on:
+  schedule:
+    - cron: '40 22 * * 1-5'
+    - cron: '40 23 * * 1-5'
+  workflow_dispatch:
+
+concurrency:
+  group: markets-bridge
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      MARKETS_DIR: markets/Dashboard/Repression_Dashboard_Claude
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Decide whether this run should proceed
+        id: gate
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, '.')
+          import market_time as mt
+          dispatch = "${{ github.event_name }}" == "workflow_dispatch"
+          now = mt.now_et()
+          sess = mt.evening_session(now, 18)      # a late run after midnight counts for the previous session
+          def done(s):
+              try:
+                  j = json.load(open("data/markets_summary.json"))
+                  # only THIS job's publish counts: a browser tab left open can publish morning inputs
+                  # with an after-close stamp (Markets app caches FRED in session state)
+                  return (str(j.get("notes", "")).startswith("auto-published by the nightly")
+                          and mt.generated_after_close(j.get("published_at"), s))
+              except Exception:
+                  return False
+          if dispatch:               proceed, why = True, "manual dispatch"
+          elif sess is None:         proceed, why = False, f"outside the evening window ({now:%a %H:%M} ET)"
+          elif done(sess):           proceed, why = False, f"bridge already published after the {sess} close"
+          else:                      proceed, why = True, f"window for the {sess} session ({now:%a %H:%M} ET)"
+          print(f"::notice::{'RUN' if proceed else 'SKIP'} — {why}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"proceed={'true' if proceed else 'false'}\net={now:%Y-%m-%d %H:%M %Z}\n")
+          PY
+      - name: Markets repo (read-only)
+        if: steps.gate.outputs.proceed == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: timothylundeen2008-web/Mechanically-Architected
+          ref: main
+          path: markets
+      - name: Install dependencies
+        if: steps.gate.outputs.proceed == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Selftest (offline)
+        if: steps.gate.outputs.proceed == 'true'
+        run: python markets_publish.py --selftest
+      - name: Publish the Markets bridge
+        if: steps.gate.outputs.proceed == 'true'
+        id: run
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python markets_publish.py
+      - name: Commit the bridge
+        if: steps.gate.outputs.proceed == 'true'
+        run: |
+          rm -rf markets
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp data/markets_summary.json "$RUNNER_TEMP/ours.json"
+          git add data/markets_summary.json
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git commit -q -m "markets: publish summary ${{ steps.gate.outputs.et }} (nightly)"
+          ok=0
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push; then ok=1; break; fi
+            # conflict (e.g. the Markets app published the same file meanwhile): keep the NEWER publish
+            git rebase --abort 2>/dev/null || true
+            if ! git fetch -q origin main; then sleep 10; continue; fi          # network: retry, never "succeed"
+            if ! git show origin/main:data/markets_summary.json > "$RUNNER_TEMP/theirs.json"; then
+              echo "::error::cannot read the remote bridge file"; break
+            fi
+            newer=$(python - "$RUNNER_TEMP/ours.json" "$RUNNER_TEMP/theirs.json" <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          def t(path):
+              # a nightly publish outranks a browser publish (a tab can stamp cached morning inputs)
+              try:
+                  j = json.load(open(path))
+                  g = datetime.fromisoformat(j["published_at"])
+                  g = g if g.tzinfo else g.replace(tzinfo=timezone.utc)
+                  return (str(j.get("notes", "")).startswith("auto-published by the nightly"), g)
+              except Exception:
+                  return (False, datetime(1970, 1, 1, tzinfo=timezone.utc))
+          print("ours" if t(sys.argv[1]) > t(sys.argv[2]) else "theirs")
+          PY
+            ) || newer=ours
+            git reset -q --hard origin/main
+            if [ "$newer" = "theirs" ]; then
+              echo "The remote bridge is newer than this run's; keeping it."; ok=1; break
+            fi
+            cp "$RUNNER_TEMP/ours.json" data/markets_summary.json
+            git add data/markets_summary.json
+            git commit -q -m "markets: publish summary ${{ steps.gate.outputs.et }} (nightly, retry)"
+            sleep 5
+          done
+          if [ "$ok" != 1 ]; then echo "::error::push failed after 4 tries; the bridge was not saved"; exit 1; fi
