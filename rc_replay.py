@@ -42,7 +42,7 @@ import offense_lab as ol
 import regime_classifier as rc
 from rc_probe import ClientError, get_retry, http_get, scrub
 
-VERSION = "1.0.2"
+VERSION = "1.0.4"
 TRIAL = 51
 OUT_DIR, LOG_DIR = Path("data/rc_replay"), Path("logs/rc_replay")
 FRED = "https://api.stlouisfed.org/fred"
@@ -95,6 +95,42 @@ def fred_first_release(get: Callable, sid: str, key: str) -> pd.DataFrame:
                        "value": pd.to_numeric([x["value"] for x in o], errors="coerce"),
                        "rt": pd.to_datetime([x.get("realtime_start") for x in o], errors="coerce")}).dropna()
     return df.sort_values("obs").reset_index(drop=True)
+
+
+def fred_snapshot(get: Callable, sid: str, key: str, day: pd.Timestamp) -> pd.Series:
+    """The series as FRED published it on `day` (ALFRED vintage)."""
+    d = day.date().isoformat()
+    url = (f"{FRED}/series/observations?series_id={sid}&observation_start=1990-01-01&realtime_start={d}"
+           f"&realtime_end={d}&file_type=json&api_key={key}")
+    o = _obs(get_retry(get, url, key))
+    return pd.Series(pd.to_numeric([x["value"] for x in o], errors="coerce"),
+                     index=pd.to_datetime([x["date"] for x in o])).dropna().sort_index()
+
+
+def release_series(get: Callable, sid: str, key: str, freq: str) -> pd.DataFrame:
+    """First releases where ALFRED has them, plus the observations ALFRED does not return at all.
+    FRED's output_type=4 omits observations first published before the series' first archived vintage
+    (ICSA: everything before 2009). Those are taken from that FIRST vintage (the series as published on
+    the archive's first day: no later benchmark or seasonal revisions, so no false step at the seam) and
+    become usable after the pre-registered fixed lag (month end + 45 days / week end + 5 days).
+    Usable-from dates are then made non-decreasing in observation order: a later observation is never
+    usable before an earlier one (this only ever delays a row; independent review 2026-11-28)."""
+    fr = fred_first_release(get, sid, key)
+    if not len(fr):
+        raise RuntimeError(f"FRED {sid}: no first releases")
+    first = fr["obs"].min()
+    snap = fred_snapshot(get, sid, key, fr["rt"].min())
+    old = snap[snap.index < first]
+    out = availability(fr, freq)
+    if len(old):
+        lag = pd.Timedelta(days=MONTHLY_LAG if freq == "M" else WEEKLY_LAG)
+        base = old.index + (pd.offsets.MonthEnd(0) if freq == "M" else pd.Timedelta(0))
+        add = pd.DataFrame({"obs": old.index, "value": old.to_numpy(dtype=float), "rt": pd.NaT,
+                            "avail": pd.DatetimeIndex(base) + lag, "pre_alfred": True})
+        out = pd.concat([add, out], ignore_index=True)
+    out = out.sort_values("obs").reset_index(drop=True)
+    out["avail"] = pd.to_datetime(out["avail"]).cummax()
+    return out
 
 
 def availability(df: pd.DataFrame, freq: str) -> pd.DataFrame:
@@ -557,7 +593,7 @@ def write_outputs(r: dict, navs: dict, stamp: str, key: str = "") -> str:
 
 def load_inputs(get: Callable, key: str, closes: dict, cape_raw: bytes) -> dict:
     daily = {sid: fred_daily(get, sid, key) for sid in DAILY}
-    releases = {sid: (availability(fred_first_release(get, sid, key), f), f) for sid, f in RELEASES.items()}
+    releases = {sid: (release_series(get, sid, key, f), f) for sid, f in RELEASES.items()}
     gaps = []
     for sid, s in daily.items():
         if not len(s):
@@ -567,7 +603,12 @@ def load_inputs(get: Callable, key: str, closes: dict, cape_raw: bytes) -> dict:
             raise RuntimeError(f"FRED {sid} first releases do not reach 2002 ({len(df)} rows)")
         pre = int(df["pre_alfred"].sum())
         if pre:
-            gaps.append(f"{sid}: {pre} observations predate ALFRED; usable after a fixed lag")
+            seam = df.index[~df["pre_alfred"].to_numpy()][0] if (~df["pre_alfred"]).any() else None
+            step = ""
+            if seam is not None and seam > 0:
+                a_, b_ = float(df["value"].iloc[seam - 1]), float(df["value"].iloc[seam])
+                step = f"; step at the seam {df['obs'].iloc[seam - 1].date()} → {df['obs'].iloc[seam].date()}: {a_:g} → {b_:g}"
+            gaps.append(f"{sid}: {pre} observations predate ALFRED (from its first vintage, usable after a fixed lag){step}")
     if daily["DFII10"].index[0] > pd.Timestamp("2003-03-01") or daily["BAA10Y"].index[0] > pd.Timestamp("2003-01-31"):
         raise RuntimeError("DFII10 or BAA10Y does not reach early 2003")
     hymap = build_map(daily["BAMLH0A0HYM2"], daily["BAA10Y"])
@@ -609,6 +650,24 @@ def run(get: Callable, key: str, closes: dict, cape_raw: bytes, growth_fn: Optio
     return r, navs
 
 
+def fetch_all(fetch: Callable, tickers: list, tries: int = 3, pause: float = 10.0) -> dict:
+    """pause, 3×pause, 6×pause between tries (10 / 30 / 60 s)."""
+    """Every ticker or nothing: yfinance's 'database is locked' drops funds at random (seen for AGG on
+    2026-11-28), and a missing fund must never fall back to its stand-in silently."""
+    closes = fetch(tickers, start=ol.HISTORY_START)
+    for i in range(tries):
+        miss = [t for t in tickers if t not in closes]
+        if not miss:
+            break
+        _log(f"retry {i + 1}: {', '.join(miss)}")
+        time.sleep(pause * (1, 3, 6)[min(i, 2)])
+        closes.update(fetch(miss, start=ol.HISTORY_START))
+    miss = [t for t in tickers if t not in closes]
+    if miss:
+        raise RuntimeError(f"prices missing after {tries} retries: {', '.join(miss)}")
+    return closes
+
+
 def main() -> int:
     key = os.environ.get("FRED_API_KEY", "").strip()
     if not key:
@@ -621,7 +680,7 @@ def main() -> int:
         growth_fn = lambda pf: gs.assess(pf, "")
         tickers = sorted(set(hl.all_tickers()) | set(ol.EXTRA_TICKERS))
         _log("prices ...")
-        closes = hl.yf_fetch(tickers, start=ol.HISTORY_START)
+        closes = fetch_all(hl.yf_fetch, tickers)
         cape_raw = get_retry(http_get, CAPE_URL, "")
         r, navs = run(http_get, key, closes, cape_raw, growth_fn)
         stamp = datetime.now(timezone.utc).date().isoformat()

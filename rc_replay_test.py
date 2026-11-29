@@ -92,8 +92,18 @@ def fake_fred(seed=3, bump_after=None):
         sid = url.split("series_id=")[1].split("&")[0]
         if "output_type=4" in url:
             o, v, rt = rel[sid]
+            fv = min(rt)
+            keep = [(a, b, c) for a, b, c in zip(o, v, rt) if not (c == fv and (c - a).days > (70 if sid != "ICSA" else 12))]
             return json.dumps({"observations": [{"date": str(a.date()), "value": f"{b:.4f}", "realtime_start": str(c.date())}
-                                                for a, b, c in zip(o, v, rt)]}).encode()
+                                                for a, b, c in keep]}).encode()
+        if sid in rel:
+            o, v, rt = rel[sid]
+            if "realtime_start=" in url:      # a vintage snapshot: values as published then
+                day = pd.Timestamp(url.split("realtime_start=")[1].split("&")[0])
+                return json.dumps({"observations": [{"date": str(a.date()), "value": f"{b:.4f}"}
+                                                    for a, b, c in zip(o, v, rt) if c <= day or a < day - pd.Timedelta(days=90)]}).encode()
+            k = 1.0 if sid == "CPIAUCNS" else 1.05       # current values carry later revisions
+            return json.dumps({"observations": [{"date": str(a.date()), "value": f"{b * k:.4f}"} for a, b in zip(o, v)]}).encode()
         s = out[sid]
         return json.dumps({"observations": [{"date": str(a.date()), "value": f"{b:.4f}"} for a, b in s.items()]}).encode()
     return get, out, rel
@@ -171,15 +181,42 @@ def selftest() -> dict:
     if abs(float(R.apply_map(m, [float(ov["b"].median())])[0]) - float(ov["h"].median())) > 0.02:
         f.append("quantile map: the BAA median must map to the HY median")
     # 2. first-release availability, pre-ALFRED fallback
-    df = R.fred_first_release(get, "RSAFS", KEY)
-    av = R.availability(df, "M")
+    av = R.release_series(get, "RSAFS", KEY, "M")
+    _fr = R.fred_first_release(get, "ICSA", KEY)
+    if not len(_fr) or _fr["obs"].min() < pd.Timestamp("2009-01-01"):
+        f.append("fixture: output_type=4 must return rows and omit pre-archive observations, as the real FRED does")
+    # seam: pre-archive values come from the first vintage (unrevised), never the revised current series
+    _rs = R.release_series(get, "RSAFS", KEY, "M").set_index("obs")
+    _, _, _rel = rel["RSAFS"]
+    _v0 = dict(zip(rel["RSAFS"][0], rel["RSAFS"][1]))
+    _o = pd.Timestamp("1999-06-01")
+    if abs(_rs.loc[_o, "value"] - _v0[_o]) > 1e-3:
+        f.append(f"pre-archive rows must come from the first vintage, not revised current values "
+                 f"({_rs.loc[_o, 'value']} vs {_v0[_o]:.4f})")
+    if not _rs["avail"].is_monotonic_increasing:
+        f.append("usable-from dates must never go backwards in observation order")
+    # a payroll-like series (released ~8 days after month end) whose archive starts 2005-06: the pre-archive
+    # May row (month end + 45) must not become usable after the archived June row (released 8 July)
+    _m = pd.date_range("2003-01-01", "2006-12-01", freq="MS")
+
+    def pay_get(url):
+        if "output_type=4" in url:
+            rows = [(o, o + pd.offsets.MonthEnd(0) + pd.Timedelta(days=8)) for o in _m if o >= pd.Timestamp("2005-06-01")]
+            return json.dumps({"observations": [{"date": str(o.date()), "value": "100", "realtime_start": str(r.date())}
+                                                for o, r in rows]}).encode()
+        return json.dumps({"observations": [{"date": str(o.date()), "value": "99"} for o in _m]}).encode()
+    _p = R.release_series(pay_get, "TST", KEY, "M").set_index("obs")
+    if not _p["avail"].is_monotonic_increasing or _p.loc[pd.Timestamp("2005-06-01"), "avail"] < _p.loc[pd.Timestamp("2005-05-01"), "avail"]:
+        f.append("seam: a later observation must never be usable before an earlier one (payroll-like case)")
     r0 = av[av["obs"] == pd.Timestamp("1995-03-01")].iloc[0]
     r1 = av[av["obs"] == pd.Timestamp("2010-03-01")].iloc[0]
     if not r0["pre_alfred"] or r0["avail"] != pd.Timestamp("1995-03-31") + pd.Timedelta(days=R.MONTHLY_LAG):
         f.append(f"pre-ALFRED rows usable after month end + lag ({r0['avail']})")
     if r1["pre_alfred"] or r1["avail"] != r1["rt"]:
         f.append("archived rows usable from their first-release date")
-    wk = R.availability(R.fred_first_release(get, "ICSA", KEY), "W")
+    wk = R.release_series(get, "ICSA", KEY, "W")
+    if wk["obs"].min() > pd.Timestamp("1990-02-01") or wk["obs"].duplicated().any():
+        f.append("claims must reach back before the archive (from the current series), without duplicates")
     w0 = wk[wk["obs"] == pd.Timestamp("2005-01-08")].iloc[0]
     if w0["avail"] != pd.Timestamp("2005-01-13"):
         f.append(f"pre-2009 claims usable 5 days after the week ends ({w0['avail']})")
@@ -361,6 +398,20 @@ def selftest() -> dict:
     we = R.make_weights(st, bal, engine=True)
     if we(st.index[3]) != ol.book_for("OFF", R.CAND, {"MARK": 3.0}) or we(st.index[4]) != {"MARK": 4.0}:
         f.append("engine weights: state lagged one session, Balanced book from the same session")
+    # prices: retry dropped tickers; refuse when one is still missing
+    calls_ = []
+
+    def flaky(tks, start=None):
+        calls_.append(list(tks))
+        return {t: closes[t] for t in tks if not (t == "AGG" and len(calls_) < 3)}
+    got_ = R.fetch_all(flaky, ["SPY", "AGG"], pause=0)
+    if "AGG" not in got_ or len(calls_) != 3:
+        f.append(f"fetch_all must retry a dropped ticker ({len(calls_)} calls)")
+    try:
+        R.fetch_all(lambda tks, start=None: {t: closes[t] for t in tks if t != "AGG"}, ["SPY", "AGG"], pause=0)
+        f.append("fetch_all must refuse when a ticker is still missing")
+    except RuntimeError:
+        pass
     # bar logic
     def H(c1, c2, d1, d2, y1, y2):
         return {"2005-15": {"cagr_pct": c1, "max_dd_pct": d1, "worst_year": y1},
