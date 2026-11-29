@@ -140,6 +140,13 @@ jobs:
 
           if dispatch:
               proceed, mode, why = True, mode_in, f"manual dispatch ({mode_in})"
+          elif (dow == 6 and hour < 6 and sess is not None
+                and not window_capture_done(sess.isoformat(), "daily", 18, sess)):
+              # a Friday-evening run GitHub delayed into early Sunday (before the 06:00 weekly
+              # window): log Friday. From 06:00 the weekly window belongs to the weekly, so a
+              # Friday that can never be written cannot starve the weekly.
+              proceed, mode, why = True, "daily", (
+                  f"late run for the {sess} session ({now:%a %H:%M} ET)")
           elif dow == 6:  # Sunday — weekly window
               if hour < 6:
                   proceed, mode, why = False, "weekly", (

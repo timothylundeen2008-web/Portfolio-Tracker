@@ -114,6 +114,11 @@ def _fetch(tickers: list[str], period: str = "6mo"):
                          auto_adjust=True)["Close"]
         if hasattr(df, "to_frame"):
             df = df.to_frame() if len(tickers) == 1 else df
+        try:                       # 2026-11-29: no bar for a session that has not opened (23/5 trading)
+            import market_time as _mt
+            df = _mt.clip_future_bars(df)
+        except ImportError:
+            pass
         return df.dropna(how="all")
     except Exception as e:
         print(f"[market_context] fetch failed: {e}")
@@ -480,6 +485,14 @@ def selftest() -> dict:
     if _pct(s, 63) is None:
         failures.append("6mo series (126 bars) must produce a 3M return")
 
+    # 2026-11-29 (23/5 trading): _fetch drops a bar for a session that has not opened
+    try:
+        import market_time as _mt
+        _d = _mt.future_bar_probe(lambda: _fetch(["SPY"]))
+        if _d is None or _d.index[-1].date().isoformat() != "2026-12-07":
+            failures.append(f"_fetch must drop a bar for a session not yet opened: {None if _d is None else _d.index[-1]}")
+    except ImportError:
+        pass
     return {"ok": not failures, "failures": failures,
             "calm_day_alerts": len(alerts(calm_ctx, calm_sig)),
             "crisis_day_alerts": len(got)}

@@ -1,5 +1,5 @@
 """
-market_time.py  (v1.1 — 2026-11-25; v1 August 2026)
+market_time.py  (v1.2 — 2026-11-29; v1.1 2026-11-25; v1 August 2026)
 ──────────────────────────────────
 Eastern-time display and trading-calendar helpers, shared by all three
 dashboards and the scheduled logger.
@@ -204,6 +204,71 @@ def evening_session(dt: datetime | None = None, start_hour: int = 18) -> date | 
     return None
 
 
+def latest_opened_session(dt: datetime | None = None) -> date:
+    """The newest regular session that has OPENED by `dt` (today from 09:30 ET on a trading day,
+    else the previous trading day). v1.2 (2026-11-29): from 2026-12-06 Nasdaq and NYSE Arca trade
+    23/5 (night session 21:00-04:00 ET; trades after 21:00 carry the NEXT day's trade date), so a
+    daily price history read late in the evening or before the open can hold a bar for a session
+    that has not opened. Any bar dated after this session is a future bar."""
+    d = to_et(dt) if dt else now_et()
+    if is_trading_day(d.date()) and d.time() >= MARKET_OPEN:
+        return d.date()
+    return last_trading_day(d.date() - timedelta(days=1))
+
+
+def clip_future_bars(obj, dt: datetime | None = None):
+    """Drop rows of a daily price Series/DataFrame dated after latest_opened_session(dt).
+    Bars of the current session during regular hours are kept (live intraday reads unchanged).
+    Anything without a date index is returned as is."""
+    try:
+        if obj is None or len(obj) == 0:
+            return obj
+        import pandas as _pd
+        idx = _pd.DatetimeIndex(obj.index)
+        if idx.tz is not None:
+            # a daily bar stamped at midnight in its own zone (UTC, Chicago...) carries its session date as
+            # written; converting 12-08 00:00Z to ET would read 12-07 and keep a future bar
+            idx = (idx.tz_localize(None) if (idx.hour == 0).all() and (idx.minute == 0).all()
+                   else idx.tz_convert(ET).tz_localize(None))
+        keep = idx.normalize() <= _pd.Timestamp(latest_opened_session(dt))
+        return obj if keep.all() else obj[keep]
+    except Exception:
+        return obj
+
+
+def future_bar_probe(fn, at: datetime | None = None):
+    """Selftest helper (v1.2): run fn() with a stub `yfinance` whose daily history ends with a bar for a
+    session that has not opened (Tue 2026-12-08 while the clock reads Tue 01:13 ET), restoring both
+    afterwards. Returns fn's result; a caller that clips correctly sees 2026-12-07 as its last bar."""
+    import sys as _sys, types as _types
+    import pandas as _pd
+    fr = _pd.DataFrame({"Close": [10.0, 11.0, 12.0, 99.0]},
+                       index=_pd.to_datetime(["2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08"]))
+    yf = _types.ModuleType("yfinance")
+    yf.download = lambda *a, **k: fr.copy()
+
+    class _T:
+        def __init__(self, *a, **k):
+            pass
+
+        def history(self, *a, **k):
+            return fr.copy()
+    yf.Ticker = _T
+    g = globals()
+    saved_yf, saved_now = _sys.modules.get("yfinance"), g["now_et"]
+    _sys.modules["yfinance"] = yf
+    frozen = at or datetime(2026, 12, 8, 1, 13, tzinfo=ET)
+    g["now_et"] = lambda *a, **k: frozen
+    try:
+        return fn()
+    finally:
+        g["now_et"] = saved_now
+        if saved_yf is None:
+            _sys.modules.pop("yfinance", None)
+        else:
+            _sys.modules["yfinance"] = saved_yf
+
+
 def generated_after_close(generated_utc_iso: str | None, session: date, minutes: int = 30) -> bool:
     """True when a file stamped `generated_utc_iso` (UTC ISO-8601) was written at least `minutes`
     after `session`'s close (so it contains that session's settled bar)."""
@@ -271,6 +336,30 @@ def selftest() -> dict:
         failures.append("Christmas flagged as a trading day")
     if close_time(date(2026, 11, 27)) != time(13, 0):
         failures.append("Early close not detected")
+
+    # v1.2: future bars (23/5 trading from 2026-12-06)
+    import pandas as _pd
+    _e = lambda y, m, dd, h, mi: datetime(y, m, dd, h, mi, tzinfo=ET)
+    for when, want in ((_e(2026, 12, 8, 1, 13), date(2026, 12, 7)), (_e(2026, 12, 7, 22, 0), date(2026, 12, 7)),
+                       (_e(2026, 12, 7, 9, 29), date(2026, 12, 4)), (_e(2026, 12, 7, 9, 30), date(2026, 12, 7)),
+                       (_e(2026, 12, 6, 21, 30), date(2026, 12, 4)), (_e(2026, 11, 26, 12, 0), date(2026, 11, 25)),
+                       (_e(2027, 1, 19, 1, 0), date(2027, 1, 15))):
+        if latest_opened_session(when) != want:
+            failures.append(f"latest_opened_session({when:%a %m-%d %H:%M}) = {latest_opened_session(when)}, want {want}")
+    _s = _pd.Series([1.0, 2.0, 3.0], index=_pd.to_datetime(["2026-12-04", "2026-12-07", "2026-12-08"]))
+    if list(clip_future_bars(_s, _e(2026, 12, 8, 1, 13)).index.date) != [date(2026, 12, 4), date(2026, 12, 7)]:
+        failures.append("a bar dated after the latest opened session must be dropped")
+    if len(clip_future_bars(_s, _e(2026, 12, 8, 11, 0))) != 3:
+        failures.append("during regular hours the current session's bar is kept")
+    _tz = _pd.Series([1.0, 2.0], index=_pd.DatetimeIndex(["2026-12-07 00:00", "2026-12-08 00:00"]).tz_localize("America/New_York"))
+    if len(clip_future_bars(_tz, _e(2026, 12, 7, 23, 0))) != 1:
+        failures.append("tz-aware daily index: the next-date bar must be dropped")
+    _u = _pd.Series([1.0, 2.0], index=_pd.DatetimeIndex(["2026-12-07", "2026-12-08"]).tz_localize("UTC"))
+    if len(clip_future_bars(_u, _e(2026, 12, 7, 23, 0))) != 1:
+        failures.append("UTC-midnight daily index: the next-date bar must be dropped")
+    _df = _pd.DataFrame({"Close": [1.0, 2.0]}, index=_pd.to_datetime(["2026-12-07", "2026-12-08"]))
+    if len(clip_future_bars(_df, _e(2026, 12, 8, 4, 30))) != 1:
+        failures.append("DataFrame: the next-date bar must be dropped")
 
     return {"ok": not failures, "failures": failures,
             "now": fmt_et(), "status": market_status()["status"],

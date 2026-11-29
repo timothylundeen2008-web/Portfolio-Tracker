@@ -158,6 +158,17 @@ def _valid_log(log: pd.DataFrame, upto: str) -> pd.DataFrame:
     lg = log.copy()
     lg["et_date"] = lg["et_date"].astype(str)
     lg = lg[lg["et_date"] <= upto].sort_values("et_date").drop_duplicates("et_date", keep="last")
+    try:                    # 2026-11-29: the weekly run used to file a Sunday "daily" row (Friday's data
+        import market_time as _mt          # under a non-session date); it is not a close
+        from datetime import date as _d
+        def _session(x):
+            try:
+                return _mt.is_trading_day(_d.fromisoformat(str(x)[:10]))
+            except ValueError:
+                return False             # an unreadable date is not a close either
+        lg = lg[[_session(x) for x in lg["et_date"]]]
+    except ImportError:
+        pass
     core = [c for c in ("short_real_rate", "hy_oas") if c in lg.columns]
     if core:
         lg = lg[lg[core].notna().all(axis=1)]
@@ -611,6 +622,11 @@ def selftest() -> dict:
         s = scorecard(closes, p, fetch=False)
         if not s["coverage"]["signals"] or "1w" not in s["rates"]:
             f.append("scorecard must carry coverage and rates")
+    # 2026-11-29: a Sunday "daily" row (the old weekly run's) is not a close
+    _wk = pd.DataFrame({"et_date": ["2026-11-20", "2026-11-22", "2026-11-23"], "regime": ["a", "a", "b"],
+                        "short_real_rate": [1.0, 1.0, 1.0], "hy_oas": [3.0, 3.0, 3.0]})
+    if list(_valid_log(_wk, "2026-11-23")["et_date"]) != ["2026-11-20", "2026-11-23"]:
+        f.append("a non-trading-day daily-log row must not count as a close")
     return {"ok": not f, "failures": f}
 
 

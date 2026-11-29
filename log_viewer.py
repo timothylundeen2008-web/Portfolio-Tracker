@@ -139,6 +139,28 @@ def _age_days(filename: str) -> int | None:
     return (today - datetime.strptime(m.group(1), "%Y-%m-%d").date()).days
 
 
+def _sessions_missing(filename: str, now=None) -> int | None:
+    """Trading sessions completed after the report's date with no report (2026-11-29). Counts
+    sessions, not calendar days: a holiday Monday or Christmas no longer reads as a stopped job,
+    now that the weekly run no longer files a Sunday daily. A session counts as due from 19:00 ET."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", filename)
+    if not m:
+        return None
+    try:
+        import market_time as mt
+        from datetime import timedelta
+        now = now or mt.now_et()
+        rep = datetime.strptime(m.group(1), "%Y-%m-%d").date()
+        last_due = mt.last_trading_day(now.date() if now.hour >= 19 else now.date() - timedelta(days=1))
+        n, d = 0, rep + timedelta(days=1)
+        while d <= last_due:
+            n += mt.is_trading_day(d)
+            d += timedelta(days=1)
+        return n
+    except Exception:
+        return None
+
+
 # ── Render ───────────────────────────────────────────────────────────────────
 def render(st):
     """Render the Logs & Analysis tab."""
@@ -211,10 +233,11 @@ def _render_one(st, files: list[str], source: str, kind: str):
     # Staleness is stated, never implied. A report rendered without its age
     # reads as current regardless of when it was written.
     if age is not None:
-        if kind in ("daily", "brief") and age > 3:
+        _miss = _sessions_missing(latest)
+        if kind in ("daily", "brief") and ((_miss >= 2) if _miss is not None else (age > 3)):
             st.warning(f"⚠ Latest daily report is **{age} days old** "
-                       f"({latest}). The scheduled run may have stopped — "
-                       f"check the Actions history.")
+                       f"({latest}; {_miss if _miss is not None else '?'} session(s) without a report). "
+                       f"The scheduled run may have stopped — check the Actions history.")
         elif kind == "weekly" and age > 9:
             st.warning(f"⚠ Latest weekly report is **{age} days old** "
                        f"({latest}).")
@@ -291,7 +314,21 @@ def _render_trends(st):
 
 def selftest() -> dict:
     reports, source = list_reports()
-    return {"ok": True, "reports_found": len(reports), "source": source,
+    f = []
+    try:                                   # 2026-11-29: missing SESSIONS, not calendar days
+        import market_time as mt
+        E = lambda *a: datetime(*a, tzinfo=mt.ET)
+        for fn, now, want in (("2026-12-24_daily.md", E(2026, 12, 28, 10, 0), 0),
+                              ("2026-12-24_daily.md", E(2026, 12, 28, 19, 30), 1),
+                              ("2027-01-15_daily.md", E(2027, 1, 19, 10, 0), 0),
+                              ("2026-11-20_daily.md", E(2026, 11, 25, 10, 0), 2),
+                              ("2026-11-27_daily.md", E(2026, 11, 29, 8, 0), 0)):
+            got = _sessions_missing(fn, now)
+            if got != want:
+                f.append(f"{fn} at {now:%a %m-%d %H:%M}: {got} sessions missing, want {want}")
+    except ImportError:
+        pass
+    return {"ok": not f, "failures": f, "reports_found": len(reports), "source": source,
             "latest": reports[0] if reports else None}
 
 
