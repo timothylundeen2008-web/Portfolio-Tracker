@@ -42,7 +42,7 @@ import offense_lab as ol
 import regime_classifier as rc
 from rc_probe import ClientError, get_retry, http_get, scrub
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 TRIAL = 51
 OUT_DIR, LOG_DIR = Path("data/rc_replay"), Path("logs/rc_replay")
 FRED = "https://api.stlouisfed.org/fred"
@@ -61,6 +61,7 @@ RELEASES = {"CPIAUCNS": "M", "CPIAUCSL": "M", "PAYEMS": "M", "RSAFS": "M", "UMCS
 TAIL = {"D": 450, "M": 60, "W": 160}
 SANITY = {"2007-06-01": 2.4, "2008-12-15": 21.8, "2020-03-23": 10.9, "2022-07-05": 5.8}
 CAPE_URL = "http://www.econ.yale.edu/~shiller/data/ie_data.xls"
+CAPE_MIN_END = pd.Timestamp("2023-06-01")   # the Yale file stopped in 2023; later months carry the last value
 PRICE_WINDOW = 600
 CAND = ol.CANDIDATES["O11"]
 
@@ -348,6 +349,7 @@ def replay(pit: PIT, prices: Prices, cape: pd.Series, growth_fn: Optional[Callab
             wc = w1 if conf == raw else _norm_w(rc.target_weights(conf, fetch_prices=pp, signals=sig, gate=True))
             wfg = _norm_w(rc.target_weights(FIXED_KEY, fetch_prices=pp, signals=sig, gate=True))
             row = {"date": t, "raw": raw, "conf": conf, "failed": failed, "w1": w1, "wc": wc, "wfg": wfg,
+                   "reason": A["regime"].get("transition_reason"),
                    "hy": sig.hy_oas, "cape": cp, "short_real": sig.short_real_rate}
             if growth_fn is not None:
                 G = growth_fn(pf)
@@ -556,6 +558,11 @@ def render(r: dict, stamp: str) -> str:
           "- Sanity (not a bar): " + "; ".join(f"{d}: HYeq {v['hyeq']} vs ICE ≈ {v['ice_published']}"
                                                for d, v in r["hy_sanity"].items()),
           f"- Minimum daily coverage: " + ", ".join(f"{k} {v}" for k, v in r["coverage_min"].items()),
+          (f"- CAPE: Shiller's file ends; the last value ({r['cape_carried']['value']}) is carried forward from "
+           f"{r['cape_carried']['from']} ({r['cape_carried']['days']} sessions; RL goldilocks on "
+           f"{r['cape_carried']['rl_goldilocks_days']} of them; the guard blocks only at CAPE ≥ 40)"
+           if r.get("cape_carried") else ""),
+          "- Data notes: " + "; ".join(r.get("gaps", [])),
           "", f"*rc_replay.py {VERSION}*"]
     return "\n".join(L) + "\n"
 
@@ -620,9 +627,14 @@ def load_inputs(get: Callable, key: str, closes: dict, cape_raw: bytes) -> dict:
     dd = {k: v for k, v in daily.items() if k not in ("BAMLH0A0HYM2", "DTWEXB", "DTWEXBGS")}
     dd["HYEQ"], dd["DOLLAR"] = hyeq, dollar
     cape = parse_shiller(cape_raw)
-    if not len(cape) or cape.index[-1] < pd.Timestamp("2026-01-01") or cape.index[0] > pd.Timestamp("2002-01-01"):
+    if not len(cape) or cape.index[-1] < CAPE_MIN_END or cape.index[0] > pd.Timestamp("2002-01-01"):
         raise RuntimeError(f"Shiller CAPE coverage {cape.index[0] if len(cape) else None} → "
                            f"{cape.index[-1] if len(cape) else None}")
+    # amendment (run 2, 2026-11-28): Shiller's Yale file ends 2023-09. After it, the replay carries the last
+    # published CAPE forward (the latest value a point-in-time replay can know); the valuation guard blocks at
+    # CAPE 40, a level Shiller CAPE did not reach between 2005 and 2023-09. Reported, with the affected days.
+    gaps.append(f"CAPE (Shiller) ends {cape.index[-1].date()} at {float(cape.iloc[-1]):.1f}; "
+                f"carried forward after {(cape.index[-1] + pd.offsets.MonthEnd(2)).date()}")
     return {"pit": PIT(dd, releases), "hymap": hymap, "hyeq": hyeq, "cape": cape, "gaps": gaps}
 
 
@@ -642,6 +654,12 @@ def run(get: Callable, key: str, closes: dict, cape_raw: bytes, growth_fn: Optio
     rep = replay(inp["pit"], prices, inp["cape"], growth_fn, days, progress)
     r, navs = analyse(data, rep, c3, inp["hymap"], inp["hyeq"], growth_fn is not None)
     r["gaps"] = inp["gaps"]
+    cut = inp["cape"].index[-1] + pd.offsets.MonthEnd(2)
+    after = [x for x in rep["rows"] if x["date"] > cut and x["date"] >= BOOK_START]
+    r["cape_carried"] = {"from": str(cut.date()), "value": round(float(inp["cape"].iloc[-1]), 2), "days": len(after),
+                         "rl_goldilocks_days": sum(1 for x in after if x["raw"] == "goldilocks"),
+                         "rl_valuation_guard_days": sum(1 for x in after if x["raw"] == "transition_ambiguous"
+                                                        and "valuation" in str(x.get("reason", "")))}
     r["fred_requested"] = sorted(inp["pit"].requested)
     r["prices_requested"] = sorted(prices.requested)
     unknown = sorted(t for t in prices.requested if t not in prices.arr)

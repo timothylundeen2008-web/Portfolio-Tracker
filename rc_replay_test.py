@@ -109,8 +109,8 @@ def fake_fred(seed=3, bump_after=None):
     return get, out, rel
 
 
-def fake_cape():
-    months = pd.date_range("1990-01-01", "2026-10-01", freq="MS")
+def fake_cape(end="2026-10-01"):
+    months = pd.date_range("1990-01-01", end, freq="MS")
     rows = [["Shiller data"] + [None] * 4, [None] * 5,
             ["Date", "P", "D", "E", "CAPE"]]
     rows += [[float(f"{m.year}.{m.month:02d}"), 100.0, 2.0, 5.0, 20 + 10 * np.sin(i / 30)] for i, m in enumerate(months)]
@@ -259,6 +259,16 @@ def selftest() -> dict:
         f.append("dollar must be the spliced series")
     if R.cape_known(inp["cape"], pd.Timestamp("2015-06-10")) != float(inp["cape"].loc["2015-04-01"]):
         f.append("CAPE for month m usable from the end of month m+1")
+    # Shiller's file stops in 2023 (the Yale file ends 2023-09): accepted, last value carried, reported
+    inp23 = R.load_inputs(get, KEY, closes, fake_cape("2023-09-01"))
+    if R.cape_known(inp23["cape"], pd.Timestamp("2026-06-01")) != float(inp23["cape"].iloc[-1]) or \
+            not any("CAPE (Shiller) ends 2023-09-01" in g for g in inp23["gaps"]):
+        f.append("a CAPE file ending 2023-09 must load, carry its last value forward and be reported")
+    try:
+        R.load_inputs(get, KEY, closes, fake_cape("2022-12-01"))
+        f.append("a CAPE file ending before 2023-06 must stop the run")
+    except RuntimeError:
+        pass
     # 4. sealed: no live fetch
     with R.sealed():
         try:
