@@ -1686,7 +1686,10 @@ with tab4:
         c1.metric("Regime", _sm.get("regime", "—"))
         if _eng:
             c2.metric("Engine O11", _ew.get(_eng, _eng),
-                      help="Offense = 50% QQQ / 50% SPY · Balanced = the regime book · Defense = SGOV/GLD/TLT. "
+                      help="Offense = 50% QQQ / 50% SPY · Balanced = "
+                           + ("the fixed C3 book (trial 51; the regime is context)" if _mdl.get("balanced_fixed", True)
+                              else "the regime book")
+                           + " · Defense = SGOV/GLD/TLT. "
                            "Replaces the circuit breaker as the book's drawdown control (2026-11-13).")
         else:
             c2.metric("Circuit breaker", "ON — risk halved" if _brk else "OFF")
@@ -2473,9 +2476,17 @@ with tab8:
                 "Growth": f"{_w['VGT']+_w['SMH']+_w['QQQ']}%",
             })
         st.dataframe(pd.DataFrame(_rows), hide_index=True, use_container_width=True)
+        try:
+            import engine_layer as _el_tab
+            _fixed_tab = bool(_el_tab.BALANCED_FIXED)
+        except Exception:
+            _fixed_tab = True
         st.caption("Weights shown are each regime's raw allocation, before the entry gate. "
-                   "The live, trade-ready version — with every add checked against its 200-day and "
-                   "50-day and blocked adds parked in SGOV — is in the consolidated brief (section 3).")
+                   + ("They are context: since trial 51 (2026-11-29) the model book's Balanced state holds the "
+                      "fixed, ungated C3 (transition_ambiguous) book, and the O11 engine sets the whole book "
+                      "(consolidated brief, section 8)." if _fixed_tab else
+                      "The live, trade-ready version — with every add checked against its 200-day and "
+                      "50-day and blocked adds parked in SGOV — is in the consolidated brief (section 3)."))
         st.caption("TLT is a *contingent* sleeve: 0% in inflationary repression "
                    "(rising long real yields), armed in a liquidity crisis. "
                    "GLD tilts shown here are pre-momentum-gate — the live "

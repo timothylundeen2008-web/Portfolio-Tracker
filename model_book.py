@@ -55,8 +55,9 @@ PRICE INTEGRITY  (v1.1 — Oct 2026)
 ENGINE LAYER  (v1.2 — 2026-11-13, Matt: "option 2")
   When the caller passes `engine`, the book's weights come from the adopted
   Offense / Balanced / Defense engine (engine_layer.py, O11): OFFENSE 50/50
-  QQQ/SPY, DEFENSE SGOV/GLD/TLT, and the live regime book (gated, exactly as
-  before) in BALANCED and after a fast exit. In engine mode the circuit
+  QQQ/SPY, DEFENSE SGOV/GLD/TLT, and in BALANCED and after a fast exit whatever
+  book the caller's weights_fn gives: since 2026-11-29 (trial 51) the fixed C3
+  book (engine_layer.BALANCED_FIXED); before that the live gated regime book. In engine mode the circuit
   breaker is RETIRED for the book (breaker column = "ENGINE"): the engine is
   the drawdown control, as tested — the breaker on top of a switching engine
   latched 58% of the time and cost ~3 pts/yr (offense lab O6). The −10% / −15%

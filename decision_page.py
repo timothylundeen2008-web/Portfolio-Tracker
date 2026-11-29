@@ -32,7 +32,7 @@ from typing import Optional
 
 import pandas as pd
 
-VERSION = "1.0.1"
+VERSION = "1.0.3"
 START_LT, START_SW = 100_000.0, 10_000.0
 WORD = {"OFF": "OFFENSE", "BAL": "BALANCED", "DEF": "DEFENSE", "OUT": "OUT (fast exit → Balanced book)"}
 
@@ -51,6 +51,19 @@ EVIDENCE_ASOF = "2026-11-25"
 
 
 # ── reading ─────────────────────────────────────────────────────────────────
+
+
+def _bal_fixed() -> bool:
+    """engine_layer.BALANCED_FIXED (trial 51): True = Balanced is the fixed C3 book."""
+    try:
+        import engine_layer as el
+        return bool(el.BALANCED_FIXED)
+    except Exception:
+        return True
+
+
+def _bal_word() -> str:
+    return "the fixed C3 book" if _bal_fixed() else "the regime book"
 
 def _json(p: Path) -> Optional[dict]:
     try:
@@ -138,7 +151,7 @@ def what_changes(state: str, dist: dict) -> list:
     to_off = ("→ **Offense** (50 QQQ / 50 SPY) on 2 closes with SPY and QQQ above their 200-day and QQQ above "
               "its 50-day" + qqq)
     if state == "DEF":
-        return ["→ **Balanced** (the regime book) on 2 closes with SPY back above its 200-day" + spy,
+        return [f"→ **Balanced** ({_bal_word()}) on 2 closes with SPY back above its 200-day" + spy,
                 to_off + " — can follow directly if all three hold"]
     if state == "BAL":
         return [to_off, to_def]
@@ -203,7 +216,7 @@ def build_view(root: Path = Path("."), today: Optional[date] = None) -> dict:
     if not switching:
         nxt = None
     elif nxt_state in ("BAL", "OUT"):
-        nxt = "the Balanced book (regime weights set by tonight's brief)"
+        nxt = f"the Balanced book ({_bal_word()}, set by tonight's brief)"
     else:
         nb = (o11 or {}).get("book_next")
         nxt = {k: float(v) for k, v in nb.items() if _num(v)} if isinstance(nb, dict) and nb else WORD.get(nxt_state, nxt_state)
@@ -216,8 +229,12 @@ def build_view(root: Path = Path("."), today: Optional[date] = None) -> dict:
                           "sixty_forty": bench.get("sixty_forty_pct")},
           "regime": ((brief or {}).get("regime") or {}).get("key"),
           "why": ("The O11 engine sets the whole book from the trend of SPY and QQQ (2-close rules, acted on "
-                  "the next session). The regime only shapes the Balanced book."),
-          "changes": what_changes(state or "", dist), "dist": dist}
+                  "the next session). " + ("The Balanced book is fixed (C3); the regime is context only since "
+                                            "trial 51." if _bal_fixed() else "The regime only shapes the Balanced book.")),
+          "changes": what_changes(state or "", dist), "dist": dist,
+          # engine_layer v1.2: the brief's read rests on credit NAVs not yet posted
+          "provisional": bool((((brief or {}).get("model") or {}).get("engine") or {}).get("credit_provisional")),
+          "credit_note": (((brief or {}).get("model") or {}).get("engine") or {}).get("credit_note")}
 
     tgt = (swe or {}).get("target") if isinstance((swe or {}).get("target"), dict) else {}
     sw = {"account_mode": (swe or {}).get("mode"),
@@ -272,12 +289,18 @@ def render(st, root: Path = Path("."), view: Optional[dict] = None) -> dict:
     ss = lt["since_start"]
     c3.metric(f"Since {ss.get('date') or 'start'}", _pct(ss.get("model")),
               f"SPY {_pct(ss.get('spy'))} · 60/40 {_pct(ss.get('sixty_forty'))}", delta_color="off")
-    c4.metric("Regime (shapes Balanced)", lt["regime"] or "—")
+    c4.metric("Regime (context)" if _bal_fixed() else "Regime (shapes Balanced)", lt["regime"] or "—")
     st.markdown(f"**Hold** (as of the {lt['held_asof']} close):")
     st.dataframe(_book_df(lt["held"], lt["value"] or 0.0), hide_index=True, use_container_width=True)
     if lt["next"]:
         nx = lt["next"] if isinstance(lt["next"], str) else ", ".join(f"{k} {v_:g}%" for k, v_ in lt["next"].items())
-        st.error(f"**Switch:** the engine moved to {lt['word']}; from the next session the book becomes {nx}.")
+        if lt.get("provisional"):
+            st.warning(f"**PROVISIONAL switch** to {lt['word']} (book {nx}): it rests on credit fund NAVs that had "
+                       "not posted. Not authorized — the next run settles it.")
+        else:
+            st.error(f"**Switch:** the engine moved to {lt['word']}; from the next session the book becomes {nx}.")
+    elif lt.get("provisional"):
+        st.warning(f"**PROVISIONAL read:** {lt.get('credit_note') or 'today depends on credit NAVs not yet posted.'}")
     st.markdown(f"**Why:** {lt['why']}")
     st.markdown("**What would change it:**\n" + "\n".join(f"- {x}" for x in lt["changes"]))
     if lt["dist"].get("asof"):
@@ -494,6 +517,26 @@ def selftest() -> dict:
             f.append("AppTest: the engine metric must read DEFENSE")
     except ImportError:
         pass
+    # review 3 (P8): with engine_layer unimportable, the Decision tab says "fixed" like the brief
+    import builtins as _bi
+    _ri = _bi.__import__
+    _bi.__import__ = lambda n, *a, **k: (_ for _ in ()).throw(ImportError("t")) if n == "engine_layer" else _ri(n, *a, **k)
+    try:
+        if not _bal_fixed():
+            f.append("_bal_fixed must fall back to True (the brief holds the fixed book on an import failure)")
+    finally:
+        _bi.__import__ = _ri
+    # engine_layer v1.2: the brief's provisional credit read reaches the long-term card
+    _fixture(tmp / "p", state="DEF")
+    _bf = tmp / "p" / "logs" / "brief" / "2026-11-24_brief.json"
+    _bj = json.loads(_bf.read_text())
+    if vb["lt"].get("provisional"):
+        f.append("no provisional flag without one in the brief")
+    _bj.setdefault("model", {})["engine"] = {"credit_provisional": True, "credit_note": "PROVISIONAL: x"}
+    _bf.write_text(json.dumps(_bj))
+    _vp = build_view(tmp / "p", today=date(2026, 11, 25))["lt"]
+    if not _vp.get("provisional") or _vp.get("credit_note") != "PROVISIONAL: x":
+        f.append("the brief's provisional credit read must reach the long-term card")
     return {"ok": not f, "failures": f, "version": VERSION}
 
 

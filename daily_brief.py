@@ -1972,8 +1972,9 @@ def next_session(d: date) -> date:
 
 
 def model_section(inp: dict, rg: dict) -> dict:
-    """The framework's answer, every session: regime targets after the entry
-    gate and the portfolio circuit breaker, tracked as a model book."""
+    """The framework's answer, every session, tracked as a model book. With the engine live, O11 sets
+    Offense / Balanced / Defense; Balanced is the fixed C3 book (engine_layer.BALANCED_FIXED, trial 51)
+    and the regime is context. With the engine off: regime targets after the entry gate and breaker."""
     out = {"available": False, "conclusion": ""}
     try:
         import regime_classifier as rc
@@ -1989,7 +1990,21 @@ def model_section(inp: dict, rg: dict) -> dict:
     prices = inp.get("prices") or {}
     closes = {t: _price_close(prices, t) for t in prices}
 
+    # trial 51 (2026-11-29): Balanced is the validated fixed C3 book while the ENGINE is live. ENGINE_LIVE =
+    # False restores pre-engine breaker mode exactly (regime book); BALANCED_FIXED = False restores rotation.
+    try:
+        import engine_layer as _elb
+        fixed_bal = bool(_elb.BALANCED_FIXED) and ENGINE_LIVE
+        _fixed_book = _elb.balanced_book
+    except Exception as _e:                   # never fall back silently to rotation: hold the fixed book
+        _elb, fixed_bal = None, ENGINE_LIVE
+        _fixed_book = lambda: {k: float(v) for k, v in rc.target_weights("transition_ambiguous", gate=False).items()}
+        if ENGINE_LIVE:
+            out["balanced_warning"] = f"engine_layer import failed ({type(_e).__name__}); fixed C3 book held directly"
+
     def weights_fn(reg, d):
+        if fixed_bal:                                    # trial 51 (2026-11-29): the validated fixed book
+            return _fixed_book()
         d = pd.Timestamp(d)
         fp = lambda t, p="2y": (closes.get(t, pd.Series(dtype=float))
                                 [lambda x: x.index <= d] if t in closes else pd.Series(dtype=float))
@@ -2015,14 +2030,20 @@ def model_section(inp: dict, rg: dict) -> dict:
             today_w = None
         if today_w is None:
             today_w = rc.target_weights(key, None, sig, gate=False)
+    if fixed_bal:
+        out["regime_book"] = {k: round(float(v), 1) for k, v in today_w.items()}   # context only (not held)
+        today_w = _fixed_book()
+    out["balanced_fixed"] = bool(fixed_bal)
     path = Path(inp.get("data_dir") or "data") / "model_book.csv"
-    # v1.7: the adopted engine (O11) decides Offense / Balanced / Defense; Balanced is the
-    # gated regime book above. ENGINE_LIVE = False restores breaker mode (rollback switch).
+    # v1.7: the adopted engine (O11) decides Offense / Balanced / Defense; Balanced is the fixed C3
+    # book above (trial 51). ENGINE_LIVE = False restores breaker mode (rollback switch).
     engine, eread = None, None
     if ENGINE_LIVE:
         try:
             import engine_layer as el
             ep = {**{t: prices[t] for t in el.TICKERS if t in prices}, **(inp.get("engine_prices") or {})}
+            _cut = pd.Timestamp(inp["session"]).normalize()          # N66 on the engine path: no bar after the session
+            ep = {t: (lambda x: x[x.index <= _cut])(el._close(v)) for t, v in ep.items()}
             est = el.states(ep)
             eread = el.read(est, ep)
             engine = {"state_for": lambda d, _s=est: el.state_for(_s, d), "overlay": el.overlay}
@@ -2080,7 +2101,10 @@ def model_section(inp: dict, rg: dict) -> dict:
         moved = ", ".join(f"{c['ticker']} {c['change']:+.1f}" for c in sm["changes"][:8])
         weekend.append(f"Model portfolio changed today ({moved}) — execute at the weekend review if following it")
     _ew = {"OFF": "OFFENSE (50% QQQ / 50% SPY)", "DEF": "DEFENSE (SGOV / GLD / TLT)",
-           "BAL": f"BALANCED (the `{key}` regime book)", "OUT": f"FAST-EXIT → BALANCED (the `{key}` regime book)"}
+           "BAL": (f"BALANCED (the fixed C3 book; regime `{key}` shown as context)" if fixed_bal
+                   else f"BALANCED (the `{key}` regime book)"),
+           "OUT": (f"FAST-EXIT → BALANCED (the fixed C3 book; regime `{key}` shown as context)" if fixed_bal
+                   else f"FAST-EXIT → BALANCED (the `{key}` regime book)")}
     # v1.8 (N78): a switch at today's close replaces the WHOLE book at the next session. Say that first,
     # show the book it moves to, and drop the outgoing book's small weight changes from the to-do list.
     switch = None
@@ -2094,14 +2118,20 @@ def model_section(inp: dict, rg: dict) -> dict:
             _nb, _words = {}, {}
         _nb = {t: round(float(w), 1) for t, w in sorted(_nb.items(), key=lambda kv: -kv[1]) if float(w) > 0}
         switch = {"from": eread.get("previous"), "to": eread["state"], "word": eread.get("word"),
+                  "provisional": bool(eread.get("credit_provisional")),
                   "from_word": _words.get(eread.get("previous"), eread.get("previous")),
                   "asof": eread.get("asof"), "effective": next_session(inp["session"]).isoformat(),
                   "next_book": _nb, "book_txt": " / ".join(f"{t} {w:g}" for t, w in _nb.items())}
         out["switch"] = switch
-        weekend = [w for w in weekend if not w.startswith("Model portfolio changed today")]
-        actions.append(f"ENGINE SWITCH at the {switch['asof']} close → {switch['word']} — from the "
-                       f"{switch['effective']} session the model book holds {switch['book_txt']}, replacing the "
-                       f"whole book (weekday-authorized, like a stop)")
+        if not switch["provisional"]:
+            weekend = [w for w in weekend if not w.startswith("Model portfolio changed today")]
+        if switch["provisional"]:     # engine_layer v1.2: the switch rests on a credit NAV not yet posted
+            actions.append(f"PROVISIONAL engine switch at the {switch['asof']} close → {switch['word']}: it depends "
+                           f"on credit fund NAVs that have not posted. NOT authorized — the next run settles it")
+        else:
+            actions.append(f"ENGINE SWITCH at the {switch['asof']} close → {switch['word']} — from the "
+                           f"{switch['effective']} session the model book holds {switch['book_txt']}, replacing the "
+                           f"whole book (weekday-authorized, like a stop)")
     if sm.get("engine"):
         if sm.get("engine_changed"):
             actions.append(f"ENGINE SWITCH — the model book moved to {_ew.get(sm['engine'], sm['engine'])} "
@@ -2112,7 +2142,9 @@ def model_section(inp: dict, rg: dict) -> dict:
                            f"the model book moves at the NEXT session")
     c = ((f"Engine {(eread or {}).get('engine', 'O11')}: the book holds {_ew.get(sm['engine'], sm['engine'])}. "
           if sm.get("engine") else "")
-         + ("Today's book (the sleeve table) is OUTGOING" if switch else
+         + ("Today's book (the sleeve table) stays until the next run confirms the switch"
+            if switch and switch.get("provisional") else
+            "Today's book (the sleeve table) is OUTGOING" if switch else
             f"You SHOULD hold the {'book' if sm.get('engine') else f'`{key}` model'} above")
          + (" — with the CIRCUIT BREAKER ON (risk sleeves halved)" if sm["breaker"] == "ON" else "")
          + f". Model book {usd(sm.get('value_usd'))} on {usd(MODEL_CAPITAL)} ({sm['drawdown_pct']:+.1f}% from peak"
@@ -2155,13 +2187,25 @@ def model_section(inp: dict, rg: dict) -> dict:
         out["attribution"] = out["ai_exposure"] = out["vol_target"] = out["risk_by_group"] = {
             "available": False, "conclusion": f"book_risk unavailable: {type(e).__name__}: {e}"}
     if switch:
-        c = (f"⚠ ENGINE SWITCH at the {switch['asof']} close: {switch['from_word']} → {switch['word']}. From the "
-             f"{switch['effective']} session the model book holds {switch['book_txt']} — the whole book, replacing "
-             f"today's sleeves. " + c)
+        if switch.get("provisional"):
+            c = (f"⚠ PROVISIONAL ENGINE SWITCH at the {switch['asof']} close: {switch['from_word']} → {switch['word']}, "
+                 f"resting on credit NAVs that had not posted — NOT authorized. If the next run confirms it, the model "
+                 f"book holds {switch['book_txt']} from that run. " + c
+                 + ((" ⚠ " + eread["credit_note"]) if eread.get("credit_note") else ""))
+        else:
+            c = (f"⚠ ENGINE SWITCH at the {switch['asof']} close: {switch['from_word']} → {switch['word']}. From the "
+                 f"{switch['effective']} session the model book holds {switch['book_txt']} — the whole book, replacing "
+                 f"today's sleeves. " + c + ((" ⚠ " + eread["credit_note"]) if eread.get("credit_note") else ""))
     elif eread and eread.get("switched") is not None:
         c += " " + eread["conclusion"]
     elif eread and not eread.get("available"):
         c += " ⚠ " + eread["conclusion"]
+    if out.get("balanced_warning"):
+        c += " ⚠ " + out["balanced_warning"] + "."
+    if out.get("regime_book"):
+        c += (f" Regime `{key}` (context only, not held; for reference its book is "
+              + " / ".join(f"{t} {w:g}" for t, w in sorted(out["regime_book"].items(), key=lambda kv: -kv[1])
+                           if w > 0) + ").")
     out.update(available=True, summary=sm, rows=rows, actions=actions, weekend=weekend,
                conclusion=c.strip(), _book=book, path=str(path), regime_held=failed_regime)
     return out
@@ -2561,7 +2605,8 @@ def risk_alerts_section(b: dict, inp: dict) -> dict:
     sf = inp.get("swing_file")
     src = {"model_book": mb, "model_book_error": None if mb else "model summary unavailable in this brief",
            "daily": {"regime": {"key": (b.get("regime") or {}).get("key")}, "data_health": b.get("data_health") or [],
-                     "model": {"engine": (b.get("model") or {}).get("engine")}},
+                     "model": {"engine": (b.get("model") or {}).get("engine"),
+                               "engine_changed": bool(sm.get("engine_changed")), "book_engine": sm.get("engine")}},
            "daily_date": b.get("session"),
            "swing": inp.get("swing") or None, "swing_date": str(sf)[:10] if sf else None}
     try:
@@ -2933,7 +2978,9 @@ def render_md(b: dict) -> str:
                      + " · 60/40 (SPY/AGG, daily rebalanced) "
                      + (f"{_bm['sixty_forty_pct']:+.2f}%" if _bm.get("sixty_forty_pct") is not None else "n/a")
                      + " _(before costs and taxes)_")
-        L += ["", "| Sleeve | Should hold | Change today | Entry gate (adds) | Hold trend (200-day) "
+        _gcol = ("Entry gate (info only: Balanced is held ungated)" if md_.get("balanced_fixed")
+                 else "Entry gate (adds)")
+        L += ["", f"| Sleeve | Should hold | Change today | {_gcol} | Hold trend (200-day) "
                   "| 1M | 3M (vs SPY) | 12-1 |",
               "|---|---|---|---|---|---|---|---|"]
         _p = lambda v: "—" if v is None else f"{v:+.1f}%"
@@ -3654,6 +3701,100 @@ def selftest() -> dict:
             _m2 = model_section(inp, b["regime"])
         finally:
             _elm.states = _orig_states
+        # trial 51 (2026-11-29): in BALANCED the model book holds the fixed C3 book whatever the regime
+        _elm.states = lambda ep, _s=pd.Series(["BAL"] * 400, index=_ixs): _s
+        try:
+            _m3 = model_section(inp, dict(b["regime"], key="goldilocks"))
+        finally:
+            _elm.states = _orig_states
+        _c3 = {k: round(float(v), 1) for k, v in rc.target_weights("transition_ambiguous", gate=False).items() if float(v) > 0}
+        _w3 = {k: round(float(v), 1) for k, v in ((_m3.get("summary") or {}).get("weights") or {}).items() if float(v) > 0.05}
+        if _elm.BALANCED_FIXED and ENGINE_LIVE:
+            if _m3.get("balanced_fixed") is not True or _w3 != _c3 or not _m3.get("regime_book"):
+                f.append(f"trial 51: in BALANCED the model book must hold the fixed C3 book (got {_w3}, fixed "
+                         f"{_m3.get('balanced_fixed')}); the regime's book is shown as context")
+            # review MAJOR 1: back-filled sessions (weights_fn) must hold C3 too, not only today
+            _tmpd = tempfile.mkdtemp()
+            _elm.states = lambda ep, _s=pd.Series(["BAL"] * 400, index=_ixs): _s
+            try:
+                _m5 = model_section(dict(inp, data_dir=_tmpd), dict(b["regime"], key="goldilocks"))
+            finally:
+                _elm.states = _orig_states
+            _bk = _m5.get("_book")
+            _past = [] if _bk is None else [json.loads(w) for d_, w in zip(_bk["date"], _bk["weights"])
+                                             if pd.Timestamp(d_).date() < pd.Timestamp(inp["session"]).date()]
+            _bad = [w for w in _past if {k: round(float(v), 1) for k, v in w.items() if float(v) > 0.05} != _c3]
+            if not _past or _bad:
+                f.append(f"trial 51: back-filled sessions must hold the fixed C3 book ({len(_past)} past rows, "
+                         f"{len(_bad)} not C3)")
+        elif _m3.get("balanced_fixed"):
+            f.append("with BALANCED_FIXED off (or the engine off), the model book must not report a fixed book")
+        # engine_layer v1.2: credit NAVs behind the close are flagged in the model conclusion
+        _ep0 = {**{t: inp["prices"][t] for t in _elm.TICKERS if t in (inp.get("prices") or {})},
+                **(inp.get("engine_prices") or {})}
+        for _t in _elm.ol.CREDIT_PAIR:                     # the shared fixture has no credit funds
+            _ep0.setdefault(_t, px(100))
+        _inp_c = dict(inp, engine_prices=dict(_ep0))
+        _mc = model_section(_inp_c, b["regime"])
+        if (_mc.get("engine") or {}).get("credit_stale") or "behind the" in (_mc.get("conclusion") or ""):
+            f.append("v1.2: complete credit NAVs must not be flagged stale")
+        _inp_s = dict(inp, engine_prices={t: (v.iloc[:-1] if t in _elm.ol.CREDIT_PAIR else v)
+                                          for t, v in _ep0.items()})
+        if not all(t in _ep0 for t in _elm.ol.CREDIT_PAIR):
+            f.append("fixture: the engine prices must include the credit pair")
+        else:
+            _m4 = model_section(_inp_s, b["regime"])
+            if "behind the" not in (_m4.get("conclusion") or "") or not (_m4.get("engine") or {}).get("credit_stale"):
+                f.append(f"v1.2: stale credit NAVs must be flagged in the model conclusion: {(_m4.get('conclusion') or '')[:160]}")
+        # engine_layer v1.2 (review 2): a switch that rests on a late credit NAV is PROVISIONAL, never authorized,
+        # and the credit note reaches the conclusion on switch days too
+        _orig_read = _elm.read
+        _elm.states = lambda ep, _s=pd.Series(["OFF"] * 399 + ["OUT"], index=_ixs): _s
+        _elm.read = lambda st_, pr_=None: dict(_orig_read(st_, pr_), credit_provisional=True,
+                                                credit_note="PROVISIONAL: test note")
+        try:
+            _m6 = model_section(dict(inp, data_dir=tempfile.mkdtemp()), b["regime"])
+        finally:
+            _elm.states, _elm.read = _orig_states, _orig_read
+        _a6 = " | ".join(_m6.get("actions") or [])
+        _c6 = _m6.get("conclusion") or ""
+        if not (_m6.get("switch") or {}).get("provisional") or "PROVISIONAL engine switch" not in _a6 \
+                or "weekday-authorized" in _a6 or "PROVISIONAL: test note" not in _c6 \
+                or not _c6.startswith("⚠ PROVISIONAL ENGINE SWITCH") or "OUTGOING" in _c6 or "NOT authorized" not in _c6:
+            f.append(f"v1.2: a provisional switch must not be authorized, must say PROVISIONAL first and carry the "
+                     f"credit note: {_a6[:120]} / {_c6[:120]}")
+        # the balanced_warning line appears only with the engine live (review 3, P7)
+        import builtins as _bi
+        _real_imp = _bi.__import__
+        def _no_el(name, *a, **k):
+            if name == "engine_layer":
+                raise ImportError("test")
+            return _real_imp(name, *a, **k)
+        _g0 = globals()
+        for _live in (True, False):
+            _keep = _g0["ENGINE_LIVE"]
+            _g0["ENGINE_LIVE"] = _live
+            _bi.__import__ = _no_el
+            try:
+                _m8 = model_section(dict(inp, data_dir=tempfile.mkdtemp()), b["regime"])
+            finally:
+                _bi.__import__ = _real_imp
+                _g0["ENGINE_LIVE"] = _keep
+            if _live and "fixed C3 book held directly" not in (_m8.get("conclusion") or ""):
+                f.append("an engine_layer import failure must say the fixed book is held directly")
+            if not _live and _m8.get("balanced_warning"):
+                f.append("with ENGINE_LIVE off, no fixed-book warning")
+        # review 2: ENGINE_LIVE = False restores breaker mode exactly (no fixed book, no regime_book)
+        _g = globals()
+        _el_was = _g["ENGINE_LIVE"]
+        _g["ENGINE_LIVE"] = False
+        try:
+            _m7 = model_section(dict(inp, data_dir=tempfile.mkdtemp()), b["regime"])
+        finally:
+            _g["ENGINE_LIVE"] = _el_was
+        if _m7.get("balanced_fixed") or _m7.get("regime_book") or (_m7.get("summary") or {}).get("breaker") == "ENGINE":
+            f.append(f"rollback: ENGINE_LIVE = False must restore breaker mode with the regime book: "
+                     f"fixed={_m7.get('balanced_fixed')} breaker={(_m7.get('summary') or {}).get('breaker')}")
         _sw = _m2.get("switch") or {}
         _DBG_N78 = (_m2.get("conclusion"), _m2.get("actions"), _m2.get("weekend"), _sw)
         if _sw.get("to") != "DEF" or _sw.get("next_book") != {"SGOV": 60.0, "GLD": 20.0, "TLT": 20.0}:

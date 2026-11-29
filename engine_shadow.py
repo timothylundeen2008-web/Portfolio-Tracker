@@ -18,9 +18,9 @@ WHAT
     SPY  buy and hold
     MODEL_BOOK  the live model book NAV (data/model_book.csv), re-based
   The engines use offense_lab's own state machines and accounting, so the
-  shadow is the lab's rule by construction. BALANCED inside an engine is the
-  live regime's target_weights(gate=False) on each date (from model_book.csv),
-  exactly as tested. Trades: one session late, 5bp per unit of turnover.
+  shadow is the lab's rule by construction. BALANCED inside an engine is
+  engine_layer.balanced_book(): the fixed C3 book every O11 lab held (since
+  2026-11-29, trial 51; before that the live regime's ungated book on each date). Trades: one session late, 5bp per unit of turnover.
 
   Before SHADOW_START it only reports what each engine says today.
   The whole series is recomputed from prices on every run (no stored state to
@@ -50,7 +50,7 @@ import pandas as pd
 import hedge_lab as hl
 import offense_lab as ol
 
-VERSION = "v1.1.1"     # v1.0.1 (N66): drop bars after the expected session; v1.1: O11 added
+VERSION = "v1.2"     # v1.2 (2026-11-29): Balanced = fixed C3 (trial 51); v1.0.1 (N66): drop bars after the expected session; v1.1: O11 added
 SHADOW_START = "2026-12-01"
 ENGINES = ("O11", "O9", "O7")     # O11 = best of the lab (v1.4); O9 and O7 for comparison
 FETCH_DAYS = 700                      # >= 200-day average + warm-up + slack
@@ -72,7 +72,11 @@ def regime_by_date(book: Optional[pd.DataFrame]) -> pd.Series:
 
 def balanced_fn(regimes: pd.Series, fallback: str):
     import regime_classifier as rc
+    import engine_layer as el
     cache = {}
+    if el.BALANCED_FIXED:                     # trial 51: the validated fixed book on every date
+        fixed = el.balanced_book()
+        return lambda d: fixed
 
     def on(d) -> dict:
         r = regimes[regimes.index <= d]
@@ -163,10 +167,19 @@ def today_read(states: dict, bal_on, asof: pd.Timestamp) -> list:
 
 # ── output ─────────────────────────────────────────────────────────────────
 
+def _bal_fixed() -> bool:
+    try:
+        import engine_layer as el
+        return bool(el.BALANCED_FIXED)
+    except Exception:
+        return True          # as the brief and the Decision tab: the fixed book is held on an import failure
+
+
 def render(status: dict, reads: list, summ: dict, regime: str, asof: str) -> str:
     L = [f"# Engine shadow {VERSION} — {asof}", "",
          f"Forward record of the frozen engines from **{status.get('start', SHADOW_START)}** (offense_lab rules; no real money). "
-         f"Live regime inside Balanced: `{regime}`.", ""]
+         + (f"Balanced is the fixed C3 book (trial 51); live regime (context): `{regime}`." if _bal_fixed()
+          else f"Live regime inside Balanced: `{regime}`."), ""]
     if status.get("error"):
         L += [f"**DATA FAILURE — nothing booked today:** {status['error']}", ""]
     if status.get("warning"):
@@ -282,11 +295,25 @@ def selftest() -> dict:
         f.append("shadow O9 must equal the lab's simulation")
     if not st["O9"].equals(ol.states("fast", data["levels"], ol.MA, rets=data["rets"])):
         f.append("shadow states must be the lab's state machine")
-    # Balanced follows the live regime by date
+    # trial 51: Balanced is the fixed C3 book on every date; with the rollback switch off it follows the regime
     import regime_classifier as rc
-    if bal(cal[3050]) != {k: float(v) for k, v in rc.target_weights("neutral", gate=False).items()} or \
-            bal(cal[3150]) != {k: float(v) for k, v in rc.target_weights("goldilocks", gate=False).items()}:
-        f.append("Balanced must use the regime in force on each date")
+    import engine_layer as _el
+    c3 = {k: float(v) for k, v in rc.target_weights("transition_ambiguous", gate=False).items()}
+    if _el.BALANCED_FIXED and (bal(cal[3050]) != c3 or bal(cal[3150]) != c3):
+        f.append("Balanced must be the fixed C3 book on every date (trial 51)")
+    _was = _el.BALANCED_FIXED
+    try:
+        _el.BALANCED_FIXED = True
+        fb = balanced_fn(regime_by_date(book), hl.REGIME)
+        if fb(cal[3050]) != c3 or fb(cal[3150]) != c3:
+            f.append("with BALANCED_FIXED on, Balanced must be the fixed C3 book on every date")
+        _el.BALANCED_FIXED = False
+        rb = balanced_fn(regime_by_date(book), hl.REGIME)
+        if rb(cal[3050]) != {k: float(v) for k, v in rc.target_weights("neutral", gate=False).items()} or \
+                rb(cal[3150]) != {k: float(v) for k, v in rc.target_weights("goldilocks", gate=False).items()}:
+            f.append("with BALANCED_FIXED off, Balanced must follow the regime in force on each date")
+    finally:
+        _el.BALANCED_FIXED = _was
     # one-session lag
     w = weights_on_fn(st["O7"], ol.CANDIDATES["O7"], bal)
     chg = [i for i in range(3001, len(cal)) if st["O7"].iloc[i] != st["O7"].iloc[i - 1]]
@@ -343,6 +370,14 @@ def selftest() -> dict:
             f.append("outputs not written")
     finally:
         os.chdir(cwd)
+    import builtins as _bi
+    _ri = _bi.__import__
+    _bi.__import__ = lambda n, *a, **k: (_ for _ in ()).throw(ImportError("t")) if n == "engine_layer" else _ri(n, *a, **k)
+    try:
+        if not _bal_fixed():
+            f.append("_bal_fixed must fall back to True, as the brief and the Decision tab (review 3, P8)")
+    finally:
+        _bi.__import__ = _ri
     return {"ok": not f, "failures": f, "version": VERSION}
 
 

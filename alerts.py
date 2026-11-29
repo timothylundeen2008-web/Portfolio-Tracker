@@ -61,7 +61,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-VERSION = "alerts v1.1.1 (engine layer, 2026-11-13; radar row ignored 2026-11-21)"
+VERSION = "alerts v1.2 (provisional engine switch, 2026-11-29; engine layer 2026-11-13; radar row ignored 2026-11-21)"
 ROOT = Path(os.environ.get("ALERTS_ROOT", "."))
 OUT_DIR = Path("logs/alerts")
 
@@ -188,13 +188,39 @@ def evaluate(src: dict, today: date) -> tuple[list[dict], set]:
         data.append(f"daily brief {src.get('daily_date')} is {dage} days old — regime/HY override unknown")
     else:
         fams.add("HY")
-        er = (daily.get("model") or {}).get("engine") or {}
-        if er.get("available") and er.get("switched"):
+        dm = daily.get("model") or {}
+        er = dm.get("engine") or {}
+        _ms = dm.get("summary") or {}                     # the brief file keeps these under model.summary
+        eng_changed = dm.get("engine_changed") if "engine_changed" in dm else _ms.get("engine_changed")
+        book_engine = dm.get("book_engine") if "book_engine" in dm else _ms.get("engine")
+        on_late_nav = bool(er.get("credit_provisional") or er.get("credit_booked_provisional"))
+        efp = _fp("LT_ENGINE", er.get("since") or er.get("asof"), er.get("state"))   # one push per switch
+        if er.get("available") and er.get("switched") and er.get("credit_provisional"):
+            # engine_layer v1.2: the switch rests on credit NAVs not yet posted; it closes itself next run
+            out.append(finding("LT_ENGINE_PROVISIONAL", "alert",
+                f"PROVISIONAL: engine {er.get('engine')} may switch → {er.get('word')} (credit NAVs not posted)",
+                f"{er.get('conclusion')}\n\nNOT authorized: the switch depends on credit fund NAVs that had not "
+                f"posted. The next run settles it; if it holds, LT_ENGINE opens then. Model portfolio only.",
+                fp=_fp("LT_ENGINE_PROVISIONAL", er.get("asof"), er.get("state"))))
+        elif er.get("available") and er.get("switched"):
             out.append(finding("LT_ENGINE", "alert",
                 f"Engine {er.get('engine')} → {er.get('word')} (from {er.get('previous')})",
                 f"{er.get('conclusion')}\n\nThe model book follows at the next session (risk_policy §3, "
-                f"engine layer). Model portfolio only — no real money follows it yet.",
-                fp=_fp("LT_ENGINE", er.get("asof"), er.get("state"))))
+                f"engine layer). Model portfolio only — no real money follows it yet.", fp=efp))
+        elif er.get("available") and eng_changed and book_engine == er.get("state") and on_late_nav:
+            # the book moved on a carried credit value: the NAVs are still late, so it stays provisional
+            out.append(finding("LT_ENGINE_PROVISIONAL", "alert",
+                f"PROVISIONAL: the model book moved to {er.get('word')} on a carried credit value (NAVs still late)",
+                f"{er.get('conclusion')}\n\nThe credit fund NAVs have still not posted; the book followed the lab's "
+                f"carried value. Not confirmed until they post. Model portfolio only.",
+                fp=_fp("LT_ENGINE_PROVISIONAL", er.get("asof"), er.get("state"))))
+        elif er.get("available") and eng_changed and book_engine == er.get("state"):
+            # the book moved today without an authorized switch read the run before (a provisional switch
+            # that held). After a normal switch this matches the switch's fingerprint: no second push.
+            out.append(finding("LT_ENGINE", "alert",
+                f"Engine {er.get('engine')}: the model book moved to {er.get('word')}",
+                f"{er.get('conclusion')}\n\nThe switch held once the credit NAVs posted; the model book moved at "
+                f"this session. Model portfolio only — no real money follows it yet.", fp=efp))
         rk = (daily.get("regime") or {}).get("key")
         if rk == "liquidity_crisis":
             out.append(finding("HY_OVERRIDE", "alarm", "HY crisis override: regime liquidity_crisis",
@@ -426,6 +452,39 @@ def selftest() -> dict:
     sw_src["daily"]["model"]["engine"]["switched"] = False
     if keys(sw_src) != []:
         f.append("no switch, no engine alert")
+    # engine_layer v1.2: a provisional switch is never pushed as a real one; a settled one alerts on the settle run
+    pv = _src(); pv["daily"]["model"] = {"engine": {"available": True, "switched": True, "engine": "O11",
+                                                    "word": "FAST-EXIT", "previous": "OFF", "state": "OUT",
+                                                    "asof": "2026-11-12", "since": "2026-11-12",
+                                                    "conclusion": "PROVISIONAL", "credit_provisional": True}}
+    fs = evaluate(pv, T)[0]
+    if keys(pv) != ["LT_ENGINE_PROVISIONAL"] or "NOT authorized" not in fs[0]["body"]:
+        f.append(f"a provisional switch must raise LT_ENGINE_PROVISIONAL only: {keys(pv)}")
+    st_ = _src(); st_["daily"]["model"] = {"engine_changed": True, "book_engine": "OUT",
+                                          "engine": {"available": True, "switched": False, "engine": "O11", "word": "FAST-EXIT",
+                                                     "previous": "OUT", "state": "OUT", "asof": "2026-11-13",
+                                                     "since": "2026-11-12", "conclusion": "held"}}
+    nm = _src(); nm["daily"]["model"] = {"engine": {"available": True, "switched": True, "engine": "O11", "word": "FAST-EXIT",
+                                                    "previous": "OFF", "state": "OUT", "asof": "2026-11-12",
+                                                    "since": "2026-11-12", "conclusion": "switched"}}
+    if keys(st_) != ["LT_ENGINE"] or evaluate(st_, T)[0][0]["fp"] != evaluate(nm, T)[0][0]["fp"]:
+        f.append("the settle run must raise LT_ENGINE with the switch's fingerprint (one push per switch)")
+    # the brief FILE keeps engine_changed / the book's engine under model.summary (review 4, B1)
+    full = _src(); full["daily"]["model"] = {"summary": {"engine_changed": True, "engine": "OUT"},
+                                             "engine": dict(st_["daily"]["model"]["engine"])}
+    if keys(full) != ["LT_ENGINE"] or evaluate(full, T)[0][0]["fp"] != evaluate(nm, T)[0][0]["fp"]:
+        f.append(f"the settle alert must read the brief file's model.summary: {keys(full)}")
+    full["daily"]["model"]["summary"]["engine"] = "OFF"
+    if keys(full) != []:
+        f.append("a book move to a different state than the read must not raise the settle alert")
+    # NAVs still late on the settle run: provisional, never the confirmed alert (review 4, M1)
+    late = _src(); late["daily"]["model"] = {"summary": {"engine_changed": True, "engine": "OUT"},
+                                             "engine": dict(st_["daily"]["model"]["engine"], credit_booked_provisional=True)}
+    if keys(late) != ["LT_ENGINE_PROVISIONAL"] or "posted" in evaluate(late, T)[0][0]["title"].replace("not posted", ""):
+        f.append(f"a book move on a carried credit value must stay provisional: {keys(late)}")
+    st_["daily"]["model"]["engine_changed"] = False
+    if keys(st_) != []:
+        f.append("no book move, no settle alert")
     if keys(_src(regime="liquidity_crisis")) != ["HY_OVERRIDE"]:
         f.append("liquidity_crisis must raise the HY override alarm")
     bad = _src(health=[{"input": "FRED DGS10", "status": "MISSING", "asof": None}])
