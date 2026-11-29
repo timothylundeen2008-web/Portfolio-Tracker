@@ -2050,7 +2050,22 @@ def model_section(inp: dict, rg: dict) -> dict:
         except Exception as e:
             eread = {"available": False, "conclusion": f"Engine layer failed: {type(e).__name__}: {e} — "
                                                        f"yesterday's engine state is held."}
-            engine = {"state_for": lambda d: None, "overlay": (lambda s_, bw: dict(bw))}
+            # N108: model_book holds yesterday's STATE on a gap; the overlay must then give that state's
+            # book (a data failure is not a trade). engine_layer.overlay needs no data; if even the import
+            # fails, hold yesterday's booked weights exactly.
+            try:
+                import engine_layer as _elx
+                _ov = _elx.overlay
+            except Exception:
+                try:
+                    _bk0 = mbk.load(path)                     # yesterday = the last row BEFORE this session
+                    _bk0 = _bk0[pd.to_datetime(_bk0["date"]).dt.normalize()
+                                < pd.Timestamp(inp["session"]).normalize()] if len(_bk0) else _bk0
+                    _w0 = json.loads(_bk0["weights"].iloc[-1]) if len(_bk0) else {}
+                except Exception:
+                    _w0 = {}
+                _ov = (lambda s_, bw, _p=_w0: dict(_p) if _p else dict(bw))
+            engine = {"state_for": lambda d: None, "overlay": _ov}
     out["engine"] = eread
     try:
         book = mbk.advance(mbk.load(path), inp["session"], regime_by_date, prices, weights_fn, key, today_w,
@@ -3795,6 +3810,61 @@ def selftest() -> dict:
         if _m7.get("balanced_fixed") or _m7.get("regime_book") or (_m7.get("summary") or {}).get("breaker") == "ENGINE":
             f.append(f"rollback: ENGINE_LIVE = False must restore breaker mode with the regime book: "
                      f"fixed={_m7.get('balanced_fixed')} breaker={(_m7.get('summary') or {}).get('breaker')}")
+        # N108: an engine-layer failure holds yesterday's state AND its book (never Balanced by default).
+        # Cases (review): all-DEF, all-OFF, mixed (BAL then DEF), and a same-session rerun with today's row on disk.
+        import builtins as _bi9
+        _ri9 = _bi9.__import__
+        _no_el9 = (lambda n, *a, **k: (_ for _ in ()).throw(ImportError("t")) if n == "engine_layer"
+                   else _ri9(n, *a, **k))
+        _books9 = {"OFF": {k: round(float(v), 1) for k, v in _elm.ol.OFFENSE_1X.items() if float(v) > 0},
+                   "DEF": {k: round(float(v), 1) for k, v in _elm.ol.DEFENSE.items() if float(v) > 0}}
+        _sess9 = pd.Timestamp(inp["session"]).normalize()
+
+        def _last_w(bk):
+            return ({} if bk is None or not len(bk) else
+                    {k: round(float(v), 1) for k, v in json.loads(bk["weights"].iloc[-1]).items() if float(v) > 0.05})
+
+        def _raise9(ep):
+            raise RuntimeError("engine data broken")
+        for _nm9, _seq9, _rerun_as in (("all DEF", ["DEF"] * 400, None), ("all OFF", ["OFF"] * 400, None),
+                                       ("BAL then DEF", ["BAL"] * 397 + ["DEF"] * 3, None),
+                                       ("rerun: DEF, today booked OFF", ["DEF"] * 400, "OFF")):
+            _tdir = tempfile.mkdtemp()
+            try:
+                _elm.states = lambda ep, _s=pd.Series(_seq9, index=_ixs): _s
+                _m9a = model_section(dict(inp, data_dir=_tdir), b["regime"])
+                _bk9a = _m9a.get("_book")
+                if _bk9a is None or not len(_bk9a):
+                    f.append(f"N108 ({_nm9}): fixture book not built: {_m9a.get('conclusion')}"); continue
+                _keep = _bk9a[pd.to_datetime(_bk9a["date"]) < _sess9]
+                if _rerun_as:                                  # an earlier run today booked a different state
+                    _today = _bk9a[pd.to_datetime(_bk9a["date"]) >= _sess9].copy()
+                    _today["engine"], _today["weights"] = _rerun_as, json.dumps(_books9[_rerun_as])
+                    _keep = pd.concat([_keep, _today])
+                _keep.to_csv(os.path.join(_tdir, "model_book.csv"), index=False)
+                _yday = _bk9a[pd.to_datetime(_bk9a["date"]) < _sess9]
+                _want_w = _last_w(_yday)
+                _want = _yday["engine"].iloc[-1]               # the state yesterday's row held
+                if _nm9 == "BAL then DEF" and (_yday["engine"].iloc[0] != "BAL" or _want != "DEF"):
+                    f.append(f"N108 fixture: the mixed book must start BAL and end DEF: {list(_yday['engine'])}")
+                _elm.states = _raise9
+                _m9 = model_section(dict(inp, data_dir=_tdir), b["regime"])
+                _bi9.__import__ = _no_el9
+                try:
+                    _m10 = model_section(dict(inp, data_dir=_tdir), b["regime"])
+                finally:
+                    _bi9.__import__ = _ri9
+            finally:
+                _elm.states = _orig_states
+            _bk9, _bk10 = _m9.get("_book"), _m10.get("_book")
+            if (_m9.get("engine") or {}).get("available") is not False or _bk9 is None \
+                    or _bk9["engine"].iloc[-1] != _yday["engine"].iloc[-1] or _last_w(_bk9) != _want_w \
+                    or (_want in _books9 and _want_w != _books9[_want]):
+                f.append(f"N108 ({_nm9}): an engine failure must hold yesterday's state and its book: "
+                         f"{None if _bk9 is None else _bk9['engine'].iloc[-1]} {_last_w(_bk9)}")
+            if _last_w(_bk10) != _want_w:
+                f.append(f"N108 ({_nm9}): with engine_layer unimportable, the book holds yesterday's weights "
+                         f"(not today's earlier booking): {_last_w(_bk10)}")
         _sw = _m2.get("switch") or {}
         _DBG_N78 = (_m2.get("conclusion"), _m2.get("actions"), _m2.get("weekend"), _sw)
         if _sw.get("to") != "DEF" or _sw.get("next_book") != {"SGOV": 60.0, "GLD": 20.0, "TLT": 20.0}:
@@ -3828,9 +3898,14 @@ def selftest() -> dict:
                 f.append("radar files present but section unavailable")
         elif _rd.get("available") or "data gap" not in (_rd.get("conclusion") or "") or _rrow.get("status") != "MISSING":
             f.append(f"no radar output: unavailable, called a data gap, MISSING in data health: {_rd.get('conclusion')} {_rrow}")
-        for r_ in mdl.get("rows") or []:
-            if r_["gate"] in ("BLOCKED", "UNAVAILABLE") and r_["change"] > 0.05:
-                f.append(f"{r_['ticker']} shows a BLOCKED add yet the model weight rose {r_['change']:+.1f}")
+        if mdl.get("balanced_fixed"):
+            # trial 51: Balanced is held ungated, so the gate column is information only (and says so)
+            if "Entry gate (info only: Balanced is held ungated)" not in md:
+                f.append("with the fixed Balanced book, the entry-gate column must be labelled information only")
+        else:
+            for r_ in mdl.get("rows") or []:
+                if r_["gate"] in ("BLOCKED", "UNAVAILABLE") and r_["change"] > 0.05:
+                    f.append(f"{r_['ticker']} shows a BLOCKED add yet the model weight rose {r_['change']:+.1f}")
         # Trailing returns: exact windows, and no mislabeled short-history numbers.
         _ix = pd.bdate_range(end="2026-09-25", periods=300)
         _ps = pd.Series(np.arange(300, dtype=float) + 100.0, index=_ix)   # 100 … 399
