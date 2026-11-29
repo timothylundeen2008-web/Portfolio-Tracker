@@ -1,6 +1,6 @@
-# Engine shadow v1.1.1 — 2026-11-27
+# Engine shadow v1.2 — 2026-11-27
 
-Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no real money). Live regime inside Balanced: `credit_stress`.
+Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no real money). Balanced is the fixed C3 book (trial 51); live regime (context): `credit_stress`.
 
 ## What each engine says
 
@@ -12,4 +12,4 @@ Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no 
 
 The forward record starts on 2026-12-01; until then this page only reports the engines' reads.
 
-*engine_shadow.py v1.1.1. Research, not personalized advice.*
+*engine_shadow.py v1.2. Research, not personalized advice.*
