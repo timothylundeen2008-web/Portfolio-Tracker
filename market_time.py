@@ -236,6 +236,34 @@ def clip_future_bars(obj, dt: datetime | None = None):
         return obj
 
 
+def is_session_date(value) -> bool:
+    """True when `value` (a date, or a string starting YYYY-MM-DD such as '2026-11-22_daily.md') is a
+    trading session. v1.2 (2026-11-29): the old weekly run filed Sunday "daily" rows and reports
+    (Friday's data under a non-session date); readers use this to keep them off every screen."""
+    try:
+        if isinstance(value, datetime):               # includes pandas Timestamp (a datetime subclass)
+            d = value.date()
+        elif isinstance(value, date):
+            d = value
+        else:
+            d = date.fromisoformat(str(value).strip()[:10])
+        return is_trading_day(d)
+    except (ValueError, TypeError):
+        return False
+
+
+def drop_non_sessions(df, col: str = "et_date"):
+    """Rows of a daily-log DataFrame whose `col` is a trading session (others dropped). Unchanged
+    when the column is absent."""
+    try:
+        if df is None or len(df) == 0 or col not in df:
+            return df
+        keep = [is_session_date(v) for v in df[col]]
+        return df if all(keep) else df[keep].reset_index(drop=True)
+    except Exception:
+        return df
+
+
 def future_bar_probe(fn, at: datetime | None = None):
     """Selftest helper (v1.2): run fn() with a stub `yfinance` whose daily history ends with a bar for a
     session that has not opened (Tue 2026-12-08 while the clock reads Tue 01:13 ET), restoring both
@@ -354,6 +382,15 @@ def selftest() -> dict:
     _tz = _pd.Series([1.0, 2.0], index=_pd.DatetimeIndex(["2026-12-07 00:00", "2026-12-08 00:00"]).tz_localize("America/New_York"))
     if len(clip_future_bars(_tz, _e(2026, 12, 7, 23, 0))) != 1:
         failures.append("tz-aware daily index: the next-date bar must be dropped")
+    _lg = _pd.DataFrame({"et_date": ["2026-11-20", "2026-11-22", "2026-11-23", "bad"], "x": [1, 2, 3, 4]})
+    _ts = _pd.DataFrame({"et_date": _pd.to_datetime(["2026-11-25", "2026-11-26", "2026-11-27"])})
+    if len(drop_non_sessions(_ts)) != 2:
+        failures.append("datetime et_date column: Thanksgiving must be dropped")
+    if list(drop_non_sessions(_lg)["et_date"]) != ["2026-11-20", "2026-11-23"]:
+        failures.append("drop_non_sessions must drop Sunday and unreadable rows")
+    if not is_session_date("2026-11-27_daily.md") or is_session_date("2026-11-22_daily.md") \
+            or is_session_date("2026-11-26_daily.md"):
+        failures.append("is_session_date: Friday yes; Sunday and Thanksgiving no")
     _u = _pd.Series([1.0, 2.0], index=_pd.DatetimeIndex(["2026-12-07", "2026-12-08"]).tz_localize("UTC"))
     if len(clip_future_bars(_u, _e(2026, 12, 7, 23, 0))) != 1:
         failures.append("UTC-midnight daily index: the next-date bar must be dropped")

@@ -1676,6 +1676,11 @@ def prior_regime_from_disk(paths: tuple = PRIOR_SOURCES) -> Optional[str]:
                 continue
             if p.endswith(".csv"):
                 df = pd.read_csv(p)
+                try:                       # 2026-11-29: a non-session "daily" row is never the prior
+                    import market_time as _mtp
+                    df = _mtp.drop_non_sessions(df)
+                except ImportError:
+                    pass
                 if "regime" not in df.columns or df.empty:
                     continue
                 if "et_date" in df.columns:

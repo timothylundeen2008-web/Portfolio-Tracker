@@ -489,6 +489,11 @@ def gather(today_et: Optional[datetime] = None, fred_key: str = "",
             prior = None
             try:
                 _lg = pd.read_csv(DAILY_CSV) if DAILY_CSV.exists() else pd.DataFrame()
+                try:
+                    import market_time as _mtp
+                    _lg = _mtp.drop_non_sessions(_lg)        # a Sunday row is never the prior session
+                except ImportError:
+                    pass
                 if not _lg.empty and "regime" in _lg:
                     _lg = _lg[_lg["et_date"].astype(str) < session.isoformat()].sort_values("et_date")
                     _keys = [k for k in _lg["regime"].astype(str) if k in rc.REGIMES]
@@ -523,6 +528,11 @@ def gather(today_et: Optional[datetime] = None, fred_key: str = "",
     inp["flow_map"] = _read_json_file(FLOW_MAP_FILE, data_dir)
     try:
         inp["daily_log"] = pd.read_csv(DAILY_CSV) if DAILY_CSV.exists() else pd.DataFrame()
+        try:                 # old weekly runs filed Sunday "daily" rows: never a session (streaks, day counts)
+            import market_time as _mtl
+            inp["daily_log"] = _mtl.drop_non_sessions(inp["daily_log"])
+        except ImportError:
+            pass
     except Exception as e:
         inp["daily_log"] = pd.DataFrame(); errors.append(f"daily_log.csv unreadable: {e}")
     inp["swing"], inp["swing_file"] = _latest_swing(session, now.date())
@@ -3270,7 +3280,9 @@ def _selftest_body() -> dict:
     try:
         os.chdir(tmp)
         os.makedirs("logs/swing"); os.makedirs("data")
-        pd.DataFrame([{"et_date": "2026-09-23", "regime": "transition_ambiguous", "short_real_rate": 0.48,
+        pd.DataFrame([{"et_date": "2026-09-20", "regime": "transition_ambiguous", "short_real_rate": 0.48,   # a Sunday
+                       "alert_rules": "short_real_band", "gold_gate": "FAIL"},    # row: the old weekly's phantom
+                      {"et_date": "2026-09-23", "regime": "transition_ambiguous", "short_real_rate": 0.48,
                        "alert_rules": "short_real_band;dfii10_level", "gold_gate": "FAIL"},
                       {"et_date": "2026-09-24", "regime": reg["key"], "short_real_rate": 0.48,
                        "alert_rules": "short_real_band", "gold_gate": "FAIL"},
@@ -3324,6 +3336,13 @@ def _selftest_body() -> dict:
                      assess=lambda: assessment, macro_lookup=lambda d: [
                          {"event": "NFP", "date": "2026-10-02", "days_away": 7, "affects": "rates", "blackout": False}])
         b = build(inp)
+        # 2026-11-29: a Sunday "daily" row never counts as a session (alert streaks, day counts, deltas)
+        if "2026-09-20" in set((inp.get("daily_log") if inp.get("daily_log") is not None else pd.DataFrame())
+                               .get("et_date", pd.Series(dtype=str)).astype(str)):
+            f.append("the brief must drop non-session daily-log rows when it loads the log")
+        _srb = [a_ for a_ in alerts_section(inp) if a_["rule"] == "short_real_band"]
+        if not _srb or _srb[0]["sessions"] != 3:
+            f.append(f"alert streak must count sessions only (short_real_band 3, not 4): {_srb}")
         md = render_md(b)
         out = write(b)
         # v1.2: Market read — each rule on hand-set numbers, thresholds vs cross_asset, rendering

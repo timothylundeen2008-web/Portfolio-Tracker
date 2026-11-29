@@ -108,6 +108,33 @@ def read_report(filename: str) -> tuple[str | None, str]:
     return None, SRC_NONE
 
 
+def _sessions_only(df, kind: str):
+    """Daily history without non-session rows (old weekly runs filed Sunday "daily" rows)."""
+    if kind != "daily":
+        return df
+    try:
+        import market_time as mt
+        return mt.drop_non_sessions(df)
+    except ImportError:
+        return df
+
+
+def _session_report(name: str) -> bool:
+    """A *_daily.md report dated a non-session day (an old weekly run's) is never listed."""
+    if not name.endswith("_daily.md"):
+        return True
+    try:
+        import market_time as mt
+        return mt.is_session_date(name)
+    except ImportError:
+        return True
+
+
+def visible_reports(reports: list) -> list:
+    """The report list as shown: *_daily.md reports dated non-session days are left out."""
+    return [r for r in reports if _session_report(r)]
+
+
 def read_history(kind: str = "daily"):
     """The CSV history as a DataFrame. None when unavailable."""
     import io
@@ -116,12 +143,12 @@ def read_history(kind: str = "daily"):
     txt = _gh_read(path)
     if txt:
         try:
-            return pd.read_csv(io.StringIO(txt)), SRC_GITHUB
+            return _sessions_only(pd.read_csv(io.StringIO(txt)), kind), SRC_GITHUB
         except Exception:
             pass
     try:
         if os.path.exists(path):
-            return pd.read_csv(path), SRC_LOCAL
+            return _sessions_only(pd.read_csv(path), kind), SRC_LOCAL
     except Exception as e:
         print(f"[log_viewer] history read failed: {e}")
     return None, SRC_NONE
@@ -191,6 +218,7 @@ def render(st):
             "current logs."
         )
 
+    reports = visible_reports(reports)                             # no Sunday "daily" reports on screen
     daily = [r for r in reports if r.endswith("_daily.md")]
     weekly = [r for r in reports if r.endswith("_weekly.md")]
     briefs = [r for r in reports if r.endswith("_brief.md")]
@@ -326,6 +354,19 @@ def selftest() -> dict:
             got = _sessions_missing(fn, now)
             if got != want:
                 f.append(f"{fn} at {now:%a %m-%d %H:%M}: {got} sessions missing, want {want}")
+        import pandas as _pd
+        if _session_report("2026-11-22_daily.md") or not _session_report("2026-11-22_weekly.md") \
+                or not _session_report("2026-11-27_daily.md"):
+            f.append("Sunday daily reports are hidden; weekly and session reports are listed")
+        if list(_sessions_only(_pd.DataFrame({"et_date": ["2026-11-20", "2026-11-22"]}), "daily")["et_date"]) != ["2026-11-20"] \
+                or len(_sessions_only(_pd.DataFrame({"et_date": ["2026-11-22"]}), "weekly")) != 1:
+            f.append("daily history drops Sunday rows; weekly history is untouched")
+        if visible_reports(["2026-11-27_daily.md", "2026-11-22_daily.md", "2026-11-22_weekly.md",
+                            "2026-11-27_brief.md"]) != ["2026-11-27_daily.md", "2026-11-22_weekly.md", "2026-11-27_brief.md"]:
+            f.append("the report list hides Sunday daily reports only")
+        import inspect as _ins
+        if "visible_reports(reports)" not in _ins.getsource(render):
+            f.append("render() must list reports through visible_reports()")
     except ImportError:
         pass
     return {"ok": not f, "failures": f, "reports_found": len(reports), "source": source,
