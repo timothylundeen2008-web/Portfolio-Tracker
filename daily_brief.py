@@ -3184,6 +3184,49 @@ def run(fred_key: str = "", **kw) -> dict:
 # ═══════════════════════════════════════════════════════════════════════════
 
 def selftest() -> dict:
+    """N102: offline and deterministic. Any network call made inside it is a failure."""
+    calls = []
+    patched = []
+
+    def _block(name):
+        def _f(*a, **k):
+            calls.append(name)
+            raise RuntimeError(f"selftest is offline: {name} called")
+        return _f
+    try:
+        import yfinance as _yf
+        for attr in ("download", "Ticker"):
+            patched.append((_yf, attr, getattr(_yf, attr))); setattr(_yf, attr, _block(f"yfinance.{attr}"))
+    except Exception:
+        pass
+    try:
+        import requests as _rq
+        patched.append((_rq.Session, "request", _rq.Session.request))
+        _rq.Session.request = _block("requests")
+    except Exception:
+        pass
+    import urllib.request as _ur
+    patched.append((_ur, "urlopen", _ur.urlopen)); _ur.urlopen = _block("urllib.urlopen")
+    import socket as _so                          # below every client library (yfinance uses curl_cffi)
+    for attr in ("connect", "connect_ex"):
+        patched.append((_so.socket, attr, getattr(_so.socket, attr))); setattr(_so.socket, attr, _block(f"socket.{attr}"))
+    try:
+        from curl_cffi import requests as _cc
+        patched.append((_cc.Session, "request", _cc.Session.request)); _cc.Session.request = _block("curl_cffi")
+    except Exception:
+        pass
+    try:
+        r = _selftest_body()
+    finally:
+        for obj, attr, orig in patched:
+            setattr(obj, attr, orig)
+    if calls:
+        r["failures"].append(f"N102: the selftest made {len(calls)} network call(s): {sorted(set(calls))}")
+        r["ok"] = False
+    return r
+
+
+def _selftest_body() -> dict:
     import tempfile
     from types import SimpleNamespace
     f = []
@@ -3206,7 +3249,7 @@ def selftest() -> dict:
         c = v0 * np.exp(np.cumsum(rng.normal(drift, 0.01, len(idx))))
         return pd.DataFrame({"Open": c, "High": c * 1.01, "Low": c * 0.99, "Close": c, "Volume": 1e6}, index=idx)
     tickers = {t for _, a, b in COMPASS for t in a + b} | {"QQQ", "GLD", "TLT", "XOM", "CVX", "NVDA", "AAPL"}
-    prices = {t: px(100) for t in tickers}
+    prices = {t: px(100) for t in sorted(tickers)}       # N102: sorted — set order varies with the hash seed
     prices["TLT"] = px(100, drift=-0.001)
     prices["^VIX"] = px(16, drift=0.0)
     prices["CL=F"] = pd.DataFrame({"Open": 69.0, "High": 69.0, "Low": 69.0, "Close": 69.0, "Volume": 1e6}, index=idx)  # after-hours last trade
@@ -3216,7 +3259,7 @@ def selftest() -> dict:
                           dxy_20d_change_pct=1.0, stock_bond_corr_60d=0.48, asof=None,
                           cpi_yoy=3.4, cpi_3m_saar=0.2, cpi_mom_sa=0.4, eff_funds=3.88, ig_oas=0.9, dxy=120)
     import regime_classifier as rc
-    for _t in model_sleeves(rc):         # every sleeve priced, as in production
+    for _t in sorted(model_sleeves(rc)):  # every sleeve priced, as in production (sorted: deterministic)
         prices.setdefault(_t, px(100))
     reg = rc.classify_regime(sig, fetch_prices=None, cape=40.0, top20_concentration_pct=49.0)
     assessment = {"signals": sig, "regime": reg, "repression": {"score": 3, "band": "Tightening cycle", "hollow": True},
@@ -3262,6 +3305,8 @@ def selftest() -> dict:
         prices["SGOV"] = px(100.4, 0.0001); prices["VGT"] = px(100)
         os.environ["DATA_DIR"] = "data"
         os.environ["SIGNAL_FETCH"] = "0"          # never touch the network in a selftest
+        for _k in [k for k in os.environ if k in ("GITHUB_TOKEN", "GITHUB_REPO") or k.startswith("GH_APP_")]:
+            os.environ.pop(_k)                    # N102 review: the fixture never reads the production repo
         import importlib, storage_backend, position_ledger
         importlib.reload(storage_backend); importlib.reload(position_ledger)
         now = datetime(2026, 9, 25, 20, 0)
@@ -3885,8 +3930,22 @@ def selftest() -> dict:
         _md2 = render_md({**_b2, "headline": headline(_b2), "conclusions": conclusions(_b2)})
         if "ENGINE SWITCH at the" not in _md2.split("## 8 ·")[1].split("## 9 ·")[0]:
             f.append("N78: section 8 must open with the switch banner")
-        if "switch" in mdl:
-            f.append("N78: no switch read → no switch block")
+        # N102: an explicit no-switch case (the main fixture's last bar may or may not switch)
+        _elm.states = lambda ep, _s=pd.Series(["DEF"] * 400, index=_ixs): _s
+        try:
+            _m11 = model_section(dict(inp, data_dir=tempfile.mkdtemp()), b["regime"])
+        finally:
+            _elm.states = _orig_states
+        if "switch" in _m11 or any(a_.startswith(("ENGINE SWITCH", "PROVISIONAL engine switch"))
+                                   for a_ in _m11.get("actions") or []):
+            f.append(f"N78: no switch read → no switch block and no switch action: {_m11.get('actions')}")
+        _er0 = mdl.get("engine") or {}
+        _sw_due = bool(_er0.get("available") and _er0.get("switched") and _er0.get("state")
+                       and _er0.get("state") != (mdl.get("summary") or {}).get("engine"))
+        if ("switch" in mdl) != _sw_due:          # N102: the invariant, whatever the fixture's last bar does
+            f.append(f"N78: a switch block appears exactly when the engine read switches to a new state "
+                     f"(block {'switch' in mdl}, read switched {_er0.get('switched')}, "
+                     f"{_er0.get('previous')}→{_er0.get('state')}, book {(mdl.get('summary') or {}).get('engine')})")
         # v1.8: 7A radar sits between 7 and 8; without radar files it says "data gap", never "quiet"
         if not ("## 7 · Breadth" in md and "## 7A · Opportunity Radar" in md and
                 md.index("## 7 · Breadth") < md.index("## 7A · Opportunity Radar") < md.index("## 8 · Model")):
@@ -4003,7 +4062,7 @@ def selftest() -> dict:
         rot = json.load(open("data/rotation_summary.json"))
         rot["sectors"][0]["quadrant"] = "Improving"          # Leading -> Improving is counter-clockwise
         json.dump(rot, open("data/rotation_summary.json", "w"))
-        inp2 = gather(today_et=datetime(2026, 9, 28, 20, 0), fetch_fred=fetch_fred,
+        inp2 = gather(today_et=datetime(2026, 9, 28, 20, 0), fetch_fred=fetch_fred, fetch_holdings=lambda: [], fetch_intraday=lambda t_: pd.DataFrame(),
                       fetch_prices=lambda tks: {t: prices[t] for t in tks if t in prices},
                       assess=lambda: assessment, macro_lookup=lambda d: [])
         b2 = build(inp2)
@@ -4012,7 +4071,7 @@ def selftest() -> dict:
         # assessment failure degrades loudly
         def boom():
             raise RuntimeError("FRED down")
-        b3 = build(gather(today_et=now, fetch_fred=fetch_fred, fetch_prices=lambda tks: {},
+        b3 = build(gather(today_et=now, fetch_fred=fetch_fred, fetch_holdings=lambda: [], fetch_intraday=lambda t_: pd.DataFrame(), fetch_prices=lambda tks: {},
                           assess=boom, macro_lookup=lambda d: []))
         if "failed" not in b3["regime"]["conclusion"] or not any("assessment failed" in e for e in b3["errors"]):
             f.append("a failed assessment must be named, not silently replaced")
@@ -4036,7 +4095,7 @@ def selftest() -> dict:
         #     section says so
         _h = rc.input_health(SimpleNamespace(short_real_rate=None, long_real_mom_3m=None, hy_oas=None))
         held = dict(assessment, regime=rc.held_regime(_h, "transition_ambiguous"))
-        b4 = build(gather(today_et=now, fetch_fred=fetch_fred,
+        b4 = build(gather(today_et=now, fetch_fred=fetch_fred, fetch_holdings=lambda: [], fetch_intraday=lambda t_: pd.DataFrame(),
                           fetch_prices=lambda tks: {t: prices[t] for t in tks if t in prices},
                           assess=lambda: held, macro_lookup=lambda d: []))
         if "HELD" not in str(b4["regime"].get("source")) or "DATA FAILURE" not in b4["regime"]["conclusion"]:
@@ -4060,7 +4119,7 @@ def selftest() -> dict:
                 f.append("re-running the same session must not duplicate signals")
         # (c) benchmarks present when SPY and AGG are priced
         prices["AGG"] = px(100, 0.0001)
-        b5 = build(gather(today_et=now, fetch_fred=fetch_fred,
+        b5 = build(gather(today_et=now, fetch_fred=fetch_fred, fetch_holdings=lambda: [], fetch_intraday=lambda t_: pd.DataFrame(),
                           fetch_prices=lambda tks: {t: prices[t] for t in tks if t in prices},
                           assess=lambda: assessment, macro_lookup=lambda d: []))
         _bm = b5["model"].get("benchmarks") or {}
@@ -4098,7 +4157,7 @@ def selftest() -> dict:
         if not (_need | set(rc.BASE_WEIGHTS)) <= model_sleeves(rc):
             f.append(f"model_sleeves must cover every overlay ticker: missing {sorted(_need - model_sleeves(rc))}")
         _asked = []
-        gather(today_et=now, fetch_fred=fetch_fred, fetch_holdings=lambda: [],
+        gather(today_et=now, fetch_fred=fetch_fred, fetch_holdings=lambda: [], fetch_intraday=lambda t_: pd.DataFrame(),
                fetch_prices=lambda tks: (_asked.extend(tks) or {t: prices[t] for t in tks if t in prices}),
                assess=lambda: assessment, macro_lookup=lambda d: [])
         if not {"DBMF", "SCHP"} <= set(_asked):
@@ -4132,7 +4191,8 @@ if __name__ == "__main__":
     ap.add_argument("--dry", action="store_true", help="print, do not write")
     a = ap.parse_args()
     if a.selftest:
-        print(json.dumps(selftest(), indent=2)); sys.exit(0)
+        _r = selftest()
+        print(json.dumps(_r, indent=2)); sys.exit(0 if _r.get("ok") else 1)      # N109: a failure fails
     b = run(fred_key=os.environ.get("FRED_API_KEY", ""))
     if a.dry:
         print(render_md(b))
