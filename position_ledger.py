@@ -154,6 +154,11 @@ def _fetch_ohlc(tickers: list[str], period: str = "3mo") -> dict:
                     out[t] = raw[t][["High", "Low", "Close"]].dropna()
         else:
             out[tickers[0]] = raw[["High", "Low", "Close"]].dropna()
+        try:                       # N113: no bar for a session that has not opened (23/5 trading)
+            import market_time as _mt
+            out = {t: _mt.clip_future_bars(v) for t, v in out.items()}
+        except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
+            pass
         return out
     except Exception as e:
         print(f"[ledger] price fetch failed: {e}")

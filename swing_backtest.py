@@ -976,6 +976,11 @@ def fetch_ohlcv(tickers: list, start: str = START) -> dict:
         if getattr(idx, "tz", None) is not None:
             idx = idx.tz_localize(None)
         sub.index = idx.normalize()
+        try:                       # N113: no bar for a session that has not opened (23/5 trading)
+            import market_time as _mt
+            sub = _mt.clip_future_bars(sub)
+        except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
+            pass
         out[t] = sub[~sub.index.duplicated(keep="last")].sort_index().astype(float)
 
     try:
@@ -1755,6 +1760,19 @@ def selftest() -> dict:
     st = trade_stats([-1, -1, -1, 2, 0.1, -1])
     if st["max_consec_losses"] != 3 or st["n"] != 6:
         f.append(f"trade_stats streak/scratch handling wrong: {st}")
+    # N113 (2026-11-29, 23/5 trading): a daily bar for a session that has not opened is never read
+    try:
+        import market_time as _mt113
+        if hasattr(_mt113, "future_bar_probe"):
+            _r113 = _mt113.future_bar_probe(lambda: fetch_ohlcv(["SPY", "QQQ"], "2025-01-01"))
+            _v113 = next(iter(_r113.values())) if isinstance(_r113, dict) and _r113 else _r113
+            _c113 = _v113["Close"] if hasattr(_v113, "columns") and "Close" in _v113.columns else _v113
+            if hasattr(_c113, "columns"):
+                _c113 = _c113.iloc[:, 0]
+            if _c113 is None or not len(_c113) or str(_c113.dropna().index[-1])[:10] != "2026-12-07":
+                f.append("N113: fetch_ohlcv must drop a bar for a session that has not opened")
+    except ImportError:
+        pass
     return {"ok": not f, "failures": f, "detector_fires_checked": fires}
 
 

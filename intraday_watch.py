@@ -131,6 +131,11 @@ def fetch_daily(tickers: list) -> dict:
             s = close[t].dropna().astype(float)
             if getattr(s.index, "tz", None) is not None:
                 s.index = s.index.tz_localize(None)
+            try:                   # N113: today's live bar is kept in regular hours; a next-date bar is not
+                import market_time as _mt
+                s = _mt.clip_future_bars(s)
+            except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
+                pass
             out[t] = s
     return out
 
@@ -546,6 +551,19 @@ def selftest() -> dict:
         f.append(f"a NEW alert must comment once: {a3}")
     if notify(run_checks(model, calm, today, 11.0), "2026-10-06", "11:00", FakeIssues(), "me")["action"] != "none":
         f.append("a calm day must never open an issue")
+    # N113 (2026-11-29, 23/5 trading): a daily bar for a session that has not opened is never read
+    try:
+        import market_time as _mt113
+        if hasattr(_mt113, "future_bar_probe"):
+            _r113 = _mt113.future_bar_probe(lambda: fetch_daily(["SPY", "QQQ"]))
+            _v113 = next(iter(_r113.values())) if isinstance(_r113, dict) and _r113 else _r113
+            _c113 = _v113["Close"] if hasattr(_v113, "columns") and "Close" in _v113.columns else _v113
+            if hasattr(_c113, "columns"):
+                _c113 = _c113.iloc[:, 0]
+            if _c113 is None or not len(_c113) or str(_c113.dropna().index[-1])[:10] != "2026-12-07":
+                f.append("N113: fetch_daily must drop a bar for a session that has not opened")
+    except ImportError:
+        pass
     return {"ok": not f, "failures": f}
 
 

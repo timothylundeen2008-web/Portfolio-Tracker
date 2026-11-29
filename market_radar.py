@@ -418,6 +418,11 @@ def fetch(tickers: list, period: str = "3y") -> pd.DataFrame:
     c = df["Close"] if "Close" in df.columns.get_level_values(0) else df
     if getattr(c.index, "tz", None) is not None:
         c.index = c.index.tz_localize(None)
+    try:                           # N113: no bar for a session that has not opened (23/5 trading)
+        import market_time as _mt
+        c = _mt.clip_future_bars(c)
+    except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
+        pass
     return c.dropna(how="all")
 
 
@@ -640,6 +645,19 @@ def selftest() -> dict:
         f.append("brief_summary: an older bar than the session must be STALE")
     if {a["area"]: a["uptrend"] for a in bs["areas"]}.get("US sectors") != 2:
         f.append("brief_summary: uptrend count by area")
+    # N113 (2026-11-29, 23/5 trading): a daily bar for a session that has not opened is never read
+    try:
+        import market_time as _mt113
+        if hasattr(_mt113, "future_bar_probe"):
+            _r113 = _mt113.future_bar_probe(lambda: fetch(["SPY", "QQQ"]))
+            _v113 = next(iter(_r113.values())) if isinstance(_r113, dict) and _r113 else _r113
+            _c113 = _v113["Close"] if hasattr(_v113, "columns") and "Close" in _v113.columns else _v113
+            if hasattr(_c113, "columns"):
+                _c113 = _c113.iloc[:, 0]
+            if _c113 is None or not len(_c113) or str(_c113.dropna().index[-1])[:10] != "2026-12-07":
+                f.append("N113: fetch must drop a bar for a session that has not opened")
+    except ImportError:
+        pass
     return {"ok": not f, "failures": f, "version": VERSION}
 
 

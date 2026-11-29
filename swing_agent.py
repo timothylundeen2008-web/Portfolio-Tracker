@@ -90,6 +90,16 @@ def _clean_ohlcv(df: Optional[pd.DataFrame]) -> Optional[pd.DataFrame]:
     return df
 
 
+def _clip(obj):
+    """N113 (2026-11-29): drop daily bars for a session that has not opened (23/5 trading from
+    2026-12-06: trades after 21:00 ET carry the next day's date). No-op without market_time."""
+    try:
+        import market_time as _mt
+        return _mt.clip_future_bars(obj)
+    except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
+        return obj
+
+
 def _default_fetch(tickers: list[str], period: str = "2y") -> dict:
     import yfinance as yf
     out = {}
@@ -100,6 +110,7 @@ def _default_fetch(tickers: list[str], period: str = "2y") -> dict:
         try:
             df = raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw
             df = _clean_ohlcv(df.dropna(how="all"))
+            df = _clip(df) if df is not None else df
             if df is not None and not df.empty:
                 out[t] = df
         except Exception:
@@ -112,6 +123,7 @@ def _default_fetch(tickers: list[str], period: str = "2y") -> dict:
             if isinstance(d1.columns, pd.MultiIndex):          # (Price, Ticker) on newer yfinance
                 d1.columns = d1.columns.get_level_values(0)
             df = _clean_ohlcv(d1.dropna(how="all"))
+            df = _clip(df) if df is not None else df
             if df is not None and not df.empty:
                 out[t] = df
         except Exception:
@@ -1199,6 +1211,19 @@ def selftest() -> dict:
                       leaders={"ok": True, "session": "2026-09-15", "leaders": []})
     if not bem["leaders"]["available"] or bem["leaders"]["rows"] or "No stock passed" not in render_md(bem):
         f.append("an empty leader list is shown as a real reading")
+    # N113 (2026-11-29, 23/5 trading): a daily bar for a session that has not opened is never read
+    try:
+        import market_time as _mt113
+        if hasattr(_mt113, "future_bar_probe"):
+            _r113 = _mt113.future_bar_probe(lambda: _default_fetch(["SPY", "QQQ"]))
+            _v113 = next(iter(_r113.values())) if isinstance(_r113, dict) and _r113 else _r113
+            _c113 = _v113["Close"] if hasattr(_v113, "columns") and "Close" in _v113.columns else _v113
+            if hasattr(_c113, "columns"):
+                _c113 = _c113.iloc[:, 0]
+            if _c113 is None or not len(_c113) or str(_c113.dropna().index[-1])[:10] != "2026-12-07":
+                f.append("N113: swing_agent._default_fetch must drop a bar for a session that has not opened")
+    except ImportError:
+        pass
     return {"ok": not f, "failures": f, "cards_day1": [(c["ticker"], c["setup"], c["confluence"], c["shares"]) for c in b["cards"]]}
 
 

@@ -265,22 +265,38 @@ def drop_non_sessions(df, col: str = "et_date"):
 
 
 def future_bar_probe(fn, at: datetime | None = None):
-    """Selftest helper (v1.2): run fn() with a stub `yfinance` whose daily history ends with a bar for a
-    session that has not opened (Tue 2026-12-08 while the clock reads Tue 01:13 ET), restoring both
-    afterwards. Returns fn's result; a caller that clips correctly sees 2026-12-07 as its last bar."""
+    """Selftest helper (v1.2): run fn() with a stub `yfinance` whose daily OHLCV history (420 sessions,
+    Close 12.0) ends with a bar for a session that has not opened (Tue 2026-12-08, Close 99.0) while the
+    clock reads Tue 01:13 ET; restores both afterwards. Single tickers get flat columns; lists get
+    (field, ticker) columns, or (ticker, field) with group_by="ticker". A caller that clips correctly
+    sees 2026-12-07 as its last bar and 12.0 as its last close."""
     import sys as _sys, types as _types
+    import numpy as _np
     import pandas as _pd
-    fr = _pd.DataFrame({"Close": [10.0, 11.0, 12.0, 99.0]},
-                       index=_pd.to_datetime(["2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08"]))
+    idx = _pd.bdate_range(end="2026-12-08", periods=420)          # ends Mon 12-07, then the future Tue 12-08
+    close = _np.full(len(idx), 12.0)
+    close[-1] = 99.0
+    base = _pd.DataFrame({"Open": close, "High": close * 1.01, "Low": close * 0.99, "Close": close,
+                          "Volume": _np.full(len(idx), 1e6)}, index=idx)
+
+    def _download(tickers=None, *a, **k):
+        many = isinstance(tickers, (list, tuple, set))
+        tk = sorted(tickers) if many else [tickers]
+        if not many:
+            return base.copy()
+        if k.get("group_by") == "ticker":
+            return _pd.concat({t: base for t in tk}, axis=1)
+        out = _pd.concat({t: base for t in tk}, axis=1).swaplevel(0, 1, axis=1)
+        return out.sort_index(axis=1)
     yf = _types.ModuleType("yfinance")
-    yf.download = lambda *a, **k: fr.copy()
+    yf.download = _download
 
     class _T:
         def __init__(self, *a, **k):
             pass
 
         def history(self, *a, **k):
-            return fr.copy()
+            return base.copy()
     yf.Ticker = _T
     g = globals()
     saved_yf, saved_now = _sys.modules.get("yfinance"), g["now_et"]

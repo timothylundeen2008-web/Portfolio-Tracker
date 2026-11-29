@@ -114,6 +114,11 @@ def _fetch_market_extras() -> dict:
                           interval="1d", auto_adjust=True, progress=False,
                           threads=True, timeout=30)
         close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw
+        try:                       # N113: no bar for a session that has not opened (23/5 trading)
+            import market_time as _mt
+            close = _mt.clip_future_bars(close)
+        except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
+            pass
 
         if "^VIX" in close and close["^VIX"].notna().any():
             out["vix"] = round(float(close["^VIX"].dropna().iloc[-1]), 2)

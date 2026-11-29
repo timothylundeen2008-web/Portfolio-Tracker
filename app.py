@@ -422,9 +422,19 @@ def _fetch_price_series(ticker: str, period: str = "2y") -> pd.Series:
         close = raw["Close"]
         if isinstance(close, pd.DataFrame):
             close = close.iloc[:, 0]
-        return close.dropna()
+        return _clip_future(close.dropna())
     except Exception:
         return pd.Series(dtype=float)
+
+
+def _clip_future(obj):
+    """N113 (2026-11-29): no daily bar for a session that has not opened (23/5 trading from 2026-12-06;
+    trades after 21:00 ET carry the next day's date). Today's live bar stays during regular hours."""
+    try:
+        import market_time as _mt
+        return _mt.clip_future_bars(obj)
+    except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
+        return obj
 
 
 def fetch_prices_generic(ticker: str, period: str = "2y") -> pd.Series:
@@ -439,7 +449,7 @@ def fetch_prices(tickers: list, period: str = "1y") -> pd.DataFrame:
             prices = raw["Close"]
         else:
             prices = raw[["Close"]].rename(columns={"Close": tickers[0]})
-        return prices.dropna(how="all")
+        return _clip_future(prices).dropna(how="all")
     except Exception as e:
         st.warning(f"Data fetch error: {e}")
         return pd.DataFrame()
@@ -543,7 +553,7 @@ def fetch_ohlcv(tickers: list, period: str = "2y") -> dict:
                 df = df.dropna(how="all")
                 if "Close" in df.columns:
                     df = df.dropna(subset=["Close"])
-                df = df[~df.index.duplicated(keep="last")].sort_index()
+                df = _clip_future(df[~df.index.duplicated(keep="last")].sort_index())
                 if not df.empty:
                     out[t] = df
             except Exception:

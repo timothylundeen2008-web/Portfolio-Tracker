@@ -370,6 +370,11 @@ def _fetch_series(tickers: list[str], start: str) -> dict:
                           auto_adjust=True, progress=False, threads=True, timeout=40)
         close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(
             columns={"Close": tickers[0]})
+        try:                       # N113: no bar for a session that has not opened (23/5 trading)
+            import market_time as _mt
+            close = _mt.clip_future_bars(close)
+        except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
+            pass
         for t in close.columns:
             out[t] = _norm(close[t])
     except Exception as e:
@@ -627,6 +632,19 @@ def selftest() -> dict:
                         "short_real_rate": [1.0, 1.0, 1.0], "hy_oas": [3.0, 3.0, 3.0]})
     if list(_valid_log(_wk, "2026-11-23")["et_date"]) != ["2026-11-20", "2026-11-23"]:
         f.append("a non-trading-day daily-log row must not count as a close")
+    # N113 (2026-11-29, 23/5 trading): a daily bar for a session that has not opened is never read
+    try:
+        import market_time as _mt113
+        if hasattr(_mt113, "future_bar_probe"):
+            _r113 = _mt113.future_bar_probe(lambda: _fetch_series(["SPY", "QQQ"], "2025-01-01"))
+            _v113 = next(iter(_r113.values())) if isinstance(_r113, dict) and _r113 else _r113
+            _c113 = _v113["Close"] if hasattr(_v113, "columns") and "Close" in _v113.columns else _v113
+            if hasattr(_c113, "columns"):
+                _c113 = _c113.iloc[:, 0]
+            if _c113 is None or not len(_c113) or str(_c113.dropna().index[-1])[:10] != "2026-12-07":
+                f.append("N113: _fetch_series must drop a bar for a session that has not opened")
+    except ImportError:
+        pass
     return {"ok": not f, "failures": f}
 
 
