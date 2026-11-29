@@ -1,6 +1,6 @@
 {
  "session": "2026-11-27",
- "generated_et": "Nov 27, 2026 11:14 PM EST",
+ "generated_et": "Nov 28, 2026 09:29 PM EST",
  "scoreboard": {
   "rows": [
    {
@@ -592,13 +592,13 @@
   ],
   "flip_error": null,
   "guards": [
-   "cape: 42.0 (\u26a0 STALE manual, as of 2026-08-10, 109d old)",
-   "top20 concentration pct: 47.77 (live, as of 2026-11-27) \u2014 top 20 SPY weights summed",
+   "cape: 42.0 (\u26a0 STALE manual, as of 2026-08-10, 110d old)",
+   "top20 concentration pct: 47.77 (live, as of 2026-11-28) \u2014 top 20 SPY weights summed",
    "fed bs expanding: False (live, as of 2026-11-25) \u2014 flat / neutral: 4-wk avg -3.4B/wk, 13-wk avg +0.1B/wk",
-   "deficit gt 5pct gdp: True (manual, as of 2026-08-13, 106d old)"
+   "deficit gt 5pct gdp: True (manual, as of 2026-08-13, 107d old)"
   ],
   "guard_warnings": [
-   "cape = 42.0 is STALE \u2014 manual value from 2026-08-10 (109d old). live CAPE failed: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+   "cape = 42.0 is STALE \u2014 manual value from 2026-08-10 (110d old). live CAPE failed: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
   ],
   "repression": {
    "score": 2,
@@ -1586,7 +1586,7 @@
  "flow_map": {
   "available": true,
   "stale": false,
-  "age_hours": 0.7,
+  "age_hours": 23.0,
   "published_at": "2026-11-28T03:31:07+00:00",
   "data_through": "2026-11-27",
   "window": 20,
@@ -2352,11 +2352,29 @@
  },
  "model": {
   "available": true,
-  "conclusion": "Engine O11: the book holds DEFENSE (SGOV / GLD / TLT). You SHOULD hold the book above. Model book $93,275 on $100,000 (-8.5% from peak; 20d -7.0%). \u26a0 Drawdown past -5% \u2014 the engine's \u22128% Offense stop and trend rules are the control. No change today. Since 2026-08-12: model -6.72% vs SPY -5.48% and 60/40 -3.27%. \u26a0 Precious metals carries 81% of book risk \u2265 40% (PROPOSED limit). Engine O11: DEFENSE since 2026-11-20.",
+  "conclusion": "Engine O11: the book holds DEFENSE (SGOV / GLD / TLT). You SHOULD hold the book above. Model book $93,275 on $100,000 (-8.5% from peak; 20d -7.0%). \u26a0 Drawdown past -5% \u2014 the engine's \u22128% Offense stop and trend rules are the control. No change today. Since 2026-08-12: model -6.72% vs SPY -5.48% and 60/40 -3.27%. \u26a0 Precious metals carries 81% of book risk \u2265 40% (PROPOSED limit). Engine O11: DEFENSE since 2026-11-20. Regime `credit_stress` (context only, not held; for reference its book is SGOV 20 / SCHD 16 / VGT 14 / GLD 10 / USFR 9 / XLV 7 / SLV 4 / RING 4 / XLE 4 / KMLM 4 / SMH 2 / PDBC 2 / TLT 2 / QQQ 1 / XLU 1).",
+  "regime_book": {
+   "VGT": 14.0,
+   "SMH": 2.0,
+   "QQQ": 1.0,
+   "GLD": 10.0,
+   "SLV": 4.0,
+   "RING": 4.0,
+   "XLE": 4.0,
+   "PDBC": 2.0,
+   "SCHD": 16.0,
+   "XLV": 7.0,
+   "XLU": 1.0,
+   "SGOV": 20.0,
+   "USFR": 9.0,
+   "TLT": 2.0,
+   "KMLM": 4.0
+  },
+  "balanced_fixed": true,
   "engine": {
    "available": true,
    "engine": "O11",
-   "version": "v1.0.1",
+   "version": "v1.2",
    "state": "DEF",
    "word": "DEFENSE",
    "asof": "2026-11-27",
@@ -2364,7 +2382,12 @@
    "switched": false,
    "since": "2026-11-20",
    "credit_data": true,
-   "conclusion": "Engine O11: DEFENSE since 2026-11-20."
+   "credit_asof": "2026-11-27",
+   "credit_stale": false,
+   "conclusion": "Engine O11: DEFENSE since 2026-11-20.",
+   "credit_provisional": false,
+   "credit_sessions_behind": 0,
+   "credit_note": null
   },
   "pending": false,
   "benchmarks": {
@@ -2684,8 +2707,8 @@
  "portfolio": {
   "available": false,
   "active": false,
-  "ledger_age_days": 124,
-  "conclusion": "Ledger last touched 124 days ago \u2014 not tracking real positions, so it is not used. The model portfolio (section 8) is what you SHOULD hold."
+  "ledger_age_days": 125,
+  "conclusion": "Ledger last touched 125 days ago \u2014 not tracking real positions, so it is not used. The model portfolio (section 8) is what you SHOULD hold."
  },
  "swing": {
   "available": true,
@@ -3496,7 +3519,7 @@
   "next_event": {
    "event": "NFP",
    "date": "2026-12-04",
-   "days_away": 7,
+   "days_away": 6,
    "affects": "Rates-sensitive sleeves and growth",
    "blackout": false
   },
@@ -3504,7 +3527,7 @@
    "Payrolls \u2014 strong: yields up. Weak: yields down. Weak payrolls WITH HY widening opens the growth-scare path \u2014 watch the HY 2-week change."
   ],
   "calendar_asof": "2026-11-01",
-  "conclusion": "No scheduled binary event in the next two sessions \u2014 the event block is clear. Next: NFP on 2026-12-04 (7 days)."
+  "conclusion": "No scheduled binary event in the next two sessions \u2014 the event block is clear. Next: NFP on 2026-12-04 (6 days)."
  },
  "alerts": [
   {
@@ -4295,23 +4318,23 @@
   ],
   "scorecard": {
    "coverage": {
-    "signals": 176,
+    "signals": 183,
     "by_type": {
      "confluence_2of3": 12,
      "confluence_3of3": 25,
-     "flow_divergence": 104,
+     "flow_divergence": 109,
      "flow_into_stocks": 1,
      "gold_gate_fail": 1,
      "gold_gate_pass": 1,
      "regime_transition": 2,
-     "regime_weekly": 15,
-     "stealth_flag": 15
+     "regime_weekly": 16,
+     "stealth_flag": 16
     },
     "types_ready": [
      "confluence_3of3",
      "flow_divergence"
     ],
-    "weeks_of_history": 15.1,
+    "weeks_of_history": 15.3,
     "since": "2026-08-14",
     "ready": true,
     "message": "2 signal type(s) have 20+ observations. Overlapping horizons are correlated \u2014 treat early readings as directional."
@@ -4320,7 +4343,7 @@
     "1w": [
      {
       "signal_type": "flow_divergence",
-      "logged": 104,
+      "logged": 109,
       "n": 85,
       "hit_rate": 38.8,
       "avg_rel": -0.79,
@@ -4338,7 +4361,7 @@
      },
      {
       "signal_type": "stealth_flag",
-      "logged": 15,
+      "logged": 16,
       "n": 15,
       "hit_rate": NaN,
       "avg_rel": 1.53,
@@ -4347,7 +4370,7 @@
      },
      {
       "signal_type": "regime_weekly",
-      "logged": 15,
+      "logged": 16,
       "n": 14,
       "hit_rate": NaN,
       "avg_rel": 0.16,
@@ -4403,7 +4426,7 @@
     "4w": [
      {
       "signal_type": "flow_divergence",
-      "logged": 104,
+      "logged": 109,
       "n": 36,
       "hit_rate": 36.1,
       "avg_rel": -2.46,
@@ -4421,7 +4444,7 @@
      },
      {
       "signal_type": "regime_weekly",
-      "logged": 15,
+      "logged": 16,
       "n": 11,
       "hit_rate": NaN,
       "avg_rel": 0.45,
@@ -4439,7 +4462,7 @@
      },
      {
       "signal_type": "stealth_flag",
-      "logged": 15,
+      "logged": 16,
       "n": 5,
       "hit_rate": NaN,
       "avg_rel": 2.29,
@@ -4486,7 +4509,7 @@
     "12w": [
      {
       "signal_type": "regime_weekly",
-      "logged": 15,
+      "logged": 16,
       "n": 3,
       "hit_rate": null,
       "avg_rel": 1.63,
@@ -4513,12 +4536,12 @@
      },
      {
       "signal_type": "flow_divergence",
-      "logged": 104,
+      "logged": 109,
       "n": 0,
       "hit_rate": null,
       "avg_rel": NaN,
       "med_rel": NaN,
-      "verdict": "WAITING \u2014 104 logged, none past the 12w horizon yet"
+      "verdict": "WAITING \u2014 109 logged, none past the 12w horizon yet"
      },
      {
       "signal_type": "confluence_3of3",
@@ -4531,12 +4554,12 @@
      },
      {
       "signal_type": "stealth_flag",
-      "logged": 15,
+      "logged": 16,
       "n": 0,
       "hit_rate": null,
       "avg_rel": NaN,
       "med_rel": NaN,
-      "verdict": "WAITING \u2014 15 logged, none past the 12w horizon yet"
+      "verdict": "WAITING \u2014 16 logged, none past the 12w horizon yet"
      },
      {
       "signal_type": "confluence_2of3",
@@ -4568,94 +4591,9 @@
     ]
    }
   },
-  "conclusion": "176 signals on record since 2026-08-14; 7 new this run (flow_divergence, regime_weekly, stealth_flag). 4-week scores so far: flow_divergence n=36 avg -2.46pp; confluence_3of3 n=15 avg +3.50pp; regime_weekly n=11 avg +0.45pp; confluence_2of3 n=10 avg +1.64pp; stealth_flag n=5 avg +2.29pp. Hit rates appear only at 20+ scored signals.",
-  "new_today": [
-   {
-    "signal_id": "2026-11-27_regime_weekly_PORT",
-    "date": "2026-11-27",
-    "signal_type": "regime_weekly",
-    "subject": "PORT",
-    "direction": "long",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "regime=credit_stress",
-    "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
-    "source": "daily_log"
-   },
-   {
-    "signal_id": "2026-11-27_stealth_flag_XLRE",
-    "date": "2026-11-27",
-    "signal_type": "stealth_flag",
-    "subject": "XLRE",
-    "direction": "long",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "Strong Stealth \u00b7 Improving \u00b7 accum 54.68",
-    "notes": "",
-    "source": "rotation"
-   },
-   {
-    "signal_id": "2026-11-27_flow_divergence_IWM",
-    "date": "2026-11-27",
-    "signal_type": "flow_divergence",
-    "subject": "IWM",
-    "direction": "long",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "ACCUMULATION (price down, money in) \u00b7 flow 4.28% AUM",
-    "notes": "",
-    "source": "rotation"
-   },
-   {
-    "signal_id": "2026-11-27_flow_divergence_SPY",
-    "date": "2026-11-27",
-    "signal_type": "flow_divergence",
-    "subject": "SPY",
-    "direction": "long",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "ACCUMULATION (price down, money in) \u00b7 flow 0.89% AUM",
-    "notes": "",
-    "source": "rotation"
-   },
-   {
-    "signal_id": "2026-11-27_flow_divergence_EEM",
-    "date": "2026-11-27",
-    "signal_type": "flow_divergence",
-    "subject": "EEM",
-    "direction": "long",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "ACCUMULATION (price down, money in) \u00b7 flow 0.09% AUM",
-    "notes": "",
-    "source": "rotation"
-   },
-   {
-    "signal_id": "2026-11-27_flow_divergence_XTN",
-    "date": "2026-11-27",
-    "signal_type": "flow_divergence",
-    "subject": "XTN",
-    "direction": "short",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "DISTRIBUTION (price up, money out) \u00b7 flow -0.82% AUM",
-    "notes": "",
-    "source": "rotation"
-   },
-   {
-    "signal_id": "2026-11-27_flow_divergence_PPH",
-    "date": "2026-11-27",
-    "signal_type": "flow_divergence",
-    "subject": "PPH",
-    "direction": "short",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "DISTRIBUTION (price up, money out) \u00b7 flow -22.24% AUM",
-    "notes": "",
-    "source": "rotation"
-   }
-  ],
-  "recorded": 7
+  "conclusion": "183 signals on record since 2026-08-14; 0 new this run. 4-week scores so far: flow_divergence n=36 avg -2.46pp; confluence_3of3 n=15 avg +3.50pp; regime_weekly n=11 avg +0.45pp; confluence_2of3 n=10 avg +1.64pp; stealth_flag n=5 avg +2.29pp. Hit rates appear only at 20+ scored signals.",
+  "new_today": [],
+  "recorded": 0
  },
  "data_health": [
   {
@@ -4738,7 +4676,7 @@
   {
    "input": "Money Flow bridge",
    "asof": "2026-11-28",
-   "age_days": -1,
+   "age_days": 0,
    "status": "OK",
    "note": ""
   },
@@ -4752,15 +4690,15 @@
   {
    "input": "Flow map summary",
    "asof": "2026-11-28",
-   "age_days": -1,
+   "age_days": 0,
    "status": "OK",
    "note": ""
   },
   {
    "input": "Markets bridge",
-   "asof": "2026-11-25",
-   "age_days": 2,
-   "status": "STALE",
+   "asof": "2026-11-28",
+   "age_days": 0,
+   "status": "OK",
    "note": ""
   },
   {
@@ -4773,7 +4711,7 @@
   {
    "input": "Position ledger",
    "asof": "2026-07-26",
-   "age_days": 124,
+   "age_days": 125,
    "status": "UNUSED",
    "note": "not tracking real positions \u2014 the model portfolio (section 8) is the reference"
   },
@@ -4796,7 +4734,7 @@
    "asof": null,
    "age_days": null,
    "status": "WARN",
-   "note": "cape = 42.0 is STALE \u2014 manual value from 2026-08-10 (109d old). live CAPE failed: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+   "note": "cape = 42.0 is STALE \u2014 manual value from 2026-08-10 (110d old). live CAPE failed: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
   },
   {
    "input": "Prices (yfinance)",
@@ -4832,7 +4770,7 @@
   "KMLM": 4.0
  },
  "headline": [
-  "\ud83d\udd14 **Risk alerts:** ALERT Data failure: 1 input(s) block decisions; still open, recovering: Model book -8.5% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues).",
+  "\ud83d\udd14 **Risk alerts:** still open, recovering: Model book -8.5% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues).",
   "Biggest moves: Long Treasuries (TLT) -1.2% to 81.27 (-1.9\u03c3, 22th pctile); Nasdaq 100 (QQQ) +2.7% to 650.99 (+1.8\u03c3, 42th pctile).",
   "Regime `credit_stress` (session 3); cross-asset majority WATCH; nearest flip is HY OAS 2-week change -0.32pp to `transition_ambiguous` (~4 typical days).",
   "Model portfolio: `credit_stress`, drawdown -8.5%, no change today."
@@ -4841,21 +4779,15 @@
   "available": true,
   "items": [
    {
-    "key": "DATA_FAIL",
-    "severity": "alert",
-    "state": "active",
-    "title": "Data failure: 1 input(s) block decisions"
-   },
-   {
     "key": "LT_DD_10",
     "severity": "alert",
     "state": "hold",
     "title": "Model book -8.5% from peak \u2014 alert"
    }
   ],
-  "live": 1,
-  "line": "\ud83d\udd14 **Risk alerts:** ALERT Data failure: 1 input(s) block decisions; still open, recovering: Model book -8.5% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues).",
-  "conclusion": "\ud83d\udd14 **Risk alerts:** ALERT Data failure: 1 input(s) block decisions; still open, recovering: Model book -8.5% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues)."
+  "live": 0,
+  "line": "\ud83d\udd14 **Risk alerts:** still open, recovering: Model book -8.5% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues).",
+  "conclusion": "\ud83d\udd14 **Risk alerts:** still open, recovering: Model book -8.5% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues)."
  },
  "conclusions": {
   "base_case": "Base case: `credit_stress` holds. Cross-asset: WATCH majority, dissent from rates. Money is confirming only XLRE, XLU, XLY, XLF.",
