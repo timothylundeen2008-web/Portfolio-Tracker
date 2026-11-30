@@ -51,7 +51,7 @@ from typing import Callable, Optional
 import numpy as np
 import pandas as pd
 
-VERSION = "1.1"
+VERSION = "1.1.1"
 MODE = "cash"                     # "cash": hold SGOV until a swing rule passes | "mirror": copy the O11 model book
 CASH_TARGET = {"SGOV": 100.0}
 PAPER_START = date(2026, 12, 1)
@@ -416,7 +416,21 @@ def write_outputs(r: dict, stamp: str, out_data: Path = OUT_DATA, out_logs: Path
     return md
 
 
-def main(fetch: Optional[Callable] = None, brief_dir: Path = BRIEF_DIR) -> int:
+def latest_closed_session(now: Optional[datetime] = None) -> Optional[date]:
+    """N118 (2026-11-29): the newest session whose close has passed, so whose brief can exist. A run after
+    midnight or before the close (the 08:35 ET catch-up, a delayed workflow_run) belongs to the previous
+    session; the calendar date would flag a correct brief as stale. None if market_time is unavailable."""
+    try:
+        import market_time as mt
+    except Exception:
+        return None
+    d = mt.to_et(now) if now else mt.now_et()
+    if mt.is_trading_day(d.date()) and d.time() >= mt.close_time(d.date()):
+        return d.date()
+    return mt.last_trading_day(d.date() - timedelta(days=1))
+
+
+def main(fetch: Optional[Callable] = None, brief_dir: Path = BRIEF_DIR, now: Optional[datetime] = None) -> int:
     targets = load_targets(brief_dir)
     if not targets:
         print("[swing_engine] DATA FAILURE: no daily brief found; nothing written.")
@@ -436,13 +450,11 @@ def main(fetch: Optional[Callable] = None, brief_dir: Path = BRIEF_DIR) -> int:
             s3 = s3_shadow(hist["SPY"], hist["QQQ"], hist["^IRX"]["Close"])
     except Exception as e:
         _log(f"S3 shadow skipped: {type(e).__name__}: {e}")
-    try:
-        import market_time as mt
-        today = mt.last_trading_day(mt.now_et().date()).isoformat()
-    except Exception:
-        today = None
+    sess = latest_closed_session(now)
+    today = sess.isoformat() if sess else None
     r = build(targets, prices, s3, today)
-    md = write_outputs(r, datetime.now(timezone.utc).date().isoformat())
+    # N118: one report per session (was the run's UTC calendar day: one session filed as 11-27/28/29)
+    md = write_outputs(r, today or datetime.now(timezone.utc).date().isoformat())
     print(md)
     return 0
 
@@ -604,6 +616,24 @@ def selftest() -> dict:
                 f.append("N113: _fetch must drop a bar for a session that has not opened")
     except ImportError:
         pass
+    # N118: the stale-brief reference is the latest CLOSED session, never the calendar date
+    from zoneinfo import ZoneInfo
+    _et = lambda y, mo, dd, h, mi: datetime(y, mo, dd, h, mi, tzinfo=ZoneInfo("America/New_York"))
+    for at, want in ((_et(2026, 12, 1, 0, 30), "2026-11-30"),     # Tue after midnight -> Monday
+                     (_et(2026, 11, 30, 8, 35), "2026-11-27"),    # Mon morning catch-up -> Friday
+                     (_et(2026, 11, 30, 15, 59), "2026-11-27"),   # before the close -> Friday
+                     (_et(2026, 11, 30, 16, 0), "2026-11-30"),    # at the close -> Monday
+                     (_et(2026, 11, 27, 13, 5), "2026-11-27"),    # early close (day after Thanksgiving)
+                     (_et(2026, 11, 29, 20, 0), "2026-11-27"),    # Sunday -> Friday
+                     (_et(2026, 11, 26, 20, 0), "2026-11-25")):   # Thanksgiving -> Wednesday
+        got = latest_closed_session(at)
+        if got is None or got.isoformat() != want:
+            f.append(f"N118: latest closed session at {at:%a %m-%d %H:%M} must be {want}: {got}")
+    _tg = {"2026-11-27": {"session": "2026-11-27", "weights": {"SGOV": 100.0}, "state": "DEF", "switched": False}}
+    for at, want in ((_et(2026, 11, 30, 8, 35), False), (_et(2026, 12, 1, 0, 30), True)):
+        _ref = latest_closed_session(at).isoformat()
+        if bool(build(_tg, prices, None, _ref).get("stale_brief")) != want:
+            f.append(f"N118: a Friday brief at {at:%a %H:%M} must be stale={want}")
     return {"ok": not f, "failures": f, "version": VERSION}
 
 

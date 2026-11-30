@@ -50,7 +50,7 @@ import pandas as pd
 import hedge_lab as hl
 import offense_lab as ol
 
-VERSION = "v1.2"     # v1.2 (2026-11-29): Balanced = fixed C3 (trial 51); v1.0.1 (N66): drop bars after the expected session; v1.1: O11 added
+VERSION = "v1.2.1"   # v1.2.1 (2026-11-29): N106 unavailable-regime guard; v1.2 (2026-11-29): Balanced = fixed C3 (trial 51); v1.0.1 (N66): drop bars after the expected session; v1.1: O11 added
 SHADOW_START = "2026-12-01"
 ENGINES = ("O11", "O9", "O7")     # O11 = best of the lab (v1.4); O9 and O7 for comparison
 FETCH_DAYS = 700                      # >= 200-day average + warm-up + slack
@@ -81,6 +81,8 @@ def balanced_fn(regimes: pd.Series, fallback: str):
     def on(d) -> dict:
         r = regimes[regimes.index <= d]
         key = r.iloc[-1] if len(r) else fallback
+        if key not in rc.REGIMES:          # N106: a book row booked while the regime was unavailable
+            key = fallback if fallback in rc.REGIMES else "neutral"
         if key not in cache:
             cache[key] = {k: float(v) for k, v in rc.target_weights(key, gate=False).items()}
         return cache[key]
@@ -378,6 +380,20 @@ def selftest() -> dict:
             f.append("_bal_fixed must fall back to True, as the brief and the Decision tab (review 3, P8)")
     finally:
         _bi.__import__ = _ri
+    # N106 review: an 'unavailable' regime row in the book must not crash the rotation rollback
+    import engine_layer as _el6
+    _was6 = _el6.BALANCED_FIXED
+    try:
+        _el6.BALANCED_FIXED = False
+        _rs = pd.Series(["credit_stress", "unavailable"], index=pd.to_datetime(["2026-11-25", "2026-11-27"]))
+        _w6 = balanced_fn(_rs, "transition_ambiguous")(pd.Timestamp("2026-11-27"))
+        import regime_classifier as _rc6
+        if _w6 != {k: float(v) for k, v in _rc6.target_weights("transition_ambiguous", gate=False).items()}:
+            f.append("N106: an 'unavailable' book row must fall back to the fallback regime's book")
+    except Exception as e:
+        f.append(f"N106: an 'unavailable' book row crashed the rollback: {type(e).__name__}: {e}")
+    finally:
+        _el6.BALANCED_FIXED = _was6
     return {"ok": not f, "failures": f, "version": VERSION}
 
 

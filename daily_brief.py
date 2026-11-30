@@ -1994,9 +1994,6 @@ def model_section(inp: dict, rg: dict) -> dict:
         return out
     a = inp.get("assessment") or {}
     key = rg.get("key")
-    if not key or key not in rc.REGIMES:
-        out["conclusion"] = "No live regime — the model portfolio cannot be computed today."
-        return out
     prices = inp.get("prices") or {}
     closes = {t: _price_close(prices, t) for t in prices}
 
@@ -2011,6 +2008,16 @@ def model_section(inp: dict, rg: dict) -> dict:
         _fixed_book = lambda: {k: float(v) for k, v in rc.target_weights("transition_ambiguous", gate=False).items()}
         if ENGINE_LIVE:
             out["balanced_warning"] = f"engine_layer import failed ({type(_e).__name__}); fixed C3 book held directly"
+    # N106 (2026-11-29): with the engine live and Balanced fixed, no part of the book depends on the regime
+    # (O11 sets the state; Balanced is C3; Offense/Defense are fixed). A missing regime then removes only the
+    # context line, never the whole book. In rollback modes the regime sets holdings, so it still blocks.
+    regime_missing = not key or key not in rc.REGIMES
+    if regime_missing and not fixed_bal:
+        out["conclusion"] = "No live regime — the model portfolio cannot be computed today."
+        return out
+    if regime_missing:
+        out["regime_unavailable"] = True
+        key = "unavailable"
 
     def weights_fn(reg, d):
         if fixed_bal:                                    # trial 51 (2026-11-29): the validated fixed book
@@ -2031,7 +2038,9 @@ def model_section(inp: dict, rg: dict) -> dict:
     # entry-gate column can never disagree. Fall back to the assessment's
     # targets only when the brief has no prices.
     sig = a.get("signals")
-    if closes:
+    if regime_missing:
+        today_w = None                                   # no regime book to show as context
+    elif closes:
         full_fp = lambda t, p="2y": closes.get(t, pd.Series(dtype=float))
         today_w = rc.target_weights(key, full_fp, sig)
     else:
@@ -2041,7 +2050,8 @@ def model_section(inp: dict, rg: dict) -> dict:
         if today_w is None:
             today_w = rc.target_weights(key, None, sig, gate=False)
     if fixed_bal:
-        out["regime_book"] = {k: round(float(v), 1) for k, v in today_w.items()}   # context only (not held)
+        if today_w:
+            out["regime_book"] = {k: round(float(v), 1) for k, v in today_w.items()}   # context only (not held)
         today_w = _fixed_book()
     out["balanced_fixed"] = bool(fixed_bal)
     path = Path(inp.get("data_dir") or "data") / "model_book.csv"
@@ -2195,6 +2205,11 @@ def model_section(inp: dict, rg: dict) -> dict:
              f"{sm.get('date')} and books {inp['session']} on the next run (never as a 0% day). " + c)
     if failed_regime := bool(((inp.get("assessment") or {}).get("regime") or {}).get("data_failure")):
         c = "⚠ Regime HELD through a data failure — these weights are yesterday's call, not a new one. " + c
+    if regime_missing:
+        c = (f"⚠ Regime UNAVAILABLE today (no usable regime key: {rg.get('key')!r}). The book below does not "
+             "depend on it — the engine state (or yesterday's, if the engine read failed) picks Offense / "
+             "Balanced / Defense and Balanced is the fixed C3 book — so it is booked as usual; only the regime "
+             "context is missing. " + c)
     # v1.6 (N39-N41): attribution, AI-factor exposure, volatility-target readout (display only)
     try:
         _br = _book_risk
@@ -3808,6 +3823,31 @@ def _selftest_body() -> dict:
                          f"{len(_bad)} not C3)")
         elif _m3.get("balanced_fixed"):
             f.append("with BALANCED_FIXED off (or the engine off), the model book must not report a fixed book")
+        # N106: a missing regime key must not block the book while the engine is live with Balanced fixed
+        if _elm.BALANCED_FIXED and ENGINE_LIVE:
+            for _st, _want in (("DEF", None), ("BAL", _c3)):
+                _elm.states = lambda ep, _s=pd.Series([_st] * 400, index=_ixs): _s
+                try:
+                    _m9 = model_section(dict(inp, data_dir=tempfile.mkdtemp()), dict(b["regime"], key=None))
+                finally:
+                    _elm.states = _orig_states
+                _w9 = {k: round(float(v), 1) for k, v in ((_m9.get("summary") or {}).get("weights") or {}).items()
+                       if float(v) > 0.05}
+                _want = _want or {k: round(float(v), 1) for k, v in _elm.overlay("DEF", {}).items() if float(v) > 0}
+                if not _m9.get("available") or _w9 != _want or not _m9.get("regime_unavailable") \
+                        or _m9.get("regime_book") or "Regime UNAVAILABLE" not in (_m9.get("conclusion") or "") \
+                        or (_m9.get("summary") or {}).get("regime") != "unavailable":
+                    f.append(f"N106: no regime key, engine {_st}: the book must still be computed and say the regime "
+                             f"is unavailable (got {_w9} / {(_m9.get('conclusion') or '')[:120]})")
+            _g = globals()
+            _el_was = _g["ENGINE_LIVE"]
+            try:
+                _g["ENGINE_LIVE"] = False                    # rollback mode: the regime sets holdings
+                _m10 = model_section(dict(inp, data_dir=tempfile.mkdtemp()), dict(b["regime"], key=None))
+            finally:
+                _g["ENGINE_LIVE"] = _el_was
+            if _m10.get("available") or "No live regime" not in (_m10.get("conclusion") or ""):
+                f.append("N106: with the engine off, a missing regime still blocks the model book")
         # engine_layer v1.2: credit NAVs behind the close are flagged in the model conclusion
         _ep0 = {**{t: inp["prices"][t] for t in _elm.TICKERS if t in (inp.get("prices") or {})},
                 **(inp.get("engine_prices") or {})}
