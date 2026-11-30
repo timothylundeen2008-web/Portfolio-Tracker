@@ -301,6 +301,57 @@ def _xasset_fields(row: dict) -> dict:
 
 
 # ── Weekly ───────────────────────────────────────────────────────────────────
+MODEL_BOOK_CSV = os.path.join("data", "model_book.csv")
+
+
+def _mix(w: dict) -> dict:
+    return {"growth_complex": round(sum(float(w.get(t, 0)) for t in ("VGT", "QQQ", "SMH")), 1),
+            "cash_like": round(sum(float(w.get(t, 0)) for t in ("SGOV", "USFR")), 1)}
+
+
+def weekly_targets(regime: str | None, book_path: str = MODEL_BOOK_CSV, regime_fn=None) -> dict:
+    """Step 9 targets (N107). With a model book: the last booked row's weights and engine state are the
+    target; the regime book is context. Without one: the regime book, labelled a reference."""
+    out = {}
+    try:
+        fn = regime_fn
+        if fn is None:
+            import regime_classifier as rc
+            fn = lambda r: rc.target_weights(r, fetch_prices=rc._inline_fetch_prices)
+        rw = {k: round(float(v), 1) for k, v in fn(regime or "transition_ambiguous").items()}
+        m = _mix(rw)
+        out.update(regime_targets_json=json.dumps(rw), regime_growth_complex_pct=m["growth_complex"],
+                   regime_cash_like_pct=m["cash_like"])
+    except Exception as e:                       # the reference is optional; never blocks the held book
+        out["regime_targets_error"] = f"{type(e).__name__}: {e}"
+    held = None
+    if os.path.exists(book_path):
+        try:
+            import pandas as pd
+            bk = pd.read_csv(book_path)
+            if not len(bk) or "weights" not in bk:
+                raise ValueError("no booked rows" if len(bk) == 0 else "no 'weights' column")
+            last = bk.iloc[-1]
+            _s = lambda v: "" if pd.isna(v) else str(v).strip()
+            held = ({k: round(float(v), 1) for k, v in json.loads(last["weights"]).items() if float(v) > 0.05},
+                    _s(last.get("date", ""))[:10] or "n/a", _s(last.get("engine", "")) or "n/a")
+        except Exception as e:
+            out["targets_error"] = f"model book unreadable: {type(e).__name__}: {str(e)[:160]}"
+            out["targets_source"] = "model book UNREADABLE (no target this week; see errors)"
+    if held:
+        w, d, eng = held
+        m = _mix(w)
+        out.update(targets_json=json.dumps(w), growth_complex_pct=m["growth_complex"],
+                   cash_like_pct=m["cash_like"],
+                   targets_source=f"model book (held, engine {eng}, booked {d})")
+    elif "regime_targets_json" in out and "targets_error" not in out:
+        out.update(targets_json=out["regime_targets_json"],
+                   growth_complex_pct=out["regime_growth_complex_pct"],
+                   cash_like_pct=out["regime_cash_like_pct"],
+                   targets_source="regime book (reference: this repo keeps no model book)")
+    return out
+
+
 def run_weekly(fred_key: str = "") -> dict:
     """Execute Checklist v4 Part 2. Includes everything daily captures, plus
     drift, correlation, and the institutional-flow layer."""
@@ -311,15 +362,15 @@ def run_weekly(fred_key: str = "") -> dict:
     row["run_et"] = mt.fmt_et()
     row["week_of"] = mt.et_date().isoformat()
 
-    # Step 9 — drift vs targets.
+    # Step 9 — drift vs targets. N107 (2026-11-29): the target is the book the model portfolio HOLDS (the
+    # O11 engine's book, last booked row of data/model_book.csv). The regime's own book is kept as
+    # context only (trial 51: the classifier no longer sets holdings). A repo without a model book
+    # (Markets) reports the regime book, labelled as a reference.
     def _targets():
-        import regime_classifier as rc
-        reg = row.get("regime") or "transition_ambiguous"
-        w = rc.target_weights(reg, fetch_prices=rc._inline_fetch_prices)
-        return {"targets_json": json.dumps({k: round(v, 1) for k, v in w.items()}),
-                "growth_complex_pct": round(w.get("VGT", 0) + w.get("QQQ", 0)
-                                            + w.get("SMH", 0), 1),
-                "cash_like_pct": round(w.get("SGOV", 0) + w.get("USFR", 0), 1)}
+        t = weekly_targets(row.get("regime"))
+        if t.get("targets_error"):
+            errors.append(f"Step 9 targets: {t['targets_error']}")
+        return t
     row.update(_try(_targets, "Step 9 targets", errors) or {})
 
     # Cross-asset: computed in run_daily() above (Nov 2026); the weekly row
@@ -572,16 +623,22 @@ def build_summary(row: dict, kind: str = "daily") -> str:
 
     if kind == "weekly":
         L.append("## Weekly additions")
-        L.append(f"- **Target growth complex:** "
+        _src = row.get("targets_source") or "regime book"
+        L.append(f"- **Target — {_src}:** growth complex "
                  f"{row.get('growth_complex_pct','n/a')}% · "
                  f"**cash-like:** {row.get('cash_like_pct','n/a')}%")
+        if str(_src).startswith("model book") and row.get("regime_targets_json"):
+            L.append(f"- *Regime book (context only, not held; the O11 engine sets holdings):* growth "
+                     f"complex {row.get('regime_growth_complex_pct','n/a')}% · cash-like "
+                     f"{row.get('regime_cash_like_pct','n/a')}%")
         L.append(f"- **Flow layer readable:** {row.get('flow_readable')} — "
                  f"{row.get('flow_note','')}")
         L.append("")
         L.append("**Manual steps this log cannot perform:** verify stops and "
                  "portfolio heat (Step 8), write each position's invalidation "
-                 "sentence, compare live weights against the targets above "
-                 "(Step 9), and run the stress tab (Step 10).")
+                 "sentence, compare live weights against the target above "
+                 "(Step 9; the model book's held weights where this repo keeps one), "
+                 "and run the stress tab (Step 10).")
         L.append("")
 
     L.append("---")
@@ -640,6 +697,37 @@ def selftest() -> dict:
         mt.future_bar_probe(lambda: run_daily("", force=True, write=False))
         if (got.get("Step 2 VIX") or {}).get("vix") != 12.0:
             fails.append(f"VIX must be the last opened session's close (12.0): {got.get('Step 2 VIX')}")
+        # N107: the weekly target is the book the model portfolio HOLDS; the regime book is context
+        import pandas as _pd7
+        _bp = os.path.join(d, "mb.csv")
+        _pd7.DataFrame([{"date": "2026-11-27", "engine": "DEF",
+                         "weights": json.dumps({"SGOV": 60.0, "GLD": 20.0, "TLT": 20.0})}]).to_csv(_bp, index=False)
+        _rf = lambda r: {"VGT": 10.0, "QQQ": 4.0, "SMH": 3.0, "SGOV": 25.0, "USFR": 4.0}
+        t1 = weekly_targets("credit_stress", _bp, _rf)
+        if (t1.get("growth_complex_pct"), t1.get("cash_like_pct")) != (0.0, 60.0) \
+                or not str(t1.get("targets_source", "")).startswith("model book (held, engine DEF") \
+                or t1.get("regime_growth_complex_pct") != 17.0:
+            fails.append(f"N107: with a model book the target is the held book, the regime book context: {t1}")
+        t2 = weekly_targets("credit_stress", os.path.join(d, "missing.csv"), _rf)
+        if t2.get("growth_complex_pct") != 17.0 or "reference" not in str(t2.get("targets_source", "")):
+            fails.append(f"N107: without a model book the regime book is labelled a reference: {t2}")
+        _wk = {"et_date": "2026-11-29", "week_of": "2026-11-29", **t1}
+        _write_summary(_wk, kind="weekly")
+        _md = open(os.path.join(SUMMARY_DIR, "2026-11-29_weekly.md")).read()
+        if "Target — model book (held, engine DEF" not in _md or "context only, not held" not in _md:
+            fails.append("N107: the weekly report must show the held book as the target and the regime book as context")
+        # N107 review: a model book that exists but will not parse is an error, never 'no model book'
+        for _bad in ([{"date": "2026-11-27", "engine": "BAL", "weights": json.dumps({"SGOV": 50.0})},
+                      {"date": "2026-11-28", "engine": float("nan"), "weights": float("nan")}], []):
+            _pd7.DataFrame(_bad, columns=["date", "engine", "weights"]).to_csv(_bp, index=False)
+            t3 = weekly_targets("credit_stress", _bp, _rf)
+            if not t3.get("targets_error") or "UNREADABLE" not in str(t3.get("targets_source")) \
+                    or "targets_json" in t3 or t3.get("regime_growth_complex_pct") != 17.0:
+                fails.append(f"N107: an unreadable model book must be flagged, with no target substituted: {t3}")
+        _pd7.DataFrame([{"date": "2026-11-27", "engine": float("nan"),
+                         "weights": json.dumps({"SGOV": 60.0})}]).to_csv(_bp, index=False)
+        if "engine n/a" not in str(weekly_targets("x", _bp, _rf).get("targets_source")):
+            fails.append("N107: a blank engine reads 'n/a', never 'nan'")
     finally:
         g["_try"] = orig_try
         mt.now_et, mt.et_date = orig_now, orig_date
@@ -670,5 +758,5 @@ if __name__ == "__main__":
 
     result = run_weekly(key) if mode == "weekly" else run_daily(key, force=force)
     print(json.dumps({k: v for k, v in result.items()
-                      if k not in ("targets_json", "drivers")},
+                      if k not in ("targets_json", "regime_targets_json", "drivers")},
                      indent=2, default=str))
