@@ -1,15 +1,15 @@
 {
-  "published_at": "2026-11-29T02:29:15+00:00",
-  "notes": "auto-published by the nightly Markets Bridge workflow (no browser) | cape = 42.0 is STALE \u2014 manual value from 2026-08-10 (110d old). live CAPE failed: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+  "published_at": "2026-12-01T11:12:23+00:00",
+  "notes": "auto-published by the nightly Markets Bridge workflow (no browser)",
   "regime": {
     "key": "credit_stress",
     "label": "Credit Stress \u2014 spreads widening",
     "transition_reason": null,
     "drivers": [
       "Short real policy rate +0.14% sits INSIDE the \u00b10.25% transition band \u2014 within the noise of a single CPI print. The framework's primary gauge is not currently giving a directional reading, so no regime that depends on its sign can be confirmed.",
-      "HY OAS 3.77% \u2014 out of the calm zone (>= 3.5%)",
-      "Spreads widening +0.57pp over ~2 weeks (threshold +0.25pp)",
-      "Long real yield +0.41pp/3mo (rising \u2014 rates and credit both tightening)",
+      "HY OAS 3.68% \u2014 out of the calm zone (>= 3.5%)",
+      "Spreads widening +0.45pp over ~2 weeks (threshold +0.25pp)",
+      "Long real yield +0.45pp/3mo (rising \u2014 rates and credit both tightening)",
       "Short real rate +0.14%",
       "Not yet a liquidity crisis (needs HY > 5.0% AND +0.5pp/2wk)"
     ]
@@ -44,9 +44,9 @@
     "SCHD": 16.0,
     "XLV": 7.0,
     "XLU": 1.0,
-    "SGOV": 20.0,
+    "SGOV": 17.5,
     "USFR": 9.0,
     "TLT": 2.0,
-    "KMLM": 4.0
+    "KMLM": 6.5
   }
 }
