@@ -4,9 +4,15 @@
 
 **Target for 2026-12-01** — engine CASH (no swing rule has passed yet): SGOV 100
 
+**No orders for the next session** — the account is on target.
+
+**Paper account:** $9,996 (-0.04% since 2026-12-01; +0.00% from peak) · holdings {"SGOV": 99} · cash $54
+
+**Data gaps:** {"date": "2026-12-01", "missing_brief": true} — a gap holds the previous position; it is not a signal.
+
 **Paper tracks (no money):**
 
-- S3 leveraged trend (failed its test 2026-11-22; forward record only): SPY OFF (+0.2% vs 200-day); QQQ OFF (-3.6% vs 200-day)
+- S3 leveraged trend (failed its test 2026-11-22; forward record only): SPY OFF (+1.0% vs 200-day); QQQ OFF (-2.2% vs 200-day) · since 2026-12-01: 0 trades, paper equity $10,002
 - M0 cards: Swing Desk brief and journal (paper).
 - Radar flags: scored automatically in `logs/radar/latest.md`.
 

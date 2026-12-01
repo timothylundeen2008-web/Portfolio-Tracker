@@ -3,7 +3,7 @@
  "mode": "cash",
  "paper_start": "2026-12-01",
  "latest_brief": "2026-11-30",
- "price_date": "2026-11-30",
+ "price_date": "2026-12-01",
  "s3": {
   "sleeves": {
    "SPY": {
@@ -12,8 +12,8 @@
     "entry": null,
     "size_pct": null,
     "open_ret_pct": null,
-    "vs_200d_pct": 0.23,
-    "vs_50d_pct": -3.13
+    "vs_200d_pct": 1.01,
+    "vs_50d_pct": -2.25
    },
    "QQQ": {
     "on_today": false,
@@ -21,12 +21,15 @@
     "entry": null,
     "size_pct": null,
     "open_ret_pct": null,
-    "vs_200d_pct": -3.64,
-    "vs_50d_pct": -6.57
+    "vs_200d_pct": -2.16,
+    "vs_50d_pct": -4.89
    }
   },
   "trades_since_start": [],
-  "nav": null
+  "nav": {
+   "equity": 10001.67,
+   "ret_pct": 0.02
+  }
  },
  "target": {
   "for_session": "2026-12-01",
@@ -36,9 +39,43 @@
    "SGOV": 100.0
   }
  },
- "ledger": [],
+ "ledger": [
+  {
+   "date": "2026-12-01",
+   "equity": 9995.52,
+   "cash": 54.44,
+   "holdings": "{\"SGOV\": 99}"
+  }
+ ],
  "pending": null,
- "events": [],
- "gaps": [],
+ "events": [
+  {
+   "date": "2026-12-01",
+   "kind": "fill",
+   "why": "account holds nothing yet",
+   "fills": [
+    {
+     "ticker": "SGOV",
+     "side": "BUY",
+     "shares": 99,
+     "est_price": 100.71,
+     "est_value": 9970.29,
+     "fill": 100.4602
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "date": "2026-12-01",
+   "missing_brief": true
+  }
+ ],
+ "equity": {
+  "now": 9995.52,
+  "ret_pct": -0.04,
+  "peak": 9995.52,
+  "dd_pct": 0.0
+ },
  "stale_brief": false
 }
