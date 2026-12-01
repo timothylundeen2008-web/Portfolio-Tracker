@@ -1,7 +1,28 @@
 {
- "asof": "2026-11-27",
- "scan": true,
- "pulse": [],
+ "asof": "2026-11-30",
+ "scan": false,
+ "pulse": [
+  {
+   "key": "multi:SPY:5:up",
+   "level": "ALERT",
+   "text": "SPY closed +6.2% over 5 sessions \u2014 a sharp rally."
+  },
+  {
+   "key": "multi:QQQ:5:up",
+   "level": "ALERT",
+   "text": "QQQ closed +8.2% over 5 sessions \u2014 a sharp rally."
+  },
+  {
+   "key": "multi:IWM:5:up",
+   "level": "ALERT",
+   "text": "IWM closed +6.6% over 5 sessions \u2014 a sharp rally."
+  },
+  {
+   "key": "engine1:SPY:above",
+   "level": "WARN",
+   "text": "SPY closed above its 200-day (+0.2%): close #1 of 2 (Defense rule)."
+  }
+ ],
  "leaders": [
   "CIBR",
   "DBMF",
@@ -9,7 +30,6 @@
   "IWD",
   "KIE",
   "RSP",
-  "USMV",
   "USO",
   "UUP",
   "XBI",
@@ -21,5 +41,7 @@
   "XRT"
  ],
  "flags": [],
- "notes": []
+ "notes": [
+  "Latest SPY bar is 2026-11-30, not today (2026-12-01): data delayed or not a session."
+ ]
 }
