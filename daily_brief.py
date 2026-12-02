@@ -460,8 +460,9 @@ def gather(today_et: Optional[datetime] = None, fred_key: str = "",
     """Collect every input. Failures are recorded, never raised."""
     now = today_et or mt.now_et()
     session = mt.last_trading_day(now.date())
-    if now.date() == session and now.hour < 16 and mt.is_trading_day(now.date()):
-        # before today's close the latest COMPLETE session is the prior one
+    if now.date() == session and now.time() < mt.close_time(now.date()) and mt.is_trading_day(now.date()):
+        # before today's close the latest COMPLETE session is the prior one (N123: close_time, so an
+        # early close (13:00) counts as closed after 13:00; was hour < 16)
         session = mt.last_trading_day(now.date() - timedelta(days=1))
     data_dir = data_dir or os.environ.get("DATA_DIR", "data")
     errors: list[str] = []
@@ -562,6 +563,12 @@ def gather(today_et: Optional[datetime] = None, fred_key: str = "",
                      | set(FRESHER.values()) | sleeves | set(BENCH_TICKERS)
                      | {t for t, _ in inp["spy_holdings"]} | {OIL_TICKER})
     inp["universe"] = universe
+    # N125 (2026-11-30): the full-membership market state written after the close by member_breadth.py
+    try:
+        _mbp = Path(data_dir) / "member_breadth" / "latest.json"
+        inp["member_breadth"] = json.loads(_mbp.read_text()) if _mbp.exists() else {}
+    except Exception as e:
+        inp["member_breadth"] = {"error": f"{type(e).__name__}: {e}"}
     try:
         inp["prices"] = (fetch_prices or _default_prices)(tickers)
     except Exception as e:
@@ -1335,7 +1342,9 @@ def breadth_section(inp: dict) -> dict:
     p50 = round(a50 / n50 * 100, 1) if n50 else None
     p200 = round(a200 / n200 * 100, 1) if n200 else None
     out = {"pct_above_50": p50, "pct_above_200": p200, "n": n50, "new_highs": hi if n252 else None,
-           "new_lows": lo if n252 else None, "universe": f"{n50}-name sector-constituent proxy (not the full S&P 500)"}
+           "new_lows": lo if n252 else None,
+           "universe": f"{n50}-name large-cap proxy (sector-ETF top holdings; not the full index)"}
+    out["market_state"] = market_state(inp)
     spy, rsp = _price_close(prices, "SPY"), _price_close(prices, "RSP")
     spy20 = float(spy.iloc[-1] / spy.iloc[-21] - 1) * 100 if len(spy) > 21 else None
     rsp20 = float(rsp.iloc[-1] / rsp.iloc[-21] - 1) * 100 if len(rsp) > 21 else None
@@ -1350,10 +1359,16 @@ def breadth_section(inp: dict) -> dict:
         out["top10"] = {"available": False, "reason": f"{type(e).__name__}: {e}"}
     if inp.get("spy_holdings_error") and not out["top10"].get("available"):
         out["top10"]["reason"] = f"SPY holdings file failed: {inp['spy_holdings_error']}"
+    ms = out["market_state"]
+    if ms.get("available"):
+        # N125: the conclusion leads with the full-membership reading, not the large-cap proxy
+        out["conclusion"] = (" ".join(f"**{v['name']}** — {v['summary']}." for v in ms["indexes"].values())
+                             + " Display only: the model book follows the O11 engine, not this reading.")
+        return out
     if p50 is None:
         out["conclusion"] = "Breadth unavailable — constituent prices did not load."
         return out
-    c = f"{p50:.0f}% of the proxy universe is above its 50-day and {_fmt(p200, 0)}% above its 200-day"
+    c = f"(Full-membership market state unavailable: {ms.get('reason')}.) {p50:.0f}% of the large-cap proxy is above its 50-day and {_fmt(p200, 0)}% above its 200-day"
     if out["new_highs"] is not None:
         c += f"; {hi} new 52-week highs vs {lo} new lows"
     c += ". "
@@ -1368,6 +1383,24 @@ def breadth_section(inp: dict) -> dict:
         c += "Participation is mixed."
     out["conclusion"] = c
     return out
+
+
+def market_state(inp: dict) -> dict:
+    """N125: member_breadth.py's file for THIS session, or unavailable with the reason (never a stale reading)."""
+    mb = inp.get("member_breadth")
+    sess = inp.get("session")
+    sess = sess.isoformat() if hasattr(sess, "isoformat") else str(sess or "")
+    if isinstance(mb, dict) and mb.get("error"):
+        return {"available": False, "reason": f"file unreadable ({mb['error']})"}
+    try:
+        import member_breadth as _mbm
+        ok, why = _mbm.usable(mb, sess)
+    except Exception as e:
+        ok, why = False, f"member_breadth unavailable ({type(e).__name__})"
+    if not ok:
+        return {"available": False, "reason": why}
+    return {"available": True, "session": mb["session"], "indexes": mb.get("indexes") or {},
+            "warning": mb.get("warning")}
 
 
 # ── v1.5: top-10 contribution and breadth trend (section 7) ──────────────────
@@ -2920,7 +2953,35 @@ def render_md(b: dict) -> str:
             L += [f"**Regime cross-check:** {fm['regime_check']}", ""]
 
     br = b["breadth"]
-    L += ["## 7 · Breadth & internals",
+    L += ["## 7 · Breadth & internals"]
+    mst = br.get("market_state") or {}
+    if mst.get("available"):
+        L += [f"**Market state — full membership** *(session {mst['session']}; display only, no book trades on it)*", "",
+              "| | Index vs 52-wk high | Trend | Members down 10%+ | Members down 20%+ | Members above 200-day | "
+              "Cap vs equal weight, 3 mo |", "|---|---|---|---|---|---|---|"]
+        for v in mst["indexes"].values():
+            ix, mm, wg = v.get("index") or {}, v.get("members") or {}, v.get("weight") or {}
+            idx = (f"**{ix['label']}** {ix['from_high_pct']:+.1f}%" if ix.get("available")
+                   else f"n/a ({ix.get('reason', 'unavailable')})")
+            trd = (f"{'above' if ix['above_200'] else 'below'} {'rising' if ix['ma200_rising'] else 'falling'} 200-day"
+                   if ix.get("available") else "n/a")
+            if mm.get("available"):
+                mcells = (f"{mm['pct_correction']:.0f}% | **{mm['pct_bear']:.0f}%** | {_fmt(mm.get('pct_above_200'), 0)}% "
+                          f"({mm['counted']} of {mm['members']})")
+            else:
+                mcells = f"n/a | n/a | n/a ({mm.get('reason', 'unavailable')})"
+            wgs = (f"{wg['label']} {wg['3m']['gap']:+.1f} pts ({v['etf']} vs {v['eqw']})" if wg.get("available")
+                   else f"n/a ({wg.get('reason', 'unavailable')})")
+            L.append(f"| {v['name']} | {idx} | {trd} | {mcells} | {wgs} |")
+        L += ["", f"- *Rule:* Bull / Correction / Bear = the index's close vs its 52-week closing high (> −10% / −10% to "
+                  f"−20% / ≤ −20%); members counted the same way against their own highs. Narrow = cap-weight ahead of "
+                  f"equal-weight by 3+ pts over 3 months; Broad = equal-weight ahead by 3+.", ""]
+        if mst.get("warning"):
+            L += [f"⚠ {mst['warning']}", ""]
+    else:
+        L += [f"⚠ *Full-membership market state unavailable: {mst.get('reason', 'not computed')}. The large-cap proxy "
+              f"below covers mega-caps only and can read healthy while most of the index is falling.*", ""]
+    L += [
           f"- % above 50-day: **{_fmt(br.get('pct_above_50'), 0)}%** · above 200-day: **{_fmt(br.get('pct_above_200'), 0)}%** "
           f"· 52-wk highs/lows: {br.get('new_highs', 'n/a')}/{br.get('new_lows', 'n/a')} · universe: {br.get('universe')}",
           f"- SPY 20d {_fmt(br.get('spy_20d'), 1, '%', True)} vs RSP (equal weight) 20d {_fmt(br.get('rsp_20d'), 1, '%', True)}",
@@ -3359,6 +3420,20 @@ def _selftest_body() -> dict:
         if not _srb or _srb[0]["sessions"] != 3:
             f.append(f"alert streak must count sessions only (short_real_band 3, not 4): {_srb}")
         md = render_md(b)
+        if "Full-membership market state unavailable" not in md:
+            f.append("N125: with no member_breadth file the brief must say the full-membership reading is unavailable")
+        _bm = dict(b); _bm["breadth"] = dict(b["breadth"])
+        _bm["breadth"]["market_state"] = {"available": True, "session": "2026-09-25", "indexes": {"ndx": {
+            "name": "Nasdaq-100", "etf": "QQQ", "eqw": "QQEW",
+            "index": {"available": True, "label": "Correction", "from_high_pct": -12.3, "above_200": False,
+                      "ma200_rising": False},
+            "members": {"available": True, "pct_correction": 64.0, "pct_bear": 41.0, "pct_above_200": 35.0,
+                        "counted": 101, "members": 101},
+            "weight": {"available": True, "label": "Narrow", "3m": {"gap": 4.4}}}}}
+        _mdm = render_md(_bm)
+        if "| Nasdaq-100 | **Correction** -12.3% | below falling 200-day | 64% | **41%** | 35% (101 of 101) | " \
+                "Narrow +4.4 pts (QQQ vs QQEW) |" not in _mdm:
+            f.append("N125: the market-state table row must render")
         out = write(b)
         # v1.2: Market read — each rule on hand-set numbers, thresholds vs cross_asset, rendering
         sp = lambda nom, real, lvl=4.98: {"nom_bp": nom, "real_bp": real, "be_bp": nom - real, "level": lvl,
@@ -3650,6 +3725,22 @@ def _selftest_body() -> dict:
         if _bt.get("available") and _bt_e.get("available") and \
                 abs(_bt["points"]["20d"]["p50"] - _bt_e["points"]["today"]["p50"]) > 0.05:
             f.append("breadth_trend must be point in time: the value 20 sessions ago equals a run cut off there")
+        # N125: the full-membership market state is used only for the brief's own session
+        _mbj = {"session": "2026-11-27", "indexes": {"spx": {
+            "name": "S&P 500", "etf": "SPY", "eqw": "RSP",
+            "index": {"available": True, "label": "Correction", "from_high_pct": -11.2, "above_200": False, "ma200_rising": True},
+            "members": {"available": True, "pct_correction": 71.0, "pct_bear": 58.0, "pct_above_200": 38.0,
+                        "counted": 500, "members": 503},
+            "weight": {"available": True, "label": "Narrow", "3m": {"gap": 6.1}},
+            "summary": "Index: correction (−11.2% from its high) · Members: majority in bear (58% down 20%+)"}}}
+        _ok = breadth_section({"prices": _pxb, "universe": _uni, "session": date(2026, 11, 27), "member_breadth": _mbj})
+        _old = breadth_section({"prices": _pxb, "universe": _uni, "session": date(2026, 11, 30), "member_breadth": _mbj})
+        if not _ok["market_state"].get("available") or "majority in bear" not in _ok["conclusion"] \
+                or "Display only" not in _ok["conclusion"]:
+            f.append(f"N125: a same-session member reading must lead the breadth conclusion: {_ok['conclusion'][:160]}")
+        if _old["market_state"].get("available") or "not 2026-11-30" not in _old["market_state"].get("reason", "") \
+                or "unavailable" not in _old["conclusion"]:
+            f.append(f"N125: a reading from another session must not be shown: {_old['market_state']}")
         # rendering and data health
         sec7 = md.split("## 7 · Breadth")[1].split("## 8")[0]
         if "**Top-2 contribution**" not in sec7 or "| **Rest of the index** |" not in sec7 or "| NVDA |" not in sec7:
@@ -4127,6 +4218,16 @@ def _selftest_body() -> dict:
         b2 = build(inp2)
         if not b2["rotation"]["ccw"] or "XLK Leading → Improving" not in b2["rotation"]["changes"][0]:
             f.append(f"counter-clockwise move must be flagged: {b2['rotation']['changes']} {b2['rotation']['ccw']}")
+        # N123: the session gate uses the real close (13:00 on early-close days), not 16:00
+        for _when, _want in ((datetime(2026, 12, 24, 14, 0), date(2026, 12, 24)),
+                             (datetime(2026, 12, 24, 12, 30), date(2026, 12, 23)),
+                             (datetime(2026, 12, 23, 15, 59), date(2026, 12, 22)),
+                             (datetime(2026, 12, 23, 16, 0), date(2026, 12, 23))):
+            _g = gather(today_et=_when, fetch_fred=fetch_fred, fetch_holdings=lambda: [],
+                        fetch_intraday=lambda t_: pd.DataFrame(), fetch_prices=lambda tks: {},
+                        assess=lambda: assessment, macro_lookup=lambda d: [])
+            if _g["session"] != _want:
+                f.append(f"N123: a brief at {_when:%m-%d %H:%M} must file session {_want}, got {_g['session']}")
         # assessment failure degrades loudly
         def boom():
             raise RuntimeError("FRED down")

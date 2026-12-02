@@ -9,3 +9,4 @@ PyJWT>=2.8          # GitHub App auth (storage_backend.github_token)
 cryptography>=42.0  # RS256 signing for PyJWT
 xlrd>=2.0.1         # macro_flags.py reads Shiller's ie_data.xls (N95)
 curl_cffi>=0.7      # macro_flags.py fetches multpl with Chrome impersonation (N95)
+lxml>=5.0            # member_breadth.py reads the Nasdaq-100 table (pandas.read_html) (N125)

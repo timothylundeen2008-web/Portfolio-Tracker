@@ -222,7 +222,7 @@ def _breadth_proxy(ohlcv: dict, universe: list[str]) -> dict:
         tot += 1
         above += int(px > ma)
     pct = round(above / tot * 100, 1) if tot else None
-    return {"pct_above_200": pct, "n": tot, "source": f"{tot}-name sector-constituent proxy (not the full S&P 500)",
+    return {"pct_above_200": pct, "n": tot, "source": f"{tot}-name large-cap proxy (sector-ETF top holdings; not the full index)",
             "size_cut": bool(pct is not None and pct < BREADTH_HALVE_BELOW),
             "read": (None if pct is None else "tailwind" if pct >= BREADTH_TAILWIND_ABOVE
                      else "headwind — most breakouts fail; planned size halved again" if pct < BREADTH_HALVE_BELOW
@@ -242,6 +242,7 @@ def build_brief(fetch_ohlcv: Optional[Callable] = None, bridges: Optional[tuple]
     expected: the session the prices must reach. None = from the market calendar on a live run
     (today=None); skipped when a test injects `today` without it."""
     fetch = fetch_ohlcv or _default_fetch
+    _live_run = today is None             # N125: only a live run reads the member-breadth file
     if leaders is None and today is None:
         try:
             import leader_screen
@@ -372,6 +373,8 @@ def build_brief(fetch_ohlcv: Optional[Callable] = None, bridges: Optional[tuple]
     stale_set = set(health["stale"])
     bench = (ohlcv.get("SPY") if ohlcv.get("SPY") is not None else pd.DataFrame()).get("Close")
     brief["breadth"] = _breadth_proxy(ohlcv, breadth_universe)
+    if _live_run:                         # live run only; tests inject `today` and get no file
+        brief["member_breadth"] = _load_member_breadth(str(brief.get("date")) if brief.get("date") else None)
     breadth_mult = 1.0      # v2: breadth is context only; the tested sizing has no breadth cut
     # Market-trend filter (passed its pre-set bar in swing_backtest v1.2)
     mkt_ok = swing_desk.market_ok(bench)
@@ -698,6 +701,29 @@ def _rs_line(rs: Optional[dict]) -> str:
             f"limit {m['limit_pct']:g}%) · from peak {h['dd_pct']:+.1f}% (limit {h['limit_pct']:g}%, latched)")
 
 
+def _member_line(mb: Optional[dict]) -> str:
+    """N125: the full-membership S&P 500 reading (member_breadth.py) when it is for this brief's session."""
+    if not mb or not mb.get("available"):
+        return f"**Breadth (S&P 500 members):** unavailable — {(mb or {}).get('reason', 'not loaded')}"
+    v = mb["spx"]
+    return (f"**Breadth (S&P 500 members, {mb['session']}):** {v['summary']} (context only; does not size)")
+
+
+def _load_member_breadth(session: Optional[str]) -> dict:
+    try:
+        j = json.loads(Path("data/member_breadth/latest.json").read_text())
+    except Exception:
+        return {"available": False, "reason": "member_breadth.py has not published"}
+    import member_breadth as _mbm
+    ok, why = _mbm.usable(j, session)
+    if not ok:
+        return {"available": False, "reason": why}
+    v = (j.get("indexes") or {}).get("spx") or {}
+    if not v.get("summary"):
+        return {"available": False, "reason": "no S&P 500 reading in the file"}
+    return {"available": True, "session": j.get("session"), "spx": v}
+
+
 def render_md(b: dict) -> str:
     r, x = b["regime"], b["exposure"]
     L = [f"# Swing Desk brief — {b['date']}", "",
@@ -706,8 +732,10 @@ def render_md(b: dict) -> str:
          f"**Equity:** ${x['equity']:,.0f} (start ${x['starting_equity']:,.0f}, realized {x['realized_pnl']:+,.0f}) · "
          f"heat {x['heat_used_pct']}% of {x['heat_cap_pct']}% · {x['open_count']} open, {x['slots_open']} slots"
          if x["equity"] is not None else "**Equity:** not set — desk cannot size",
-         (f"**Breadth (proxy):** {b['breadth']['pct_above_200']}% above 200-day — {b['breadth']['read']} (context only; does not size)"
-          if b["breadth"]["pct_above_200"] is not None else "**Breadth (proxy):** no price data this run"),
+         (f"**Breadth (large-cap proxy):** {b['breadth']['pct_above_200']}% above 200-day — {b['breadth']['read']} "
+          f"(mega-caps only; context only; does not size)"
+          if b["breadth"]["pct_above_200"] is not None else "**Breadth (large-cap proxy):** no price data this run"),
+         _member_line(b.get("member_breadth")),
          _mf_line(b.get("market_filter")), _rs_line(b.get("risk_state")), ""]
     if r.get("regime_read"):
         L += [r["regime_read"], ""]
