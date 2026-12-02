@@ -67,7 +67,7 @@ jobs:
           event = "${{ github.event_name }}"
           now = mt.now_et()
           session = mt.last_trading_day(now.date())
-          if now.date() == session and now.hour < 16 and mt.is_trading_day(now.date()):
+          if now.date() == session and now.time() < mt.close_time(now.date()) and mt.is_trading_day(now.date()):
               session = mt.last_trading_day(now.date() - timedelta(days=1))
           d = session.isoformat()
 

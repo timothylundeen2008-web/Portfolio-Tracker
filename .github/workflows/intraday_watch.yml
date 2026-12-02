@@ -53,7 +53,7 @@ jobs:
           mins = now.hour * 60 + now.minute
           if not mt.is_trading_day(now.date()):
               ok, why = False, f"{now.date()} is not a trading day"
-          elif not (9 * 60 + 30 <= mins < 16 * 60) and not manual:
+          elif not (9 * 60 + 30 <= mins < mt.close_time(now.date()).hour * 60 + mt.close_time(now.date()).minute) and not manual:
               ok, why = False, f"market closed ({now:%H:%M} ET)"
           else:
               ok, why = True, f"{now:%H:%M} ET"
