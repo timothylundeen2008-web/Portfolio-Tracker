@@ -3,7 +3,7 @@
  "mode": "cash",
  "paper_start": "2026-12-01",
  "latest_brief": "2026-11-30",
- "price_date": "2026-12-01",
+ "price_date": "2026-12-02",
  "s3": {
   "sleeves": {
    "SPY": {
@@ -12,8 +12,8 @@
     "entry": null,
     "size_pct": null,
     "open_ret_pct": null,
-    "vs_200d_pct": 1.01,
-    "vs_50d_pct": -2.25
+    "vs_200d_pct": 1.22,
+    "vs_50d_pct": -1.92
    },
    "QQQ": {
     "on_today": false,
@@ -21,14 +21,14 @@
     "entry": null,
     "size_pct": null,
     "open_ret_pct": null,
-    "vs_200d_pct": -2.16,
-    "vs_50d_pct": -4.89
+    "vs_200d_pct": -2.18,
+    "vs_50d_pct": -4.65
    }
   },
   "trades_since_start": [],
   "nav": {
-   "equity": 10001.67,
-   "ret_pct": 0.02
+   "equity": 10003.34,
+   "ret_pct": 0.03
   }
  },
  "target": {
@@ -42,6 +42,12 @@
  "ledger": [
   {
    "date": "2026-12-01",
+   "equity": 9994.04,
+   "cash": 54.44,
+   "holdings": "{\"SGOV\": 99}"
+  },
+  {
+   "date": "2026-12-02",
    "equity": 9995.52,
    "cash": 54.44,
    "holdings": "{\"SGOV\": 99}"
@@ -69,6 +75,10 @@
   {
    "date": "2026-12-01",
    "missing_brief": true
+  },
+  {
+   "date": "2026-12-02",
+   "missing_brief": true
   }
  ],
  "equity": {
@@ -77,5 +87,5 @@
   "peak": 9995.52,
   "dd_pct": 0.0
  },
- "stale_brief": false
+ "stale_brief": true
 }
