@@ -151,7 +151,10 @@ def brief_date(expected: Optional[date], now_et: Optional[datetime] = None, sche
                 scheduled = os.environ.get("GITHUB_EVENT_NAME", "") == "schedule"
             if exists is None:
                 exists = (LOG_DIR / f"{expected.isoformat()}_brief.json").exists()
-            if scheduled or not exists:
+            # v2026-12-02 (watchdog): a dispatch that names THIS session is recovering it (the existing brief
+            # failed its done rule); any other named date is ignored
+            named = (os.environ.get("SWING_SESSION") or "").strip() == expected.isoformat()
+            if scheduled or not exists or named:
                 return expected
         return n.date()
     except Exception:
@@ -1113,6 +1116,19 @@ def selftest() -> dict:
         if brief_date(expected_session(_m8), _m8, scheduled=False, exists=True) != date(2026, 11, 30):
             f.append("a manual run at 08:00 ET must not overwrite the previous session's brief")
         _eve = datetime(2026, 11, 24, 18, 45, tzinfo=_mt.ET)
+        _sw = os.environ.get("SWING_SESSION")
+        try:
+            os.environ["SWING_SESSION"] = "2026-11-24"          # _late = Wed 11-25 00:40 ET, session 11-24
+            if brief_date(expected_session(_late), _late, scheduled=False, exists=True) != date(2026, 11, 24):
+                f.append("watchdog: a dispatch naming the evening's session files under it even if a brief exists")
+            os.environ["SWING_SESSION"] = "2026-11-20"
+            if brief_date(expected_session(_late), _late, scheduled=False, exists=True) != date(2026, 11, 25):
+                f.append("watchdog: a dispatch naming another session is ignored")
+        finally:
+            if _sw is None:
+                os.environ.pop("SWING_SESSION", None)
+            else:
+                os.environ["SWING_SESSION"] = _sw
         if brief_date(expected_session(_eve), _eve) != date(2026, 11, 24):
             f.append("a run at 18:45 ET must file the brief under today")
         _day = datetime(2026, 11, 25, 11, 0, tzinfo=_mt.ET)

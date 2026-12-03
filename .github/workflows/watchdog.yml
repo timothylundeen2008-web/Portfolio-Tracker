@@ -1,0 +1,56 @@
+name: Watchdog
+
+# Self-healing check of the nightly chain (chain_watchdog.py). Each pass re-launches any nightly job that has not
+# published for the session yet, and opens one issue (labels: watchdog, alert) when a job is still missing
+# after two re-launches or on a pass from 07:30 ET. It acts only from 19:30 ET on a trading day until 08:45 ET
+# the next morning; outside that window a pass does nothing. (v1.2: the morning half belongs only to the
+# session that closed the evening before, so passes run Tue-Sat UTC.)
+#
+# Two clocks:
+#   • these crons (GitHub's scheduler; it has fired 12-19 h late, so they are a fallback), and
+#   • an OUTSIDE clock calling workflow_dispatch on this file (cron-job.org or similar; see
+#     claude/fix_status_addendum_2026-12-02.md for the exact request). That one does not depend on
+#     GitHub's scheduler.
+# Markets and Money Flow jobs are re-launched only if the WATCHDOG_TOKEN secret is set (fine-grained token,
+# those repos, Actions: read and write); without it they are checked and reported.
+
+on:
+  schedule:
+    # all in UTC; every pass falls inside the 19:30-08:45 ET window in both EST and EDT (review 12-03 m1)
+    - cron: '35 0,1,2,3,5,7,9,11 * * 2-6'    # 7:35 PM EST / 8:35 PM EDT, then through the night
+    - cron: '40 12 * * 2-6'                  # 7:40 AM EST / 8:40 AM EDT: escalation pass
+    - cron: '10 13 * * 2-6'                  # 8:10 AM EST (09:10 EDT is outside the window: does nothing)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install (pandas + yfinance only, for the "has Yahoo posted the close?" check)
+        run: pip install --quiet pandas "yfinance>=0.2.40"   # same floor as requirements.txt
+      - name: Selftests (offline)
+        run: |
+          python chain_watchdog.py --selftest
+          # N119: the shared calendar module's own selftest, run in CI (fails the job if it fails)
+          python -c "import sys, market_time as m; r = m.selftest(); print(r['ok'], r['failures']); sys.exit(0 if r['ok'] else 1)"
+      - name: Check the nightly chain and re-launch what is missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WATCHDOG_TOKEN: ${{ secrets.WATCHDOG_TOKEN }}
+        run: python chain_watchdog.py

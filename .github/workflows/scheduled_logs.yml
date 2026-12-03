@@ -39,6 +39,11 @@ on:
         default: 'daily'
         type: choice
         options: [daily, weekly]
+      session:
+        description: 'Daily mode only: the session date to file under (YYYY-MM-DD). Blank = automatic. The watchdog passes this when it re-launches a missed night.'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: scheduled-logs
@@ -82,6 +87,8 @@ jobs:
       # and stands down rather than running (and committing) a second time.
       - name: Decide whether this run should proceed
         id: gate
+        env:
+          SESSION_IN: ${{ github.event.inputs.session }}     # via env, never pasted into the script
         run: |
           python - <<'PY'
           import os, sys
@@ -98,6 +105,20 @@ jobs:
           # gate compared the calendar date and skipped ("before the daily window"). The session an
           # evening run belongs to comes from market_time.evening_session (previous session until 9:00 ET).
           sess = mt.evening_session(now, 18)
+          # v2026-12-02 (watchdog): a daily dispatch may name the session it is recovering. It runs only if
+          # the name IS this evening window's session; any other name refuses the run (nothing written).
+          # v2026-12-03: a weekly dispatch ignores the box; a named session already filed after its close
+          # is skipped, so a re-launch can never re-file a good row.
+          sess_override, bad_session = None, None
+          _si = (os.environ.get("SESSION_IN") or "").strip()
+          if dispatch and _si and mode_in == "daily":
+              # accepted only if it IS the session this evening window belongs to (never an older good row)
+              if sess is not None and _si == sess.isoformat():
+                  sess_override = sess
+                  print(f"::notice::session named by the dispatch: {sess}")
+              else:
+                  bad_session = (f"the dispatch named session {_si!r}, but this run belongs to "
+                                 f"{sess.isoformat() if sess else 'no evening session'}: nothing written")
 
           daily_report = f"logs/summaries/{now.date().isoformat()}_daily.md"
 
@@ -175,12 +196,21 @@ jobs:
           else:
               proceed, mode, why = False, "daily", (
                   f"outside the daily window ({now:%a %H:%M} ET)")
+          if bad_session:                         # v2026-12-02: never file a named session at the wrong time
+              proceed, why = False, bad_session
+          elif sess_override and window_capture_done(sess_override.isoformat(), "daily", 18, sess_override):
+              proceed, why = False, f"the {sess_override} report already exists from after the close (named dispatch)"
           print(f"::notice::{'RUN' if proceed else 'SKIP'} — {why}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"proceed={'true' if proceed else 'false'}\n")
               f.write(f"mode={mode}\n")
               f.write(f"et={now:%Y-%m-%d %H:%M %Z}\n")
-              f.write(f"session={sess.isoformat() if (sess and mode == 'daily' and not dispatch) else ''}\n")
+              # v2026-12-02: a manual run in the evening window (incl. after midnight) files the session it
+              # belongs to, like a scheduled one; it used to file the calendar date (a 02:00 run on Wed
+              # filed a "Wednesday" row for Tuesday's close).
+              _out = (sess_override if (sess_override and mode == "daily")
+                      else (sess if (sess and mode == "daily") else None))
+              f.write(f"session={_out.isoformat() if _out else ''}\n")
           PY
 
       # Installed only AFTER the gate decides to run: a skipped DST twin then

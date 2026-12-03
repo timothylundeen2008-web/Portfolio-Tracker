@@ -16,6 +16,12 @@ on:
     - cron: '45 22 * * 1-5'
     - cron: '45 23 * * 1-5'
   workflow_dispatch:
+    inputs:
+      session:
+        description: 'The session to file the brief under (YYYY-MM-DD). Blank = automatic. The watchdog passes this when it re-launches a missed night.'
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: swing-brief
@@ -37,6 +43,8 @@ jobs:
 
       - name: Gate
         id: gate
+        env:
+          SESSION_IN: ${{ github.event.inputs.session }}     # via env, never pasted into the script
         run: |
           python - <<'PY'
           import os, json, sys
@@ -54,7 +62,16 @@ jobs:
                           and not (b.get("data_health") or {}).get("failed")
                           and (b.get("leaders") or {}).get("session") == s.isoformat())
               except Exception: return False
-          if dispatch:               proceed, why = True, "manual dispatch"
+          named = (os.environ.get("SESSION_IN") or "").strip()
+          # v2026-12-03: a named dispatch runs only for THIS evening window's session, and not once that
+          # session's brief is done (a re-launch that GitHub starts after 09:00 would otherwise file a
+          # calendar-date brief on the previous session's bars). A blank dispatch is a manual run, as before.
+          if dispatch and named and (sess is None or named != sess.isoformat()):
+              proceed, why = False, (f"the dispatch named session {named!r}, but this run belongs to "
+                                     f"{sess.isoformat() if sess else 'no evening session'}: nothing written")
+          elif dispatch and named and done(sess):
+              proceed, why = False, f"brief for {sess} already written after its close (named dispatch)"
+          elif dispatch:             proceed, why = True, "manual dispatch"
           elif sess is None:         proceed, why = False, f"outside the evening window ({now:%a %H:%M} ET)"
           elif done(sess):           proceed, why = False, f"brief for {sess} already written after its close"
           else:                      proceed, why = True, f"window for the {sess} session ({now:%a %H:%M} ET)"
@@ -75,6 +92,7 @@ jobs:
         if: steps.gate.outputs.proceed == 'true'
         env:
           DATA_DIR: data
+          SWING_SESSION: ${{ github.event.inputs.session }}   # via env; honoured only if it is the evening's session
         run: python swing_agent.py
 
       - name: Commit the brief
