@@ -23,6 +23,6 @@ Paper only, no money. The swing account itself stays in SGOV. Research, not pers
 | XRT | no order | 2-of-3 | an earlier M0 trade on this fund is still running in the backtest (one per fund) |
 | XLY | no order | 2-of-3 | an earlier M0 trade on this fund is still running in the backtest (one per fund) |
 | XLC | no order | 2-of-3 | an earlier M0 trade on this fund is still running in the backtest (one per fund) |
-| FAS | ORDER | 2-of-3 | buy-stop 169.64, stop 153.28, 3 sh ≈ $509, risk ≈ $49 |
+| FAS | ORDER | 2-of-3 | buy-stop 169.75, stop 153.37, 3 sh ≈ $509, risk ≈ $49 |
 
 *m0t_paper.py 1.2*
