@@ -1,126 +1,121 @@
 {
  "version": "1.0.1",
- "session": "2026-12-01",
- "generated_at": "2026-12-02T03:27:24+00:00",
+ "session": "2026-12-02",
+ "generated_at": "2026-12-03T01:54:04+00:00",
  "indexes": {
   "spx": {
    "name": "S&P 500",
    "etf": "SPY",
    "eqw": "RSP",
    "index": {
-    "available": true,
-    "label": "Bull",
-    "from_high_pct": -5.14,
-    "high_date": "2026-10-06",
-    "above_200": true,
-    "vs_200_pct": 1.02,
-    "ma200_rising": true,
-    "ma200_slope_20d_pct": 0.73,
-    "asof": "2026-12-01"
+    "available": false,
+    "reason": "last bar 2026-12-01, not the 2026-12-02 session"
    },
    "members": {
     "members": 501,
-    "priced": 500,
-    "counted": 499,
-    "cover": 0.998,
-    "short_history": [
-     "VYLR"
-    ],
+    "priced": 0,
+    "counted": 0,
+    "cover": 0.0,
+    "short_history": [],
     "stale": [
-     "SNDK"
+     "A",
+     "AAPL",
+     "ABBV",
+     "ABNB",
+     "ABT",
+     "ACGL",
+     "ACN",
+     "ADBE",
+     "ADI",
+     "ADM",
+     "ADP",
+     "ADSK",
+     "AEE",
+     "AEP",
+     "AFL",
+     "AIG",
+     "AIZ",
+     "AJG",
+     "AKAM",
+     "ALB",
+     "ALGN",
+     "ALL",
+     "ALLE",
+     "AMAT",
+     "AMCR"
     ],
-    "stale_n": 1,
-    "available": true,
-    "pct_correction": 56.1,
-    "pct_bear": 31.5,
-    "pct_above_200": 61.4,
-    "pct_above_50": 63.7,
-    "median_from_high": -11.5,
+    "stale_n": 501,
+    "available": false,
+    "reason": "only 0 of 501 members priced (0%; need 90%)",
     "membership": {
      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
-     "asof": "2026-12-01",
+     "asof": "2026-12-02",
      "live": true
     }
    },
    "weight": {
-    "available": true,
-    "1m": {
-     "cap": -2.21,
-     "equal": 0.13,
-     "gap": -2.33
-    },
-    "3m": {
-     "cap": -2.74,
-     "equal": 0.84,
-     "gap": -3.58
-    },
-    "12m": {
-     "cap": 9.31,
-     "equal": 15.95,
-     "gap": -6.64
-    },
-    "label": "Broad"
+    "available": false,
+    "reason": "SPY or RSP has no 2026-12-02 bar"
    },
-   "summary": "Index: bull (-5.1% from its high, above a rising 200-day) \u00b7 Members: majority in correction (32% down 20%+, 56% down 10%+) \u00b7 Broad (equal-weight leading) (-3.6 pts over 3 months)"
+   "summary": "Index: unavailable \u00b7 Members: unavailable"
   },
   "ndx": {
    "name": "Nasdaq-100",
    "etf": "QQQ",
    "eqw": "QQEW",
    "index": {
-    "available": true,
-    "label": "Correction",
-    "from_high_pct": -11.8,
-    "high_date": "2026-10-06",
-    "above_200": false,
-    "vs_200_pct": -1.96,
-    "ma200_rising": true,
-    "ma200_slope_20d_pct": 0.69,
-    "asof": "2026-12-01"
+    "available": false,
+    "reason": "last bar 2026-12-01, not the 2026-12-02 session"
    },
    "members": {
     "members": 101,
-    "priced": 100,
-    "counted": 100,
-    "cover": 0.99,
+    "priced": 0,
+    "counted": 0,
+    "cover": 0.0,
     "short_history": [],
     "stale": [
-     "SNDK"
+     "AAPL",
+     "ABNB",
+     "ADBE",
+     "ADI",
+     "ADP",
+     "ADSK",
+     "AEP",
+     "ALAB",
+     "ALNY",
+     "AMAT",
+     "AMD",
+     "AMGN",
+     "AMZN",
+     "APP",
+     "ARM",
+     "ASML",
+     "AVGO",
+     "AXON",
+     "BKNG",
+     "BKR",
+     "CCEP",
+     "CDNS",
+     "CEG",
+     "CMCSA",
+     "COST"
     ],
-    "stale_n": 1,
-    "available": true,
-    "pct_correction": 69.0,
-    "pct_bear": 49.0,
-    "pct_above_200": 51.0,
-    "pct_above_50": 48.0,
-    "median_from_high": -19.1,
+    "stale_n": 101,
+    "available": false,
+    "reason": "only 0 of 101 members priced (0%; need 90%)",
     "membership": {
      "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
-     "asof": "2026-12-01",
+     "asof": "2026-12-02",
      "live": true
     }
    },
    "weight": {
-    "available": true,
-    "1m": {
-     "cap": -2.97,
-     "equal": -3.01,
-     "gap": 0.04
-    },
-    "3m": {
-     "cap": -5.22,
-     "equal": -9.41,
-     "gap": 4.19
-    },
-    "12m": {
-     "cap": 8.71,
-     "equal": 3.58,
-     "gap": 5.13
-    },
-    "label": "Narrow"
+    "available": false,
+    "reason": "QQQ or QQEW has no 2026-12-02 bar"
    },
-   "summary": "Index: correction (-11.8% from its high, below a rising 200-day) \u00b7 Members: majority in correction (49% down 20%+, 69% down 10%+) \u00b7 Narrow (cap-weight leading) (+4.2 pts over 3 months)"
+   "summary": "Index: unavailable \u00b7 Members: unavailable"
   }
  },
- "price_asof": "2026-12-01"
+ "price_asof": "2026-12-01",
+ "warning": "SPY's last bar is 2026-12-01, not the 2026-12-02 session"
 }
