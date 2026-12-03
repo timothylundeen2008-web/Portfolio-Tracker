@@ -1,14 +1,18 @@
 {
- "asof": "2026-12-02",
- "scan": true,
- "pulse": [],
+ "asof": "2026-12-03",
+ "scan": false,
+ "pulse": [
+  {
+   "key": "multi:QQQ:5:up",
+   "level": "ALERT",
+   "text": "QQQ closed +6.0% over 5 sessions \u2014 a sharp rally."
+  }
+ ],
  "leaders": [
   "CIBR",
-  "DBC",
   "DBMF",
   "IBB",
   "IWD",
-  "IYT",
   "KIE",
   "KMLM",
   "RSP",
@@ -16,31 +20,11 @@
   "USO",
   "UUP",
   "XBI",
+  "XLB",
   "XLE",
-  "XLF",
   "XLP",
-  "XLV",
-  "XOP"
+  "XLV"
  ],
- "flags": [
-  {
-   "ticker": "DBC",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "IYT",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "KMLM",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "XOP",
-   "kind": "new_leader"
-  }
- ],
- "notes": [
-  "No data for 1 fund(s): NLR."
- ]
+ "flags": [],
+ "notes": []
 }
