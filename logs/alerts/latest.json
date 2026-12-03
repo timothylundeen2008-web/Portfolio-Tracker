@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T00:27:10+00:00",
+  "generated_at": "2026-12-03T01:53:14+00:00",
   "date": "2026-12-02",
   "version": "alerts v1.2 (provisional engine switch, 2026-11-29; engine layer 2026-11-13; radar row ignored 2026-11-21)",
   "selftest_ok": true,
@@ -28,17 +28,17 @@
       "key": "DATA_FAIL",
       "severity": "alert",
       "state": "active",
-      "title": "Data failure: 3 input(s) block decisions"
+      "title": "Data failure: 4 input(s) block decisions"
     }
   ],
   "actions": [
     {
-      "action": "open",
+      "action": "still open",
       "key": "LT_ENGINE",
       "number": 14
     },
     {
-      "action": "open",
+      "action": "update",
       "key": "DATA_FAIL",
       "number": 15
     }
