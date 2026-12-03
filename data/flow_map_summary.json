@@ -1,20 +1,21 @@
 {
-  "published_at": "2026-12-02T17:01:10+00:00",
+  "published_at": "2026-12-03T02:02:29+00:00",
   "window": 20,
-  "data_through": "2026-12-01",
+  "data_through": "2026-12-02",
   "coverage": {
-    "measured": 55,
+    "measured": 53,
     "total": 58
   },
   "asset_classes": [
     {
       "asset_class": "US equity",
-      "flow_usd": 21695241271.672184,
-      "aum": 2103758756284.3127,
-      "pct_aum": 1.0312608899126159,
-      "measured": 38,
+      "flow_usd": 22081930108.518692,
+      "aum": 2092655475345.1772,
+      "pct_aum": 1.0552109684885584,
+      "measured": 37,
       "total": 39,
       "missing": [
+        "PBJ",
         "VGT"
       ],
       "direction": "in",
@@ -22,9 +23,9 @@
     },
     {
       "asset_class": "International equity",
-      "flow_usd": 2291803177.192627,
-      "aum": 137804267908.0,
-      "pct_aum": 1.6630857751972281,
+      "flow_usd": 2222607862.192627,
+      "aum": 138010268171.0,
+      "pct_aum": 1.6104655774153926,
       "measured": 5,
       "total": 5,
       "missing": [],
@@ -33,9 +34,9 @@
     },
     {
       "asset_class": "Treasuries",
-      "flow_usd": 1480306560.479004,
-      "aum": 62227571610.0,
-      "pct_aum": 2.3788595990159416,
+      "flow_usd": 1561993690.479004,
+      "aum": 62030940148.0,
+      "pct_aum": 2.5180880488869484,
       "measured": 2,
       "total": 2,
       "missing": [],
@@ -44,9 +45,9 @@
     },
     {
       "asset_class": "Credit",
-      "flow_usd": 2898381074.7558594,
-      "aum": 61775883616.0,
-      "pct_aum": 4.6917678956601385,
+      "flow_usd": 1401403037.7558594,
+      "aum": 63103597542.0,
+      "pct_aum": 2.220797375019902,
       "measured": 3,
       "total": 3,
       "missing": [],
@@ -56,8 +57,8 @@
     {
       "asset_class": "Cash-like",
       "flow_usd": 6159648891.955566,
-      "aum": 138129171320.0,
-      "pct_aum": 4.459339640636575,
+      "aum": 137767178720.0,
+      "pct_aum": 4.47105685779813,
       "measured": 2,
       "total": 2,
       "missing": [],
@@ -66,13 +67,14 @@
     },
     {
       "asset_class": "Gold & commodities",
-      "flow_usd": -974678662.0650635,
-      "aum": 166152917990.0,
-      "pct_aum": -0.5866154346586469,
-      "measured": 4,
+      "flow_usd": -932560422.6988525,
+      "aum": 163828968875.0,
+      "pct_aum": -0.569228036471613,
+      "measured": 3,
       "total": 6,
       "missing": [
         "DBA",
+        "RING",
         "USO"
       ],
       "direction": "out",
@@ -81,8 +83,8 @@
     {
       "asset_class": "Alternatives",
       "flow_usd": -92638938.6,
-      "aum": 593658000.0,
-      "pct_aum": -15.604765471028772,
+      "aum": 597334500.0,
+      "pct_aum": -15.508720591226524,
       "measured": 1,
       "total": 1,
       "missing": [],
@@ -96,7 +98,7 @@
       "asset_class": "US equity",
       "risk": "risk-on",
       "flow_usd": -2855947108.284082,
-      "pct_aum": -3.9364546491985197,
+      "pct_aum": -3.9583177557937317,
       "measured": 5,
       "total": 5,
       "tickers": "XLE, XOP, XLB, OIH, AMLP"
@@ -105,8 +107,8 @@
       "group": "Industrials",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": -1704827500.8329053,
-      "pct_aum": -2.9510737188004956,
+      "flow_usd": -1737271987.8329053,
+      "pct_aum": -2.979889865616351,
       "measured": 4,
       "total": 4,
       "tickers": "ITA, XLI, PAVE, XTN"
@@ -125,41 +127,41 @@
       "group": "Gold & metals",
       "asset_class": "Gold & commodities",
       "risk": "risk-off",
-      "flow_usd": -929792162.0650635,
-      "pct_aum": -0.5881379322243802,
-      "measured": 3,
+      "flow_usd": -887673922.6988525,
+      "pct_aum": -0.5688636016943264,
+      "measured": 2,
       "total": 3,
-      "tickers": "GLD, RING, SLV"
+      "tickers": "GLD, SLV"
     },
     {
       "group": "Biotech",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": -215924943.79794922,
-      "pct_aum": -0.9802176382221077,
+      "flow_usd": -194543559.79794922,
+      "pct_aum": -0.8921266730194796,
       "measured": 2,
       "total": 2,
       "tickers": "XBI, IBB"
+    },
+    {
+      "group": "High-yield & EM credit",
+      "asset_class": "Credit",
+      "risk": "risk-on",
+      "flow_usd": -180829152.24414062,
+      "pct_aum": -0.5797195114993311,
+      "measured": 2,
+      "total": 2,
+      "tickers": "HYG, EMB"
     },
     {
       "group": "Trend / managed futures",
       "asset_class": "Alternatives",
       "risk": "neutral",
       "flow_usd": -92638938.6,
-      "pct_aum": -15.604765471028772,
+      "pct_aum": -15.508720591226524,
       "measured": 1,
       "total": 1,
       "tickers": "KMLM"
-    },
-    {
-      "group": "High-yield & EM credit",
-      "asset_class": "Credit",
-      "risk": "risk-on",
-      "flow_usd": -65417742.244140625,
-      "pct_aum": -0.20992720786089644,
-      "measured": 2,
-      "total": 2,
-      "tickers": "HYG, EMB"
     },
     {
       "group": "Real estate",
@@ -176,7 +178,7 @@
       "asset_class": "Gold & commodities",
       "risk": "neutral",
       "flow_usd": -44886500.0,
-      "pct_aum": -0.5567605100616664,
+      "pct_aum": -0.5765322420195949,
       "measured": 1,
       "total": 3,
       "tickers": "PDBC"
@@ -186,7 +188,7 @@
       "asset_class": "US equity",
       "risk": "risk-on",
       "flow_usd": 38836106.55000028,
-      "pct_aum": 0.06380896483252557,
+      "pct_aum": 0.06379215148539882,
       "measured": 4,
       "total": 4,
       "tickers": "XLF, IAI, KBE, KRE"
@@ -215,58 +217,58 @@
       "group": "Treasuries & TIPS",
       "asset_class": "Treasuries",
       "risk": "risk-off",
-      "flow_usd": 1480306560.479004,
-      "pct_aum": 2.3788595990159416,
+      "flow_usd": 1561993690.479004,
+      "pct_aum": 2.5180880488869484,
       "measured": 2,
       "total": 2,
       "tickers": "TIP, TLT"
     },
     {
+      "group": "IG credit",
+      "asset_class": "Credit",
+      "risk": "neutral",
+      "flow_usd": 1582232190.0,
+      "pct_aum": 4.958254463907091,
+      "measured": 1,
+      "total": 1,
+      "tickers": "LQD"
+    },
+    {
       "group": "Small & mid caps",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 1758398508.9287558,
-      "pct_aum": 1.5177584737726015,
+      "flow_usd": 2063608968.7584796,
+      "pct_aum": 1.789147517961236,
       "measured": 3,
       "total": 3,
-      "tickers": "MDY, IWO, IWM"
+      "tickers": "IWO, MDY, IWM"
     },
     {
       "group": "International",
       "asset_class": "International equity",
       "risk": "risk-on",
-      "flow_usd": 2291803177.192627,
-      "pct_aum": 1.6630857751972281,
+      "flow_usd": 2222607862.192627,
+      "pct_aum": 1.6104655774153926,
       "measured": 5,
       "total": 5,
-      "tickers": "FXI, EEM, EFA, EWJ, INDA"
+      "tickers": "FXI, EEM, EWJ, EFA, INDA"
     },
     {
       "group": "Defensives",
       "asset_class": "US equity",
       "risk": "risk-off",
-      "flow_usd": 2529605431.3434334,
-      "pct_aum": 1.1928828910114078,
-      "measured": 7,
+      "flow_usd": 2556073598.360217,
+      "pct_aum": 1.2052943714449604,
+      "measured": 6,
       "total": 7,
-      "tickers": "XLV, XLU, PPH, PBJ, IHI, XLP, SCHD"
-    },
-    {
-      "group": "IG credit",
-      "asset_class": "Credit",
-      "risk": "neutral",
-      "flow_usd": 2963798817.0,
-      "pct_aum": 9.681258556541644,
-      "measured": 1,
-      "total": 1,
-      "tickers": "LQD"
+      "tickers": "XLV, XLU, PPH, IHI, XLP, SCHD"
     },
     {
       "group": "Cash-like",
       "asset_class": "Cash-like",
       "risk": "risk-off",
       "flow_usd": 6159648891.955566,
-      "pct_aum": 4.459339640636575,
+      "pct_aum": 4.47105685779813,
       "measured": 2,
       "total": 2,
       "tickers": "USFR, SGOV"
@@ -275,76 +277,70 @@
       "group": "Tech & growth",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 22059005155.064934,
-      "pct_aum": 3.1066693647757737,
+      "flow_usd": 22125078468.064934,
+      "pct_aum": 3.162856833885491,
       "measured": 7,
       "total": 8,
-      "tickers": "IGV, SKYY, SOXX, HACK, SMH, XLK, QQQ"
+      "tickers": "IGV, SOXX, SKYY, HACK, SMH, XLK, QQQ"
     }
   ],
   "risk_split": {
-    "risk-on": 21437237188.42724,
-    "risk-off": 9239768721.71294,
-    "neutral": 2781057465.25
+    "risk-on": 21612851133.256966,
+    "risk-off": 9390042258.095936,
+    "neutral": 1399490838.25
   },
   "verdict": {
     "kind": "new_money",
-    "verdict": "New money, not a move out of stocks: stocks +$23.99B (+1.07% of measured assets); Treasuries + cash +$7.64B (+3.81%)",
+    "verdict": "New money, not a move out of stocks: stocks +$24.30B (+1.09% of measured assets); Treasuries + cash +$7.72B (+3.86%)",
     "evidence": [
-      "US equity: +$21.70B (+1.03%, in) \u2014 38 of 39 funds; not measured: VGT",
-      "International equity: +$2.29B (+1.66%, in) \u2014 5 of 5 funds",
-      "Treasuries: +$1.48B (+2.38%, in) \u2014 2 of 2 funds",
-      "Credit: +$2.90B (+4.69%, in) \u2014 3 of 3 funds",
-      "Cash-like: +$6.16B (+4.46%, in) \u2014 2 of 2 funds",
-      "Gold & commodities: \u2212$975M (-0.59%, out) \u2014 4 of 6 funds; not measured: DBA, USO",
-      "Alternatives: \u2212$93M (-15.60%, out) \u2014 1 of 1 funds",
+      "US equity: +$22.08B (+1.06%, in) \u2014 37 of 39 funds; not measured: PBJ, VGT",
+      "International equity: +$2.22B (+1.61%, in) \u2014 5 of 5 funds",
+      "Treasuries: +$1.56B (+2.52%, in) \u2014 2 of 2 funds",
+      "Credit: +$1.40B (+2.22%, in) \u2014 3 of 3 funds",
+      "Cash-like: +$6.16B (+4.47%, in) \u2014 2 of 2 funds",
+      "Gold & commodities: \u2212$933M (-0.57%, out) \u2014 3 of 6 funds; not measured: DBA, RING, USO",
+      "Alternatives: \u2212$93M (-15.51%, out) \u2014 1 of 1 funds",
       "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +0.32% (in) \u2014 agrees",
-      "Stock reading, last 5 sessions: 11-24 +1.29%, 11-25 +1.63%, 11-27 +1.30%, 11-30 +1.49%, 12-01 +1.07%; typical day 0.29 points; 2.8 typical days from the line",
-      "Within stocks: out of Energy & materials (\u2212$2.86B), Industrials (\u2212$1.70B); into Tech & growth (+$22.06B), Defensives (+$2.53B), International (+$2.29B)",
+      "Stock reading, last 5 sessions: 11-25 +1.63%, 11-27 +1.30%, 11-30 +1.49%, 12-01 +1.07%, 12-02 +1.09%; typical day 0.29 points; 2.9 typical days from the line",
+      "Within stocks: out of Energy & materials (\u2212$2.86B), Industrials (\u2212$1.74B); into Tech & growth (+$22.13B), Defensives (+$2.56B), International (+$2.22B)",
       "\u2020 QQQ is among the largest moves and is a hedging vehicle: share counts also move with short selling and market-maker hedging, not only investor money"
     ],
     "rule": "Net 20-session ETF creations minus redemptions, from trusted share counts only (integrity test passed and at least 80% of sessions measured). A bucket counts as in or out when its net flow is at least 0.25% of its measured assets. Stocks = US + international equity; safety = Treasuries + cash-like; a class with under 50% of its funds measured is shown but left out of the verdict. A reading within 1 typical day of the \u00b10.25% line is borderline (a typical day = one standard deviation of the reading's daily change over the last 20 sessions, each recomputed as of that day). ETF data shows where money left and where it arrived, not which dollar went where.",
     "changes_if": "Stock funds net outflow of 0.25% or more of their assets.",
     "borderline": false,
     "state": "new_money",
-    "sessions_in_state": 6,
+    "sessions_in_state": 7,
     "prev_state": "new_money",
     "steps": [
       "Model portfolio: flow confirms money entering stocks. That confirms a risk-on regime tilt; it never raises equity weights on its own (flow does not override the regime).",
       "Swing book: supports long candidates whose own fund shows creations. Each Tier A leg is still scored per ticker.",
-      "Invalidated when the stock reading falls below +0.54% (back to borderline); today +1.07%.",
-      "Readmission would change the reading: not measured in stocks or safety: VGT."
+      "Invalidated when the stock reading falls below +0.54% (back to borderline); today +1.09%.",
+      "Readmission would change the reading: not measured in stocks or safety: PBJ, VGT."
     ],
     "record": {
-      "date": "2026-12-01",
-      "published_at": "2026-12-02T17:01:10+00:00",
-      "measured": 55,
+      "date": "2026-12-02",
+      "published_at": "2026-12-03T02:02:29+00:00",
+      "measured": 53,
       "total": 58,
-      "stocks_pct": 1.070103503224403,
-      "stocks_all_pct": 1.070103503224403,
-      "stocks_ex_hedge_pct": 0.3155641896317393,
-      "safety_pct": 3.8131761081301834,
-      "stocks_flow_usd": 23987044448.86481,
-      "safety_flow_usd": 7639955452.43457,
-      "typical_day": 0.29313800915269156,
+      "stocks_pct": 1.0895643169021059,
+      "stocks_all_pct": 1.0895643169021059,
+      "stocks_ex_hedge_pct": 0.31768837037417325,
+      "safety_pct": 3.8647223638456794,
+      "stocks_flow_usd": 24304537970.71132,
+      "safety_flow_usd": 7721642582.43457,
+      "typical_day": 0.28989800981666075,
       "line": 0.25,
-      "distance_pts": 0.8201035032244031,
-      "margin_days": 2.797670304150911,
+      "distance_pts": 0.8395643169021059,
+      "margin_days": 2.896067887575595,
       "kind": "new_money",
       "borderline": false,
       "state": "new_money",
-      "sessions_in_state": 6,
+      "sessions_in_state": 7,
       "prev_state": "new_money",
       "thin_classes": "",
       "hedge_agrees": true
     },
     "history": [
-      {
-        "date": "2026-11-02",
-        "stocks": 0.7197454426337467,
-        "safety": 1.1788043515134663,
-        "kind": "new_money"
-      },
       {
         "date": "2026-11-03",
         "stocks": 0.9222503914370433,
@@ -464,12 +460,20 @@
         "stocks": 1.070103503224403,
         "safety": 3.8131761081301834,
         "kind": "new_money"
+      },
+      {
+        "date": "2026-12-02",
+        "stocks": 1.0895643169021059,
+        "safety": 3.8647223638456794,
+        "kind": "new_money"
       }
     ]
   },
   "excluded": {
-    "DBA": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 10 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
-    "USO": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 10 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
-    "VGT": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 13 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again"
+    "DBA": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 11 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+    "PBJ": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 5 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+    "RING": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 5 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+    "USO": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 11 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+    "VGT": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 14 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again"
   }
 }
