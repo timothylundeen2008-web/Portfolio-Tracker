@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-03",
- "scan": false,
+ "scan": true,
  "pulse": [
   {
    "key": "multi:QQQ:5:up",
@@ -25,6 +25,13 @@
   "XLP",
   "XLV"
  ],
- "flags": [],
- "notes": []
+ "flags": [
+  {
+   "ticker": "XLB",
+   "kind": "new_leader"
+  }
+ ],
+ "notes": [
+  "Latest SPY bar is 2026-12-03, not today (2026-12-04): data delayed or not a session."
+ ]
 }
