@@ -1,6 +1,6 @@
 {
  "session": "2026-12-03",
- "generated_et": "Dec 03, 2026 10:09 PM EST",
+ "generated_et": "Dec 04, 2026 06:16 AM EST",
  "scoreboard": {
   "rows": [
    {
@@ -152,10 +152,10 @@
     "value": 84.37000274658203,
     "unit": "$",
     "kind": "index",
-    "d1": -3.049735584118707,
+    "d1": -3.050201636620764,
     "d5": 0.8245727042182738,
     "d20": -4.255560466542829,
-    "d1_txt": "-3.0%",
+    "d1_txt": "-3.1%",
     "d5_txt": "+0.8%",
     "d20_txt": "-4.3%",
     "pctile_1y": 46.0,
@@ -564,9 +564,9 @@
   "flip_error": null,
   "guards": [
    "cape: 39.37 (live, as of 2026-11-30) \u2014 multpl unavailable; Shiller's monthly CAPE used",
-   "top20 concentration pct: 47.74 (live, as of 2026-12-03) \u2014 top 20 SPY weights summed",
+   "top20 concentration pct: 47.74 (live, as of 2026-12-04) \u2014 top 20 SPY weights summed",
    "fed bs expanding: False (live, as of 2026-12-02) \u2014 flat / neutral: 4-wk avg -2.6B/wk, 13-wk avg +0.0B/wk",
-   "deficit gt 5pct gdp: True (manual, as of 2026-08-13, 112d old)"
+   "deficit gt 5pct gdp: True (manual, as of 2026-08-13, 113d old)"
   ],
   "guard_warnings": [],
   "repression": {
@@ -1034,14 +1034,14 @@
  },
  "rotation": {
   "available": true,
-  "published_at": "2026-12-03T21:11:39+00:00",
+  "published_at": "2026-12-04T10:49:39+00:00",
   "sectors": [
    {
     "ticker": "XLP",
     "sector": "Consumer Defensive",
     "quadrant": "Leading",
     "direction": "Bottoming",
-    "accumulation": -3.12,
+    "accumulation": -2.83,
     "stealth": false,
     "prior_quadrant": "Leading",
     "agree": false
@@ -1051,7 +1051,7 @@
     "sector": "Healthcare",
     "quadrant": "Leading",
     "direction": "Bottoming",
-    "accumulation": -19.79,
+    "accumulation": -19.66,
     "stealth": false,
     "prior_quadrant": "Leading",
     "agree": false
@@ -1061,7 +1061,7 @@
     "sector": "Utilities",
     "quadrant": "Improving",
     "direction": "Bottoming",
-    "accumulation": 63.78,
+    "accumulation": 64.4,
     "stealth": true,
     "prior_quadrant": "Improving",
     "agree": true
@@ -1071,7 +1071,7 @@
     "sector": "Consumer Cyclical",
     "quadrant": "Improving",
     "direction": "Bottoming",
-    "accumulation": 12.56,
+    "accumulation": 12.64,
     "stealth": false,
     "prior_quadrant": "Improving",
     "agree": true
@@ -1081,7 +1081,7 @@
     "sector": "Financial",
     "quadrant": "Improving",
     "direction": "Bottoming",
-    "accumulation": -8.96,
+    "accumulation": -8.78,
     "stealth": false,
     "prior_quadrant": "Improving",
     "agree": false
@@ -1101,7 +1101,7 @@
     "sector": "Basic Materials",
     "quadrant": "Weakening",
     "direction": "Topping",
-    "accumulation": 17.34,
+    "accumulation": 17.33,
     "stealth": false,
     "prior_quadrant": "Weakening",
     "agree": false
@@ -1111,7 +1111,7 @@
     "sector": "Technology",
     "quadrant": "Weakening",
     "direction": "Topping",
-    "accumulation": -34.34,
+    "accumulation": -34.2,
     "stealth": false,
     "prior_quadrant": "Weakening",
     "agree": true
@@ -1131,7 +1131,7 @@
     "sector": "Real Estate",
     "quadrant": "Lagging",
     "direction": "Weakening",
-    "accumulation": 30.09,
+    "accumulation": 29.27,
     "stealth": false,
     "prior_quadrant": "Improving",
     "agree": false
@@ -1141,7 +1141,7 @@
     "sector": "Industrials",
     "quadrant": "Lagging",
     "direction": "Topping",
-    "accumulation": 15.87,
+    "accumulation": 15.92,
     "stealth": false,
     "prior_quadrant": "Lagging",
     "agree": false
@@ -1256,400 +1256,408 @@
   "confirmed": [
    {
     "ticker": "XRT",
-    "price_chg_pct": -0.85,
-    "net_flow_pct_aum": 127.38,
+    "price_chg_pct": -7.05,
+    "net_flow_pct_aum": 62.89,
     "verdict": "ACCUMULATION (price down, money in)",
     "divergence": true,
     "measurable": true
    },
    {
     "ticker": "INDA",
-    "price_chg_pct": 8.07,
-    "net_flow_pct_aum": 16.81,
+    "price_chg_pct": 7.36,
+    "net_flow_pct_aum": 17.03,
     "verdict": "CONFIRMED UPTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "LQD",
-    "price_chg_pct": -0.84,
-    "net_flow_pct_aum": 5.77,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "HACK",
-    "price_chg_pct": -1.97,
-    "net_flow_pct_aum": 5.21,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "USFR",
-    "price_chg_pct": -0.04,
-    "net_flow_pct_aum": 5.04,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "XLP",
-    "price_chg_pct": 2.97,
-    "net_flow_pct_aum": 4.93,
-    "verdict": "CONFIRMED UPTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "SMH",
-    "price_chg_pct": -12.22,
-    "net_flow_pct_aum": 4.23,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "SCHD",
-    "price_chg_pct": -0.11,
-    "net_flow_pct_aum": 3.31,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "IHI",
-    "price_chg_pct": 0.9,
-    "net_flow_pct_aum": 3.28,
-    "verdict": "CONFIRMED UPTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "IBB",
-    "price_chg_pct": 5.03,
-    "net_flow_pct_aum": 2.91,
-    "verdict": "CONFIRMED UPTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "KRE",
-    "price_chg_pct": -6.0,
-    "net_flow_pct_aum": 2.8,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "XLK",
-    "price_chg_pct": -7.1,
-    "net_flow_pct_aum": 2.71,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "SGOV",
-    "price_chg_pct": -0.02,
-    "net_flow_pct_aum": 2.6,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "EWJ",
-    "price_chg_pct": -1.2,
-    "net_flow_pct_aum": 2.53,
+    "price_chg_pct": -0.73,
+    "net_flow_pct_aum": 5.97,
     "verdict": "ACCUMULATION (price down, money in)",
     "divergence": true,
     "measurable": true
    },
    {
     "ticker": "TLT",
-    "price_chg_pct": -1.6,
-    "net_flow_pct_aum": 2.32,
+    "price_chg_pct": -1.5,
+    "net_flow_pct_aum": 5.78,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "XLP",
+    "price_chg_pct": -0.27,
+    "net_flow_pct_aum": 5.3,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "USFR",
+    "price_chg_pct": -0.02,
+    "net_flow_pct_aum": 5.04,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "HACK",
+    "price_chg_pct": 13.23,
+    "net_flow_pct_aum": 4.94,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "SGOV",
+    "price_chg_pct": -0.0,
+    "net_flow_pct_aum": 4.32,
     "verdict": "ACCUMULATION (price down, money in)",
     "divergence": true,
     "measurable": true
    },
    {
     "ticker": "XLY",
-    "price_chg_pct": 3.38,
-    "net_flow_pct_aum": 2.22,
-    "verdict": "CONFIRMED UPTREND",
-    "divergence": false,
+    "price_chg_pct": -1.24,
+    "net_flow_pct_aum": 4.23,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "SMH",
+    "price_chg_pct": -9.48,
+    "net_flow_pct_aum": 3.86,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "SKYY",
+    "price_chg_pct": -0.74,
+    "net_flow_pct_aum": 3.81,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "SCHD",
+    "price_chg_pct": -0.56,
+    "net_flow_pct_aum": 3.43,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "IHI",
+    "price_chg_pct": -0.93,
+    "net_flow_pct_aum": 2.95,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "XLK",
+    "price_chg_pct": -5.3,
+    "net_flow_pct_aum": 2.89,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
     "measurable": true
    },
    {
     "ticker": "QQQ",
-    "price_chg_pct": -2.83,
-    "net_flow_pct_aum": 2.05,
+    "price_chg_pct": -1.95,
+    "net_flow_pct_aum": 2.66,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "EWJ",
+    "price_chg_pct": -0.15,
+    "net_flow_pct_aum": 2.53,
     "verdict": "ACCUMULATION (price down, money in)",
     "divergence": true,
     "measurable": true
    },
    {
     "ticker": "XBI",
-    "price_chg_pct": 6.04,
-    "net_flow_pct_aum": 1.79,
+    "price_chg_pct": 3.37,
+    "net_flow_pct_aum": 0.84,
     "verdict": "CONFIRMED UPTREND",
     "divergence": false,
     "measurable": true
    },
    {
-    "ticker": "IWM",
-    "price_chg_pct": -0.96,
-    "net_flow_pct_aum": 1.42,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
     "ticker": "EFA",
-    "price_chg_pct": -1.2,
+    "price_chg_pct": -0.91,
     "net_flow_pct_aum": 0.79,
     "verdict": "ACCUMULATION (price down, money in)",
     "divergence": true,
     "measurable": true
    },
    {
-    "ticker": "SLV",
-    "price_chg_pct": -10.54,
-    "net_flow_pct_aum": 0.36,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "SPY",
-    "price_chg_pct": -2.1,
-    "net_flow_pct_aum": 0.2,
-    "verdict": "ACCUMULATION (price down, money in)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
     "ticker": "EEM",
-    "price_chg_pct": -1.81,
+    "price_chg_pct": -0.97,
     "net_flow_pct_aum": 0.19,
     "verdict": "ACCUMULATION (price down, money in)",
     "divergence": true,
     "measurable": true
    },
    {
-    "ticker": "XLRE",
-    "price_chg_pct": 0.29,
-    "net_flow_pct_aum": 0.09,
-    "verdict": "CONFIRMED UPTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "MDY",
-    "price_chg_pct": -0.86,
-    "net_flow_pct_aum": 0.02,
+    "ticker": "IWM",
+    "price_chg_pct": -1.05,
+    "net_flow_pct_aum": 0.19,
     "verdict": "ACCUMULATION (price down, money in)",
     "divergence": true,
     "measurable": true
    },
    {
-    "ticker": "IWO",
-    "price_chg_pct": 0.93,
-    "net_flow_pct_aum": -0.16,
+    "ticker": "SPY",
+    "price_chg_pct": -3.55,
+    "net_flow_pct_aum": 0.17,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "SLV",
+    "price_chg_pct": -6.0,
+    "net_flow_pct_aum": 0.05,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "IBB",
+    "price_chg_pct": 5.28,
+    "net_flow_pct_aum": -0.07,
     "verdict": "DISTRIBUTION (price up, money out)",
     "divergence": true,
     "measurable": true
    },
    {
-    "ticker": "HYG",
-    "price_chg_pct": -0.89,
-    "net_flow_pct_aum": -0.29,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "TIP",
-    "price_chg_pct": -1.84,
-    "net_flow_pct_aum": -0.3,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "AMLP",
-    "price_chg_pct": -3.6,
-    "net_flow_pct_aum": -0.42,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "XLI",
-    "price_chg_pct": -0.3,
-    "net_flow_pct_aum": -0.6,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "PDBC",
-    "price_chg_pct": -7.05,
-    "net_flow_pct_aum": -0.64,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "EMB",
-    "price_chg_pct": -1.8,
-    "net_flow_pct_aum": -0.83,
+    "ticker": "KRE",
+    "price_chg_pct": -9.59,
+    "net_flow_pct_aum": -0.23,
     "verdict": "CONFIRMED DOWNTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "GLD",
-    "price_chg_pct": -7.59,
-    "net_flow_pct_aum": -0.86,
+    "price_chg_pct": -4.39,
+    "net_flow_pct_aum": -0.33,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "IWO",
+    "price_chg_pct": 1.14,
+    "net_flow_pct_aum": -0.41,
+    "verdict": "DISTRIBUTION (price up, money out)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "AMLP",
+    "price_chg_pct": -5.03,
+    "net_flow_pct_aum": -0.43,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "TIP",
+    "price_chg_pct": -2.03,
+    "net_flow_pct_aum": -0.45,
     "verdict": "CONFIRMED DOWNTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "XLF",
-    "price_chg_pct": 0.02,
-    "net_flow_pct_aum": -1.3,
+    "price_chg_pct": -4.32,
+    "net_flow_pct_aum": -0.46,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "XLI",
+    "price_chg_pct": 1.68,
+    "net_flow_pct_aum": -0.46,
     "verdict": "DISTRIBUTION (price up, money out)",
     "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "XLRE",
+    "price_chg_pct": -2.63,
+    "net_flow_pct_aum": -0.57,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "MDY",
+    "price_chg_pct": -0.76,
+    "net_flow_pct_aum": -1.07,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "EMB",
+    "price_chg_pct": -1.93,
+    "net_flow_pct_aum": -1.36,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
     "measurable": true
    },
    {
     "ticker": "XHB",
-    "price_chg_pct": 0.32,
-    "net_flow_pct_aum": -1.69,
-    "verdict": "DISTRIBUTION (price up, money out)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "XTN",
-    "price_chg_pct": 2.89,
-    "net_flow_pct_aum": -1.73,
-    "verdict": "DISTRIBUTION (price up, money out)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "XLV",
-    "price_chg_pct": -0.18,
-    "net_flow_pct_aum": -2.72,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "XLB",
-    "price_chg_pct": -1.97,
-    "net_flow_pct_aum": -2.85,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "XLU",
-    "price_chg_pct": 2.47,
-    "net_flow_pct_aum": -3.21,
-    "verdict": "DISTRIBUTION (price up, money out)",
-    "divergence": true,
-    "measurable": true
-   },
-   {
-    "ticker": "XOP",
-    "price_chg_pct": -8.2,
-    "net_flow_pct_aum": -3.27,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "PAVE",
-    "price_chg_pct": -1.81,
-    "net_flow_pct_aum": -3.27,
-    "verdict": "CONFIRMED DOWNTREND",
-    "divergence": false,
-    "measurable": true
-   },
-   {
-    "ticker": "SOXX",
-    "price_chg_pct": -8.97,
-    "net_flow_pct_aum": -3.81,
+    "price_chg_pct": -4.24,
+    "net_flow_pct_aum": -1.6,
     "verdict": "CONFIRMED DOWNTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "XLC",
-    "price_chg_pct": 8.9,
-    "net_flow_pct_aum": -4.04,
+    "price_chg_pct": 3.48,
+    "net_flow_pct_aum": -1.81,
     "verdict": "DISTRIBUTION (price up, money out)",
     "divergence": true,
     "measurable": true
    },
    {
+    "ticker": "PDBC",
+    "price_chg_pct": -30.57,
+    "net_flow_pct_aum": -1.82,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "XTN",
+    "price_chg_pct": 0.82,
+    "net_flow_pct_aum": -2.12,
+    "verdict": "DISTRIBUTION (price up, money out)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "XLB",
+    "price_chg_pct": -3.12,
+    "net_flow_pct_aum": -2.33,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "XLU",
+    "price_chg_pct": 2.31,
+    "net_flow_pct_aum": -2.72,
+    "verdict": "DISTRIBUTION (price up, money out)",
+    "divergence": true,
+    "measurable": true
+   },
+   {
+    "ticker": "PAVE",
+    "price_chg_pct": -0.53,
+    "net_flow_pct_aum": -3.29,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "XLV",
+    "price_chg_pct": -3.75,
+    "net_flow_pct_aum": -3.43,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "HYG",
+    "price_chg_pct": -0.92,
+    "net_flow_pct_aum": -3.59,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "XOP",
+    "price_chg_pct": -4.04,
+    "net_flow_pct_aum": -3.72,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
     "ticker": "XLE",
-    "price_chg_pct": -4.62,
-    "net_flow_pct_aum": -4.09,
+    "price_chg_pct": -1.12,
+    "net_flow_pct_aum": -4.32,
     "verdict": "CONFIRMED DOWNTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "ITA",
-    "price_chg_pct": 0.78,
-    "net_flow_pct_aum": -5.5,
+    "price_chg_pct": 2.27,
+    "net_flow_pct_aum": -5.65,
     "verdict": "DISTRIBUTION (price up, money out)",
     "divergence": true,
     "measurable": true
    },
    {
-    "ticker": "IGV",
-    "price_chg_pct": -2.16,
-    "net_flow_pct_aum": -6.88,
+    "ticker": "SOXX",
+    "price_chg_pct": -4.97,
+    "net_flow_pct_aum": -6.17,
     "verdict": "CONFIRMED DOWNTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "OIH",
-    "price_chg_pct": -4.5,
-    "net_flow_pct_aum": -8.53,
+    "price_chg_pct": -5.49,
+    "net_flow_pct_aum": -7.58,
     "verdict": "CONFIRMED DOWNTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "KBE",
-    "price_chg_pct": -5.11,
-    "net_flow_pct_aum": -11.31,
+    "price_chg_pct": -8.8,
+    "net_flow_pct_aum": -8.39,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true
+   },
+   {
+    "ticker": "IGV",
+    "price_chg_pct": -0.36,
+    "net_flow_pct_aum": -9.18,
     "verdict": "CONFIRMED DOWNTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "KMLM",
-    "price_chg_pct": -4.02,
-    "net_flow_pct_aum": -15.51,
+    "price_chg_pct": -4.14,
+    "net_flow_pct_aum": -15.81,
     "verdict": "CONFIRMED DOWNTREND",
     "divergence": false,
     "measurable": true
    },
    {
     "ticker": "PPH",
-    "price_chg_pct": 1.53,
-    "net_flow_pct_aum": -25.65,
+    "price_chg_pct": 1.34,
+    "net_flow_pct_aum": -24.0,
     "verdict": "DISTRIBUTION (price up, money out)",
     "divergence": true,
     "measurable": true
@@ -1661,7 +1669,6 @@
    "IAI",
    "PBJ",
    "RING",
-   "SKYY",
    "USO",
    "VGT"
   ],
@@ -1670,7 +1677,7 @@
     "contract": "SP500",
     "sleeve": "VGT / QQQ / SMH",
     "report_date": "2026-11-24",
-    "age_days": 9.0,
+    "age_days": 10.0,
     "stale": false,
     "flag": "lev_fund crowded LONG (94th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 26 vs lev_fund 94)"
    },
@@ -1678,7 +1685,7 @@
     "contract": "UST10Y",
     "sleeve": "TLT",
     "report_date": "2026-11-24",
-    "age_days": 9.0,
+    "age_days": 10.0,
     "stale": false,
     "flag": "asset_mgr crowded LONG (97th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 97 vs lev_fund 37)"
    },
@@ -1686,7 +1693,7 @@
     "contract": "UST30Y",
     "sleeve": "TLT",
     "report_date": "2026-11-24",
-    "age_days": 9.0,
+    "age_days": 10.0,
     "stale": false,
     "flag": "asset_mgr crowded SHORT (0th pctile) \u00b7 lev_fund crowded LONG (100th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 0 vs lev_fund 100)"
    },
@@ -1694,7 +1701,7 @@
     "contract": "UST2Y",
     "sleeve": "USFR / SGOV",
     "report_date": "2026-11-24",
-    "age_days": 9.0,
+    "age_days": 10.0,
     "stale": false,
     "flag": "lev_fund crowded LONG (99th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 20 vs lev_fund 99)"
    },
@@ -1702,7 +1709,7 @@
     "contract": "DXY",
     "sleeve": "Daily Step 4 dollar check",
     "report_date": "2026-11-24",
-    "age_days": 9.0,
+    "age_days": 10.0,
     "stale": false,
     "flag": "neutral"
    },
@@ -1710,7 +1717,7 @@
     "contract": "GOLD",
     "sleeve": "GLD / SLV / RING",
     "report_date": "2026-11-24",
-    "age_days": 9.0,
+    "age_days": 10.0,
     "stale": false,
     "flag": "COHORT DIVERGENCE (noncomm 26 vs comm 77)"
    },
@@ -1718,7 +1725,7 @@
     "contract": "SILVER",
     "sleeve": "SLV",
     "report_date": "2026-11-24",
-    "age_days": 9.0,
+    "age_days": 10.0,
     "stale": false,
     "flag": "noncomm crowded SHORT (3th pctile) \u00b7 comm crowded LONG (98th pctile) \u00b7 COHORT DIVERGENCE (noncomm 3 vs comm 98)"
    },
@@ -1726,42 +1733,41 @@
     "contract": "WTI",
     "sleeve": "XLE / XOP / PDBC",
     "report_date": "2026-11-24",
-    "age_days": 9.0,
+    "age_days": 10.0,
     "stale": false,
     "flag": "noncomm crowded SHORT (2th pctile) \u00b7 comm crowded LONG (93th pctile) \u00b7 COHORT DIVERGENCE (noncomm 2 vs comm 93)"
    }
   ],
-  "conclusion": "50 of 58 ETFs pass the integrity test (20-session window). Inflows >1% of AUM: XRT, INDA, LQD, HACK, USFR, XLP. Outflows >1%: XLF, XHB, XTN, XLV, XLB, XLU. Price down / money in (possible stealth accumulation): XRT, LQD, HACK, USFR, SMH, SCHD \u2014 a watch signal only until price structure confirms. Crowded COT positioning: SP500 (lev_fund crowded LONG (94th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 26 vs lev_fund 94)); UST10Y (asset_mgr crowded LONG (97th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 97 vs lev_fund 37)); UST30Y (asset_mgr crowded SHORT (0th pctile) \u00b7 lev_fund crowded LONG (100th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 0 vs lev_fund 100))."
+  "conclusion": "51 of 58 ETFs pass the integrity test (20-session window). Inflows >1% of AUM: XRT, INDA, LQD, TLT, XLP, USFR. Outflows >1%: MDY, EMB, XHB, XLC, PDBC, XTN. Price down / money in (possible stealth accumulation): XRT, LQD, TLT, XLP, USFR, SGOV \u2014 a watch signal only until price structure confirms. Crowded COT positioning: SP500 (lev_fund crowded LONG (94th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 26 vs lev_fund 94)); UST10Y (asset_mgr crowded LONG (97th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 97 vs lev_fund 37)); UST30Y (asset_mgr crowded SHORT (0th pctile) \u00b7 lev_fund crowded LONG (100th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 0 vs lev_fund 100))."
  },
  "flow_map": {
   "available": true,
   "stale": false,
-  "age_hours": 6.0,
-  "published_at": "2026-12-03T21:11:17+00:00",
+  "age_hours": 0.5,
+  "published_at": "2026-12-04T10:49:19+00:00",
   "data_through": "2026-12-03",
   "window": 20,
-  "measured": 50,
+  "measured": 51,
   "total": 58,
   "rows": [
    {
     "asset_class": "US equity",
-    "flow_usd": 14362452569.928677,
-    "pct_aum": 0.6813473737027489,
+    "flow_usd": 15096621053.178675,
+    "pct_aum": 0.7090192213904734,
     "direction": "in",
-    "measured": 35,
+    "measured": 36,
     "total": 39,
     "missing": [
      "IAI",
      "PBJ",
-     "SKYY",
      "VGT"
     ],
     "thin": false
    },
    {
     "asset_class": "International equity",
-    "flow_usd": 2247801731.692627,
-    "pct_aum": 1.6793819995654067,
+    "flow_usd": 2260802090.192627,
+    "pct_aum": 1.6890948526809515,
     "direction": "in",
     "measured": 4,
     "total": 5,
@@ -1772,8 +1778,8 @@
    },
    {
     "asset_class": "Treasuries",
-    "flow_usd": 1050835483.4790039,
-    "pct_aum": 1.7046774256398838,
+    "flow_usd": 2657939770.479004,
+    "pct_aum": 4.3117405118881695,
     "direction": "in",
     "measured": 2,
     "total": 2,
@@ -1782,8 +1788,8 @@
    },
    {
     "asset_class": "Credit",
-    "flow_usd": 1685951310.7558594,
-    "pct_aum": 2.673678457612826,
+    "flow_usd": 1097488982.7558594,
+    "pct_aum": 1.740461086830682,
     "direction": "in",
     "measured": 3,
     "total": 3,
@@ -1792,8 +1798,8 @@
    },
    {
     "asset_class": "Cash-like",
-    "flow_usd": 4102373541.9555664,
-    "pct_aum": 2.9751397658195287,
+    "flow_usd": 6110724051.955566,
+    "pct_aum": 4.431643764028488,
     "direction": "in",
     "measured": 2,
     "total": 2,
@@ -1802,8 +1808,8 @@
    },
    {
     "asset_class": "Gold & commodities",
-    "flow_usd": -1095353695.1988525,
-    "pct_aum": -0.6653099294905275,
+    "flow_usd": -558959100.6988525,
+    "pct_aum": -0.34155001956267245,
     "direction": "out",
     "measured": 3,
     "total": 6,
@@ -1816,8 +1822,8 @@
    },
    {
     "asset_class": "Alternatives",
-    "flow_usd": -92638938.6,
-    "pct_aum": -15.508720591226524,
+    "flow_usd": -94174000.0,
+    "pct_aum": -15.8121478712081,
     "direction": "out",
     "measured": 1,
     "total": 1,
@@ -1826,18 +1832,18 @@
    }
   ],
   "kind": "new_money",
-  "verdict": "New money, not a move out of stocks: stocks +$16.61B (+0.74% of measured assets); Treasuries + cash +$5.15B (+2.58%)",
+  "verdict": "New money, not a move out of stocks: stocks +$17.36B (+0.77% of measured assets); Treasuries + cash +$8.77B (+4.39%)",
   "evidence": [
-   "US equity: +$14.36B (+0.68%, in) \u2014 35 of 39 funds; not measured: IAI, PBJ, SKYY, VGT",
-   "International equity: +$2.25B (+1.68%, in) \u2014 4 of 5 funds; not measured: FXI",
-   "Treasuries: +$1.05B (+1.70%, in) \u2014 2 of 2 funds",
-   "Credit: +$1.69B (+2.67%, in) \u2014 3 of 3 funds",
-   "Cash-like: +$4.10B (+2.98%, in) \u2014 2 of 2 funds",
-   "Gold & commodities: \u2212$1.10B (-0.67%, out) \u2014 3 of 6 funds; not measured: DBA, RING, USO",
-   "Alternatives: \u2212$93M (-15.51%, out) \u2014 1 of 1 funds",
-   "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +0.14% (flat) \u2014 DISAGREES",
-   "Stock reading, last 5 sessions: 11-27 +1.30%, 11-30 +1.49%, 12-01 +1.07%, 12-02 +1.15%, 12-03 +0.74%; typical day 0.31 points; 1.6 typical days from the line",
-   "Within stocks: out of Energy & materials (\u2212$2.40B), Industrials (\u2212$1.34B); into Tech & growth (+$13.07B), Defensives (+$2.46B), International (+$2.25B)",
+   "US equity: +$15.10B (+0.71%, in) \u2014 36 of 39 funds; not measured: IAI, PBJ, VGT",
+   "International equity: +$2.26B (+1.69%, in) \u2014 4 of 5 funds; not measured: FXI",
+   "Treasuries: +$2.66B (+4.31%, in) \u2014 2 of 2 funds",
+   "Credit: +$1.10B (+1.74%, in) \u2014 3 of 3 funds",
+   "Cash-like: +$6.11B (+4.43%, in) \u2014 2 of 2 funds",
+   "Gold & commodities: \u2212$559M (-0.34%, out) \u2014 3 of 6 funds; not measured: DBA, RING, USO",
+   "Alternatives: \u2212$94M (-15.81%, out) \u2014 1 of 1 funds",
+   "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +0.10% (flat) \u2014 DISAGREES",
+   "Stock reading, last 5 sessions: 11-27 +1.30%, 11-30 +1.49%, 12-01 +1.07%, 12-02 +1.15%, 12-03 +0.77%; typical day 0.30 points; 1.7 typical days from the line",
+   "Within stocks: out of Energy & materials (\u2212$2.37B), Industrials (\u2212$1.32B); into Tech & growth (+$14.66B), Defensives (+$2.41B), International (+$2.26B)",
    "\u2020 QQQ is among the largest moves and is a hedging vehicle: share counts also move with short selling and market-maker hedging, not only investor money"
   ],
   "rule": "Net 20-session ETF creations minus redemptions, from trusted share counts only (integrity test passed and at least 80% of sessions measured). A bucket counts as in or out when its net flow is at least 0.25% of its measured assets. Stocks = US + international equity; safety = Treasuries + cash-like; a class with under 50% of its funds measured is shown but left out of the verdict. A reading within 1 typical day of the \u00b10.25% line is borderline (a typical day = one standard deviation of the reading's daily change over the last 20 sessions, each recomputed as of that day). ETF data shows where money left and where it arrived, not which dollar went where.",
@@ -1848,7 +1854,6 @@
    "IAI": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 5 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
    "PBJ": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 6 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
    "RING": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 6 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
-   "SKYY": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 5 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
    "USO": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 12 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
    "VGT": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 15 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again"
   },
@@ -1858,9 +1863,9 @@
   "steps": [
    "Model portfolio: flow confirms money entering stocks. That confirms a risk-on regime tilt; it never raises equity weights on its own (flow does not override the regime).",
    "Swing book: supports long candidates whose own fund shows creations. Each Tier A leg is still scored per ticker.",
-   "Invalidated when the stock reading falls below +0.56% (back to borderline); today +0.74%.",
-   "Lower confidence: without the hedging vehicles the stock reading is +0.14% (flat), against +0.74% (in) with them. Their share counts also move with short selling.",
-   "Readmission would change the reading: not measured in stocks or safety: FXI, IAI, PBJ, SKYY, VGT."
+   "Invalidated when the stock reading falls below +0.55% (back to borderline); today +0.77%.",
+   "Lower confidence: without the hedging vehicles the stock reading is +0.10% (flat), against +0.77% (in) with them. Their share counts also move with short selling.",
+   "Readmission would change the reading: not measured in stocks or safety: FXI, IAI, PBJ, VGT."
   ],
   "regime_check": "`transition_ambiguous` has no directional tilt (swing books both ways), so money moving into stocks is context, not confirmation."
  },
@@ -2418,7 +2423,7 @@
   "version": "1.1",
   "asof": "2026-12-03",
   "stale": false,
-  "scan_date": "2026-12-02",
+  "scan_date": "2026-12-03",
   "pulse": [
    {
     "key": "multi:QQQ:5:up",
@@ -2538,23 +2543,8 @@
   ],
   "flags": [
    {
-    "ticker": "DBC",
-    "name": "Broad commodities",
-    "kind": "new_leader"
-   },
-   {
-    "ticker": "IYT",
-    "name": "Transports",
-    "kind": "new_leader"
-   },
-   {
-    "ticker": "KMLM",
-    "name": "Managed futures (KFA)",
-    "kind": "new_leader"
-   },
-   {
-    "ticker": "XOP",
-    "name": "Oil & gas producers",
+    "ticker": "XLB",
+    "name": "Materials",
     "kind": "new_leader"
    }
   ],
@@ -2649,8 +2639,10 @@
    }
   ],
   "scoreboard": [],
-  "notes": [],
-  "conclusion": "Radar (as of the 2026-12-03 close): 15 of 94 funds lead (uptrend and top fifth vs SPY) \u2014 strongest USO, CIBR, IBB, XBI, XLE. Last scan 2026-12-02: new leaders DBC, IYT, KMLM, XOP; no breakdowns. 1 close alert(s): QQQ closed +6.0% over 5 sessions \u2014 a sharp rally. Alert-only: no book acts on it.",
+  "notes": [
+   "Latest SPY bar is 2026-12-03, not today (2026-12-04): data delayed or not a session."
+  ],
+  "conclusion": "Radar (as of the 2026-12-03 close): 15 of 94 funds lead (uptrend and top fifth vs SPY) \u2014 strongest USO, CIBR, IBB, XBI, XLE. Last scan 2026-12-03: new leaders XLB; no breakdowns. 1 close alert(s): QQQ closed +6.0% over 5 sessions \u2014 a sharp rally. Alert-only: no book acts on it.",
   "n_leaders": 15,
   "n_ranked": 94
  },
@@ -3436,8 +3428,8 @@
  "portfolio": {
   "available": false,
   "active": false,
-  "ledger_age_days": 130,
-  "conclusion": "Ledger last touched 130 days ago \u2014 not tracking real positions, so it is not used. The model portfolio (section 8) is what you SHOULD hold."
+  "ledger_age_days": 131,
+  "conclusion": "Ledger last touched 131 days ago \u2014 not tracking real positions, so it is not used. The model portfolio (section 8) is what you SHOULD hold."
  },
  "swing": {
   "available": true,
@@ -3455,13 +3447,6 @@
      "feeds": "M0 rotation reclaim / M2 breakout (early phase)"
     },
     {
-     "ticker": "XLRE",
-     "quadrant": "Improving",
-     "direction": "Bottoming",
-     "stealth": null,
-     "feeds": "M0 rotation reclaim / M2 breakout (early phase)"
-    },
-    {
      "ticker": "XLY",
      "quadrant": "Improving",
      "direction": "Bottoming",
@@ -3471,12 +3456,12 @@
    ],
    "short": [
     {
-     "ticker": "XLK",
+     "ticker": "XLE",
      "quadrant": "Weakening",
      "direction": "Topping"
     },
     {
-     "ticker": "XLE",
+     "ticker": "XLK",
      "quadrant": "Weakening",
      "direction": "Topping"
     }
@@ -3485,40 +3470,46 @@
     {
      "ticker": "XLF",
      "quadrant": "Improving",
-     "accumulation": -5.23,
-     "why": "price rotating in, money not (accumulation -5.23)"
+     "accumulation": -8.78,
+     "why": "price rotating in, money not (accumulation -8.78)"
     },
     {
      "ticker": "XLC",
      "quadrant": "Improving",
-     "accumulation": -9.57,
-     "why": "price rotating in, money not (accumulation -9.57)"
+     "accumulation": -10.33,
+     "why": "price rotating in, money not (accumulation -10.33)"
     },
     {
      "ticker": "XLP",
      "quadrant": "Leading",
-     "accumulation": -13.78,
-     "why": "price rotating in, money not (accumulation -13.78)"
+     "accumulation": -2.83,
+     "why": "price rotating in, money not (accumulation -2.83)"
     },
     {
      "ticker": "XLV",
      "quadrant": "Leading",
-     "accumulation": -22.31,
-     "why": "price rotating in, money not (accumulation -22.31)"
+     "accumulation": -19.66,
+     "why": "price rotating in, money not (accumulation -19.66)"
     }
    ],
    "short_watch": [
     {
      "ticker": "XLI",
      "quadrant": "Lagging",
-     "accumulation": 13.59,
-     "why": "price rotating out, money not leaving (accumulation 13.59)"
+     "accumulation": 15.92,
+     "why": "price rotating out, money not leaving (accumulation 15.92)"
+    },
+    {
+     "ticker": "XLRE",
+     "quadrant": "Lagging",
+     "accumulation": 29.27,
+     "why": "price rotating out, money not leaving (accumulation 29.27)"
     },
     {
      "ticker": "XLB",
      "quadrant": "Weakening",
-     "accumulation": 15.05,
-     "why": "price rotating out, money not leaving (accumulation 15.05)"
+     "accumulation": 17.33,
+     "why": "price rotating out, money not leaving (accumulation 17.33)"
     }
    ],
    "watchlist": [],
@@ -3554,6 +3545,7 @@
     "COST",
     "CPAY",
     "CRL",
+    "CRWD",
     "CSCO",
     "CVX",
     "D",
@@ -3561,10 +3553,11 @@
     "DGX",
     "DIS",
     "DLR",
+    "DLTR",
     "DOW",
+    "DRI",
     "DUK",
     "ECL",
-    "EG",
     "EOG",
     "EQIX",
     "ETN",
@@ -3638,7 +3631,6 @@
     "TJX",
     "TMO",
     "TMUS",
-    "TRV",
     "TSLA",
     "TTWO",
     "UNH",
@@ -3673,7 +3665,7 @@
     "sector": "XLU",
     "sector_quadrant": "Improving",
     "from_watchlist": false,
-    "close": 44.5,
+    "close": 44.65,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
@@ -3685,46 +3677,46 @@
      "volume": true,
      "missing": []
     },
-    "entry": 44.66,
-    "stop": 43.52,
-    "stop_pct": 2.55,
-    "risk_per_share": 1.14,
+    "entry": 44.77,
+    "stop": 43.62,
+    "stop_pct": 2.57,
+    "risk_per_share": 1.15,
     "risk_pct": 1.0,
     "shares": 67,
-    "notional": 2992.22,
-    "notional_pct": 29.9,
-    "heat_after": 0.76,
+    "notional": 2999.59,
+    "notional_pct": 30.0,
+    "heat_after": 0.77,
     "blocked_by_heat": false,
     "targets": {
-     "2R": 46.94,
-     "4R": 49.22,
-     "8R": 53.78
+     "2R": 47.07,
+     "4R": 49.37,
+     "8R": 53.97
     },
     "trail": "100 SMA (20-week)",
     "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
     "trail_stats": null,
     "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
-    "invalidated_when": "close below 43.52 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
-    "why": "reclaim of 20-wk SMA 42.80 (close +4.0% vs SMA, flat); vol 1.00x vs tier 1.5x; CMF +0.13; ATR stop 2.0x = 43.52 (2.5%)",
-    "adr_pct": 1.39,
-    "event_risk": "NFP in 1d",
+    "invalidated_when": "close below 43.62 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 42.80 (close +4.3% vs SMA, flat); vol 1.00x vs tier 1.5x; CMF +0.11; ATR stop 2.0x = 43.62 (2.6%)",
+    "adr_pct": 1.33,
+    "event_risk": "NFP in 0d",
     "live": true,
     "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
     "is_etf": true,
     "ticket": {
      "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
-     "trigger": 44.66,
-     "limit": 44.8,
+     "trigger": 44.77,
+     "limit": 44.91,
      "shares": 67,
-     "closing_stop": 43.52,
-     "closing_stop_rule": "if a session CLOSES at or below 43.52, sell at the next open",
-     "disaster_stop": 42.95,
+     "closing_stop": 43.62,
+     "closing_stop_rule": "if a session CLOSES at or below 43.62, sell at the next open",
+     "disaster_stop": 43.04,
      "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-     "atr14": 0.5693
+     "atr14": 0.575
     },
-    "disaster_stop": 42.95,
+    "disaster_stop": 43.04,
     "entry_permitted": false,
-    "entry_block_reason": "binary macro event within 48h: NFP in 1d",
+    "entry_block_reason": "binary macro event within 48h: NFP in 0d",
     "why_note": null,
     "what_would_make_this_wrong": null,
     "instrument_note": null,
@@ -3732,129 +3724,62 @@
     "pending_confirmation": true
    },
    {
-    "ticker": "O",
-    "sector": "XLRE",
-    "sector_quadrant": "Improving",
+    "ticker": "BIIB",
+    "sector": "XLV",
+    "sector_quadrant": "Leading",
     "from_watchlist": false,
-    "close": 59.34,
-    "leader_rank": null,
+    "close": 308.25,
+    "leader_rank": 7,
     "tested_universe": true,
-    "setup": "M0 Rotation",
+    "setup": "M2c Burst",
     "side": "long",
-    "confluence": "2-of-3",
+    "confluence": "3-of-3",
     "legs": {
      "rotation": true,
      "structure": true,
-     "volume": false,
-     "missing": [
-      "volume"
-     ]
+     "volume": true,
+     "missing": []
     },
-    "entry": 59.43,
-    "stop": 58.06,
-    "stop_pct": 2.31,
-    "risk_per_share": 1.37,
-    "risk_pct": 0.5,
-    "shares": 36,
-    "notional": 2139.48,
-    "notional_pct": 21.4,
-    "heat_after": 0.49,
+    "entry": 308.25,
+    "stop": 271.0,
+    "stop_pct": 12.08,
+    "risk_per_share": 37.25,
+    "risk_pct": 1.0,
+    "shares": 2,
+    "notional": 616.5,
+    "notional_pct": 6.2,
+    "heat_after": 0.74,
     "blocked_by_heat": false,
     "targets": {
-     "2R": 62.17,
-     "4R": 64.91,
-     "8R": 70.39
+     "2R": 382.75,
+     "4R": 457.25,
+     "8R": 606.25
     },
-    "trail": "100 SMA (20-week)",
-    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail": "none \u2014 exit day 3-5 or first close < 5 EMA",
+    "trail_why": "Burst trades are not trend trades. No trail by rule.",
     "trail_stats": null,
     "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
-    "invalidated_when": "close below 58.06 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
-    "why": "reclaim of 20-wk SMA 58.80 (close +0.9% vs SMA, flat); vol 0.63x vs tier 1.5x; CMF -0.02; ATR stop 1.5x = 58.06 (2.3%)",
-    "adr_pct": 1.54,
-    "event_risk": "NFP in 1d",
-    "live": true,
-    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "invalidated_when": "close below 271.00 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "Momentum burst from 3-day range",
+    "adr_pct": 3.75,
+    "event_risk": "NFP in 0d",
+    "live": false,
+    "evidence": "FAIL: -0.22R/trade, negative in both halves \u2014 watch only",
     "is_etf": false,
     "ticket": {
      "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
-     "trigger": 59.43,
-     "limit": 59.66,
-     "shares": 36,
-     "closing_stop": 58.06,
-     "closing_stop_rule": "if a session CLOSES at or below 58.06, sell at the next open",
-     "disaster_stop": 57.15,
+     "trigger": 308.25,
+     "limit": 310.99,
+     "shares": 2,
+     "closing_stop": 271.0,
+     "closing_stop_rule": "if a session CLOSES at or below 271.00, sell at the next open",
+     "disaster_stop": 260.06,
      "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-     "atr14": 0.9144
+     "atr14": 10.9407
     },
-    "disaster_stop": 57.15,
+    "disaster_stop": 260.06,
     "entry_permitted": false,
-    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
-    "why_note": null,
-    "what_would_make_this_wrong": null,
-    "instrument_note": null,
-    "teaching_question": null,
-    "pending_confirmation": true
-   },
-   {
-    "ticker": "XLRE",
-    "sector": "XLRE",
-    "sector_quadrant": "Improving",
-    "from_watchlist": false,
-    "close": 43.79,
-    "leader_rank": null,
-    "tested_universe": true,
-    "setup": "M0 Rotation",
-    "side": "long",
-    "confluence": "2-of-3",
-    "legs": {
-     "rotation": true,
-     "structure": true,
-     "volume": false,
-     "missing": [
-      "volume"
-     ]
-    },
-    "entry": 43.9,
-    "stop": 42.63,
-    "stop_pct": 2.89,
-    "risk_per_share": 1.27,
-    "risk_pct": 0.5,
-    "shares": 39,
-    "notional": 1712.1,
-    "notional_pct": 17.1,
-    "heat_after": 0.5,
-    "blocked_by_heat": false,
-    "targets": {
-     "2R": 46.44,
-     "4R": 48.98,
-     "8R": 54.06
-    },
-    "trail": "100 SMA (20-week)",
-    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
-    "trail_stats": null,
-    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
-    "invalidated_when": "close below 42.63 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
-    "why": "reclaim of 20-wk SMA 43.43 (close +0.8% vs SMA, flat); vol 0.71x vs tier 1.5x; CMF -0.06; ATR stop 2.0x = 42.63 (2.9%)",
-    "adr_pct": 1.49,
-    "event_risk": "NFP in 1d",
-    "live": true,
-    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
-    "is_etf": true,
-    "ticket": {
-     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
-     "trigger": 43.9,
-     "limit": 44.06,
-     "shares": 39,
-     "closing_stop": 42.63,
-     "closing_stop_rule": "if a session CLOSES at or below 42.63, sell at the next open",
-     "disaster_stop": 41.99,
-     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-     "atr14": 0.6354
-    },
-    "disaster_stop": 41.99,
-    "entry_permitted": false,
-    "entry_block_reason": "binary macro event within 48h: NFP in 1d",
+    "entry_block_reason": "watch only \u2014 FAIL: -0.22R/trade, negative in both halves \u2014 watch only",
     "why_note": null,
     "what_would_make_this_wrong": null,
     "instrument_note": null,
@@ -3866,7 +3791,7 @@
     "sector": "XLY",
     "sector_quadrant": "Improving",
     "from_watchlist": false,
-    "close": 121.36,
+    "close": 120.77,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
@@ -3880,46 +3805,111 @@
       "volume"
      ]
     },
-    "entry": 121.82,
-    "stop": 116.26,
-    "stop_pct": 4.56,
-    "risk_per_share": 5.56,
+    "entry": 121.11,
+    "stop": 115.6,
+    "stop_pct": 4.55,
+    "risk_per_share": 5.51,
     "risk_pct": 0.5,
-    "shares": 8,
-    "notional": 974.56,
-    "notional_pct": 9.7,
-    "heat_after": 0.44,
+    "shares": 9,
+    "notional": 1089.99,
+    "notional_pct": 10.9,
+    "heat_after": 0.5,
     "blocked_by_heat": false,
     "targets": {
-     "2R": 132.94,
-     "4R": 144.06,
-     "8R": 166.3
+     "2R": 132.13,
+     "4R": 143.15,
+     "8R": 165.19
     },
     "trail": "100 SMA (20-week)",
     "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
     "trail_stats": null,
     "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
-    "invalidated_when": "close below 116.26 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
-    "why": "reclaim of 20-wk SMA 115.10 (close +5.4% vs SMA, rising); vol 0.49x vs tier 1.5x; CMF +0.01; ATR stop 2.0x = 116.26 (4.6%)",
-    "adr_pct": 2.18,
-    "event_risk": "NFP in 1d",
+    "invalidated_when": "close below 115.60 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 115.15 (close +4.9% vs SMA, rising); vol 0.68x vs tier 1.5x; CMF -0.04; ATR stop 2.0x = 115.60 (4.5%)",
+    "adr_pct": 2.11,
+    "event_risk": "NFP in 0d",
     "live": true,
     "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
     "is_etf": true,
     "ticket": {
      "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
-     "trigger": 121.82,
-     "limit": 122.51,
-     "shares": 8,
-     "closing_stop": 116.26,
-     "closing_stop_rule": "if a session CLOSES at or below 116.26, sell at the next open",
-     "disaster_stop": 113.48,
+     "trigger": 121.11,
+     "limit": 121.8,
+     "shares": 9,
+     "closing_stop": 115.6,
+     "closing_stop_rule": "if a session CLOSES at or below 115.60, sell at the next open",
+     "disaster_stop": 112.84,
      "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-     "atr14": 2.7786
+     "atr14": 2.755
     },
-    "disaster_stop": 113.48,
+    "disaster_stop": 112.84,
     "entry_permitted": false,
-    "entry_block_reason": "binary macro event within 48h: NFP in 1d",
+    "entry_block_reason": "binary macro event within 48h: NFP in 0d",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "AMZN",
+    "sector": "XLY",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 258.78,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 260.96,
+    "stop": 245.48,
+    "stop_pct": 5.93,
+    "risk_per_share": 15.48,
+    "risk_pct": 0.5,
+    "shares": 3,
+    "notional": 782.88,
+    "notional_pct": 7.8,
+    "heat_after": 0.46,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 291.92,
+     "4R": 322.88,
+     "8R": 384.8
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 245.48 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 255.99 (close +1.1% vs SMA, rising); vol 0.73x vs tier 1.25x; CMF -0.19; ATR stop 1.5x = 245.48 (5.9%)",
+    "adr_pct": 3.52,
+    "event_risk": "NFP in 0d",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 260.96,
+     "limit": 263.54,
+     "shares": 3,
+     "closing_stop": 245.48,
+     "closing_stop_rule": "if a session CLOSES at or below 245.48, sell at the next open",
+     "disaster_stop": 235.16,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 10.3229
+    },
+    "disaster_stop": 235.16,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
     "why_note": null,
     "what_would_make_this_wrong": null,
     "instrument_note": null,
@@ -3931,8 +3921,8 @@
     "sector": "XLV",
     "sector_quadrant": "Leading",
     "from_watchlist": false,
-    "close": 156.67,
-    "leader_rank": 6,
+    "close": 155.86,
+    "leader_rank": 8,
     "tested_universe": true,
     "setup": "M1 VCP",
     "side": "long",
@@ -3966,23 +3956,23 @@
     "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
     "invalidated_when": "close below 148.57 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
     "why": "VCP",
-    "adr_pct": 4.19,
-    "event_risk": "NFP in 1d",
+    "adr_pct": 3.92,
+    "event_risk": "NFP in 0d",
     "live": false,
     "evidence": "FAIL: 21 ETF trades, negative 2005-15 \u2014 watch only",
     "is_etf": false,
     "ticket": {
      "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
      "trigger": 153.17,
-     "limit": 154.74,
+     "limit": 154.68,
      "shares": 10,
      "closing_stop": 148.57,
      "closing_stop_rule": "if a session CLOSES at or below 148.57, sell at the next open",
-     "disaster_stop": 142.3,
+     "disaster_stop": 142.52,
      "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-     "atr14": 6.2771
+     "atr14": 6.0557
     },
-    "disaster_stop": 142.3,
+    "disaster_stop": 142.52,
     "entry_permitted": false,
     "entry_block_reason": "watch only \u2014 FAIL: 21 ETF trades, negative 2005-15 \u2014 watch only",
     "why_note": null,
@@ -3992,12 +3982,12 @@
     "pending_confirmation": true
    },
    {
-    "ticker": "SN",
-    "sector": null,
-    "sector_quadrant": null,
+    "ticker": "PANW",
+    "sector": "XLK",
+    "sector_quadrant": "Weakening",
     "from_watchlist": false,
-    "close": 256.05,
-    "leader_rank": 2,
+    "close": 461.91,
+    "leader_rank": 4,
     "tested_universe": true,
     "setup": "M2c Burst",
     "side": "long",
@@ -4010,44 +4000,109 @@
       "rotation"
      ]
     },
-    "entry": 256.05,
-    "stop": 239.01,
-    "stop_pct": 6.65,
-    "risk_per_share": 17.04,
+    "entry": 461.91,
+    "stop": 444.91,
+    "stop_pct": 3.68,
+    "risk_per_share": 17.0,
     "risk_pct": 0.5,
     "shares": 2,
-    "notional": 512.1,
-    "notional_pct": 5.1,
+    "notional": 923.82,
+    "notional_pct": 9.2,
     "heat_after": 0.34,
     "blocked_by_heat": false,
     "targets": {
-     "2R": 290.13,
-     "4R": 324.21,
-     "8R": 392.37
+     "2R": 495.91,
+     "4R": 529.91,
+     "8R": 597.91
     },
     "trail": "none \u2014 exit day 3-5 or first close < 5 EMA",
     "trail_why": "Burst trades are not trend trades. No trail by rule.",
     "trail_stats": null,
     "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
-    "invalidated_when": "close below 239.01 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "invalidated_when": "close below 444.91 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
     "why": "Momentum burst from 3-day range",
-    "adr_pct": 4.32,
-    "event_risk": "NFP in 1d",
+    "adr_pct": 5.88,
+    "event_risk": "NFP in 0d",
     "live": false,
     "evidence": "FAIL: -0.22R/trade, negative in both halves \u2014 watch only",
     "is_etf": false,
     "ticket": {
      "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
-     "trigger": 256.05,
-     "limit": 258.65,
+     "trigger": 461.91,
+     "limit": 468.54,
      "shares": 2,
-     "closing_stop": 239.01,
-     "closing_stop_rule": "if a session CLOSES at or below 239.01, sell at the next open",
-     "disaster_stop": 228.6,
+     "closing_stop": 444.91,
+     "closing_stop_rule": "if a session CLOSES at or below 444.91, sell at the next open",
+     "disaster_stop": 418.4,
      "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-     "atr14": 10.4149
+     "atr14": 26.5086
     },
-    "disaster_stop": 228.6,
+    "disaster_stop": 418.4,
+    "entry_permitted": false,
+    "entry_block_reason": "watch only \u2014 FAIL: -0.22R/trade, negative in both halves \u2014 watch only",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "CRWD",
+    "sector": "XLK",
+    "sector_quadrant": "Weakening",
+    "from_watchlist": false,
+    "close": 271.62,
+    "leader_rank": 5,
+    "tested_universe": true,
+    "setup": "M2c Burst",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": false,
+     "structure": true,
+     "volume": true,
+     "missing": [
+      "rotation"
+     ]
+    },
+    "entry": 271.62,
+    "stop": 259.67,
+    "stop_pct": 4.4,
+    "risk_per_share": 11.95,
+    "risk_pct": 0.5,
+    "shares": 4,
+    "notional": 1086.48,
+    "notional_pct": 10.9,
+    "heat_after": 0.48,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 295.52,
+     "4R": 319.42,
+     "8R": 367.22
+    },
+    "trail": "none \u2014 exit day 3-5 or first close < 5 EMA",
+    "trail_why": "Burst trades are not trend trades. No trail by rule.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 259.67 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "Momentum burst from 3-day range",
+    "adr_pct": 6.61,
+    "event_risk": "NFP in 0d",
+    "live": false,
+    "evidence": "FAIL: -0.22R/trade, negative in both halves \u2014 watch only",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 271.62,
+     "limit": 275.94,
+     "shares": 4,
+     "closing_stop": 259.67,
+     "closing_stop_rule": "if a session CLOSES at or below 259.67, sell at the next open",
+     "disaster_stop": 242.38,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 17.2921
+    },
+    "disaster_stop": 242.38,
     "entry_permitted": false,
     "entry_block_reason": "watch only \u2014 FAIL: -0.22R/trade, negative in both halves \u2014 watch only",
     "why_note": null,
@@ -4060,144 +4115,116 @@
   "permitted": [],
   "near_misses": [
    {
-    "ticker": "ABT",
-    "sector": "XLV",
-    "sector_quadrant": "Leading",
-    "from_watchlist": false,
-    "close": 106.08,
-    "leader_rank": null,
-    "tested_universe": true,
-    "setup": "M0 Rotation",
-    "side": "long",
-    "confluence": "2-of-3",
-    "ground": "long_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -22.31); watch until accumulation turns positive"
-   },
-   {
     "ticker": "APD",
     "sector": "XLB",
     "sector_quadrant": "Weakening",
     "from_watchlist": false,
-    "close": 320.99,
+    "close": 323.63,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
     "side": "long",
     "confluence": "2-of-3",
     "ground": "short_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLB Weakening, accumulation 15.05) \u2014 the setup fights the sector rotation; watch only"
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLB Weakening, accumulation 17.33) \u2014 the setup fights the sector rotation; watch only"
+   },
+   {
+    "ticker": "CSCO",
+    "sector": "XLK",
+    "sector_quadrant": "Weakening",
+    "from_watchlist": false,
+    "close": 109.06,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M2c Burst",
+    "side": "long",
+    "confluence": "2-of-3",
+    "ground": "short",
+    "reason": "M2c Burst long (2-of-3) demoted \u2014 long card from a short hunting ground (XLK Weakening, accumulation -34.2) \u2014 the setup fights the sector rotation; watch only"
    },
    {
     "ticker": "HON",
     "sector": "XLI",
     "sector_quadrant": "Lagging",
     "from_watchlist": false,
-    "close": 236.28,
+    "close": 237.32,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
     "side": "long",
     "confluence": "2-of-3",
     "ground": "short_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLI Lagging, accumulation 13.59) \u2014 the setup fights the sector rotation; watch only"
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLI Lagging, accumulation 15.92) \u2014 the setup fights the sector rotation; watch only"
    },
    {
     "ticker": "ISRG",
     "sector": "XLV",
     "sector_quadrant": "Leading",
     "from_watchlist": false,
-    "close": 420.49,
+    "close": 419.0,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
     "side": "long",
     "confluence": "2-of-3",
     "ground": "long_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -22.31); watch until accumulation turns positive"
-   },
-   {
-    "ticker": "META",
-    "sector": "XLC",
-    "sector_quadrant": "Improving",
-    "from_watchlist": false,
-    "close": 646.3,
-    "leader_rank": null,
-    "tested_universe": true,
-    "setup": "M0 Rotation",
-    "side": "long",
-    "confluence": "2-of-3",
-    "ground": "long_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLC Improving \u2014 price rotating in, money not (accumulation -9.57); watch until accumulation turns positive"
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -19.66); watch until accumulation turns positive"
    },
    {
     "ticker": "MRK",
     "sector": "XLV",
     "sector_quadrant": "Leading",
     "from_watchlist": false,
-    "close": 142.72,
+    "close": 142.75,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
     "side": "long",
     "confluence": "2-of-3",
     "ground": "long_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -22.31); watch until accumulation turns positive"
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -19.66); watch until accumulation turns positive"
    },
    {
     "ticker": "RTX",
     "sector": "XLI",
     "sector_quadrant": "Lagging",
     "from_watchlist": false,
-    "close": 203.76,
+    "close": 205.49,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
     "side": "long",
     "confluence": "2-of-3",
     "ground": "short_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLI Lagging, accumulation 13.59) \u2014 the setup fights the sector rotation; watch only"
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLI Lagging, accumulation 15.92) \u2014 the setup fights the sector rotation; watch only"
    },
    {
     "ticker": "VZ",
     "sector": "XLC",
     "sector_quadrant": "Improving",
     "from_watchlist": false,
-    "close": 47.82,
+    "close": 47.43,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
     "side": "long",
     "confluence": "2-of-3",
     "ground": "long_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLC Improving \u2014 price rotating in, money not (accumulation -9.57); watch until accumulation turns positive"
-   },
-   {
-    "ticker": "XLC",
-    "sector": "XLC",
-    "sector_quadrant": "Improving",
-    "from_watchlist": false,
-    "close": 110.57,
-    "leader_rank": null,
-    "tested_universe": true,
-    "setup": "M0 Rotation",
-    "side": "long",
-    "confluence": "2-of-3",
-    "ground": "long_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLC Improving \u2014 price rotating in, money not (accumulation -9.57); watch until accumulation turns positive"
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLC Improving \u2014 price rotating in, money not (accumulation -10.33); watch until accumulation turns positive"
    },
    {
     "ticker": "XLF",
     "sector": "XLF",
     "sector_quadrant": "Improving",
     "from_watchlist": false,
-    "close": 57.21,
+    "close": 56.6,
     "leader_rank": null,
     "tested_universe": true,
     "setup": "M0 Rotation",
     "side": "long",
     "confluence": "2-of-3",
     "ground": "long_watch",
-    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLF Improving \u2014 price rotating in, money not (accumulation -5.23); watch until accumulation turns positive"
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLF Improving \u2014 price rotating in, money not (accumulation -8.78); watch until accumulation turns positive"
    }
   ],
   "refusals": [],
@@ -4208,15 +4235,15 @@
    "size_cut": false,
    "read": "tailwind"
   },
-  "conclusion": "0 entry-permitted cards; 10 near-misses building on watch."
+  "conclusion": "0 entry-permitted cards; 8 near-misses building on watch."
  },
  "next48": {
-  "horizon": "2026-12-07",
+  "horizon": "2026-12-08",
   "events": [
    {
     "event": "NFP",
     "date": "2026-12-04",
-    "days_away": 1,
+    "days_away": 0,
     "affects": "Rates-sensitive sleeves and growth",
     "blackout": true
    }
@@ -4224,7 +4251,7 @@
   "next_event": {
    "event": "FOMC",
    "date": "2026-12-09",
-   "days_away": 6,
+   "days_away": 5,
    "affects": "ALL \u2014 especially USFR/SGOV (front end) and TLT (duration)",
    "blackout": false
   },
@@ -4234,7 +4261,23 @@
   "calendar_asof": "2026-11-01",
   "conclusion": "Binary event inside the window: NFP 2026-12-04. No new entries in the affected sleeves until it prints."
  },
- "alerts": [],
+ "alerts": [
+  {
+   "rule": "dfii10_level",
+   "sessions": 28,
+   "repeat": true
+  },
+  {
+   "rule": "cpi_saar_divergence",
+   "sessions": 15,
+   "repeat": true
+  },
+  {
+   "rule": "sector_dispersion",
+   "sessions": 43,
+   "repeat": true
+  }
+ ],
  "signals": {
   "available": true,
   "new": [
@@ -4512,6 +4555,18 @@
     "benchmark_at_signal": null,
     "context": "regime=credit_stress",
     "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-03_regime_transition_PORT",
+    "date": "2026-12-03",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "credit_stress -> transition_ambiguous (confirmed)",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 3.0, \"USFR\": 2.0, \"TLT\": 7.0, \"KMLM\": 7.0, \"DBMF\": 5.0, \"SCHP\": 5.0}, \"bench_weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench\": \"credit_stress\"}",
     "source": "daily_log"
    },
    {
@@ -4983,18 +5038,6 @@
     "source": "swing_cards"
    },
    {
-    "signal_id": "2026-12-03_flow_divergence_HACK",
-    "date": "2026-12-03",
-    "signal_type": "flow_divergence",
-    "subject": "HACK",
-    "direction": "long",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "ACCUMULATION (price down, money in) \u00b7 flow 5.21% AUM",
-    "notes": "",
-    "source": "rotation"
-   },
-   {
     "signal_id": "2026-12-03_flow_divergence_TLT",
     "date": "2026-12-03",
     "signal_type": "flow_divergence",
@@ -5002,7 +5045,19 @@
     "direction": "long",
     "price_at_signal": null,
     "benchmark_at_signal": null,
-    "context": "ACCUMULATION (price down, money in) \u00b7 flow 2.32% AUM",
+    "context": "ACCUMULATION (price down, money in) \u00b7 flow 5.78% AUM",
+    "notes": "",
+    "source": "rotation"
+   },
+   {
+    "signal_id": "2026-12-03_flow_divergence_IHI",
+    "date": "2026-12-03",
+    "signal_type": "flow_divergence",
+    "subject": "IHI",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "ACCUMULATION (price down, money in) \u00b7 flow 2.95% AUM",
     "notes": "",
     "source": "rotation"
    },
@@ -5014,18 +5069,18 @@
     "direction": "short",
     "price_at_signal": null,
     "benchmark_at_signal": null,
-    "context": "DISTRIBUTION (price up, money out) \u00b7 flow -0.16% AUM",
+    "context": "DISTRIBUTION (price up, money out) \u00b7 flow -0.41% AUM",
     "notes": "",
     "source": "rotation"
    }
   ],
   "scorecard": {
    "coverage": {
-    "signals": 204,
+    "signals": 207,
     "by_type": {
      "confluence_2of3": 13,
      "confluence_3of3": 26,
-     "flow_divergence": 123,
+     "flow_divergence": 126,
      "flow_into_stocks": 1,
      "gold_gate_fail": 1,
      "gold_gate_pass": 1,
@@ -5046,7 +5101,7 @@
     "1w": [
      {
       "signal_type": "flow_divergence",
-      "logged": 123,
+      "logged": 126,
       "n": 104,
       "hit_rate": 39.4,
       "avg_rel": -0.97,
@@ -5129,7 +5184,7 @@
     "4w": [
      {
       "signal_type": "flow_divergence",
-      "logged": 123,
+      "logged": 126,
       "n": 44,
       "hit_rate": 34.1,
       "avg_rel": -2.13,
@@ -5239,12 +5294,12 @@
      },
      {
       "signal_type": "flow_divergence",
-      "logged": 123,
+      "logged": 126,
       "n": 0,
       "hit_rate": null,
       "avg_rel": NaN,
       "med_rel": NaN,
-      "verdict": "WAITING \u2014 123 logged, none past the 12w horizon yet"
+      "verdict": "WAITING \u2014 126 logged, none past the 12w horizon yet"
      },
      {
       "signal_type": "confluence_3of3",
@@ -5294,46 +5349,34 @@
     ]
    }
   },
-  "conclusion": "204 signals on record since 2026-08-14; 3 new this run (flow_divergence). 4-week scores so far: flow_divergence n=44 avg -2.13pp; confluence_3of3 n=20 avg +3.96pp; regime_weekly n=12 avg +0.45pp; confluence_2of3 n=10 avg +1.64pp; stealth_flag n=9 avg +2.18pp. Hit rates appear only at 20+ scored signals.",
+  "conclusion": "207 signals on record since 2026-08-14; 2 new this run (flow_divergence, regime_transition). 4-week scores so far: flow_divergence n=44 avg -2.13pp; confluence_3of3 n=20 avg +3.96pp; regime_weekly n=12 avg +0.45pp; confluence_2of3 n=10 avg +1.64pp; stealth_flag n=9 avg +2.18pp. Hit rates appear only at 20+ scored signals.",
   "new_today": [
    {
-    "signal_id": "2026-12-03_flow_divergence_HACK",
+    "signal_id": "2026-12-03_regime_transition_PORT",
     "date": "2026-12-03",
-    "signal_type": "flow_divergence",
-    "subject": "HACK",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
     "direction": "long",
     "price_at_signal": null,
     "benchmark_at_signal": null,
-    "context": "ACCUMULATION (price down, money in) \u00b7 flow 5.21% AUM",
-    "notes": "",
-    "source": "rotation"
+    "context": "credit_stress -> transition_ambiguous (confirmed)",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 3.0, \"USFR\": 2.0, \"TLT\": 7.0, \"KMLM\": 7.0, \"DBMF\": 5.0, \"SCHP\": 5.0}, \"bench_weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench\": \"credit_stress\"}",
+    "source": "daily_log"
    },
    {
-    "signal_id": "2026-12-03_flow_divergence_TLT",
+    "signal_id": "2026-12-03_flow_divergence_IHI",
     "date": "2026-12-03",
     "signal_type": "flow_divergence",
-    "subject": "TLT",
+    "subject": "IHI",
     "direction": "long",
     "price_at_signal": null,
     "benchmark_at_signal": null,
-    "context": "ACCUMULATION (price down, money in) \u00b7 flow 2.32% AUM",
-    "notes": "",
-    "source": "rotation"
-   },
-   {
-    "signal_id": "2026-12-03_flow_divergence_IWO",
-    "date": "2026-12-03",
-    "signal_type": "flow_divergence",
-    "subject": "IWO",
-    "direction": "short",
-    "price_at_signal": null,
-    "benchmark_at_signal": null,
-    "context": "DISTRIBUTION (price up, money out) \u00b7 flow -0.16% AUM",
+    "context": "ACCUMULATION (price down, money in) \u00b7 flow 2.95% AUM",
     "notes": "",
     "source": "rotation"
    }
   ],
-  "recorded": 3
+  "recorded": 2
  },
  "data_health": [
   {
@@ -5415,7 +5458,7 @@
   },
   {
    "input": "Money Flow bridge",
-   "asof": "2026-12-03",
+   "asof": "2026-12-04",
    "age_days": 0,
    "status": "OK",
    "note": ""
@@ -5429,17 +5472,17 @@
   },
   {
    "input": "Flow map summary",
-   "asof": "2026-12-03",
+   "asof": "2026-12-04",
    "age_days": 0,
    "status": "OK",
    "note": ""
   },
   {
    "input": "Markets bridge",
-   "asof": "2026-12-03",
+   "asof": "2026-12-04",
    "age_days": 0,
-   "status": "STALE",
-   "note": "published 2026-12-03T11:27:09+00:00 \u2014 not the nightly job's publish after the 2026-12-03 close (only that file counts; a browser publish may carry cached inputs)"
+   "status": "OK",
+   "note": ""
   },
   {
    "input": "Swing brief",
@@ -5451,16 +5494,16 @@
   {
    "input": "Position ledger",
    "asof": "2026-07-26",
-   "age_days": 130,
+   "age_days": 131,
    "status": "UNUSED",
    "note": "not tracking real positions \u2014 the model portfolio (section 8) is the reference"
   },
   {
    "input": "Daily log row",
-   "asof": "2026-12-02",
-   "age_days": 1,
-   "status": "STALE",
-   "note": "today's daily log not written yet \u2014 alerts section uses no row"
+   "asof": "2026-12-03",
+   "age_days": 0,
+   "status": "OK",
+   "note": ""
   },
   {
    "input": "COT (freshest)",
@@ -5505,20 +5548,15 @@
   "SCHP": 0.0
  },
  "headline": [
-  "\ud83d\udd14 **Risk alerts:** ALERT Data failure: 2 input(s) block decisions; still open, recovering: Model book -9.1% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues).",
+  "\ud83d\udd14 **Risk alerts:** still open, recovering: Model book -9.1% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues).",
   "Biggest moves: 10Y breakeven -3bp to 2.13% (-1.5\u03c3, 2th pctile).",
   "Regime `transition_ambiguous` (session 2); cross-asset majority CALM; nearest flip is HY OAS +1.02pp to `credit_stress` (~17 typical days).",
-  "Model portfolio: `transition_ambiguous`, drawdown -9.1%, no change today."
+  "Model portfolio: `transition_ambiguous`, drawdown -9.1%, no change today.",
+  "Radar (alert-only): new leaders XLB."
  ],
  "risk_alerts": {
   "available": true,
   "items": [
-   {
-    "key": "DATA_FAIL",
-    "severity": "alert",
-    "state": "active",
-    "title": "Data failure: 2 input(s) block decisions"
-   },
    {
     "key": "LT_DD_10",
     "severity": "alert",
@@ -5526,9 +5564,9 @@
     "title": "Model book -9.1% from peak \u2014 alert"
    }
   ],
-  "live": 1,
-  "line": "\ud83d\udd14 **Risk alerts:** ALERT Data failure: 2 input(s) block decisions; still open, recovering: Model book -9.1% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues).",
-  "conclusion": "\ud83d\udd14 **Risk alerts:** ALERT Data failure: 2 input(s) block decisions; still open, recovering: Model book -9.1% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues)."
+  "live": 0,
+  "line": "\ud83d\udd14 **Risk alerts:** still open, recovering: Model book -9.1% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues).",
+  "conclusion": "\ud83d\udd14 **Risk alerts:** still open, recovering: Model book -9.1% from peak \u2014 alert. Pushed to the phone by tonight's Alerts run (GitHub issues)."
  },
  "conclusions": {
   "base_case": "Base case: `transition_ambiguous` holds. Cross-asset: CALM majority, dissent from rates, fx. Money is confirming only XLU, XLY.",
