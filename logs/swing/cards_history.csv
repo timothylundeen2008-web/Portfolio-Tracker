@@ -389,9 +389,10 @@ date,ticker,setup,side,confluence,entry,stop,close,regime,entry_permitted,block_
 2026-12-02,XLRE,M0 Rotation,long,2-of-3,43.87,42.61,43.56,transition_ambiguous,False,DATA FAILURE: the price feed has no bar for the 2026-12-02 session (latest 2026-12-01). Levels would be a day old. No cards; re-run later — Yahoo usually restores it.
 2026-12-02,XLY,M0 Rotation,long,2-of-3,121.53,115.96,121.41,transition_ambiguous,False,DATA FAILURE: the price feed has no bar for the 2026-12-02 session (latest 2026-12-01). Levels would be a day old. No cards; re-run later — Yahoo usually restores it.
 2026-12-02,META,M0 Rotation,long,2-of-3,652.55,616.28,647.97,transition_ambiguous,False,DATA FAILURE: the price feed has no bar for the 2026-12-02 session (latest 2026-12-01). Levels would be a day old. No cards; re-run later — Yahoo usually restores it.
-2026-12-03,XLU,M0 Rotation,long,3-of-3,44.66,43.52,44.5,transition_ambiguous,False,binary macro event within 48h: NFP in 1d
-2026-12-03,O,M0 Rotation,long,2-of-3,59.43,58.06,59.34,transition_ambiguous,False,stock card — paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)
-2026-12-03,XLRE,M0 Rotation,long,2-of-3,43.9,42.63,43.79,transition_ambiguous,False,binary macro event within 48h: NFP in 1d
-2026-12-03,XLY,M0 Rotation,long,2-of-3,121.82,116.26,121.36,transition_ambiguous,False,binary macro event within 48h: NFP in 1d
-2026-12-03,RVTY,M1 VCP,long,2-of-3,153.17,148.57,156.67,transition_ambiguous,False,"watch only — FAIL: 21 ETF trades, negative 2005-15 — watch only"
-2026-12-03,SN,M2c Burst,long,2-of-3,256.05,239.01,256.05,transition_ambiguous,False,"watch only — FAIL: -0.22R/trade, negative in both halves — watch only"
+2026-12-03,XLU,M0 Rotation,long,3-of-3,44.77,43.62,44.65,transition_ambiguous,False,binary macro event within 48h: NFP in 0d
+2026-12-03,BIIB,M2c Burst,long,3-of-3,308.25,271.0,308.25,transition_ambiguous,False,"watch only — FAIL: -0.22R/trade, negative in both halves — watch only"
+2026-12-03,XLY,M0 Rotation,long,2-of-3,121.11,115.6,120.77,transition_ambiguous,False,binary macro event within 48h: NFP in 0d
+2026-12-03,AMZN,M0 Rotation,long,2-of-3,260.96,245.48,258.78,transition_ambiguous,False,stock card — paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)
+2026-12-03,RVTY,M1 VCP,long,2-of-3,153.17,148.57,155.86,transition_ambiguous,False,"watch only — FAIL: 21 ETF trades, negative 2005-15 — watch only"
+2026-12-03,PANW,M2c Burst,long,2-of-3,461.91,444.91,461.91,transition_ambiguous,False,"watch only — FAIL: -0.22R/trade, negative in both halves — watch only"
+2026-12-03,CRWD,M2c Burst,long,2-of-3,271.62,259.67,271.62,transition_ambiguous,False,"watch only — FAIL: -0.22R/trade, negative in both halves — watch only"
