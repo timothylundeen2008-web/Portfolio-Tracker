@@ -18,7 +18,7 @@ Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no 
 | O9 | +0.13 | -0.11 | -0.11 |
 | O7 | +0.13 | -0.11 | -0.11 |
 | SPY | +0.02 | -0.03 | 0.00 |
-| MODEL_BOOK | +0.28 | 0.00 | 0.00 |
+| MODEL_BOOK | +0.17 | -0.11 | -0.11 |
 
 Judged at the monthly review against the offense-lab bar; a short record proves little either way.
 
