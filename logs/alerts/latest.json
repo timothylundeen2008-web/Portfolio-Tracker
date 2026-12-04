@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T04:48:41+00:00",
-  "date": "2026-12-03",
+  "generated_at": "2026-12-04T11:17:34+00:00",
+  "date": "2026-12-04",
   "version": "alerts v1.2 (provisional engine switch, 2026-11-29; engine layer 2026-11-13; radar row ignored 2026-11-21)",
   "selftest_ok": true,
   "families_read": [
@@ -17,17 +17,11 @@
       "severity": "alert",
       "state": "hold",
       "title": "Model book -9.1% from peak \u2014 alert"
-    },
-    {
-      "key": "DATA_FAIL",
-      "severity": "alert",
-      "state": "active",
-      "title": "Data failure: 2 input(s) block decisions"
     }
   ],
   "actions": [
     {
-      "action": "still open",
+      "action": "close",
       "key": "DATA_FAIL",
       "number": 18
     }
