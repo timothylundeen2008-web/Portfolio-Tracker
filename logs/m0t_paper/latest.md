@@ -21,6 +21,6 @@ Paper only, no money. The swing account itself stays in SGOV. Research, not pers
 | XBI | no order | 3-of-3 | an earlier M0 trade on this fund is still running in the backtest (one per fund) |
 | XLF | no order | 2-of-3 | an earlier M0 trade on this fund is still running in the backtest (one per fund) |
 | XLY | no order | 2-of-3 | an earlier M0 trade on this fund is still running in the backtest (one per fund) |
-| ITB | ORDER | 2-of-3 | buy-stop 94.87, stop 90.14, 10 sh ≈ $949, risk ≈ $47 · size may change if a sell at the open changes the 3-loss streak |
+| ITB | ORDER | 2-of-3 | buy-stop 94.87, stop 90.13, 10 sh ≈ $949, risk ≈ $47 · size may change if a sell at the open changes the 3-loss streak |
 
 *m0t_paper.py 1.2*
