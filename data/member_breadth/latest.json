@@ -1,7 +1,7 @@
 {
  "version": "1.0.1",
- "session": "2026-12-03",
- "generated_at": "2026-12-03T21:49:09+00:00",
+ "session": "2026-12-04",
+ "generated_at": "2026-12-05T00:36:33+00:00",
  "indexes": {
   "spx": {
    "name": "S&P 500",
@@ -10,18 +10,18 @@
    "index": {
     "available": true,
     "label": "Bull",
-    "from_high_pct": -5.12,
+    "from_high_pct": -6.55,
     "high_date": "2026-10-06",
-    "above_200": true,
-    "vs_200_pct": 0.96,
+    "above_200": false,
+    "vs_200_pct": -0.59,
     "ma200_rising": true,
     "ma200_slope_20d_pct": 0.69,
-    "asof": "2026-12-03"
+    "asof": "2026-12-04"
    },
    "members": {
-    "members": 500,
-    "priced": 500,
-    "counted": 499,
+    "members": 501,
+    "priced": 501,
+    "counted": 500,
     "cover": 1.0,
     "short_history": [
      "VYLR"
@@ -29,37 +29,37 @@
     "stale": [],
     "stale_n": 0,
     "available": true,
-    "pct_correction": 55.7,
-    "pct_bear": 32.1,
-    "pct_above_200": 63.0,
-    "pct_above_50": 64.5,
-    "median_from_high": -11.7,
+    "pct_correction": 53.8,
+    "pct_bear": 33.2,
+    "pct_above_200": 62.4,
+    "pct_above_50": 65.0,
+    "median_from_high": -11.8,
     "membership": {
      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
-     "asof": "2026-12-03",
+     "asof": "2026-12-04",
      "live": true
     }
    },
    "weight": {
     "available": true,
     "1m": {
-     "cap": -2.01,
-     "equal": 0.31,
-     "gap": -2.32
+     "cap": -5.05,
+     "equal": -1.59,
+     "gap": -3.46
     },
     "3m": {
-     "cap": -4.16,
-     "equal": 0.33,
-     "gap": -4.48
+     "cap": -5.23,
+     "equal": 0.73,
+     "gap": -5.97
     },
     "12m": {
-     "cap": 9.63,
-     "equal": 17.58,
-     "gap": -7.95
+     "cap": 7.61,
+     "equal": 16.61,
+     "gap": -9.0
     },
     "label": "Broad"
    },
-   "summary": "Index: bull (-5.1% from its high, above a rising 200-day) \u00b7 Members: majority in correction (32% down 20%+, 56% down 10%+) \u00b7 Broad (equal-weight leading) (-4.5 pts over 3 months)"
+   "summary": "Index: bull (-6.5% from its high, below a rising 200-day) \u00b7 Members: majority in correction (33% down 20%+, 54% down 10%+) \u00b7 Broad (equal-weight leading) (-6.0 pts over 3 months)"
   },
   "ndx": {
    "name": "Nasdaq-100",
@@ -68,13 +68,13 @@
    "index": {
     "available": true,
     "label": "Correction",
-    "from_high_pct": -11.52,
+    "from_high_pct": -13.85,
     "high_date": "2026-10-06",
     "above_200": false,
-    "vs_200_pct": -1.74,
+    "vs_200_pct": -4.37,
     "ma200_rising": true,
-    "ma200_slope_20d_pct": 0.68,
-    "asof": "2026-12-03"
+    "ma200_slope_20d_pct": 0.7,
+    "asof": "2026-12-04"
    },
    "members": {
     "members": 101,
@@ -85,38 +85,38 @@
     "stale": [],
     "stale_n": 0,
     "available": true,
-    "pct_correction": 69.3,
-    "pct_bear": 50.5,
-    "pct_above_200": 49.5,
-    "pct_above_50": 50.5,
-    "median_from_high": -20.1,
+    "pct_correction": 68.3,
+    "pct_bear": 52.5,
+    "pct_above_200": 47.5,
+    "pct_above_50": 47.5,
+    "median_from_high": -21.2,
     "membership": {
      "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
-     "asof": "2026-12-03",
+     "asof": "2026-12-04",
      "live": true
     }
    },
    "weight": {
     "available": true,
     "1m": {
-     "cap": -1.91,
-     "equal": -2.18,
-     "gap": 0.27
+     "cap": -5.43,
+     "equal": -4.57,
+     "gap": -0.86
     },
     "3m": {
-     "cap": -6.24,
-     "equal": -9.28,
-     "gap": 3.03
+     "cap": -8.88,
+     "equal": -10.28,
+     "gap": 1.4
     },
     "12m": {
-     "cap": 8.57,
-     "equal": 3.39,
-     "gap": 5.18
+     "cap": 5.45,
+     "equal": 0.45,
+     "gap": 5.0
     },
-    "label": "Narrow"
+    "label": "Even"
    },
-   "summary": "Index: correction (-11.5% from its high, below a rising 200-day) \u00b7 Members: majority in bear (50% down 20%+, 69% down 10%+) \u00b7 Narrow (cap-weight leading) (+3.0 pts over 3 months)"
+   "summary": "Index: correction (-13.8% from its high, below a rising 200-day) \u00b7 Members: majority in bear (52% down 20%+, 68% down 10%+) \u00b7 Cap and equal weight even (+1.4 pts over 3 months)"
   }
  },
- "price_asof": "2026-12-03"
+ "price_asof": "2026-12-04"
 }
