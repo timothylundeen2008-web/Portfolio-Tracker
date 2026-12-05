@@ -4,70 +4,66 @@ Alert-only. The O11 engine and the swing desk act only on their own rules. Resea
 
 ## Pulse (after the close)
 
-- **ALERT** — QQQ closed +6.0% over 5 sessions — a sharp rally.
+- **WARN** — SPY closed below its 200-day (-0.6%): close #1 of 2 (Defense rule).
 
 | Item | Reading |
 |---|---|
-| SPY | 1 day +0.0%, 5 sessions +3.1%, 10 sessions +1.2% |
-| QQQ | 1 day +0.9%, 5 sessions +6.0%, 10 sessions +1.9% |
-| IWM | 1 day -0.1%, 5 sessions +2.9%, 10 sessions +2.4% |
-| SPY vs 200-day | +0.96% (above; 3 close(s) above before today) |
-| QQQ vs 200-day | -1.74% (below; 13 close(s) below before today) |
+| SPY | 1 day -1.5%, 5 sessions -0.0%, 10 sessions +1.7% |
+| QQQ | 1 day -2.6%, 5 sessions +0.5%, 10 sessions +1.5% |
+| IWM | 1 day -0.3%, 5 sessions +0.7%, 10 sessions +4.4% |
+| SPY vs 200-day | -0.59% (below; 4 close(s) above before today) |
+| QQQ vs 200-day | -4.37% (below; 14 close(s) below before today) |
 
 **Biggest moves today, against each fund's normal volatility**
 
 | Up | Move | σ | Down | Move | σ |
 |---|---|---|---|---|---|
-| CIBR Cybersecurity | +8.3% | +2.9 | IBIT Bitcoin | -12.0% | -4.0 |
-| UNG Natural gas | +4.5% | +1.2 | KRE Regional banks | -2.1% | -1.8 |
-| GLD Gold | +2.2% | +1.1 | KBE Banks | -2.0% | -1.7 |
-| SKYY Cloud computing | +2.8% | +1.0 | KIE Insurance | -1.3% | -1.3 |
-| SLV Silver | +3.2% | +0.9 | USO Crude oil | -3.6% | -1.2 |
+| IHI Medical devices | +1.5% | +1.2 | IBIT Bitcoin | -7.1% | -2.0 |
+| IEF 7–10y Treasuries | +0.5% | +1.1 | ETHA Ether | -4.8% | -1.3 |
+| XLRE Real estate | +1.1% | +1.1 | KMLM Managed futures (KFA) | -1.1% | -1.2 |
+| XLV Health care | +1.6% | +1.1 | NLR Nuclear | -4.0% | -1.2 |
+| XLP Consumer staples | +1.0% | +1.0 | LIT Lithium & batteries | -2.9% | -1.2 |
 
 ## Scan (Mon/Wed/Fri)
 
 Leaders (in an uptrend and top fifth by strength vs SPY): **15** of 94 ranked.
 
-- **New leaders:** XLB (Materials)
+- **New leaders:** SKYY (Cloud computing)
 - **Breakdowns:** none
 
 | Fund | Area | Strength vs SPY | Rank | vs 200-day | From 52w high | 5 days |
 |---|---|---|---|---|---|---|
-| USO Crude oil | Commodities | +32.4% | 100 | +6.5% | -17.3% | +0.2% |
-| CIBR Cybersecurity | Themes | +28.9% | 99 | +28.3% | +0.0% | +16.8% |
-| IBB Biotech | US industries | +23.1% | 98 | +19.7% | +0.0% | +3.9% |
-| XBI Biotech (equal weight) | US industries | +19.9% | 97 | +13.7% | -2.9% | +5.1% |
-| XLE Energy | US sectors | +15.3% | 96 | +5.5% | -10.3% | +3.2% |
-| XLV Health care | US sectors | +14.5% | 95 | +13.3% | -3.8% | -0.6% |
-| XLP Consumer staples | US sectors | +12.5% | 94 | +8.6% | -1.1% | -0.7% |
-| IWD Large value | US broad | +9.8% | 91 | +6.7% | -2.8% | +1.2% |
-| KIE Insurance | US industries | +7.7% | 89 | +6.7% | -3.2% | -2.8% |
-| UUP US dollar | Currencies & alts | +7.3% | 87 | +6.5% | +0.0% | +1.5% |
-| DBMF Managed futures | Currencies & alts | +6.7% | 86 | +3.2% | -3.7% | +1.8% |
-| RSP S&P 500 equal weight | US broad | +6.5% | 84 | +5.3% | -1.5% | +1.9% |
-| XLB Materials | US sectors | +6.1% | 83 | +2.6% | -3.2% | +1.9% |
-| USMV Min volatility | US broad | +5.6% | 82 | +6.0% | -1.2% | +1.7% |
-| KMLM Managed futures (KFA) | Currencies & alts | +4.7% | 81 | +1.1% | -6.4% | +2.0% |
+| USO Crude oil | Commodities | +32.1% | 100 | +5.0% | -18.3% | +0.6% |
+| CIBR Cybersecurity | Themes | +32.0% | 99 | +28.8% | +0.0% | +14.1% |
+| IBB Biotech | US industries | +24.9% | 98 | +20.3% | +0.0% | +4.0% |
+| XBI Biotech (equal weight) | US industries | +20.8% | 97 | +13.5% | -3.0% | +3.8% |
+| XLV Health care | US sectors | +16.9% | 96 | +14.9% | -2.3% | +0.6% |
+| XLE Energy | US sectors | +16.2% | 95 | +5.5% | -10.2% | +2.0% |
+| XLP Consumer staples | US sectors | +14.0% | 94 | +9.6% | -0.1% | -0.1% |
+| IWD Large value | US broad | +10.8% | 93 | +6.4% | -3.0% | -0.3% |
+| KIE Insurance | US industries | +8.5% | 90 | +7.4% | -2.5% | -2.5% |
+| XLB Materials | US sectors | +8.1% | 89 | +3.3% | -2.4% | +0.8% |
+| UUP US dollar | Currencies & alts | +7.7% | 87 | +6.3% | -0.1% | +1.0% |
+| RSP S&P 500 equal weight | US broad | +7.4% | 86 | +5.2% | -1.6% | +0.6% |
+| DBMF Managed futures | Currencies & alts | +7.2% | 85 | +2.3% | -4.5% | +0.5% |
+| USMV Min volatility | US broad | +7.1% | 83 | +6.1% | -1.0% | +0.9% |
+| SKYY Cloud computing | Themes | +6.7% | 82 | +9.6% | -12.1% | +5.0% |
 
 ### By area (median strength vs SPY; funds in an uptrend)
 
 | Area | Funds | In uptrend | Median strength |
 |---|---|---|---|
-| Commodities | 11 | 1 | -16.0% |
-| Currencies & alts | 7 | 3 | -3.7% |
-| International | 17 | 3 | -0.3% |
-| Rates & credit | 8 | 2 | -3.7% |
-| Themes | 13 | 2 | -9.8% |
-| US broad | 9 | 5 | +0.0% |
-| US industries | 18 | 6 | -1.1% |
-| US sectors | 11 | 7 | +2.8% |
+| Commodities | 11 | 1 | -12.6% |
+| Currencies & alts | 7 | 3 | -2.8% |
+| International | 17 | 2 | +0.5% |
+| Rates & credit | 8 | 2 | -2.5% |
+| Themes | 13 | 2 | -10.8% |
+| US broad | 9 | 4 | +0.6% |
+| US industries | 18 | 6 | -0.6% |
+| US sectors | 11 | 8 | +3.9% |
 
 ### Radar scoreboard (flags scored vs SPY after 3, 6, 12 months)
 
 No flag is old enough to score yet (first scores after 63 sessions).
-
-## Notes
-
-- Latest SPY bar is 2026-12-03, not today (2026-12-04): data delayed or not a session.
 
 *market_radar.py 1.1*

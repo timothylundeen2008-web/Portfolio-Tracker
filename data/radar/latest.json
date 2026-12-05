@@ -1,11 +1,11 @@
 {
- "asof": "2026-12-03",
+ "asof": "2026-12-04",
  "scan": true,
  "pulse": [
   {
-   "key": "multi:QQQ:5:up",
-   "level": "ALERT",
-   "text": "QQQ closed +6.0% over 5 sessions \u2014 a sharp rally."
+   "key": "engine1:SPY:below",
+   "level": "WARN",
+   "text": "SPY closed below its 200-day (-0.6%): close #1 of 2 (Defense rule)."
   }
  ],
  "leaders": [
@@ -14,8 +14,8 @@
   "IBB",
   "IWD",
   "KIE",
-  "KMLM",
   "RSP",
+  "SKYY",
   "USMV",
   "USO",
   "UUP",
@@ -27,11 +27,9 @@
  ],
  "flags": [
   {
-   "ticker": "XLB",
+   "ticker": "SKYY",
    "kind": "new_leader"
   }
  ],
- "notes": [
-  "Latest SPY bar is 2026-12-03, not today (2026-12-04): data delayed or not a session."
- ]
+ "notes": []
 }
