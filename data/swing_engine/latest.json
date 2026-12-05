@@ -2,8 +2,8 @@
  "version": "1.1.1",
  "mode": "cash",
  "paper_start": "2026-12-01",
- "latest_brief": "2026-12-03",
- "price_date": "2026-12-03",
+ "latest_brief": "2026-12-04",
+ "price_date": "2026-12-04",
  "s3": {
   "sleeves": {
    "SPY": {
@@ -12,8 +12,8 @@
     "entry": null,
     "size_pct": null,
     "open_ret_pct": null,
-    "vs_200d_pct": 0.96,
-    "vs_50d_pct": -2.05
+    "vs_200d_pct": -0.59,
+    "vs_50d_pct": -3.42
    },
    "QQQ": {
     "on_today": false,
@@ -21,18 +21,18 @@
     "entry": null,
     "size_pct": null,
     "open_ret_pct": null,
-    "vs_200d_pct": -1.74,
-    "vs_50d_pct": -3.98
+    "vs_200d_pct": -4.37,
+    "vs_50d_pct": -6.28
    }
   },
   "trades_since_start": [],
   "nav": {
-   "equity": 10005.01,
-   "ret_pct": 0.05
+   "equity": 10006.69,
+   "ret_pct": 0.07
   }
  },
  "target": {
-  "for_session": "2026-12-04",
+  "for_session": "2026-12-07",
   "state": "CASH (no swing rule has passed yet)",
   "switched": false,
   "weights": {
@@ -55,6 +55,12 @@
   {
    "date": "2026-12-03",
    "equity": 9998.0,
+   "cash": 54.44,
+   "holdings": "{\"SGOV\": 99}"
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 10000.97,
    "cash": 54.44,
    "holdings": "{\"SGOV\": 99}"
   }
@@ -84,9 +90,9 @@
   }
  ],
  "equity": {
-  "now": 9998.0,
-  "ret_pct": -0.02,
-  "peak": 9998.0,
+  "now": 10000.97,
+  "ret_pct": 0.01,
+  "peak": 10000.97,
   "dd_pct": 0.0
  },
  "stale_brief": false
