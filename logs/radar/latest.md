@@ -1,66 +1,67 @@
-# Market Radar 1.1 — 2026-12-04
+# Market Radar 1.1 — 2026-12-07
 
 Alert-only. The O11 engine and the swing desk act only on their own rules. Research, not personalized advice.
 
 ## Pulse (after the close)
 
-- **WARN** — SPY closed below its 200-day (-0.6%): close #1 of 2 (Defense rule).
+- **ALERT** — SPY closed below its 200-day for the 2nd day (-1.6%): the O11 Defense rule fires; the model trades next session.
 
 | Item | Reading |
 |---|---|
-| SPY | 1 day -1.5%, 5 sessions -0.0%, 10 sessions +1.7% |
-| QQQ | 1 day -2.6%, 5 sessions +0.5%, 10 sessions +1.5% |
-| IWM | 1 day -0.3%, 5 sessions +0.7%, 10 sessions +4.4% |
-| SPY vs 200-day | -0.59% (below; 4 close(s) above before today) |
-| QQQ vs 200-day | -4.37% (below; 14 close(s) below before today) |
+| SPY | 1 day -1.0%, 5 sessions -1.6%, 10 sessions +4.5% |
+| QQQ | 1 day -1.6%, 5 sessions -2.1%, 10 sessions +5.9% |
+| IWM | 1 day -1.6%, 5 sessions -0.8%, 10 sessions +5.8% |
+| SPY vs 200-day | -1.57% (below; 1 close(s) below before today) |
+| QQQ vs 200-day | -5.90% (below; 15 close(s) below before today) |
 
 **Biggest moves today, against each fund's normal volatility**
 
 | Up | Move | σ | Down | Move | σ |
 |---|---|---|---|---|---|
-| IHI Medical devices | +1.5% | +1.2 | IBIT Bitcoin | -7.1% | -2.0 |
-| IEF 7–10y Treasuries | +0.5% | +1.1 | ETHA Ether | -4.8% | -1.3 |
-| XLRE Real estate | +1.1% | +1.1 | KMLM Managed futures (KFA) | -1.1% | -1.2 |
-| XLV Health care | +1.6% | +1.1 | NLR Nuclear | -4.0% | -1.2 |
-| XLP Consumer staples | +1.0% | +1.0 | LIT Lithium & batteries | -2.9% | -1.2 |
+| KWEB China internet | +2.2% | +1.2 | KRE Regional banks | -1.6% | -1.5 |
+| XLC Communication | +1.7% | +1.0 | KBE Banks | -1.6% | -1.4 |
+| FXE Euro | +0.4% | +1.0 | ETHA Ether | -5.1% | -1.4 |
+| FXI China large caps | +0.8% | +0.8 | IYT Transports | -2.0% | -1.3 |
+| INDA India | +0.7% | +0.8 | XLY Consumer discretionary | -2.2% | -1.3 |
 
 ## Scan (Mon/Wed/Fri)
 
-Leaders (in an uptrend and top fifth by strength vs SPY): **15** of 94 ranked.
+Leaders (in an uptrend and top fifth by strength vs SPY): **16** of 94 ranked.
 
-- **New leaders:** SKYY (Cloud computing)
+- **New leaders:** EWU (United Kingdom)
 - **Breakdowns:** none
 
 | Fund | Area | Strength vs SPY | Rank | vs 200-day | From 52w high | 5 days |
 |---|---|---|---|---|---|---|
-| USO Crude oil | Commodities | +32.1% | 100 | +5.0% | -18.3% | +0.6% |
-| CIBR Cybersecurity | Themes | +32.0% | 99 | +28.8% | +0.0% | +14.1% |
-| IBB Biotech | US industries | +24.9% | 98 | +20.3% | +0.0% | +4.0% |
-| XBI Biotech (equal weight) | US industries | +20.8% | 97 | +13.5% | -3.0% | +3.8% |
-| XLV Health care | US sectors | +16.9% | 96 | +14.9% | -2.3% | +0.6% |
-| XLE Energy | US sectors | +16.2% | 95 | +5.5% | -10.2% | +2.0% |
-| XLP Consumer staples | US sectors | +14.0% | 94 | +9.6% | -0.1% | -0.1% |
-| IWD Large value | US broad | +10.8% | 93 | +6.4% | -3.0% | -0.3% |
-| KIE Insurance | US industries | +8.5% | 90 | +7.4% | -2.5% | -2.5% |
-| XLB Materials | US sectors | +8.1% | 89 | +3.3% | -2.4% | +0.8% |
-| UUP US dollar | Currencies & alts | +7.7% | 87 | +6.3% | -0.1% | +1.0% |
-| RSP S&P 500 equal weight | US broad | +7.4% | 86 | +5.2% | -1.6% | +0.6% |
-| DBMF Managed futures | Currencies & alts | +7.2% | 85 | +2.3% | -4.5% | +0.5% |
-| USMV Min volatility | US broad | +7.1% | 83 | +6.1% | -1.0% | +0.9% |
-| SKYY Cloud computing | Themes | +6.7% | 82 | +9.6% | -12.1% | +5.0% |
+| CIBR Cybersecurity | Themes | +28.5% | 100 | +24.1% | -3.4% | +6.4% |
+| USO Crude oil | Commodities | +27.9% | 99 | +2.5% | -20.1% | -1.5% |
+| IBB Biotech | US industries | +25.8% | 98 | +19.1% | -0.9% | +2.6% |
+| XBI Biotech (equal weight) | US industries | +19.5% | 97 | +11.4% | -4.7% | +0.8% |
+| XLV Health care | US sectors | +19.1% | 96 | +14.8% | -2.3% | +1.1% |
+| XLE Energy | US sectors | +15.3% | 95 | +4.7% | -10.8% | +0.4% |
+| XLP Consumer staples | US sectors | +15.2% | 94 | +9.4% | -0.2% | +1.4% |
+| IWD Large value | US broad | +11.4% | 93 | +5.9% | -3.4% | -0.2% |
+| KIE Insurance | US industries | +9.6% | 91 | +6.5% | -3.2% | -2.0% |
+| UUP US dollar | Currencies & alts | +8.3% | 90 | +6.0% | -0.4% | +0.3% |
+| XLB Materials | US sectors | +8.2% | 89 | +1.6% | -4.0% | -0.2% |
+| RSP S&P 500 equal weight | US broad | +7.7% | 88 | +4.2% | -2.5% | +0.0% |
+| DBMF Managed futures | Currencies & alts | +7.7% | 87 | +1.7% | -5.0% | -0.6% |
+| USMV Min volatility | US broad | +7.6% | 85 | +5.3% | -1.8% | +0.4% |
+| SKYY Cloud computing | Themes | +6.0% | 82 | +7.3% | -13.9% | +1.7% |
+| EWU United Kingdom | International | +5.9% | 81 | +2.0% | -3.3% | +2.4% |
 
 ### By area (median strength vs SPY; funds in an uptrend)
 
 | Area | Funds | In uptrend | Median strength |
 |---|---|---|---|
-| Commodities | 11 | 1 | -12.6% |
-| Currencies & alts | 7 | 3 | -2.8% |
-| International | 17 | 2 | +0.5% |
-| Rates & credit | 8 | 2 | -2.5% |
-| Themes | 13 | 2 | -10.8% |
-| US broad | 9 | 4 | +0.6% |
-| US industries | 18 | 6 | -0.6% |
-| US sectors | 11 | 8 | +3.9% |
+| Commodities | 11 | 1 | -11.0% |
+| Currencies & alts | 7 | 2 | -2.3% |
+| International | 17 | 1 | +0.3% |
+| Rates & credit | 8 | 2 | -1.6% |
+| Themes | 13 | 2 | -13.3% |
+| US broad | 9 | 3 | +0.0% |
+| US industries | 18 | 6 | -0.2% |
+| US sectors | 11 | 8 | +5.0% |
 
 ### Radar scoreboard (flags scored vs SPY after 3, 6, 12 months)
 

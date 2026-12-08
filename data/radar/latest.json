@@ -1,16 +1,18 @@
 {
- "asof": "2026-12-04",
+ "asof": "2026-12-07",
  "scan": true,
+ "generated_at": "2026-12-08T07:36:04+00:00",
  "pulse": [
   {
-   "key": "engine1:SPY:below",
-   "level": "WARN",
-   "text": "SPY closed below its 200-day (-0.6%): close #1 of 2 (Defense rule)."
+   "key": "engine2:SPY:below",
+   "level": "ALERT",
+   "text": "SPY closed below its 200-day for the 2nd day (-1.6%): the O11 Defense rule fires; the model trades next session."
   }
  ],
  "leaders": [
   "CIBR",
   "DBMF",
+  "EWU",
   "IBB",
   "IWD",
   "KIE",
@@ -27,7 +29,7 @@
  ],
  "flags": [
   {
-   "ticker": "SKYY",
+   "ticker": "EWU",
    "kind": "new_leader"
   }
  ],
