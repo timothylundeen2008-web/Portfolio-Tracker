@@ -26,7 +26,7 @@ Alert-only. The O11 engine and the swing desk act only on their own rules. Resea
 
 ## Scan (Mon/Wed/Fri)
 
-Leaders (in an uptrend and top fifth by strength vs SPY): **16** of 94 ranked.
+Leaders (in an uptrend and top fifth by strength vs SPY): **16** of 93 ranked.
 
 - **New leaders:** EWU (United Kingdom)
 - **Breakdowns:** none
@@ -40,7 +40,7 @@ Leaders (in an uptrend and top fifth by strength vs SPY): **16** of 94 ranked.
 | XLV Health care | US sectors | +19.1% | 96 | +14.8% | -2.3% | +1.1% |
 | XLE Energy | US sectors | +15.3% | 95 | +4.7% | -10.8% | +0.4% |
 | XLP Consumer staples | US sectors | +15.2% | 94 | +9.4% | -0.2% | +1.4% |
-| IWD Large value | US broad | +11.4% | 93 | +5.9% | -3.4% | -0.2% |
+| IWD Large value | US broad | +11.4% | 92 | +5.9% | -3.4% | -0.2% |
 | KIE Insurance | US industries | +9.6% | 91 | +6.5% | -3.2% | -2.0% |
 | UUP US dollar | Currencies & alts | +8.3% | 90 | +6.0% | -0.4% | +0.3% |
 | XLB Materials | US sectors | +8.2% | 89 | +1.6% | -4.0% | -0.2% |
@@ -54,7 +54,7 @@ Leaders (in an uptrend and top fifth by strength vs SPY): **16** of 94 ranked.
 
 | Area | Funds | In uptrend | Median strength |
 |---|---|---|---|
-| Commodities | 11 | 1 | -11.0% |
+| Commodities | 10 | 1 | -10.6% |
 | Currencies & alts | 7 | 2 | -2.3% |
 | International | 17 | 1 | +0.3% |
 | Rates & credit | 8 | 2 | -1.6% |
@@ -66,5 +66,9 @@ Leaders (in an uptrend and top fifth by strength vs SPY): **16** of 94 ranked.
 ### Radar scoreboard (flags scored vs SPY after 3, 6, 12 months)
 
 No flag is old enough to score yet (first scores after 63 sessions).
+
+## Notes
+
+- No data for 1 fund(s): SLV.
 
 *market_radar.py 1.1*
