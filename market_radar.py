@@ -37,6 +37,7 @@ import json
 import math
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -426,14 +427,21 @@ def fetch(tickers: list, period: str = "3y") -> pd.DataFrame:
     return c.dropna(how="all")
 
 
+def should_notify(last, expect, now, event: str = "") -> bool:
+    """N136: alert for the session the run describes. Review m3: a DISPATCHED run (the watchdog's) alerts only
+    in the evening (16:00-23:59 ET), so a 02:35 morning re-launch does not push to the phone; a SCHEDULED run
+    alerts whenever GitHub fires it (second review m1: GitHub has fired evening crons after midnight)."""
+    if last != expect:
+        return False
+    return event == "schedule" or 16 <= now.hour <= 23
+
+
 def main() -> int:
     import market_time as mt
     ap = argparse.ArgumentParser()
     ap.add_argument("--scan", action="store_true")
     a, _ = ap.parse_known_args()
     now = mt.now_et()
-    stamp = now.date().isoformat()
-    scan = a.scan or now.weekday() in SCAN_DAYS
     notes = []
     closes = fetch(sorted(UNIVERSE))
     missing = sorted(set(UNIVERSE) - set(closes.columns[closes.notna().any()]))
@@ -441,8 +449,16 @@ def main() -> int:
         print("[radar] DATA FAILURE: no SPY; nothing written.")
         return 1
     last = pd.Timestamp(closes["SPY"].dropna().index[-1]).date()
-    if last != now.date():
-        notes.append(f"Latest SPY bar is {last}, not today ({now.date()}): data delayed or not a session.")
+    # N136 (2026-12-07): the run is dated, and its scan day chosen, by the session it describes (the last
+    # SPY bar), not the calendar day it ran on. A late run after midnight is still that session's radar.
+    stamp = last.isoformat()
+    scan = a.scan or last.weekday() in SCAN_DAYS
+    try:
+        expect = mt.evening_session(now, 18) or now.date()
+    except Exception:
+        expect = now.date()
+    if last != expect:
+        notes.append(f"Latest SPY bar is {last}, not the expected session {expect}: data delayed or not a session.")
     if missing:
         notes.append(f"No data for {len(missing)} fund(s): {', '.join(missing)}.")
     m = metrics(closes)
@@ -473,7 +489,9 @@ def main() -> int:
         board = scoreboard(sc)
     m.round(3).to_csv(OUT_DATA / "latest_metrics.csv")
     (OUT_DATA / "latest.json").write_text(json.dumps({
-        "asof": str(last), "scan": scan, "pulse": [{"key": k, "level": lv, "text": tx} for k, lv, tx in pl["found"]],
+        "asof": str(last), "scan": scan,
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),   # review M3: run time
+        "pulse": [{"key": k, "level": lv, "text": tx} for k, lv, tx in pl["found"]],
         "leaders": sorted(m.index[m["leader"]].tolist()), "flags": [{"ticker": t, "kind": k} for t, k in fl],
         "notes": notes}, indent=1))
     md = render(stamp, pl, m, scan, fl, board, notes)
@@ -485,7 +503,7 @@ def main() -> int:
             f.write(md)
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     owner = os.environ.get("GITHUB_REPOSITORY_OWNER") or (repo or "/").split("/")[0]
-    if token and repo and last == now.date():
+    if token and repo and should_notify(last, expect, now, os.environ.get("GITHUB_EVENT_NAME", "")):
         try:
             print(notify(pl["found"], stamp, Issues(repo, token), owner))
         except Exception as e:
@@ -658,6 +676,59 @@ def selftest() -> dict:
                 f.append("N113: fetch must drop a bar for a session that has not opened")
     except ImportError:
         pass
+    # N136: a late run (Tue 22:39 ET for Monday's... here Fri 2026-11-20's bars, run Sat 00:40 ET) is dated by
+    # its session and picks the session's scan day; nothing is written outside a temporary directory
+    import tempfile, sys as _sys
+    from datetime import datetime
+    import market_time as _mtr
+    g = globals()
+    saved = (g["fetch"], g["OUT_DATA"], g["OUT_LOGS"], _mtr.now_et, list(_sys.argv), os.environ.get("GITHUB_STEP_SUMMARY"))
+    try:
+        tmp = Path(tempfile.mkdtemp())
+        g["fetch"] = lambda tickers, period="3y": closes.reindex(columns=list(dict.fromkeys(["SPY"] + list(closes.columns))))
+        g["OUT_DATA"], g["OUT_LOGS"] = tmp / "data", tmp / "logs"
+        _mtr.now_et = lambda: datetime(2026, 11, 21, 0, 40, tzinfo=_mtr.ET)      # Saturday 00:40 ET
+        _sys.argv = ["market_radar.py"]
+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        _tok = os.environ.pop("GITHUB_TOKEN", None)              # never open a real issue from the test
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = main()
+        lj = json.loads((tmp / "data" / "latest.json").read_text())
+        if rc != 0 or lj.get("asof") != "2026-11-20" or not (tmp / "logs" / "2026-11-20.md").exists() \
+                or (tmp / "logs" / "2026-11-21.md").exists():
+            f.append(f"N136: a late run is dated by its session (2026-11-20), not the run's calendar day: "
+                     f"{lj.get('asof')} {sorted(x.name for x in (tmp / 'logs').glob('*.md'))}")
+        if not lj.get("scan"):
+            f.append("N136: Friday's session is a scan day even when its run lands on Saturday")
+        if not lj.get("generated_at"):
+            f.append("review M3: latest.json records when the run happened (generated_at)")
+        missing_keys = {"asof", "scan", "generated_at", "pulse", "leaders", "flags", "notes"} - set(lj)
+        if missing_keys:
+            f.append(f"second review B1: latest.json keeps every field the brief and app read: missing {sorted(missing_keys)}")
+        if any("not the expected session" in n for n in lj.get("notes", [])):
+            f.append(f"N136: a late run for the expected session raises no 'delayed' note: {lj.get('notes')}")
+    except Exception as e:
+        f.append(f"N136: offline main() run failed: {type(e).__name__}: {e}")
+    finally:
+        g["fetch"], g["OUT_DATA"], g["OUT_LOGS"], _mtr.now_et, _sys.argv[:], _ss = saved[0], saved[1], saved[2], saved[3], saved[4], saved[5]
+        if _ss is not None:
+            os.environ["GITHUB_STEP_SUMMARY"] = _ss
+        if locals().get("_tok"):
+            os.environ["GITHUB_TOKEN"] = _tok
+    # N136 / review m3, P5: notify for the session described, in the evening only
+    from datetime import date as _d
+    _ET = _mtr.ET
+    for last_, exp_, when_, want_ in ((_d(2026, 12, 7), _d(2026, 12, 7), datetime(2026, 12, 7, 19, 40, tzinfo=_ET), True),
+                                      (_d(2026, 12, 7), _d(2026, 12, 7), datetime(2026, 12, 8, 2, 35, tzinfo=_ET), False),
+                                      (_d(2026, 12, 4), _d(2026, 12, 7), datetime(2026, 12, 7, 19, 40, tzinfo=_ET), False),
+                                      (_d(2026, 12, 7), _d(2026, 12, 7), datetime(2026, 12, 7, 23, 50, tzinfo=_ET), True)):
+        if should_notify(last_, exp_, when_, "workflow_dispatch") != want_:
+            f.append(f"N136/m3: notify({last_}, {exp_}, {when_:%a %H:%M}) must be {want_}")
+    if not should_notify(_d(2026, 12, 7), _d(2026, 12, 7), datetime(2026, 12, 8, 0, 40, tzinfo=_ET), "schedule"):
+        f.append("second review m1: a late SCHEDULED run after midnight still alerts for its session")
+    if should_notify(_d(2026, 12, 4), _d(2026, 12, 7), datetime(2026, 12, 7, 19, 0, tzinfo=_ET), "schedule"):
+        f.append("second review m1: a scheduled run on a stale bar never alerts")
     return {"ok": not f, "failures": f, "version": VERSION}
 
 

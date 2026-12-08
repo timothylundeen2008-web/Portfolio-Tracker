@@ -34,7 +34,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 55          # v1.3: a pass follows the chain for up to 40 min (N135)
     steps:
       - uses: actions/checkout@v5
         with:

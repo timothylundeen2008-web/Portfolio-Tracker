@@ -448,10 +448,16 @@ def _write_summary(row: dict, kind: str):
 
     meta_path = os.path.join(SUMMARY_DIR, f"{d}_{kind}.meta.json")
     now = mt.now_et()
+    meta = {"et_date": d, "et_hour": now.hour, "run_et": mt.fmt_et(now),
+            "generated_at": mt.now_utc().isoformat(timespec="seconds")}
+    # N137 (2026-12-07): a daily row captured on a stale price bar (Yahoo blanks the session's close from
+    # about 20:00 ET until early morning; the cleaner drops the blank row) is filed and flagged, and the
+    # sidecar says so, so the gate and the watchdog let a later run replace it.
+    if kind == "daily" and (row.get("_ctx") or {}).get("stale_bar"):
+        meta["stale_prices"] = True
+        meta["last_bar"] = (row.get("_ctx") or {}).get("last_bar")
     with open(meta_path, "w", encoding="utf-8") as f:
-        json.dump({"et_date": d, "et_hour": now.hour,
-                  "run_et": mt.fmt_et(now),
-                  "generated_at": mt.now_utc().isoformat(timespec="seconds")}, f)
+        json.dump(meta, f)
     print(f"[auto_log] wrote {meta_path}")
 
 
@@ -686,6 +692,16 @@ def selftest() -> dict:
             fails.append(f"a late run must file under its session with generated_at: {list(lg.get('et_date', []))} {meta}")
         elif not (540 <= float(lg["minutes_since_close"].iloc[-1]) <= 560):
             fails.append(f"minutes_since_close must count from the session's close: {lg['minutes_since_close'].iloc[-1]}")
+        if meta.get("stale_prices"):
+            fails.append("N137: a row with no stale price bar must not be flagged stale_prices")
+        # N137: a row captured on a stale bar says so in its sidecar
+        _write_summary({"et_date": "2026-11-23", "_ctx": {"stale_bar": True, "last_bar": "2026-11-21"}}, kind="daily")
+        meta = json.load(open(meta_p))
+        if not meta.get("stale_prices") or meta.get("last_bar") != "2026-11-21" or not meta.get("generated_at"):
+            fails.append(f"N137: a row captured on a stale price bar is flagged in its sidecar: {meta}")
+        _write_summary({"et_date": "2026-11-23", "_ctx": {"stale_bar": False}}, kind="daily")
+        if json.load(open(meta_p)).get("stale_prices"):
+            fails.append("N137: a re-run on fresh prices clears the flag")
         os.environ["LOG_SESSION_DATE"] = "2026-10-01"
         if log_date() != mt.et_date():
             fails.append("a stale LOG_SESSION_DATE must be ignored")

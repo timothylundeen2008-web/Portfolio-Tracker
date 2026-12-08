@@ -85,7 +85,13 @@ jobs:
           # swing briefs are named by RUN date: accept the session date or later
           swing = any(meta_ok(m) for m in glob.glob("logs/swing/*_brief.meta.json")
                       if os.path.basename(m)[:10] >= d)
-          daily = meta_ok(f"logs/summaries/{d}_daily.meta.json")
+          _lmp = f"logs/summaries/{d}_daily.meta.json"
+          try:
+              _lm = json.load(open(_lmp))
+          except Exception:
+              _lm = {}
+          # N137 (2026-12-07): a daily log captured on a stale price bar is not a ready input
+          daily = meta_ok(_lmp) and not _lm.get("stale_prices")
           # N99: the Markets bridge counts once published after the session's close (nightly job)
           try:
               _mk = json.load(open("data/markets_summary.json"))
@@ -106,6 +112,17 @@ jobs:
               # a brief whose model book is still waiting on this session's
               # closes is NOT complete: the 10:15 PM fallback re-runs it
               mk = (dh.get("Markets bridge") or {}).get("status") == "OK"     # N99: published after the close
+              # N137: a brief built on a stale-flagged log, or before the log's last (re-)filing, is not complete
+              if _lm.get("stale_prices"):
+                  return False
+              try:
+                  from datetime import datetime as _D
+                  _bt = _D.strptime(str(b.get("generated_et")).rsplit(" ", 1)[0], "%b %d, %Y %I:%M %p").replace(tzinfo=mt.ET)
+                  _lt = _D.fromisoformat(str(_lm.get("generated_at")).replace("Z", "+00:00"))
+                  if _bt < _lt:
+                      return False
+              except Exception:
+                  pass
               return sw >= d and lg == d and bool(m.get("available")) and not m.get("pending") and mk
           done = complete()
           if event == "workflow_dispatch":

@@ -1,5 +1,5 @@
 """
-chain_watchdog.py  (v1.2 — 2026-12-03; named so it never shadows the pip package "watchdog" that Streamlit imports)
+chain_watchdog.py  (v1.3 — 2026-12-07; named so it never shadows the pip package "watchdog" that Streamlit imports)
 ───────────────────────────────
 Self-healing check of the nightly chain. GitHub's scheduler has fired our crons 12–19 hours late
 (11-30, 12-01): late enough that the session gates correctly skip them after 09:00 ET, so a whole
@@ -49,6 +49,20 @@ completes the chain without further passes. A pass started by hand on a Monday m
 the watch window" for Friday's session (Friday's night ended Saturday 08:45); the jobs' own gates still
 accept a manual re-launch of Friday until 09:00 Monday.
 
+v1.3 (2026-12-07, N135): GitHub never starts a workflow_run chain from a run that GITHUB_TOKEN dispatched,
+so after the watchdog launched the inputs on 12-04 and 12-07 nothing followed (swing brief, brief, engine
+shadow, M0-T, alerts, swing engine book), and Yahoo blanked the close at ~20:00 before a manual run could
+start them. A pass now FOLLOWS THROUGH: it waits for the runs it launched to finish, refreshes the checkout,
+and plans again, launching the next tier, until nothing is launched, the window closes, or FOLLOW_BUDGET_S
+runs out. Escalation (the issue) is decided once, on the final plan. Three jobs that only ever ran on
+workflow_run or a late cron join the list: Alerts and the Swing Engine Book (after the brief) and the
+Opportunity Radar (an input, N136).
+Review of v1.3 (2026-12-07): the issue is decided from the pass's START time (a pass that runs past 08:45 still
+escalates); a tier is released as soon as ITS inputs finish, not the slowest run launched with it; a failed
+listing during the wait is polled again, never read as finished or missing; the brief is not done if it was
+built before the daily log's last (re-)filing or on a log flagged stale (N137); the radar is done only when its
+latest.json was generated after the close; Alerts needs no Yahoo close; alerts that errored are not done.
+
 Run:  python chain_watchdog.py              (Actions)
       python chain_watchdog.py --dry-run    (prints the plan, launches nothing)
       python chain_watchdog.py --selftest   (offline)
@@ -60,19 +74,24 @@ import json
 import os
 import subprocess
 import sys
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Optional
 
 import market_time as mt
 
-VERSION = "1.2"
+VERSION = "1.3"
 OWNER = "timothylundeen2008-web"
 REPOS = {"PT": f"{OWNER}/portfolio-tracker", "MA": f"{OWNER}/Mechanically-Architected", "MF": f"{OWNER}/Money_Flow"}
 START = time(19, 30)            # on the session's own day: every job's own cron + 45 min (swing brief 18:45)
 STOP = time(8, 45)              # the next morning; the jobs' gates stop accepting the session at 09:00
 ESCALATE_FROM = time(7, 30)     # morning passes escalate anything still missing
 MAX_DISPATCH = 2
+FOLLOW_BUDGET_S = 40 * 60       # v1.3: one pass may follow the chain this long (workflow timeout 55 min)
+FOLLOW_ROUNDS = 25              # review M4: a round ends as soon as ANY launched run finishes
+POLL_S = 30
+APPEAR_S = 180                  # a launched run not listed within 3 min is not waited for
+NO_CLOSE_CHECK = {"alerts"}
 MA_META = "Dashboard/Repression_Dashboard_Claude/logs/summaries/{d}_daily.meta.json"
 
 
@@ -101,6 +120,8 @@ def _after_close(stamp, s: date) -> bool:
 
 
 def _meta_ok(m: dict, s: date) -> bool:
+    if (m or {}).get("stale_prices"):          # v1.3 / N137: a log filed on a stale price bar is not done
+        return False
     g = (m or {}).get("generated_at") or (m or {}).get("run_utc")
     return _after_close(g, s) if g else int((m or {}).get("et_hour", -1)) >= 18
 
@@ -159,6 +180,18 @@ def done_brief(s, root="."):
         return False
     dh = {x.get("input"): x for x in b.get("data_health", [])}
     m = b.get("model", {}) or {}
+    # review M2 / N137: the log the brief was built on must be the session's fresh capture, and the brief
+    # must postdate the log's last filing (a log re-filed on fresh prices invalidates the earlier brief)
+    lm = _load(f"{root}/logs/summaries/{d}_daily.meta.json")
+    if lm.get("stale_prices"):
+        return False
+    bt = _brief_time(s, root)
+    try:
+        lg = datetime.fromisoformat(str(lm.get("generated_at")).replace("Z", "+00:00"))
+        if bt is not None and bt < lg:
+            return False
+    except Exception:
+        pass
     return (((dh.get("Swing brief") or {}).get("asof") or "") >= d
             and ((dh.get("Daily log row") or {}).get("asof") or "") == d
             and bool(m.get("available")) and not m.get("pending")
@@ -172,6 +205,38 @@ def done_engine_shadow(s, root="."):
 
 def done_m0t_paper(s, root="."):
     return _load(f"{root}/data/m0t_paper/summary.json").get("asof") == s.isoformat()
+
+
+def done_radar(s, root="."):
+    """market_radar.py dates its output by the last SPY bar; the session's run carries that session."""
+    j = _load(f"{root}/data/radar/latest.json")
+    return j.get("asof") == s.isoformat() and _after_close(j.get("generated_at"), s)      # review M3
+
+
+def _brief_time(s, root="."):
+    g = _load(f"{root}/logs/brief/{s.isoformat()}_brief.json").get("generated_et")
+    try:
+        return datetime.strptime(str(g).rsplit(" ", 1)[0], "%b %d, %Y %I:%M %p").replace(tzinfo=mt.ET)
+    except Exception:
+        return None
+
+
+def done_alerts(s, root="."):
+    """alerts.py ran after this session's complete brief (it reads the brief's risk lines)."""
+    bt = _brief_time(s, root)
+    a = _load(f"{root}/logs/alerts/latest.json")
+    if a.get("error") or a.get("selftest_ok") is False:
+        return False
+    g = a.get("generated_at")
+    try:
+        return bt is not None and datetime.fromisoformat(str(g).replace("Z", "+00:00")) >= bt
+    except Exception:
+        return False
+
+
+def done_swing_engine(s, root="."):
+    j = _load(f"{root}/data/swing_engine/latest.json")
+    return j.get("latest_brief") == s.isoformat() and j.get("price_date") == s.isoformat()
 
 
 def done_ma_daily(s, root=".", read_remote: Optional[Callable] = None):
@@ -191,11 +256,14 @@ JOBS = [
     ("markets_bridge", "PT", "markets_bridge.yml", {}, done_markets_bridge, (), "Markets bridge"),
     ("ma_daily", "MA", "scheduled_logs.yml", {"mode": "daily", "session": "{s}"}, done_ma_daily, (), "Markets daily log"),
     ("mf_poll", "MF", "daily_poll_and_publish.yml", {}, done_mf_poll, (), "Money Flow poll"),
+    ("radar", "PT", "market_radar.yml", {"scan": "false"}, done_radar, (), "Opportunity Radar"),
     ("swing_brief", "PT", "swing_brief.yml", {"session": "{s}"}, done_swing_brief, ("markets_bridge", "member_breadth", "leaders"),
      "Swing Desk brief"),
     ("brief", "PT", "daily_brief.yml", {}, done_brief, ("daily_log", "swing_brief", "markets_bridge"), "Consolidated brief"),
     ("engine_shadow", "PT", "engine_shadow.yml", {}, done_engine_shadow, ("brief",), "Engine shadow"),
     ("m0t_paper", "PT", "m0t_paper.yml", {}, done_m0t_paper, ("brief",), "M0-T paper record"),
+    ("alerts", "PT", "alerts.yml", {}, done_alerts, ("brief",), "Alerts"),
+    ("swing_engine", "PT", "swing_engine.yml", {}, done_swing_engine, ("brief",), "Swing engine book"),
 ]
 
 
@@ -296,7 +364,7 @@ def yahoo_close_posted(s: date, fetch: Optional[Callable] = None) -> Optional[bo
 
 
 def plan(now: datetime, gh, root: str = ".", read_remote: Optional[Callable] = None,
-         close_check: Optional[Callable] = None) -> dict:
+         close_check: Optional[Callable] = None, in_flight: Optional[set] = None) -> dict:
     s = night_session(now)
     if s is None:
         return {"session": None, "note": f"outside the watch window ({mt.to_et(now):%a %H:%M} ET)", "jobs": []}
@@ -313,13 +381,17 @@ def plan(now: datetime, gh, root: str = ".", read_remote: Optional[Callable] = N
         row = {"key": key, "label": label, "repo": repo, "workflow": wf, "done": status[key], "action": "none"}
         if status[key]:
             rows.append(row); continue
+        if in_flight and key in in_flight:     # second review: launched this pass, output not landed yet
+            row["action"] = "wait (launched this pass, not yet finished)"; rows.append(row); continue
         waiting = [k for k in needs if not status[k]]
         if waiting:
             row["action"] = f"wait (needs {', '.join(waiting)})"; rows.append(row); continue
-        if posted is None:                       # checked once per pass, only when something needs launching
+        if key in NO_CLOSE_CHECK:                # review m3: alerts read the brief, not prices
+            pass
+        elif posted is None:                     # checked once per pass, only when something needs launching
             posted = (close_check or yahoo_close_posted)(s)
             posted = "unknown" if posted is None else posted
-        if posted is not True:
+        if key not in NO_CLOSE_CHECK and posted is not True:
             row["action"] = ("wait (Yahoo has not posted the session close yet)" if posted is False
                              else "wait (Yahoo could not be read)")
             rows.append(row); continue
@@ -348,8 +420,8 @@ def plan(now: datetime, gh, root: str = ".", read_remote: Optional[Callable] = N
 
 
 def run(now: datetime, gh, root: str = ".", dry: bool = False, read_remote: Optional[Callable] = None,
-        close_check: Optional[Callable] = None) -> dict:
-    p = plan(now, gh, root, read_remote, close_check)
+        close_check: Optional[Callable] = None, escalate_now: bool = True, in_flight: Optional[set] = None) -> dict:
+    p = plan(now, gh, root, read_remote, close_check, in_flight)
     if p["session"] is None:
         return p
     for row in p["jobs"]:
@@ -358,8 +430,18 @@ def run(now: datetime, gh, root: str = ".", dry: bool = False, read_remote: Opti
                 row["result"] = "dry run"
                 continue
             inputs = {k: v.format(s=p["session"]) for k, v in next(j[3] for j in JOBS if j[0] == row["key"]).items()}
+            row["launched_at"] = datetime.now(timezone.utc)
             ok, msg = gh.dispatch(row["repo"], row["workflow"], inputs)
             row["result"] = "launched" if ok else f"launch FAILED: {msg}"
+    if escalate_now:
+        escalate(p, now, gh, dry)
+    return p
+
+
+def escalate(p: dict, now: datetime, gh, dry: bool = False) -> dict:
+    """Open (once per session) the watchdog issue when something is stuck, or on a morning pass with gaps."""
+    if p.get("session") is None:
+        return p
     missing = [r for r in p["jobs"] if not r["done"]]
     late = mt.to_et(now).time() >= ESCALATE_FROM and mt.to_et(now).time() < STOP
     stuck = [r for r in missing if r["action"].startswith("give up") or "FAILED" in r.get("result", "")]
@@ -375,6 +457,90 @@ def run(now: datetime, gh, root: str = ".", dry: bool = False, read_remote: Opti
     return p
 
 
+def _wait_for(gh, pending: dict, deadline: float, clock: Callable, sleep: Callable) -> tuple:
+    """Wait until ANY pending launched run finishes (review M4: a tier is released by its own inputs, not the
+    slowest run launched with it). pending: key -> (repo, workflow, launch time).
+    Returns (status, finished keys): 'progress' | 'timeout' | 'unseen' (a launched run never appeared in the
+    listing, so a later round could not count it as a re-launch: the pass must stop)."""
+    first_missing = {}
+    while True:
+        finished, unseen = [], []
+        for key, (repo, wf, t0) in pending.items():
+            if clock() > deadline:
+                return "timeout", finished
+            rs = gh.runs(repo, wf)
+            if rs is None:                 # review m1: a failed listing says nothing; look again next poll
+                continue
+            mine = []
+            for r in rs:
+                try:
+                    c = datetime.fromisoformat(str(r.get("createdAt")).replace("Z", "+00:00"))
+                except Exception:
+                    continue
+                if r.get("event") == "workflow_dispatch" and c >= t0 - timedelta(seconds=15):
+                    mine.append(r)
+            if not mine:
+                first_missing.setdefault(key, clock())
+                if clock() - first_missing[key] >= APPEAR_S:
+                    unseen.append(key)
+                continue
+            first_missing.pop(key, None)
+            if all(r.get("status") == "completed" for r in mine):
+                finished.append(key)
+        if unseen:
+            return "unseen", finished
+        if finished:
+            return "progress", finished
+        if clock() + POLL_S > deadline:
+            return "timeout", []
+        sleep(POLL_S)
+
+
+def refresh_checkout(root: str = ".") -> bool:
+    """Bring the read-only checkout up to origin/main (the jobs just committed their outputs)."""
+    a = subprocess.run(["git", "-C", root, "fetch", "--quiet", "--depth=1", "origin", "main"], capture_output=True, text=True)
+    b = subprocess.run(["git", "-C", root, "reset", "--quiet", "--hard", "FETCH_HEAD"], capture_output=True, text=True)
+    return a.returncode == 0 and b.returncode == 0
+
+
+def follow(now_fn: Callable, gh, root: str = ".", dry: bool = False, read_remote: Optional[Callable] = None,
+           close_check: Optional[Callable] = None, refresh: Optional[Callable] = None,
+           clock: Optional[Callable] = None, sleep: Optional[Callable] = None) -> list:
+    """v1.3: one pass, followed through. Returns every round's plan; the last one carries the escalation."""
+    import time as _time
+    clock = clock or _time.monotonic
+    sleep = sleep or _time.sleep
+    refresh = refresh or (lambda: refresh_checkout(root))
+    deadline = clock() + FOLLOW_BUDGET_S
+    start = now_fn()                                       # review M1: escalation is judged at the pass's start
+    p = run(start, gh, root, dry, read_remote, close_check, escalate_now=False)
+    rounds = [p]
+    def _add(plan_):
+        for r in plan_["jobs"]:
+            if r.get("result") == "launched":
+                pending[r["key"]] = (r["repo"], r["workflow"], r["launched_at"])
+    pending = {}
+    _add(p)
+    while pending and p.get("session") is not None and not dry and len(rounds) < FOLLOW_ROUNDS:
+        st, fin = _wait_for(gh, pending, deadline, clock, sleep)
+        p["follow"] = st
+        if st != "progress":
+            break
+        for k in fin:
+            pending.pop(k, None)
+        if not refresh():
+            p["follow"] = "refresh FAILED"
+            break
+        nxt = run(now_fn(), gh, root, dry, read_remote, close_check, escalate_now=False, in_flight=set(pending))
+        if nxt.get("session") != p.get("session"):
+            break                                          # the window closed while waiting
+        p = nxt
+        rounds.append(p)
+        _add(p)
+    escalate(rounds[-1], start, gh, dry)
+    return rounds
+
+
 def render(p: dict) -> str:
     if p.get("session") is None:
         return f"## Watchdog\n\n{p.get('note')}\n"
@@ -385,7 +551,18 @@ def render(p: dict) -> str:
         L.append(f"| {r['label']} | {r['repo']} | {'✓' if r['done'] else '✗'} | {r['action']} {r.get('result', '')} |")
     if p.get("issue"):
         L += ["", f"Issue: {p['issue']}"]
+    if p.get("follow"):
+        L += ["", f"Follow-through: {p['follow']}"]
     return "\n".join(L) + "\n"
+
+
+def render_rounds(rounds: list) -> str:
+    if len(rounds) == 1:
+        return render(rounds[0])
+    out = []
+    for i, p in enumerate(rounds, 1):
+        out.append(render(p).replace("## Watchdog", f"## Watchdog round {i} of {len(rounds)}", 1))
+    return "\n".join(out)
 
 
 # ── selftest ────────────────────────────────────────────────────────────────
@@ -409,9 +586,271 @@ class FakeGH:
         return True, "created"
 
 
+class FollowGH(FakeGH):
+    """FakeGH whose dispatched runs appear in the listing and finish after `polls` looks."""
+    def __init__(self, tokens=("PT",), polls=1, appear=True, clock=None):
+        super().__init__(tokens=tokens)
+        self.polls, self.appear, self.clock, self._seen = polls, appear, clock, {}
+
+    def dispatch(self, repo, wf, inputs):
+        self.launched.append((repo, wf, dict(inputs)))
+        if self.appear:
+            t = datetime.now(timezone.utc).isoformat()
+            left = self.polls.get(wf, 1) if isinstance(self.polls, dict) else self.polls
+            self._runs.setdefault((repo, wf), []).append({"event": "workflow_dispatch", "createdAt": t,
+                                                          "status": "in_progress", "_left": left})
+        return True, ""
+
+    def runs(self, repo, wf):
+        out = []
+        for r in self._runs.get((repo, wf), []):
+            if r.get("status") == "in_progress":
+                r["_left"] -= 1
+                if r["_left"] < 0:
+                    r["status"] = "completed"
+            out.append(dict(r))
+        return out
+
+
+def _follow_selftest(f: list) -> None:
+    """v1.3 (N135): one pass follows the chain from nothing to complete, and stops safely otherwise."""
+    import tempfile
+    ET = mt.ET
+    s, after = date(2026, 12, 2), "2026-12-03T00:40:00+00:00"
+    now = datetime(2026, 12, 2, 19, 35, tzinfo=ET)
+    def fresh():
+        r = Path(tempfile.mkdtemp())
+        for d in ("logs/summaries", "logs/swing", "logs/brief", "data/member_breadth", "data/engine_shadow",
+                  "data/m0t_paper", "data/leaders", "data/radar", "data/swing_engine", "logs/alerts"):
+            (r / d).mkdir(parents=True)
+        return r
+    outputs = {
+        "scheduled_logs.yml": [("logs/summaries/2026-12-02_daily.meta.json", {"generated_at": after})],
+        "leader_screen.yml": [("data/leaders/latest.json", {"session": "2026-12-02"})],
+        "member_breadth.yml": [("data/member_breadth/latest.json", {"session": "2026-12-02", "generated_at": after,
+                                                                     "indexes": {"spx": {"name": "S&P"}}})],
+        "markets_bridge.yml": [("data/markets_summary.json", {"notes": "auto-published by the nightly job",
+                                                              "published_at": after})],
+        "market_radar.yml": [("data/radar/latest.json", {"asof": "2026-12-02", "generated_at": after})],
+        "daily_poll_and_publish.yml": [("data/rotation_summary.json", {"published_at": after})],
+        "swing_brief.yml": [("logs/swing/2026-12-02_brief.meta.json", {"generated_at": after}),
+                            ("logs/swing/2026-12-02_brief.json", {"data_health": {}, "leaders": {"session": "2026-12-02"}})],
+        "daily_brief.yml": [("logs/brief/2026-12-02_brief.json", {"generated_et": "Dec 02, 2026 07:50 PM EST",
+            "model": {"available": True}, "data_health": [{"input": "Swing brief", "asof": "2026-12-02"},
+            {"input": "Daily log row", "asof": "2026-12-02"}, {"input": "Markets bridge", "status": "OK"}]})],
+        "engine_shadow.yml": [("data/engine_shadow/status.json", {"last_bar": "2026-12-02", "error": None})],
+        "m0t_paper.yml": [("data/m0t_paper/summary.json", {"asof": "2026-12-02"})],
+        "alerts.yml": [("logs/alerts/latest.json", {"generated_at": "2026-12-03T00:55:00+00:00"})],
+        "swing_engine.yml": [("data/swing_engine/latest.json", {"latest_brief": "2026-12-02", "price_date": "2026-12-02"})],
+    }
+    remote = lambda repo, path: json.dumps({"generated_at": after})
+    yes = lambda d: True
+    class Clock:
+        t = 0.0
+        def __call__(self): return self.t
+        def sleep(self, n): self.t += n
+    def refresher(root, gh, written):
+        def _r():
+            for _, wf, _ in gh.launched:
+                if wf in written:
+                    continue
+                for pth, j in outputs.get(wf, []):
+                    (root / pth).write_text(json.dumps(j))
+                written.add(wf)
+            return True
+        return _r
+    # the full chain in one pass
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT", "MA", "MF"), polls=2)
+    rounds = follow(lambda: now, gh, str(root), read_remote=remote, close_check=yes,
+                    refresh=refresher(root, gh, set()), clock=ck, sleep=ck.sleep)
+    wfs = [w for _, w, _ in gh.launched]
+    last = rounds[-1]
+    if not all(r["done"] for r in last["jobs"]):
+        f.append(f"v1.3: one pass follows the chain to complete: {[(r['key'], r['action']) for r in last['jobs'] if not r['done']]}")
+    if sorted(wfs) != sorted(set(wfs)) or len(wfs) != 12:
+        f.append(f"v1.3: each job is launched exactly once in a followed pass: {wfs}")
+    if any(r.get("result") == "launched" for r in rounds[-1]["jobs"]) and len(rounds) >= FOLLOW_ROUNDS:
+        f.append(f"v1.3: the pass ends on its own, not at the round cap: {len(rounds)}")
+    if gh.issues:
+        f.append("v1.3: a chain completed in the evening opens no issue")
+    order = {w: i for i, w in enumerate(wfs)}
+    if not (order.get("swing_brief.yml", 99) > order.get("markets_bridge.yml", 99)
+            and order.get("daily_brief.yml", 0) > order.get("swing_brief.yml", 99)
+            and order.get("alerts.yml", 0) > order.get("daily_brief.yml", 99)):
+        f.append(f"v1.3: tiers are launched in dependency order: {wfs}")
+    if f"round 1 of {len(rounds)}" not in render_rounds(rounds) or len(rounds) < 4:
+        f.append("v1.3: the summary shows every round")
+    # runs that never finish: wait to the budget, launch nothing more
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT",), polls=10 ** 6)
+    rounds = follow(lambda: now, gh, str(root), read_remote=remote, close_check=yes,
+                    refresh=refresher(root, gh, set()), clock=ck, sleep=ck.sleep)
+    if len(rounds) != 1 or rounds[0].get("follow") != "timeout" or len(gh.launched) != 5:
+        f.append(f"v1.3: unfinished runs time out after the budget with no further launches: {len(rounds)} "
+                 f"{rounds[0].get('follow')} {len(gh.launched)}")
+    if ck.t > FOLLOW_BUDGET_S:
+        f.append(f"v1.3: the wait never runs past the budget ({ck.t} s)")
+    # a launched run that never shows up: stop waiting after APPEAR_S, do not launch the next tier blind
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT",), appear=False)
+    rounds = follow(lambda: now, gh, str(root), read_remote=remote, close_check=yes,
+                    refresh=lambda: True, clock=ck, sleep=ck.sleep)
+    if ck.t > APPEAR_S + 2 * POLL_S:
+        f.append(f"v1.3: a run that never appears is given up on after ~{APPEAR_S} s, not the whole budget ({ck.t})")
+    if len(rounds) != 1 or rounds[0].get("follow") != "unseen" or len(gh.launched) != 5:
+        f.append(f"v1.3: a launched run that never appears stops the pass (no blind re-launch past the cap): "
+                 f"{len(rounds)} rounds, {rounds[0].get('follow')}, {len(gh.launched)} launches")
+    # a failed refresh stops the follow-through
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT",))
+    rounds = follow(lambda: now, gh, str(root), read_remote=remote, close_check=yes,
+                    refresh=lambda: False, clock=ck, sleep=ck.sleep)
+    if len(rounds) != 1 or rounds[0].get("follow") != "refresh FAILED":
+        f.append(f"v1.3: a failed refresh stops the follow-through: {[r.get('follow') for r in rounds]}")
+    # the window closes while waiting: no launch for a session that has ended
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT",))
+    times = iter([datetime(2026, 12, 3, 8, 40, tzinfo=ET)] + [datetime(2026, 12, 3, 8, 50, tzinfo=ET)] * 20)
+    rounds = follow(lambda: next(times), gh, str(root), read_remote=remote, close_check=yes,
+                    refresh=refresher(root, gh, set()), clock=ck, sleep=ck.sleep)
+    if len(gh.launched) != 5 or len(rounds) != 1:
+        f.append(f"v1.3: nothing is launched once the window has closed: {len(gh.launched)} launches, {len(rounds)} rounds")
+    # a dry run never waits or launches
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT",))
+    rounds = follow(lambda: now, gh, str(root), dry=True, read_remote=remote, close_check=yes,
+                    refresh=lambda: True, clock=ck, sleep=ck.sleep)
+    if gh.launched or len(rounds) != 1 or ck.t:
+        f.append("v1.3: a dry run launches nothing and does not wait")
+    # morning: one issue, from the final round only
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT",), polls=10 ** 6)
+    follow(lambda: datetime(2026, 12, 3, 7, 35, tzinfo=ET), gh, str(root), read_remote=remote, close_check=yes,
+           refresh=refresher(root, gh, set()), clock=ck, sleep=ck.sleep)
+    if len(gh.issues) != 1:
+        f.append(f"v1.3: a morning pass with gaps opens exactly one issue: {gh.issues}")
+    # review M1: a pass that starts at 08:35 and runs past 08:45 still escalates (judged at its start)
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT",), polls=10 ** 6)
+    times = iter([datetime(2026, 12, 3, 8, 35, tzinfo=ET)] + [datetime(2026, 12, 3, 8, 55, tzinfo=ET)] * 50)
+    follow(lambda: next(times), gh, str(root), read_remote=remote, close_check=yes,
+           refresh=refresher(root, gh, set()), clock=ck, sleep=ck.sleep)
+    if len(gh.issues) != 1:
+        f.append(f"review M1: an 08:35 pass that ends after 08:45 with gaps opens the issue: {gh.issues}")
+    # review M4: a tier is released by its own inputs; a slow unrelated run does not hold it back
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT", "MA", "MF"), polls={"daily_poll_and_publish.yml": 10 ** 6, "market_radar.yml": 10 ** 6})
+    rounds = follow(lambda: now, gh, str(root), read_remote=remote, close_check=yes,
+                    refresh=refresher(root, gh, set()), clock=ck, sleep=ck.sleep)
+    wf_t = [w for _, w, _ in gh.launched]
+    if "swing_brief.yml" not in wf_t or "daily_brief.yml" not in wf_t or "engine_shadow.yml" not in wf_t:
+        f.append(f"review M4: slow Money Flow / radar runs must not hold back the swing brief and brief: {wf_t}")
+    # second review M-new: a run launched this pass that finishes during the re-plan is never launched again
+    root, ck = fresh(), Clock()
+    gh = FollowGH(tokens=("PT", "MA", "MF"), polls={"daily_poll_and_publish.yml": 3, "market_radar.yml": 6,
+                                                   "member_breadth.yml": 2})
+    def refresh_then_finish():
+        """The race: outputs of runs finished BEFORE the refresh land; right after it, every still-running run
+        finishes (its output lands only at the next refresh), so plan() sees 'completed' with no output."""
+        for (repo_, wf_), rs_ in gh._runs.items():
+            if rs_ and all(r_.get("status") == "completed" for r_ in rs_):
+                for pth, j in outputs.get(wf_, []):
+                    (root / pth).write_text(json.dumps(j))
+        for (repo_, wf_), rs_ in gh._runs.items():
+            for r_ in rs_:
+                r_["status"], r_["_left"] = "completed", -1
+        return True
+    follow(lambda: now, gh, str(root), read_remote=remote, close_check=yes,
+           refresh=refresh_then_finish, clock=ck, sleep=ck.sleep)
+    wfs_r = [w for _, w, _ in gh.launched]
+    dup = sorted({w for w in wfs_r if wfs_r.count(w) > 1})
+    if dup:
+        f.append(f"second review M-new: no job is launched twice in one pass: {dup}")
+    gh = FakeGH(tokens=("PT",))
+    pp = plan(now, gh, str(fresh()), remote, yes, in_flight={"daily_log"})
+    if next(r for r in pp["jobs"] if r["key"] == "daily_log")["action"] != "wait (launched this pass, not yet finished)":
+        f.append("second review M-new: a job launched this pass waits for its own run, whatever the listing says")
+    # review P1: an older dispatch of the same workflow (Matt's, an hour earlier) is not this pass's run
+    gh = FollowGH(tokens=("PT",), appear=False)            # ours is not listed yet; only Matt's older one is
+    t0 = datetime.now(timezone.utc)
+    gh._runs[("PT", "daily_brief.yml")] = [{"event": "workflow_dispatch", "status": "completed",
+                                            "createdAt": (t0 - timedelta(hours=1)).isoformat()}]
+    gh.dispatch("PT", "daily_brief.yml", {})
+    ck = Clock()
+    st, fin = _wait_for(gh, {"brief": ("PT", "daily_brief.yml", t0)}, 300.0, ck, ck.sleep)
+    if fin or st != "unseen":
+        f.append(f"review P1: an earlier completed dispatch must not stand in for this pass's run ({st}, {fin})")
+    # review P2: two runs of ours, one still running: not finished
+    gh = FollowGH(tokens=("PT",), polls=0)
+    gh.dispatch("PT", "daily_brief.yml", {})
+    gh.polls = 10 ** 6
+    gh.dispatch("PT", "daily_brief.yml", {})
+    ck = Clock()
+    st, fin = _wait_for(gh, {"brief": ("PT", "daily_brief.yml", datetime.now(timezone.utc) - timedelta(seconds=5))},
+                        200.0, ck, ck.sleep)
+    if fin:
+        f.append(f"review P2: a launch with any run still in progress is not finished ({st}, {fin})")
+    # review P8 / m1: a failed listing is polled again, never read as finished, and never as missing
+    class Flaky(FollowGH):
+        n = 0
+        def runs(self, repo, wf):
+            self.n += 1
+            return None if self.n % 2 else super().runs(repo, wf)
+    gh = Flaky(tokens=("PT",), polls=10 ** 6)
+    gh.dispatch("PT", "daily_brief.yml", {})
+    ck = Clock()
+    st, fin = _wait_for(gh, {"brief": ("PT", "daily_brief.yml", datetime.now(timezone.utc) - timedelta(seconds=5))},
+                        1200.0, ck, ck.sleep)
+    if fin or st != "timeout":
+        f.append(f"review P8/m1: a flaky listing neither finishes nor 'unseens' a running job: {st} {fin}")
+    gh = FollowGH(tokens=("PT",), appear=False)
+    class Dead(FollowGH):
+        def runs(self, repo, wf):
+            return None
+    gh = Dead(tokens=("PT",))
+    ck = Clock()
+    st, fin = _wait_for(gh, {"brief": ("PT", "daily_brief.yml", datetime.now(timezone.utc))}, 600.0, ck, ck.sleep)
+    if st != "timeout" or fin:
+        f.append(f"review P8: a listing that always fails waits to the budget, nothing finished: {st} {fin}")
+    # review M2: a brief built before the log was re-filed, or on a stale log, is not done
+    root = fresh()
+    for pth, j in [x for v in outputs.values() for x in v]:
+        (root / pth).write_text(json.dumps(j))
+    if not done_brief(s, str(root)):
+        f.append("review M2: the fixture brief (19:50) after the log (19:40) is done")
+    (root / "logs/summaries/2026-12-02_daily.meta.json").write_text(json.dumps(
+        {"generated_at": "2026-12-03T07:35:00+00:00"}))                       # re-filed 02:35 ET
+    if done_brief(s, str(root)):
+        f.append("review M2: a brief built before the log's re-filing is not done")
+    (root / "logs/summaries/2026-12-02_daily.meta.json").write_text(json.dumps(
+        {"generated_at": "2026-12-03T00:30:00+00:00", "stale_prices": True}))
+    if done_brief(s, str(root)):
+        f.append("review M2: a brief on a stale-flagged log is not done")
+    # review m3: alerts need the brief, not the Yahoo close; m4: an errored alerts run is not done
+    root = fresh()
+    for wf_, items in outputs.items():
+        if wf_ in ("alerts.yml",):
+            continue
+        for pth, j in items:
+            (root / pth).write_text(json.dumps(j))
+    gh = FakeGH(tokens=("PT", "MA", "MF"))
+    run(now, gh, str(root), read_remote=remote, close_check=lambda d: False)
+    if [w for _, w, _ in gh.launched] != ["alerts.yml"]:
+        f.append(f"review m3: with the brief done, alerts launch even while Yahoo shows no close: {gh.launched}")
+    (root / "logs/alerts/latest.json").write_text(json.dumps({"generated_at": "2026-12-03T00:55:00+00:00",
+                                                               "error": "boom"}))
+    if done_alerts(s, str(root)):
+        f.append("review m4: an alerts run that errored is not done")
+    # N137: a daily log filed on a stale price bar is not done
+    if _meta_ok({"generated_at": after, "stale_prices": True}, s) or not _meta_ok({"generated_at": after}, s):
+        f.append("N137: a log whose meta says stale_prices is not done; a fresh one is")
+
+
 def selftest() -> dict:
     import tempfile
     f = []
+    _follow_selftest(f)
     ET = mt.ET
     # window: 19:30 on the session's day to 08:45 next morning
     for when, want in ((datetime(2026, 12, 2, 19, 35, tzinfo=ET), "2026-12-02"),
@@ -432,7 +871,7 @@ def selftest() -> dict:
     s = date(2026, 12, 2)
     root = Path(tempfile.mkdtemp())
     for p in ("logs/summaries", "logs/swing", "logs/brief", "data/member_breadth", "data/engine_shadow",
-              "data/m0t_paper", "data/leaders"):
+              "data/m0t_paper", "data/leaders", "data/radar", "data/swing_engine", "logs/alerts"):
         (root / p).mkdir(parents=True)
     after, before = "2026-12-02T23:40:00+00:00", "2026-12-02T18:00:00+00:00"
     def write(p, j):
@@ -445,8 +884,11 @@ def selftest() -> dict:
     gh = FakeGH()
     p = run(now, gh, str(root), read_remote=none_remote, close_check=_yes)
     acts = {r["key"]: r["action"] for r in p["jobs"]}
-    if [w for _, w, _ in gh.launched] != ["scheduled_logs.yml", "leader_screen.yml", "member_breadth.yml", "markets_bridge.yml"]:
-        f.append(f"empty night: the four independent PT inputs launch first: {gh.launched}")
+    if [w for _, w, _ in gh.launched] != ["scheduled_logs.yml", "leader_screen.yml", "member_breadth.yml", "markets_bridge.yml",
+                                            "market_radar.yml"]:
+        f.append(f"empty night: the five independent PT inputs launch first: {gh.launched}")
+    if ("PT", "market_radar.yml", {"scan": "false"}) not in gh.launched:
+        f.append("v1.3: the radar is launched with scan=false (it picks its own scan days)")
     if gh.launched and gh.launched[0][2] != {"mode": "daily", "session": "2026-12-02"}:
         f.append(f"review B1: the daily log is launched with its session: {gh.launched[:1]}")
     if not acts["swing_brief"].startswith("wait (needs") or not acts["brief"].startswith("wait") \
@@ -462,6 +904,13 @@ def selftest() -> dict:
     write("data/markets_summary.json", {"notes": "auto-published by the nightly job", "published_at": after})
     write("data/leaders/latest.json", {"session": "2026-12-02", "version": "v1.1"})
     write("data/rotation_summary.json", {"published_at": after})
+    write("data/radar/latest.json", {"asof": "2026-12-01"})
+    if done_radar(s, str(root)):
+        f.append("v1.3: a radar dated by the previous bar is not done")
+    write("data/radar/latest.json", {"asof": "2026-12-02", "generated_at": "2026-12-02T15:00:00+00:00"})
+    if done_radar(s, str(root)):
+        f.append("review M3: a radar run during the session (before the close) is not the session's radar")
+    write("data/radar/latest.json", {"asof": "2026-12-02", "generated_at": after})
     gh2 = FakeGH(tokens=("PT", "MA", "MF"))
     run(now, gh2, str(root), read_remote=ok_remote, close_check=_yes)
     if [w for _, w, _ in gh2.launched] != ["swing_brief.yml"]:
@@ -496,16 +945,26 @@ def selftest() -> dict:
         f.append("a member breadth file with a warning is not done")
     write("data/member_breadth/latest.json", {"session": "2026-12-02", "generated_at": after, "indexes": {"spx": {"name": "S&P"}}})
     # 5. complete brief -> downstream; the shadow's own rule is its last bar
-    write(f"logs/brief/{s}_brief.json", {"model": {"available": True}, "data_health": [
+    write(f"logs/brief/{s}_brief.json", {"generated_et": "Dec 02, 2026 08:10 PM EST", "model": {"available": True}, "data_health": [
         {"input": "Swing brief", "asof": "2026-12-02"}, {"input": "Daily log row", "asof": "2026-12-02"},
         {"input": "Markets bridge", "status": "OK"}]})
     write("data/engine_shadow/status.json", {"asof": "2026-12-02", "last_bar": "2026-12-01", "error": None})
     gh4 = FakeGH(tokens=("PT", "MA", "MF"))
     run(now, gh4, str(root), read_remote=ok_remote, close_check=_yes)
-    if sorted(w for _, w, _ in gh4.launched) != ["engine_shadow.yml", "m0t_paper.yml"]:
-        f.append(f"review M3: a shadow that booked nothing for the session is relaunched with the M0-T record: {gh4.launched}")
+    if sorted(w for _, w, _ in gh4.launched) != ["alerts.yml", "engine_shadow.yml", "m0t_paper.yml", "swing_engine.yml"]:
+        f.append(f"review M3 / v1.3: after a complete brief the shadow, M0-T, alerts and swing engine launch: {gh4.launched}")
     write("data/engine_shadow/status.json", {"asof": "2026-12-02", "last_bar": "2026-12-02", "error": None})
     write("data/m0t_paper/summary.json", {"asof": "2026-12-02"})
+    write("logs/alerts/latest.json", {"generated_at": "2026-12-03T01:05:00+00:00"})       # 20:05 ET: before the brief
+    if done_alerts(s, str(root)):
+        f.append("v1.3: alerts that ran before the session's brief are not done")
+    write("logs/alerts/latest.json", {"generated_at": "2026-12-03T01:12:00+00:00"})
+    write("data/swing_engine/latest.json", {"latest_brief": "2026-12-02", "price_date": "2026-12-01"})
+    if done_swing_engine(s, str(root)):
+        f.append("v1.3: a swing engine book on the previous price bar is not done")
+    write("data/swing_engine/latest.json", {"latest_brief": "2026-12-02", "price_date": "2026-12-02"})
+    if not (done_alerts(s, str(root)) and done_swing_engine(s, str(root))):
+        f.append("v1.3: alerts after the brief and a swing engine book on the session's bar are done")
     # 6. queued run, the cap, a failed listing, an earlier session's launches
     write(f"logs/brief/{s}_brief.json", {"model": {"available": True, "pending": True}, "data_health": []})
     busy = FakeGH(runs={("PT", "daily_brief.yml"): [{"status": "in_progress", "event": "workflow_run", "createdAt": after}]},
@@ -559,7 +1018,7 @@ def selftest() -> dict:
             yahoo_close_posted(s, lambda t: (_ for _ in ()).throw(ConnectionError()))) != (True, False, False, None):
         f.append("v1.1: yahoo_close_posted reads posted / blank / missing / unreadable")
     # v1.1: a browser re-publish of the bridge after the brief completed is not "missing"
-    write(f"logs/brief/{s}_brief.json", {"model": {"available": True}, "data_health": [
+    write(f"logs/brief/{s}_brief.json", {"generated_et": "Dec 02, 2026 08:10 PM EST", "model": {"available": True}, "data_health": [
         {"input": "Swing brief", "asof": "2026-12-02"}, {"input": "Daily log row", "asof": "2026-12-02"},
         {"input": "Markets bridge", "status": "OK"}]})
     write("data/markets_summary.json", {"notes": "auto-published on Markets Dashboard render", "published_at": after})
@@ -588,7 +1047,7 @@ def selftest() -> dict:
     run(now, pre, str(root), read_remote=ok_remote, close_check=_yes)
     if pre.launched != [("PT", "daily_brief.yml", {})]:
         f.append("v1.2: dispatches earlier on the session's day, before the close, are not re-launches")
-    write(f"logs/brief/{s}_brief.json", {"model": {"available": True}, "data_health": [
+    write(f"logs/brief/{s}_brief.json", {"generated_et": "Dec 02, 2026 08:10 PM EST", "model": {"available": True}, "data_health": [
         {"input": "Swing brief", "asof": "2026-12-02"}, {"input": "Daily log row", "asof": "2026-12-02"},
         {"input": "Markets bridge", "status": "OK"}]})
     # exact session inputs for every job that takes one
@@ -648,8 +1107,8 @@ if __name__ == "__main__":
         r = selftest()
         print(json.dumps(r, indent=2, default=str))
         sys.exit(0 if r["ok"] else 1)
-    p = run(mt.now_et(), GitHub(), dry="--dry-run" in sys.argv)
-    md = render(p)
+    rounds = follow(mt.now_et, GitHub(), dry="--dry-run" in sys.argv)
+    md = render_rounds(rounds)
     print(md)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:

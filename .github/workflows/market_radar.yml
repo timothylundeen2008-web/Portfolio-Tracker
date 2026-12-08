@@ -85,7 +85,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No change."
           else
-            git commit -m "market radar: $(date -u +%Y-%m-%d)"
+            git commit -m "market radar: $(python -c 'import json; print(json.load(open("data/radar/latest.json")).get("asof", "?"))' 2>/dev/null || date -u +%Y-%m-%d)"   # N136: the session, not the UTC date
             for i in 1 2 3; do
               git pull --rebase --autostash origin main && git push && break
               sleep 5

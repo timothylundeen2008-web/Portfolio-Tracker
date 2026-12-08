@@ -151,6 +151,10 @@ jobs:
               try:
                   with open(meta_path) as f:
                       meta = _json.load(f)
+                  # N137 (2026-12-07): a row captured on a stale price bar is not a capture;
+                  # a later run in the window replaces it
+                  if meta.get("stale_prices"):
+                      return False
                   # v2026-11-25: a daily report written after its session's close counts,
                   # even from a late run after midnight (et_hour 0)
                   if session is not None and meta.get("generated_at"):
