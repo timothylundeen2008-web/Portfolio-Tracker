@@ -1,19 +1,19 @@
 {
  "version": "1.2",
- "asof": "2026-12-04",
+ "asof": "2026-12-07",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -0.55,
- "dd_from_high_pct": -0.55,
- "max_dd_pct": -0.55,
- "exposure_avg_pct": 14.2,
- "equity": 9944.93,
- "cash": 7511.42,
- "ret_pct": -0.55,
- "spy_ret_pct": -1.01,
+ "month_pct": -0.92,
+ "dd_from_high_pct": -0.92,
+ "max_dd_pct": -0.92,
+ "exposure_avg_pct": 16.2,
+ "equity": 9907.98,
+ "cash": 7512.68,
+ "ret_pct": -0.92,
+ "spy_ret_pct": -1.96,
  "open": [
   {
    "ticker": "XBI",
@@ -26,9 +26,9 @@
    "stop0": 154.68,
    "stop": 154.68,
    "disaster_stop": 149.51,
-   "close": 164.49,
-   "open_R": -0.05,
-   "value": 1480.41,
+   "close": 161.6,
+   "open_R": -0.33,
+   "value": 1454.4,
    "exit_next_open": null
   },
   {
@@ -42,9 +42,9 @@
    "stop0": 90.13,
    "stop": 90.13,
    "disaster_stop": 87.76,
-   "close": 95.31,
-   "open_R": -0.21,
-   "value": 953.1,
+   "close": 94.09,
+   "open_R": -0.47,
+   "value": 940.9,
    "exit_next_open": null
   }
  ],
@@ -69,9 +69,9 @@
  "orders": [
   {
    "ticker": "XLU",
-   "signal_date": "2026-12-04",
-   "buy_stop": 44.91,
-   "stop": 43.73,
+   "signal_date": "2026-12-07",
+   "buy_stop": 44.46,
+   "stop": 43.27,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLU",
@@ -85,10 +85,10 @@
    "why": "SPY below its 200-day: no new entries"
   },
   {
-   "ticker": "XBI",
-   "signal_date": "2026-12-04",
-   "buy_stop": 166.62,
-   "stop": 156.79,
+   "ticker": "IBB",
+   "signal_date": "2026-12-07",
+   "buy_stop": 227.62,
+   "stop": 216.54,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLV",
@@ -102,27 +102,27 @@
    "why": "SPY below its 200-day: no new entries"
   },
   {
-   "ticker": "XRT",
-   "signal_date": "2026-12-04",
-   "buy_stop": 88.23,
-   "stop": 84.31,
-   "conf": 2,
-   "size_mult": 0.5,
-   "sector": "XLY",
-   "quad": "Improving",
+   "ticker": "XBI",
+   "signal_date": "2026-12-07",
+   "buy_stop": 163.05,
+   "stop": 153.4,
+   "conf": 3,
+   "size_mult": 1.0,
+   "sector": "XLV",
+   "quad": "Leading",
    "mkt_ok": false,
    "asset": "etf",
-   "running": false,
-   "risk_pct": 0.5,
+   "running": true,
+   "risk_pct": 1.0,
    "shares": 0,
    "status": "no order",
    "why": "SPY below its 200-day: no new entries"
   },
   {
    "ticker": "XLY",
-   "signal_date": "2026-12-04",
-   "buy_stop": 121.55,
-   "stop": 116.0,
+   "signal_date": "2026-12-07",
+   "buy_stop": 118.46,
+   "stop": 112.87,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLY",
@@ -136,10 +136,27 @@
    "why": "SPY below its 200-day: no new entries"
   },
   {
+   "ticker": "XLC",
+   "signal_date": "2026-12-07",
+   "buy_stop": 110.86,
+   "stop": 105.36,
+   "conf": 2,
+   "size_mult": 0.5,
+   "sector": "XLC",
+   "quad": "Improving",
+   "mkt_ok": false,
+   "asset": "etf",
+   "running": false,
+   "risk_pct": 0.5,
+   "shares": 0,
+   "status": "no order",
+   "why": "SPY below its 200-day: no new entries"
+  },
+  {
    "ticker": "ITB",
-   "signal_date": "2026-12-04",
-   "buy_stop": 97.09,
-   "stop": 92.2,
+   "signal_date": "2026-12-07",
+   "buy_stop": 96.45,
+   "stop": 91.5,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLY",
@@ -200,6 +217,10 @@
   {
    "date": "2026-12-04",
    "equity": 9944.93
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 9907.98
   }
  ],
  "closed_stats": {
