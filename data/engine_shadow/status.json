@@ -2,8 +2,48 @@
   "version": "v1.2.1",
   "asof": "2026-12-07",
   "start": "2026-12-01",
-  "error": "prices end 2026-12-04, the 2026-12-07 session is missing (N64): nothing booked",
-  "generated_at": "2026-12-08T01:06:00+00:00",
-  "last_bar": "2026-12-04",
-  "reads": []
+  "error": null,
+  "generated_at": "2026-12-08T07:38:41+00:00",
+  "last_bar": "2026-12-07",
+  "reads": [
+    {
+      "engine": "O11",
+      "state": "DEF",
+      "word": "DEFENSE",
+      "since": "2026-12-07",
+      "switched_today": true,
+      "previous": "BAL",
+      "book_next": {
+        "SGOV": 60.0,
+        "GLD": 20.0,
+        "TLT": 20.0
+      }
+    },
+    {
+      "engine": "O9",
+      "state": "DEF",
+      "word": "DEFENSE",
+      "since": "2026-12-07",
+      "switched_today": true,
+      "previous": "BAL",
+      "book_next": {
+        "SGOV": 60.0,
+        "GLD": 20.0,
+        "TLT": 20.0
+      }
+    },
+    {
+      "engine": "O7",
+      "state": "DEF",
+      "word": "DEFENSE",
+      "since": "2026-12-07",
+      "switched_today": true,
+      "previous": "BAL",
+      "book_next": {
+        "SGOV": 60.0,
+        "GLD": 20.0,
+        "TLT": 20.0
+      }
+    }
+  ]
 }
