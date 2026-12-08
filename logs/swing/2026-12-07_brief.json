@@ -1,10 +1,8 @@
 {
   "date": "2026-12-07",
-  "generated_at": "2026-12-08T01:03:53+00:00",
+  "generated_at": "2026-12-08T07:36:04+00:00",
   "annotated": false,
-  "refusals": [
-    "DATA FAILURE: the price feed has no bar for the 2026-12-07 session (latest 2026-12-04). Levels would be a day old. No cards; re-run later \u2014 Yahoo usually restores it."
-  ],
+  "refusals": [],
   "data_gaps": [],
   "regime": {
     "key": "transition_ambiguous",
@@ -19,7 +17,7 @@
     ],
     "fed_posture": null,
     "tripwires": [],
-    "bridge_age_hours": 0.5,
+    "bridge_age_hours": 7.0,
     "regime_read": null
   },
   "exposure": {
@@ -533,9 +531,23 @@
       {
         "ticker": "XLU",
         "quadrant": "Improving",
-        "direction": "Weakening",
+        "direction": "Bottoming",
         "stealth": "Strong Stealth",
         "feeds": "M0 rotation reclaim / M2 breakout (early phase)"
+      },
+      {
+        "ticker": "XLY",
+        "quadrant": "Improving",
+        "direction": "Bottoming",
+        "stealth": null,
+        "feeds": "M0 rotation reclaim / M2 breakout (early phase)"
+      },
+      {
+        "ticker": "XLP",
+        "quadrant": "Leading",
+        "direction": "Weakening",
+        "stealth": null,
+        "feeds": "M1 VCP (confirmed leaders)"
       }
     ],
     "short": [
@@ -548,57 +560,46 @@
         "ticker": "XLE",
         "quadrant": "Weakening",
         "direction": "Topping"
-      },
-      {
-        "ticker": "XLB",
-        "quadrant": "Weakening",
-        "direction": "Topping"
       }
     ],
     "long_watch": [
       {
-        "ticker": "XLY",
-        "quadrant": "Improving",
-        "accumulation": -3.67,
-        "why": "price rotating in, money not (accumulation -3.67)"
-      },
-      {
         "ticker": "XLC",
         "quadrant": "Improving",
-        "accumulation": -19.56,
-        "why": "price rotating in, money not (accumulation -19.56)"
+        "accumulation": -14.55,
+        "why": "price rotating in, money not (accumulation -14.55)"
       },
       {
         "ticker": "XLF",
         "quadrant": "Improving",
-        "accumulation": -25.79,
-        "why": "price rotating in, money not (accumulation -25.79)"
-      },
-      {
-        "ticker": "XLP",
-        "quadrant": "Leading",
-        "accumulation": -11.16,
-        "why": "price rotating in, money not (accumulation -11.16)"
+        "accumulation": -21.84,
+        "why": "price rotating in, money not (accumulation -21.84)"
       },
       {
         "ticker": "XLV",
         "quadrant": "Leading",
-        "accumulation": -30.22,
-        "why": "price rotating in, money not (accumulation -30.22)"
+        "accumulation": -17.18,
+        "why": "price rotating in, money not (accumulation -17.18)"
       }
     ],
     "short_watch": [
       {
         "ticker": "XLI",
         "quadrant": "Lagging",
-        "accumulation": 5.73,
-        "why": "price rotating out, money not leaving (accumulation 5.73)"
+        "accumulation": 16.69,
+        "why": "price rotating out, money not leaving (accumulation 16.69)"
       },
       {
         "ticker": "XLRE",
         "quadrant": "Lagging",
-        "accumulation": 19.6,
-        "why": "price rotating out, money not leaving (accumulation 19.6)"
+        "accumulation": 19.1,
+        "why": "price rotating out, money not leaving (accumulation 19.1)"
+      },
+      {
+        "ticker": "XLB",
+        "quadrant": "Weakening",
+        "accumulation": 0.12,
+        "why": "price rotating out, money not leaving (accumulation 0.12)"
       }
     ],
     "watchlist": [],
@@ -751,11 +752,11 @@
     "missing": [],
     "stale": [],
     "nan_last_cleaned": [],
-    "last_bar": "2026-12-04",
+    "last_bar": "2026-12-07",
     "expected_session": "2026-12-07",
-    "session_missing": true,
+    "session_missing": false,
     "bad_fraction": 0.0,
-    "failed": true
+    "failed": false
   },
   "breadth": {
     "pct_above_200": 67.0,
@@ -829,8 +830,8 @@
   "market_filter": {
     "ok": false,
     "rule": "new entries only while SPY closes above its 200-day SMA",
-    "spy_close": 728.08,
-    "spy_sma": 732.42
+    "spy_close": 721.14,
+    "spy_sma": 732.61
   },
   "open_positions": [],
   "risk_state": {
@@ -891,11 +892,11 @@
   },
   "cards": [
     {
-      "ticker": "AEP",
+      "ticker": "XLU",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 129.68,
+      "close": 44.16,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -907,46 +908,46 @@
         "volume": true,
         "missing": []
       },
-      "entry": 131.55,
-      "stop": 128.48,
-      "stop_pct": 2.33,
-      "risk_per_share": 3.07,
+      "entry": 44.46,
+      "stop": 43.27,
+      "stop_pct": 2.68,
+      "risk_per_share": 1.19,
       "risk_pct": 1.0,
-      "shares": 22,
-      "notional": 2894.1,
-      "notional_pct": 28.9,
-      "heat_after": 0.68,
+      "shares": 67,
+      "notional": 2978.82,
+      "notional_pct": 29.8,
+      "heat_after": 0.8,
       "blocked_by_heat": false,
       "targets": {
-        "2R": 137.69,
-        "4R": 143.83,
-        "8R": 156.11
+        "2R": 46.84,
+        "4R": 49.22,
+        "8R": 53.98
       },
       "trail": "100 SMA (20-week)",
       "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
       "trail_stats": null,
       "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
-      "invalidated_when": "close below 128.48 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
-      "why": "reclaim of 20-wk SMA 124.89 (close +3.8% vs SMA, flat); vol 0.75x vs tier 1.5x; CMF +0.09; ATR stop 1.5x = 128.48 (2.3%)",
-      "adr_pct": 1.65,
+      "invalidated_when": "close below 43.27 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+      "why": "reclaim of 20-wk SMA 42.78 (close +3.2% vs SMA, flat); vol 0.84x vs tier 1.5x; CMF +0.11; ATR stop 2.0x = 43.27 (2.7%)",
+      "adr_pct": 1.24,
       "event_risk": "FOMC in 1d; CPI in 2d",
       "live": true,
       "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
-      "is_etf": false,
+      "is_etf": true,
       "ticket": {
         "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
-        "trigger": 131.55,
-        "limit": 132.06,
-        "shares": 22,
-        "closing_stop": 128.48,
-        "closing_stop_rule": "if a session CLOSES at or below 128.48, sell at the next open",
-        "disaster_stop": 126.44,
+        "trigger": 44.46,
+        "limit": 44.61,
+        "shares": 67,
+        "closing_stop": 43.27,
+        "closing_stop_rule": "if a session CLOSES at or below 43.27, sell at the next open",
+        "disaster_stop": 42.67,
         "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-        "atr14": 2.045
+        "atr14": 0.5971
       },
-      "disaster_stop": 126.44,
+      "disaster_stop": 42.67,
       "entry_permitted": false,
-      "entry_block_reason": "DATA FAILURE: the price feed has no bar for the 2026-12-07 session (latest 2026-12-04). Levels would be a day old. No cards; re-run later \u2014 Yahoo usually restores it.",
+      "entry_block_reason": "market filter: SPY 721.14 below its 200-day 732.61 \u2014 no new swing entries",
       "why_note": null,
       "what_would_make_this_wrong": null,
       "instrument_note": null,
@@ -954,11 +955,11 @@
       "pending_confirmation": true
     },
     {
-      "ticker": "XLU",
-      "sector": "XLU",
+      "ticker": "TSLA",
+      "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 44.41,
+      "close": 368.12,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -970,46 +971,176 @@
         "volume": true,
         "missing": []
       },
-      "entry": 44.91,
-      "stop": 43.73,
-      "stop_pct": 2.63,
-      "risk_per_share": 1.18,
+      "entry": 371.6,
+      "stop": 338.72,
+      "stop_pct": 8.85,
+      "risk_per_share": 32.88,
       "risk_pct": 1.0,
-      "shares": 66,
-      "notional": 2964.06,
-      "notional_pct": 29.6,
-      "heat_after": 0.78,
+      "shares": 3,
+      "notional": 1114.8,
+      "notional_pct": 11.1,
+      "heat_after": 0.99,
       "blocked_by_heat": false,
       "targets": {
-        "2R": 47.27,
-        "4R": 49.63,
-        "8R": 54.35
+        "2R": 437.36,
+        "4R": 503.12,
+        "8R": 634.64
       },
       "trail": "100 SMA (20-week)",
       "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
       "trail_stats": null,
       "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
-      "invalidated_when": "close below 43.73 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
-      "why": "reclaim of 20-wk SMA 42.79 (close +3.8% vs SMA, flat); vol 0.87x vs tier 1.5x; CMF +0.14; ATR stop 2.0x = 43.73 (2.6%)",
-      "adr_pct": 1.27,
+      "invalidated_when": "close below 338.72 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+      "why": "reclaim of 20-wk SMA 365.22 (close +0.8% vs SMA, rising); vol 2.17x vs tier 1.25x; CMF +0.19; ATR stop 1.5x = 338.72 (8.8%)",
+      "adr_pct": 4.26,
+      "event_risk": "FOMC in 1d; CPI in 2d",
+      "live": true,
+      "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+      "is_etf": false,
+      "ticket": {
+        "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+        "trigger": 371.6,
+        "limit": 377.08,
+        "shares": 3,
+        "closing_stop": 338.72,
+        "closing_stop_rule": "if a session CLOSES at or below 338.72, sell at the next open",
+        "disaster_stop": 316.8,
+        "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+        "atr14": 21.9221
+      },
+      "disaster_stop": 316.8,
+      "entry_permitted": false,
+      "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+      "why_note": null,
+      "what_would_make_this_wrong": null,
+      "instrument_note": null,
+      "teaching_question": null,
+      "pending_confirmation": true
+    },
+    {
+      "ticker": "AEP",
+      "sector": "XLU",
+      "sector_quadrant": "Improving",
+      "from_watchlist": false,
+      "close": 128.36,
+      "leader_rank": null,
+      "tested_universe": true,
+      "setup": "M0 Rotation",
+      "side": "long",
+      "confluence": "2-of-3",
+      "legs": {
+        "rotation": true,
+        "structure": true,
+        "volume": false,
+        "missing": [
+          "volume"
+        ]
+      },
+      "entry": 130.13,
+      "stop": 127.0,
+      "stop_pct": 2.41,
+      "risk_per_share": 3.13,
+      "risk_pct": 0.5,
+      "shares": 15,
+      "notional": 1951.95,
+      "notional_pct": 19.5,
+      "heat_after": 0.47,
+      "blocked_by_heat": false,
+      "targets": {
+        "2R": 136.39,
+        "4R": 142.65,
+        "8R": 155.17
+      },
+      "trail": "100 SMA (20-week)",
+      "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+      "trail_stats": null,
+      "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+      "invalidated_when": "close below 127.00 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+      "why": "reclaim of 20-wk SMA 124.86 (close +2.8% vs SMA, flat); vol 0.91x vs tier 1.5x; CMF +0.05; ATR stop 1.5x = 127.00 (2.4%)",
+      "adr_pct": 1.63,
+      "event_risk": "FOMC in 1d; CPI in 2d",
+      "live": true,
+      "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+      "is_etf": false,
+      "ticket": {
+        "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+        "trigger": 130.13,
+        "limit": 130.65,
+        "shares": 15,
+        "closing_stop": 127.0,
+        "closing_stop_rule": "if a session CLOSES at or below 127.00, sell at the next open",
+        "disaster_stop": 124.91,
+        "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+        "atr14": 2.0886
+      },
+      "disaster_stop": 124.91,
+      "entry_permitted": false,
+      "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+      "why_note": null,
+      "what_would_make_this_wrong": null,
+      "instrument_note": null,
+      "teaching_question": null,
+      "pending_confirmation": true
+    },
+    {
+      "ticker": "XLY",
+      "sector": "XLY",
+      "sector_quadrant": "Improving",
+      "from_watchlist": false,
+      "close": 117.33,
+      "leader_rank": null,
+      "tested_universe": true,
+      "setup": "M0 Rotation",
+      "side": "long",
+      "confluence": "2-of-3",
+      "legs": {
+        "rotation": true,
+        "structure": true,
+        "volume": false,
+        "missing": [
+          "volume"
+        ]
+      },
+      "entry": 118.46,
+      "stop": 112.87,
+      "stop_pct": 4.72,
+      "risk_per_share": 5.59,
+      "risk_pct": 0.5,
+      "shares": 8,
+      "notional": 947.68,
+      "notional_pct": 9.5,
+      "heat_after": 0.45,
+      "blocked_by_heat": false,
+      "targets": {
+        "2R": 129.64,
+        "4R": 140.82,
+        "8R": 163.18
+      },
+      "trail": "100 SMA (20-week)",
+      "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+      "trail_stats": null,
+      "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+      "invalidated_when": "close below 112.87 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+      "why": "reclaim of 20-wk SMA 115.18 (close +1.9% vs SMA, rising); vol 1.10x vs tier 1.5x; CMF -0.01; ATR stop 2.0x = 112.87 (4.7%)",
+      "adr_pct": 1.87,
       "event_risk": "FOMC in 1d; CPI in 2d",
       "live": true,
       "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
       "is_etf": true,
       "ticket": {
         "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
-        "trigger": 44.91,
-        "limit": 45.06,
-        "shares": 66,
-        "closing_stop": 43.73,
-        "closing_stop_rule": "if a session CLOSES at or below 43.73, sell at the next open",
-        "disaster_stop": 43.14,
+        "trigger": 118.46,
+        "limit": 119.16,
+        "shares": 8,
+        "closing_stop": 112.87,
+        "closing_stop_rule": "if a session CLOSES at or below 112.87, sell at the next open",
+        "disaster_stop": 110.08,
         "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-        "atr14": 0.5914
+        "atr14": 2.7936
       },
-      "disaster_stop": 43.14,
+      "disaster_stop": 110.08,
       "entry_permitted": false,
-      "entry_block_reason": "DATA FAILURE: the price feed has no bar for the 2026-12-07 session (latest 2026-12-04). Levels would be a day old. No cards; re-run later \u2014 Yahoo usually restores it.",
+      "entry_block_reason": "market filter: SPY 721.14 below its 200-day 732.61 \u2014 no new swing entries",
       "why_note": null,
       "what_would_make_this_wrong": null,
       "instrument_note": null,
@@ -1021,7 +1152,7 @@
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 157.53,
+      "close": 157.26,
       "leader_rank": 7,
       "tested_universe": true,
       "setup": "M1 VCP",
@@ -1056,7 +1187,7 @@
       "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
       "invalidated_when": "close below 148.57 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
       "why": "VCP",
-      "adr_pct": 3.75,
+      "adr_pct": 3.55,
       "event_risk": "FOMC in 1d; CPI in 2d",
       "live": false,
       "evidence": "FAIL: 21 ETF trades, negative 2005-15 \u2014 watch only",
@@ -1064,17 +1195,17 @@
       "ticket": {
         "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
         "trigger": 153.17,
-        "limit": 154.58,
+        "limit": 154.51,
         "shares": 10,
         "closing_stop": 148.57,
         "closing_stop_rule": "if a session CLOSES at or below 148.57, sell at the next open",
-        "disaster_stop": 142.95,
+        "disaster_stop": 143.21,
         "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
-        "atr14": 5.6229
+        "atr14": 5.3664
       },
-      "disaster_stop": 142.95,
+      "disaster_stop": 143.21,
       "entry_permitted": false,
-      "entry_block_reason": "DATA FAILURE: the price feed has no bar for the 2026-12-07 session (latest 2026-12-04). Levels would be a day old. No cards; re-run later \u2014 Yahoo usually restores it.",
+      "entry_block_reason": "watch only \u2014 FAIL: 21 ETF trades, negative 2005-15 \u2014 watch only",
       "why_note": null,
       "what_would_make_this_wrong": null,
       "instrument_note": null,
@@ -1084,25 +1215,39 @@
   ],
   "watch": [
     {
-      "ticker": "APD",
-      "sector": "XLB",
-      "sector_quadrant": "Weakening",
+      "ticker": "ABT",
+      "sector": "XLV",
+      "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 318.48,
+      "close": 106.47,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
       "side": "long",
       "confluence": "2-of-3",
-      "ground": "short",
-      "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLB Weakening, accumulation -0.27) \u2014 the setup fights the sector rotation; watch only"
+      "ground": "long_watch",
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -17.18); watch until accumulation turns positive"
+    },
+    {
+      "ticker": "APD",
+      "sector": "XLB",
+      "sector_quadrant": "Weakening",
+      "from_watchlist": false,
+      "close": 314.03,
+      "leader_rank": null,
+      "tested_universe": true,
+      "setup": "M0 Rotation",
+      "side": "long",
+      "confluence": "2-of-3",
+      "ground": "short_watch",
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLB Weakening, accumulation 0.12) \u2014 the setup fights the sector rotation; watch only"
     },
     {
       "ticker": "DE",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 670.16,
+      "close": 661.22,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -1113,7 +1258,7 @@
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 149.91,
+      "close": 149.61,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -1124,71 +1269,74 @@
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 232.74,
+      "close": 230.25,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
       "side": "long",
       "confluence": "2-of-3",
       "ground": "short_watch",
-      "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLI Lagging, accumulation 5.73) \u2014 the setup fights the sector rotation; watch only"
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLI Lagging, accumulation 16.69) \u2014 the setup fights the sector rotation; watch only"
     },
     {
       "ticker": "ISRG",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 421.63,
+      "close": 419.33,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
       "side": "long",
       "confluence": "2-of-3",
       "ground": "long_watch",
-      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -30.22); watch until accumulation turns positive"
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -17.18); watch until accumulation turns positive"
     },
     {
       "ticker": "KMI",
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 33.23,
+      "close": 33.03,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
       "reason": "Only 1-of-3 confluence (missing: rotation, volume). Watchlist only."
     },
     {
-      "ticker": "MRK",
-      "sector": "XLV",
-      "sector_quadrant": "Leading",
+      "ticker": "META",
+      "sector": "XLC",
+      "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 144.56,
+      "close": 650.6,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
       "side": "long",
       "confluence": "2-of-3",
       "ground": "long_watch",
-      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -30.22); watch until accumulation turns positive"
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLC Improving \u2014 price rotating in, money not (accumulation -14.55); watch until accumulation turns positive"
     },
     {
-      "ticker": "NEM",
-      "sector": "XLB",
-      "sector_quadrant": "Weakening",
+      "ticker": "MRK",
+      "sector": "XLV",
+      "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 114.43,
+      "close": 143.05,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
-      "reason": "Only 1-of-3 confluence (missing: rotation, volume). Watchlist only."
+      "side": "long",
+      "confluence": "2-of-3",
+      "ground": "long_watch",
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -17.18); watch until accumulation turns positive"
     },
     {
       "ticker": "NUE",
       "sector": "XLB",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 274.16,
+      "close": 266.56,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -1199,7 +1347,7 @@
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 60.25,
+      "close": 59.83,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -1210,7 +1358,7 @@
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 92.16,
+      "close": 92.0,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -1221,7 +1369,7 @@
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 177.92,
+      "close": 177.56,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -1232,7 +1380,7 @@
       "sector": "XLB",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 125.44,
+      "close": 123.77,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M1 VCP",
@@ -1243,7 +1391,7 @@
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 251.83,
+      "close": 250.15,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -1254,21 +1402,21 @@
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 206.26,
+      "close": 203.16,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
       "side": "long",
       "confluence": "2-of-3",
       "ground": "short_watch",
-      "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLI Lagging, accumulation 5.73) \u2014 the setup fights the sector rotation; watch only"
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLI Lagging, accumulation 16.69) \u2014 the setup fights the sector rotation; watch only"
     },
     {
       "ticker": "UNP",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 302.24,
+      "close": 299.25,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
@@ -1279,61 +1427,50 @@
       "sector": "XLC",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 48.45,
-      "leader_rank": null,
-      "tested_universe": true,
-      "setup": "M0 Rotation",
-      "side": "long",
-      "confluence": "3-of-3",
-      "ground": "long_watch",
-      "reason": "M0 Rotation long (3-of-3) demoted \u2014 flow does not confirm the ground: XLC Improving \u2014 price rotating in, money not (accumulation -19.56); watch until accumulation turns positive"
-    },
-    {
-      "ticker": "XLB",
-      "sector": "XLB",
-      "sector_quadrant": "Weakening",
-      "from_watchlist": false,
-      "close": 52.59,
-      "leader_rank": null,
-      "tested_universe": true,
-      "setup": "M0 Rotation",
-      "reason": "Only 1-of-3 confluence (missing: rotation, volume). Watchlist only."
-    },
-    {
-      "ticker": "XLE",
-      "sector": "XLE",
-      "sector_quadrant": "Weakening",
-      "from_watchlist": false,
-      "close": 62.91,
-      "leader_rank": null,
-      "tested_universe": true,
-      "setup": "M0 Rotation",
-      "reason": "Only 1-of-3 confluence (missing: rotation, volume). Watchlist only."
-    },
-    {
-      "ticker": "XLRE",
-      "sector": "XLRE",
-      "sector_quadrant": "Lagging",
-      "from_watchlist": false,
-      "close": 44.36,
-      "leader_rank": null,
-      "tested_universe": true,
-      "setup": "M0 Rotation",
-      "reason": "Only 1-of-3 confluence (missing: rotation, volume). Watchlist only."
-    },
-    {
-      "ticker": "XLY",
-      "sector": "XLY",
-      "sector_quadrant": "Improving",
-      "from_watchlist": false,
-      "close": 119.95,
+      "close": 48.72,
       "leader_rank": null,
       "tested_universe": true,
       "setup": "M0 Rotation",
       "side": "long",
       "confluence": "2-of-3",
       "ground": "long_watch",
-      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLY Improving \u2014 price rotating in, money not (accumulation -3.67); watch until accumulation turns positive"
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLC Improving \u2014 price rotating in, money not (accumulation -14.55); watch until accumulation turns positive"
+    },
+    {
+      "ticker": "XLB",
+      "sector": "XLB",
+      "sector_quadrant": "Weakening",
+      "from_watchlist": false,
+      "close": 51.72,
+      "leader_rank": null,
+      "tested_universe": true,
+      "setup": "M0 Rotation",
+      "reason": "Only 1-of-3 confluence (missing: rotation, volume). Watchlist only."
+    },
+    {
+      "ticker": "XLC",
+      "sector": "XLC",
+      "sector_quadrant": "Improving",
+      "from_watchlist": false,
+      "close": 109.91,
+      "leader_rank": null,
+      "tested_universe": true,
+      "setup": "M0 Rotation",
+      "side": "long",
+      "confluence": "2-of-3",
+      "ground": "long_watch",
+      "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLC Improving \u2014 price rotating in, money not (accumulation -14.55); watch until accumulation turns positive"
+    },
+    {
+      "ticker": "XLRE",
+      "sector": "XLRE",
+      "sector_quadrant": "Lagging",
+      "from_watchlist": false,
+      "close": 44.19,
+      "leader_rank": null,
+      "tested_universe": true,
+      "setup": "M0 Rotation",
+      "reason": "Only 1-of-3 confluence (missing: rotation, volume). Watchlist only."
     }
   ],
   "avoid": [
@@ -1342,462 +1479,451 @@
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 345.87,
+      "close": 349.46,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.95% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 1.94% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "ABBV",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 289.55,
+      "close": 289.37,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.21% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
-    },
-    {
-      "ticker": "ABT",
-      "sector": "XLV",
-      "sector_quadrant": "Leading",
-      "from_watchlist": false,
-      "close": 103.81,
-      "leader_rank": null,
-      "tested_universe": true,
-      "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.40% < 3.5%; price not above 20 & 50 SMA | M0: close 103.81 below 20-wk SMA 105.25 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 2.08% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "AMAT",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 321.6,
+      "close": 312.06,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 321.60 below 20-wk SMA 447.64; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 6 within 25% of 52w high"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 312.06 below 20-wk SMA 445.17; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 6 within 25% of 52w high"
     },
     {
       "ticker": "AMD",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 451.14,
+      "close": 428.69,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 451.14 below 20-wk SMA 516.51; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 6 within 25% of 52w high, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 428.69 below 20-wk SMA 515.79; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 6 within 25% of 52w high, 7 RS rank >= 70"
     },
     {
       "ticker": "AMGN",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 485.35,
+      "close": 481.26,
       "leader_rank": 14,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.50% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.44% < 3.5% | M0: 14% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "AMT",
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 187.78,
+      "close": 188.84,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.23% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 5 >=25% above 52w low, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 2.19% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 5 >=25% above 52w low, 7 RS rank >= 70"
     },
     {
       "ticker": "AMZN",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 254.52,
+      "close": 255.26,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.25% < 3.5%; price not above 20 & 50 SMA | M0: close 254.52 below 20-wk SMA 255.99 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
+      "reason": "Not a setup. M2 universe filter: ADR 3.21% < 3.5%; price not above 20 & 50 SMA | M0: close 255.26 below 20-wk SMA 256.04 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
     },
     {
       "ticker": "AVGO",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 317.18,
+      "close": 310.22,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 317.18 below 20-wk SMA 356.91; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 310.22 below 20-wk SMA 356.28; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
     },
     {
       "ticker": "AXP",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 309.04,
+      "close": 308.43,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.04% < 3.5%; price not above 20 & 50 SMA | M0: close 309.04 below 20-wk SMA 323.13; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 1.98% < 3.5%; price not above 20 & 50 SMA | M0: close 308.43 below 20-wk SMA 322.61; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "BA",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 169.49,
+      "close": 164.99,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.87% < 3.5%; price not above 20 & 50 SMA | M0: close 169.49 below 20-wk SMA 196.45; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 2.88% < 3.5%; price not above 20 & 50 SMA | M0: close 164.99 below 20-wk SMA 195.96; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "BAC",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 46.8,
+      "close": 46.54,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.98% < 3.5%; price not above 20 & 50 SMA | M0: close 46.80 below 20-wk SMA 55.83; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 1.94% < 3.5%; price not above 20 & 50 SMA | M0: close 46.54 below 20-wk SMA 55.69; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "BBY",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 105.61,
+      "close": 102.68,
       "leader_rank": 18,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: prior move 11% < 30 | vcp: pullbacks not contracting | ep: gap 0.2% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: prior move 13% < 30 | vcp: pullbacks not contracting | ep: gap -0.1% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "BDX",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 217.58,
+      "close": 219.91,
       "leader_rank": 9,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.07% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.06% < 3.5% | M0: 16% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "BIIB",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 301.54,
+      "close": 294.99,
       "leader_rank": 5,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: prior move 14% < 30 | vcp: pullbacks not contracting | ep: gap -0.1% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: prior move 17% < 30 | vcp: pullbacks not contracting | ep: gap -0.3% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "BKNG",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 150.5,
+      "close": 148.69,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.32% < 3.5%; price not above 20 & 50 SMA | M0: close 150.50 below 20-wk SMA 173.99; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 3.29% < 3.5%; price not above 20 & 50 SMA | M0: close 148.69 below 20-wk SMA 173.64; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "BRK-B",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 581.95,
+      "close": 576.28,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.53% < 3.5% | M0: 10% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.51% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 5 >=25% above 52w low"
     },
     {
       "ticker": "CAT",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 586.44,
+      "close": 563.69,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 586.44 below 20-wk SMA 750.12; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 563.69 below 20-wk SMA 747.02; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "CBOE",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 371.25,
+      "close": 383.52,
       "leader_rank": 10,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.01% < 3.5% | M0: 21% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.97% < 3.5% | M0: 24% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "CBRE",
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 136.08,
+      "close": 136.76,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.70% < 3.5% | M0: close 136.08 below 20-wk SMA 138.51 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 2.62% < 3.5% | M0: close 136.76 below 20-wk SMA 138.45 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "CCI",
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 85.9,
+      "close": 85.85,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.71% < 3.5% | M0: 10% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 2.67% < 3.5% | M0: 10% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
     },
     {
       "ticker": "CDW",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 183.99,
+      "close": 184.04,
       "leader_rank": 22,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: prior move 2% < 30 | vcp: pullbacks not contracting | ep: gap -0.1% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: prior move 9% < 30 | vcp: pullbacks not contracting | ep: gap 0.1% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "CEG",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 248.05,
+      "close": 243.23,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 248.05 below 20-wk SMA 267.34 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 243.23 below 20-wk SMA 267.27 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "CL",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 99.08,
+      "close": 98.69,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.83% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.81% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "CMCSA",
       "sector": "XLC",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 24.45,
+      "close": 25.16,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.53% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 2.62% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "CMG",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 38.65,
+      "close": 38.46,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.99% < 3.5% | M0: 14% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 3.00% < 3.5% | M0: 13% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "COP",
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 137.33,
+      "close": 136.01,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.37% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
+      "reason": "Not a setup. M2 universe filter: ADR 2.35% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
     },
     {
       "ticker": "COST",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 1105.04,
+      "close": 1096.73,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.57% < 3.5% | M0: 16% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 1.58% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "CPAY",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 465.63,
+      "close": 464.62,
       "leader_rank": 24,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.83% < 3.5% | M0: 13% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.57% < 3.5% | M0: 13% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "CRL",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 363.49,
+      "close": 344.0,
       "leader_rank": 6,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: prior move 21% < 30 | vcp: VCP pivot 338.26 already broken; close 363.49 is 7.5% past it -- outside the 5% buy zone, chasing | ep: gap -1.0% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: prior move 29% < 30 | vcp: volume not drying up | ep: gap -3.2% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "CRWD",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 267.31,
+      "close": 245.47,
       "leader_rank": 11,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: prior move 5% < 30 | vcp: pullbacks not contracting | ep: gap -0.2% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: prior move -3% < 30 | vcp: pullbacks not contracting | ep: gap 0.3% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "CSCO",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 109.46,
+      "close": 110.64,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70 | breakout: prior move -16% < 30 | ep: gap -0.7% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. Trend Template fails: 4 50 MA > 150 & 200, 7 RS rank >= 70 | breakout: prior move -10% < 30 | ep: gap -0.5% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "CVX",
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 212.31,
+      "close": 212.02,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.88% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
+      "reason": "Not a setup. M2 universe filter: ADR 1.85% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
     },
     {
       "ticker": "D",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 69.17,
+      "close": 68.82,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.51% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 4 50 MA > 150 & 200, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 1.47% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 4 50 MA > 150 & 200, 7 RS rank >= 70"
     },
     {
       "ticker": "DGX",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 270.37,
+      "close": 270.64,
       "leader_rank": 21,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.98% < 3.5% | M0: 12% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.92% < 3.5% | M0: 12% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "DIS",
       "sector": "XLC",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 130.03,
+      "close": 132.94,
       "leader_rank": 25,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.55% < 3.5% | M0: 19% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.46% < 3.5% | M0: 22% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "DLR",
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 169.42,
+      "close": 166.4,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.18% < 3.5%; price not above 20 & 50 SMA | M0: close 169.42 below 20-wk SMA 181.38 | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
+      "reason": "Not a setup. M2 universe filter: ADR 3.14% < 3.5%; price not above 20 & 50 SMA | M0: close 166.40 below 20-wk SMA 181.32 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "DOW",
       "sector": "XLB",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 29.44,
+      "close": 28.77,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.23% < 3.5%; price not above 20 & 50 SMA | M0: close 29.44 below 20-wk SMA 29.84 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 3.31% < 3.5%; price not above 20 & 50 SMA | M0: close 28.77 below 20-wk SMA 29.85 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "DUK",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 132.17,
+      "close": 132.09,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.40% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
+      "reason": "Not a setup. M2 universe filter: ADR 1.37% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
     },
     {
       "ticker": "ECL",
       "sector": "XLB",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 313.33,
+      "close": 309.36,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.02% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.99% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "EQIX",
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 1014.52,
+      "close": 1007.85,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.85% < 3.5%; price not above 20 & 50 SMA | M0: close 1014.52 below 20-wk SMA 1022.69 | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 2.81% < 3.5%; price not above 20 & 50 SMA | M0: close 1007.85 below 20-wk SMA 1022.78 | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
     },
     {
       "ticker": "ETN",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 342.78,
+      "close": 328.21,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 342.78 below 20-wk SMA 396.88; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 328.21 below 20-wk SMA 396.22; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "EXC",
@@ -1808,509 +1934,509 @@
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.48% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
+      "reason": "Not a setup. M2 universe filter: ADR 1.45% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
     },
     {
       "ticker": "FCX",
       "sector": "XLB",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 54.06,
+      "close": 52.54,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 54.06 below 20-wk SMA 65.91; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 52.54 below 20-wk SMA 65.85; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "GE",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 336.82,
+      "close": 332.61,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.70% < 3.5% | M0: 20-wk SMA not rising | Trend Template fails: 4 50 MA > 150 & 200, 5 >=25% above 52w low, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 2.63% < 3.5% | M0: 20-wk SMA not rising | Trend Template fails: 4 50 MA > 150 & 200, 5 >=25% above 52w low, 7 RS rank >= 70"
     },
     {
       "ticker": "GILD",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 174.92,
+      "close": 173.35,
       "leader_rank": 19,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.33% < 3.5% | M0: 16% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.28% < 3.5% | M0: 14% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "GOOGL",
       "sector": "XLC",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 285.39,
+      "close": 287.75,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 285.39 below 20-wk SMA 327.85; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 3.49% < 3.5%; price not above 20 & 50 SMA | M0: close 287.75 below 20-wk SMA 326.93; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "GS",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 819.5,
+      "close": 801.5,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.90% < 3.5%; price not above 20 & 50 SMA | M0: close 819.50 below 20-wk SMA 945.71; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 2.86% < 3.5%; price not above 20 & 50 SMA | M0: close 801.50 below 20-wk SMA 942.89; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "HAS",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 112.62,
+      "close": 114.04,
       "leader_rank": 15,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.68% < 3.5%; price not above 20 & 50 SMA | M0: 13% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.62% < 3.5%; price not above 20 & 50 SMA | M0: 14% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "HD",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 356.79,
+      "close": 352.2,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.38% < 3.5% | M0: 10% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 2.38% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "JNJ",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 268.29,
+      "close": 267.91,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.15% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 2.02% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
     },
     {
       "ticker": "JPM",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 317.85,
+      "close": 314.78,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.00% < 3.5%; price not above 20 & 50 SMA | M0: close 317.85 below 20-wk SMA 342.01 | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
+      "reason": "Not a setup. M2 universe filter: ADR 1.95% < 3.5%; price not above 20 & 50 SMA | M0: close 314.78 below 20-wk SMA 341.74 | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
     },
     {
       "ticker": "KO",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 95.72,
+      "close": 96.34,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.68% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.54% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "LH",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 381.83,
+      "close": 384.33,
       "leader_rank": 16,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.91% < 3.5% | M0: 16% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.80% < 3.5% | M0: 16% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "LIN",
       "sector": "XLB",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 528.92,
+      "close": 522.16,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.75% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 1.74% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
     },
     {
       "ticker": "LLY",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 1424.07,
+      "close": 1428.54,
       "leader_rank": 23,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.77% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.71% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "LMT",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 627.11,
+      "close": 618.24,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.54% < 3.5% | M0: 12% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 2.55% < 3.5% | M0: 10% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "LOW",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 239.53,
+      "close": 233.35,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.58% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 2.64% < 3.5% | M0: 12% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "LRCX",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 196.5,
+      "close": 190.42,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 196.50 below 20-wk SMA 277.36; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 190.42 below 20-wk SMA 276.06; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "MA",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 668.06,
+      "close": 674.55,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.98% < 3.5% | M0: 12% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.87% < 3.5% | M0: 13% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "MCD",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 284.64,
+      "close": 284.07,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.02% < 3.5% | M0: 10% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 1.93% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "MDLZ",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 66.53,
+      "close": 66.4,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.73% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
-    },
-    {
-      "ticker": "META",
-      "sector": "XLC",
-      "sector_quadrant": "Improving",
-      "from_watchlist": false,
-      "close": 625.7,
-      "leader_rank": null,
-      "tested_universe": true,
-      "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.35% < 3.5%; price not above 20 & 50 SMA | M0: close 625.70 below 20-wk SMA 637.62 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 1.67% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
     },
     {
       "ticker": "MO",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 79.28,
+      "close": 79.22,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.94% < 3.5% | M0: 11% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.89% < 3.5% | M0: 11% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "MPC",
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 376.21,
+      "close": 370.3,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 376.21 below 20-wk SMA 384.16 | Trend Template fails: 1 price > 50/150/200 MA, 8 price > 50 MA"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 370.30 below 20-wk SMA 384.83 | Trend Template fails: 1 price > 50/150/200 MA, 8 price > 50 MA"
     },
     {
       "ticker": "MRNA",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 253.34,
+      "close": 258.39,
       "leader_rank": 1,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: range 38% > 15 (not tight) | vcp: pullbacks not contracting | ep: gap 0.2% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: range 38% > 15 (not tight) | vcp: pullbacks not contracting | ep: gap -2.0% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "MS",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 169.9,
+      "close": 167.29,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.64% < 3.5%; price not above 20 & 50 SMA | M0: close 169.90 below 20-wk SMA 196.86; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
+      "reason": "Not a setup. M2 universe filter: ADR 2.61% < 3.5%; price not above 20 & 50 SMA | M0: close 167.29 below 20-wk SMA 196.37; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
     },
     {
       "ticker": "MSFT",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 450.0,
+      "close": 458.57,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.82% < 3.5%; price not above 20 & 50 SMA | M0: close 450.00 below 20-wk SMA 494.06 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
+      "reason": "Not a setup. M2 universe filter: ADR 2.80% < 3.5%; price not above 20 & 50 SMA | M0: close 458.57 below 20-wk SMA 494.65 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
     },
     {
       "ticker": "MSI",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 566.97,
+      "close": 554.73,
       "leader_rank": 17,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.11% < 3.5% | M0: 19% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.13% < 3.5% | M0: 16% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "MU",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 727.08,
+      "close": 678.12,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 727.08 below 20-wk SMA 896.07; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 6 within 25% of 52w high"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 678.12 below 20-wk SMA 894.32; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 6 within 25% of 52w high"
     },
     {
       "ticker": "NEE",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 87.44,
+      "close": 87.03,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.59% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 1.52% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+    },
+    {
+      "ticker": "NEM",
+      "sector": "XLB",
+      "sector_quadrant": "Weakening",
+      "from_watchlist": false,
+      "close": 112.52,
+      "leader_rank": null,
+      "tested_universe": true,
+      "setup": null,
+      "reason": "Not a setup. M2 universe filter: ADR 3.37% < 3.5% | M0: close 112.52 below 20-wk SMA 113.58 | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "NFLX",
       "sector": "XLC",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 57.98,
+      "close": 58.98,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.91% < 3.5%; price not above 20 & 50 SMA | M0: close 57.98 below 20-wk SMA 70.18; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 2.96% < 3.5%; price not above 20 & 50 SMA | M0: close 58.98 below 20-wk SMA 70.02; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "NKE",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 34.74,
+      "close": 34.19,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 34.74 below 20-wk SMA 37.68; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 34.19 below 20-wk SMA 37.59; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "NVDA",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 138.81,
+      "close": 130.87,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 138.81 below 20-wk SMA 204.75; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: price not above 20 & 50 SMA | M0: close 130.87 below 20-wk SMA 203.99; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "OKTA",
       "sector": null,
       "sector_quadrant": null,
       "from_watchlist": false,
-      "close": 228.41,
+      "close": 208.74,
       "leader_rank": 4,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: prior move 1% < 30 | vcp: pullbacks not contracting | ep: gap -0.4% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: prior move -5% < 30 | vcp: pullbacks not contracting | ep: gap 1.4% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "PANW",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 466.61,
+      "close": 455.14,
       "leader_rank": 3,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: prior move -5% < 30 | vcp: pullbacks not contracting | ep: gap -0.1% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: prior move -12% < 30 | vcp: pullbacks not contracting | ep: gap 1.6% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "PCG",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 14.57,
+      "close": 14.36,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.38% < 3.5% | M0: close 14.57 below 20-wk SMA 14.65; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 2.40% < 3.5% | M0: close 14.36 below 20-wk SMA 14.62; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "PEP",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 138.17,
+      "close": 137.65,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.91% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 1.84% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "PFE",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 28.86,
+      "close": 28.92,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.04% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 1.96% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 7 RS rank >= 70"
     },
     {
       "ticker": "PG",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 175.88,
+      "close": 176.77,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.51% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.40% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "PLD",
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 128.37,
+      "close": 127.59,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.70% < 3.5% | M0: close 128.37 below 20-wk SMA 133.95; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 1.69% < 3.5%; price not above 20 & 50 SMA | M0: close 127.59 below 20-wk SMA 133.74; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "PM",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 190.62,
+      "close": 188.94,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.57% < 3.5%; price not above 20 & 50 SMA | M0: close 190.62 below 20-wk SMA 191.95 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
+      "reason": "Not a setup. M2 universe filter: ADR 2.51% < 3.5%; price not above 20 & 50 SMA | M0: close 188.94 below 20-wk SMA 191.96 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
     },
     {
       "ticker": "PSA",
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 338.2,
+      "close": 338.05,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.86% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.79% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "REGN",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 1018.84,
+      "close": 1035.23,
       "leader_rank": 8,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.92% < 3.5% | M0: 24% above the 20-wk SMA -- already extended, not an entry | vcp: volume not drying up"
+      "reason": "Not a setup. M2 universe filter: ADR 2.89% < 3.5% | M0: 26% above the 20-wk SMA -- already extended, not an entry | vcp: volume not drying up"
     },
     {
       "ticker": "SBUX",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 109.37,
+      "close": 109.24,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.56% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 4 50 MA > 150 & 200, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 2.46% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "SHW",
       "sector": "XLB",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 362.5,
+      "close": 360.26,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.23% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 3 200 MA rising 1mo+, 5 >=25% above 52w low"
+      "reason": "Not a setup. M2 universe filter: ADR 2.16% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 3 200 MA rising 1mo+, 5 >=25% above 52w low"
     },
     {
       "ticker": "SLB",
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 48.43,
+      "close": 47.35,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.05% < 3.5%; price not above 20 & 50 SMA | M0: close 48.43 below 20-wk SMA 50.89 | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 3.02% < 3.5%; price not above 20 & 50 SMA | M0: close 47.35 below 20-wk SMA 50.90 | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "SN",
       "sector": null,
       "sector_quadrant": null,
       "from_watchlist": false,
-      "close": 262.71,
+      "close": 264.23,
       "leader_rank": 2,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. breakout: range 24% > 15 (not tight) | vcp: pullbacks not contracting | ep: gap -0.3% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. breakout: range 24% > 15 (not tight) | vcp: pullbacks not contracting | ep: gap 1.5% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "SO",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 95.82,
+      "close": 95.52,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
@@ -2321,308 +2447,297 @@
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 232.59,
+      "close": 230.74,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.77% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.70% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "SPGI",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 469.16,
+      "close": 475.33,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.91% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.88% < 3.5% | M0: 10% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "SRE",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 81.83,
+      "close": 81.79,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.72% < 3.5% | M0: close 81.83 below 20-wk SMA 82.83; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 1.67% < 3.5% | M0: close 81.79 below 20-wk SMA 82.72; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "SWK",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 109.58,
+      "close": 109.94,
       "leader_rank": 13,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.29% < 3.5%; price not above 20 & 50 SMA | M0: 12% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 3.24% < 3.5%; price not above 20 & 50 SMA | M0: 12% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "T",
       "sector": "XLC",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 22.9,
+      "close": 22.98,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.16% < 3.5% | M0: close 22.90 below 20-wk SMA 23.54 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 2.12% < 3.5% | M0: close 22.98 below 20-wk SMA 23.55 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "TGT",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 176.84,
+      "close": 178.7,
       "leader_rank": 20,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.17% < 3.5% | M0: 14% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 3.10% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "TJX",
       "sector": "XLY",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 138.83,
+      "close": 137.27,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.77% < 3.5% | M0: close 138.83 below 20-wk SMA 140.90; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 2.78% < 3.5%; price not above 20 & 50 SMA | M0: close 137.27 below 20-wk SMA 140.73; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "TMO",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 705.92,
+      "close": 709.34,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.62% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: volume not drying up"
+      "reason": "Not a setup. M2 universe filter: ADR 2.46% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: volume not drying up"
     },
     {
       "ticker": "TMUS",
       "sector": "XLC",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 168.17,
+      "close": 168.87,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.79% < 3.5% | M0: close 168.17 below 20-wk SMA 169.22; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
-    },
-    {
-      "ticker": "TSLA",
-      "sector": "XLY",
-      "sector_quadrant": "Improving",
-      "from_watchlist": false,
-      "close": 410.65,
-      "leader_rank": null,
-      "tested_universe": true,
-      "setup": null,
-      "reason": "Not a setup. Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200 | breakout: prior move -2% < 30 | ep: gap -1.0% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. M2 universe filter: ADR 2.67% < 3.5% | M0: close 168.87 below 20-wk SMA 169.01; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
     },
     {
       "ticker": "TTWO",
       "sector": "XLC",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 232.38,
+      "close": 232.03,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. Trend Template fails: 4 50 MA > 150 & 200, 5 >=25% above 52w low, 7 RS rank >= 70 | breakout: prior move -0% < 30 | ep: gap 0.1% < 10.0% | burst: no tight range + break on volume"
+      "reason": "Not a setup. Trend Template fails: 4 50 MA > 150 & 200, 5 >=25% above 52w low, 7 RS rank >= 70 | breakout: prior move -7% < 30 | ep: gap 0.2% < 10.0% | burst: no tight range + break on volume"
     },
     {
       "ticker": "UNH",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 362.16,
+      "close": 358.6,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.44% < 3.5%; price not above 20 & 50 SMA | M0: close 362.16 below 20-wk SMA 391.31; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 3.42% < 3.5%; price not above 20 & 50 SMA | M0: close 358.60 below 20-wk SMA 388.21; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
     },
     {
       "ticker": "UPS",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 119.1,
+      "close": 116.07,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.18% < 3.5% | M0: 16% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.26% < 3.5% | M0: 13% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "V",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 430.97,
+      "close": 433.56,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.95% < 3.5% | M0: 12% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.87% < 3.5% | M0: 12% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "VMC",
       "sector": "XLB",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 292.15,
+      "close": 280.97,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.48% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 2.55% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "VTRS",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 20.46,
+      "close": 20.5,
       "leader_rank": 12,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.91% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.70% < 3.5% | M0: 15% above the 20-wk SMA -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "WELL",
       "sector": "XLRE",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 254.11,
+      "close": 254.49,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.10% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 2.06% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "WFC",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 80.59,
+      "close": 79.85,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.22% < 3.5%; price not above 20 & 50 SMA | M0: close 80.59 below 20-wk SMA 84.27; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 2.22% < 3.5%; price not above 20 & 50 SMA | M0: close 79.85 below 20-wk SMA 84.20; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "WMB",
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 73.1,
+      "close": 72.59,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.69% < 3.5% | M0: 20-wk SMA not rising | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 2.66% < 3.5% | M0: 20-wk SMA not rising | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
     },
     {
       "ticker": "WMT",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 126.76,
+      "close": 125.72,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.03% < 3.5%; price not above 20 & 50 SMA | M0: 10% above the 20-wk SMA -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
+      "reason": "Not a setup. M2 universe filter: ADR 2.00% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
     },
     {
       "ticker": "XEL",
       "sector": "XLU",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 81.76,
+      "close": 80.91,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.49% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
+      "reason": "Not a setup. M2 universe filter: ADR 1.44% < 3.5%; price not above 20 & 50 SMA | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 2 150 MA > 200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
     },
     {
-      "ticker": "XLC",
-      "sector": "XLC",
-      "sector_quadrant": "Improving",
+      "ticker": "XLE",
+      "sector": "XLE",
+      "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 108.03,
+      "close": 62.49,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 2.09% < 3.5% | M0: close 108.03 below 20-wk SMA 109.29 | Trend Template fails: 1 price > 50/150/200 MA, 2 150 MA > 200 MA, 3 200 MA rising 1mo+"
+      "reason": "Not a setup. M2 universe filter: ADR 1.89% < 3.5%; price not above 20 & 50 SMA | M0: close 62.49 below 20-wk SMA 62.92 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
     },
     {
       "ticker": "XLF",
       "sector": "XLF",
       "sector_quadrant": "Improving",
       "from_watchlist": false,
-      "close": 56.45,
+      "close": 56.25,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.49% < 3.5%; price not above 20 & 50 SMA | M0: close 56.45 below 20-wk SMA 56.47 | Trend Template fails: 5 >=25% above 52w low, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 1.46% < 3.5%; price not above 20 & 50 SMA | M0: close 56.25 below 20-wk SMA 56.46 | Trend Template fails: 5 >=25% above 52w low, 7 RS rank >= 70"
     },
     {
       "ticker": "XLI",
       "sector": "XLI",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 170.65,
+      "close": 166.91,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.89% < 3.5% | M0: close 170.65 below 20-wk SMA 172.57; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
+      "reason": "Not a setup. M2 universe filter: ADR 1.90% < 3.5%; price not above 20 & 50 SMA | M0: close 166.91 below 20-wk SMA 172.45; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 3 200 MA rising 1mo+, 4 50 MA > 150 & 200"
     },
     {
       "ticker": "XLK",
       "sector": "XLK",
       "sector_quadrant": "Lagging",
       "from_watchlist": false,
-      "close": 160.81,
+      "close": 157.23,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 3.19% < 3.5%; price not above 20 & 50 SMA | M0: close 160.81 below 20-wk SMA 181.60; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 3.12% < 3.5%; price not above 20 & 50 SMA | M0: close 157.23 below 20-wk SMA 181.40; 20-wk SMA not rising | Trend Template fails: 1 price > 50/150/200 MA, 4 50 MA > 150 & 200, 5 >=25% above 52w low"
     },
     {
       "ticker": "XLP",
       "sector": "XLP",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 92.62,
+      "close": 92.45,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.40% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 5 >=25% above 52w low, 7 RS rank >= 70"
+      "reason": "Not a setup. M2 universe filter: ADR 1.37% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | Trend Template fails: 5 >=25% above 52w low"
     },
     {
       "ticker": "XLV",
       "sector": "XLV",
       "sector_quadrant": "Leading",
       "from_watchlist": false,
-      "close": 185.38,
+      "close": 185.34,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.79% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
+      "reason": "Not a setup. M2 universe filter: ADR 1.72% < 3.5% | M0: above the 20-wk SMA but no reclaim in 20 bars and no swing-high break from a base -- already extended, not an entry | vcp: pullbacks not contracting"
     },
     {
       "ticker": "XOM",
       "sector": "XLE",
       "sector_quadrant": "Weakening",
       "from_watchlist": false,
-      "close": 162.3,
+      "close": 162.15,
       "leader_rank": null,
       "tested_universe": true,
       "setup": null,
-      "reason": "Not a setup. M2 universe filter: ADR 1.91% < 3.5%; price not above 20 & 50 SMA | M0: close 162.30 below 20-wk SMA 162.92 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
+      "reason": "Not a setup. M2 universe filter: ADR 1.90% < 3.5%; price not above 20 & 50 SMA | M0: close 162.15 below 20-wk SMA 163.10 | Trend Template fails: 1 price > 50/150/200 MA, 7 RS rank >= 70, 8 price > 50 MA"
     }
   ],
   "errors": [],

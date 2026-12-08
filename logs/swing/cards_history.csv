@@ -400,6 +400,8 @@ date,ticker,setup,side,confluence,entry,stop,close,regime,entry_permitted,block_
 2026-12-04,XLU,M0 Rotation,long,3-of-3,44.91,43.72,44.41,transition_ambiguous,False,market filter: SPY 728.08 below its 200-day 732.42 — no new swing entries
 2026-12-04,XLY,M0 Rotation,long,2-of-3,121.55,116.0,119.95,transition_ambiguous,False,market filter: SPY 728.08 below its 200-day 732.42 — no new swing entries
 2026-12-04,RVTY,M1 VCP,long,2-of-3,153.17,148.57,157.53,transition_ambiguous,False,"watch only — FAIL: 21 ETF trades, negative 2005-15 — watch only"
-2026-12-07,AEP,M0 Rotation,long,3-of-3,131.55,128.48,129.68,transition_ambiguous,False,DATA FAILURE: the price feed has no bar for the 2026-12-07 session (latest 2026-12-04). Levels would be a day old. No cards; re-run later — Yahoo usually restores it.
-2026-12-07,XLU,M0 Rotation,long,3-of-3,44.91,43.73,44.41,transition_ambiguous,False,DATA FAILURE: the price feed has no bar for the 2026-12-07 session (latest 2026-12-04). Levels would be a day old. No cards; re-run later — Yahoo usually restores it.
-2026-12-07,RVTY,M1 VCP,long,2-of-3,153.17,148.57,157.53,transition_ambiguous,False,DATA FAILURE: the price feed has no bar for the 2026-12-07 session (latest 2026-12-04). Levels would be a day old. No cards; re-run later — Yahoo usually restores it.
+2026-12-07,XLU,M0 Rotation,long,3-of-3,44.46,43.27,44.16,transition_ambiguous,False,market filter: SPY 721.14 below its 200-day 732.61 — no new swing entries
+2026-12-07,TSLA,M0 Rotation,long,3-of-3,371.6,338.72,368.12,transition_ambiguous,False,stock card — paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)
+2026-12-07,AEP,M0 Rotation,long,2-of-3,130.13,127.0,128.36,transition_ambiguous,False,stock card — paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)
+2026-12-07,XLY,M0 Rotation,long,2-of-3,118.46,112.87,117.33,transition_ambiguous,False,market filter: SPY 721.14 below its 200-day 732.61 — no new swing entries
+2026-12-07,RVTY,M1 VCP,long,2-of-3,153.17,148.57,157.26,transition_ambiguous,False,"watch only — FAIL: 21 ETF trades, negative 2005-15 — watch only"
