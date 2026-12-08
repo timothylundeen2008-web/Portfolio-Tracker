@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T01:05:44+00:00",
-  "date": "2026-12-07",
+  "generated_at": "2026-12-08T07:38:22+00:00",
+  "date": "2026-12-08",
   "version": "alerts v1.2 (provisional engine switch, 2026-11-29; engine layer 2026-11-13; radar row ignored 2026-11-21)",
   "selftest_ok": true,
   "families_read": [
@@ -15,19 +15,29 @@
     {
       "key": "LT_DD_10",
       "severity": "alert",
-      "state": "hold",
-      "title": "Model book -9.6% from peak \u2014 alert"
+      "state": "active",
+      "title": "Model book -10.4% from peak \u2014 alert"
     },
     {
-      "key": "DATA_FAIL",
+      "key": "LT_ENGINE",
       "severity": "alert",
       "state": "active",
-      "title": "Data failure: 4 input(s) block decisions"
+      "title": "Engine O11 \u2192 DEFENSE (from BAL)"
     }
   ],
   "actions": [
     {
+      "action": "still open",
+      "key": "LT_DD_10",
+      "number": 11
+    },
+    {
       "action": "open",
+      "key": "LT_ENGINE",
+      "number": 21
+    },
+    {
+      "action": "close",
       "key": "DATA_FAIL",
       "number": 20
     }
