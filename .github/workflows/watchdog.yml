@@ -54,3 +54,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           WATCHDOG_TOKEN: ${{ secrets.WATCHDOG_TOKEN }}
         run: python chain_watchdog.py
+      - name: Close guard (is the daily close still the official 4 PM close? 23/5 trading)
+        if: always()
+        continue-on-error: true          # display-only add-on: it can never fail or block the watchdog
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python close_guard.py --selftest; then
+            python close_guard.py
+          else
+            echo "::error::close guard selftest failed: the close check did NOT run this pass (not an OK)"
+            echo "**Close guard selftest failed: the 4 PM close was NOT checked this pass.**" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
