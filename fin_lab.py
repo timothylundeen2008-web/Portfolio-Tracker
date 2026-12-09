@@ -1,5 +1,5 @@
 """
-fin_lab.py  (v1.0.1 — 2026-12-08)
+fin_lab.py  (v1.0.3 — 2026-12-09)
 ───────────────────────────────
 LONG-TERM book only. Pre-registered in claude/fin_lab_2026-12-08.md before any run on prices.
 Matt, 2026-12-08: "I am very interested in holding brk.b, jpmorgan, visa, and amex to the model book ...
@@ -26,6 +26,16 @@ a separate re-run report only: a FAIL is final); every required input (not just 
 SPY's last session within the 3-session fill limit; the gap guard counts missing PRICES (a 3-session gap is
 tolerated, as written); bars compare unrounded CAGR and drawdown. No rule, book or bar changed.
 
+v1.0.2 (2026-12-09; the first real run stopped on this check, nothing written, no trial spent): the coverage
+check covered EVERY held sleeve, so Balanced sleeves that did not exist yet in 2000-06 (GLD/SLV before 2000-08,
+SCHP before 2000-06, PDBC before 2006) aborted it, although they earn 0% identically in every book (offense_lab's
+convention; B0 still reproduced O11 exactly). The check now covers only what this lab ADDS: on every day a
+candidate holds BRK-B, JPM, V or AXP, that stock has a return (the same separation g_lab v1.0.2 made).
+v1.0.3 (2026-12-09, independent review of v1.0.2): every one of the downloaded tickers must arrive (after
+yf_fetch's one retry), or the run stops with nothing written. A dropped Balanced sleeve would otherwise
+splice to its stand-in or earn 0% silently, in B0 and the candidates alike, so neither guard could see it.
+No candidate, bar, window or rule changed.
+
 Run:  python fin_lab.py            (Actions)
       python fin_lab.py --selftest (offline)
 """
@@ -43,7 +53,7 @@ import pandas as pd
 import hedge_lab as hl
 import offense_lab as ol
 
-VERSION = "1.0.1"
+VERSION = "1.0.3"
 OUT_DIR, LOG_DIR = Path("data/fin_lab"), Path("logs/fin_lab")
 TRIALS_BEFORE = 54
 TRIALS = {"K1": 55, "K2": 56}
@@ -177,6 +187,21 @@ def weights_fn(st: pd.Series, cand: dict, balanced: dict, first_ret: dict, lag: 
     return w
 
 
+def stock_coverage(weights: pd.Series, rets: pd.DataFrame) -> tuple:
+    """Days on which a held added stock had no return: weights set at d-1 earn d's return (hl.simulate)."""
+    bad, first = 0, None
+    idx = weights.index
+    for i in range(1, len(idx)):
+        held = weights.iloc[i - 1]
+        for t in STOCKS:
+            if held.get(t, 0.0) > 0:
+                x = rets.at[idx[i], t] if t in rets.columns else np.nan
+                if x != x:
+                    bad += 1
+                    first = first or (idx[i].date(), t)
+    return bad, first
+
+
 def run(data: dict, cand: dict, balanced: dict) -> dict:
     rets = data["rets"]
     st = ol.states_fast(data["levels"], rets, credit=True)
@@ -184,7 +209,9 @@ def run(data: dict, cand: dict, balanced: dict) -> dict:
     days = data["cal"][data["cal"] >= pd.Timestamp(ol.EVAL_START) - pd.Timedelta(days=10)]
     sim = hl.simulate(days, rets, weights_fn(st, cand, balanced, first_ret), None, breaker=False,
                       cost_bps=ol.COST_BPS)
-    return {"nav": sim["nav"], "states": st, "weights": sim["w"], "coverage": sim["coverage"]}
+    bad, first = stock_coverage(sim["w"], rets)
+    return {"nav": sim["nav"], "states": st, "weights": sim["w"], "coverage": sim["coverage"],
+            "stock_gaps": bad, "stock_gap_first": first}
 
 
 # ── judging ─────────────────────────────────────────────────────────────────
@@ -276,7 +303,8 @@ def analyse(data: dict, balanced: dict) -> dict:
     for k, cand in CANDIDATES.items():
         r = run(data, cand, balanced)
         res["n_new"] += 1
-        res[k] = {**summarise(r["nav"]), "nav": r["nav"], "states": r["states"], "coverage": float(r["coverage"].min())}
+        res[k] = {**summarise(r["nav"]), "nav": r["nav"], "states": r["states"], "coverage": float(r["coverage"].min()),
+                  "stock_gaps": r["stock_gaps"], "stock_gap_first": r["stock_gap_first"]}
         res[k]["why"] = bar(res[k], res["B0"])
         if res[k]["why"]:
             res[k]["verdict"] = "FAIL"
@@ -360,10 +388,11 @@ def main(fetch: Optional[Callable] = None, balanced: Optional[dict] = None,
     tickers = sorted(set(hl.all_tickers()) | set(ol.EXTRA_TICKERS) | set(STOCKS))
     closes = (fetch or hl.yf_fetch)(tickers, start=ol.HISTORY_START)
     need = ("SPY", "QQQ", "^IRX", *ol.CREDIT_PAIR, "GLD", "TLT", *STOCKS)
-    missing = [t for t in need if t not in closes]
-    print(f"[fin_lab] {VERSION}: {len(closes)} of {len(tickers)} tickers; required missing: {missing}")
+    missing = [t for t in tickers if t not in closes]    # v1.0.3: every ticker (review: a dropped sleeve
+    print(f"[fin_lab] {VERSION}: {len(closes)} of {len(tickers)} tickers; missing: {missing}")   # splices silently)
     if missing:
-        print("[fin_lab] DATA FAILURE: a required input is missing; nothing written, no trial spent.")
+        print("[fin_lab] DATA FAILURE: an input did not download (after yf_fetch's retry); "
+              "nothing written, no trial spent. Re-run.")
         return 1
     data = ol.build_data(closes)
     bad = check_stocks(closes, data["cal"]) if checks else []
@@ -381,10 +410,12 @@ def main(fetch: Optional[Callable] = None, balanced: Optional[dict] = None,
     if res["gap"] > 1e-6:
         print("[fin_lab] STOP: the baseline does not reproduce O11; nothing written, no trial spent.")
         return 1
-    held_cov = min(res[k]["coverage"] for k in CANDIDATES)
-    if held_cov < 0.999:
-        print(f"[fin_lab] STOP: a held sleeve had no return on some day (coverage {held_cov:.4f}); nothing written.")
+    gaps = {k: (res[k]["stock_gaps"], res[k]["stock_gap_first"]) for k in CANDIDATES if res[k]["stock_gaps"]}
+    if gaps:
+        print(f"[fin_lab] STOP: a held stock had no return on some day {gaps}; nothing written, no trial spent.")
         return 1
+    print("[fin_lab] coverage: every held stock had a return every day; Balanced sleeves that did not exist yet "
+          f"earn 0% identically in every book (lowest daily coverage B0-equivalent {min(res[k]['coverage'] for k in CANDIDATES):.2f}).")
     first = {t: str(srets[t].first_valid_index().date()) for t in STOCKS}
     tl = out_dir / "trial_log.csv"
     first_run = not tl.exists()
@@ -425,8 +456,8 @@ def _syn_closes(seed: int = 7) -> dict:
     closes = ol._synthetic()
     cal = pd.DatetimeIndex(hl._norm(closes["SPY"]).index)
     rng = np.random.default_rng(seed)
-    for t in ("GLD", "TLT"):
-        if t not in closes:
+    for t in sorted(set(hl.all_tickers()) | set(ol.EXTRA_TICKERS) | {"GLD", "TLT"}):   # v1.0.3: every ticker
+        if t not in closes and t not in STOCKS:
             closes[t] = pd.Series(100 * np.cumprod(1 + rng.normal(0.0002, 0.008, len(cal))), index=cal)
     for i, t in enumerate(STOCKS):
         r = rng.normal(0.0004, 0.015, len(cal))
@@ -550,10 +581,20 @@ def selftest() -> dict:
             if (rv is None) != (sv is None) or (rv is not None and round(rv, 2) != sv):
                 f.append(f"second review: {k_} {y_} raw {rv} does not round to {sv}")
     for k in CANDIDATES:
-        if k not in res or res[k]["coverage"] < 0.999:
-            f.append(f"{k}: every held sleeve has a return every day (coverage {res.get(k, {}).get('coverage')})")
+        if k not in res or res[k]["stock_gaps"]:
+            f.append(f"{k}: every held stock has a return every day ({res.get(k, {}).get('stock_gaps')})")
         elif res[k]["verdict"] not in ("FAIL", "PASS (robust)", "PASS (fragile) — not adopted"):
             f.append(f"{k}: a verdict is reached: {res[k].get('verdict')}")
+    # v1.0.2: only the ADDED stocks are checked; a Balanced sleeve with no history yet does not abort
+    wi = pd.bdate_range("2001-01-01", periods=4)
+    wts = pd.Series([{"BRK-B": 20.0, "PDBC": 3.0}, {"SGOV": 97.0, "PDBC": 3.0}, {"SGOV": 100.0}, {"SGOV": 100.0}],
+                    index=wi)                        # BRK-B held only from day 0 into day 1
+    rx = pd.DataFrame({"BRK-B": [0.01, 0.01, np.nan, 0.0], "PDBC": [np.nan] * 4, "SGOV": [0.0] * 4}, index=wi)
+    if stock_coverage(wts, rx)[0] != 0:
+        f.append(f"v1.0.2: a missing PDBC return (not added by this lab) is not a stock gap: {stock_coverage(wts, rx)}")
+    rx.loc[wi[1], "BRK-B"] = np.nan                    # the day BRK-B's weights earn
+    if stock_coverage(wts, rx)[0] != 1 or stock_coverage(wts, rx)[1] != (wi[1].date(), "BRK-B"):
+        f.append(f"v1.0.2: BRK-B held into a day with no return is one gap: {stock_coverage(wts, rx)}")
     # review M1: spell returns use the days the Defense weights earned
     idx = pd.bdate_range("2001-01-01", periods=8)
     navx = pd.Series([100, 100, 100, 110, 121, 133.1, 133.1, 133.1], index=idx)
@@ -638,7 +679,7 @@ def selftest() -> dict:
     try:
         def _low_cov(d_, b_):
             r_ = real_an(d_, b_)
-            r_["K1"]["coverage"] = 0.5
+            r_["K1"]["stock_gaps"], r_["K1"]["stock_gap_first"] = 3, ("2009-01-02", "BRK-B")
             return r_
         g2["analyse"] = _low_cov
         o3 = tmp / "cov"
@@ -646,7 +687,7 @@ def selftest() -> dict:
             rc3 = main(fetch=lambda tk, start=None: closes, balanced=balanced, out_dir=o3 / "d", log_dir=o3 / "l",
                        checks=False)
         if rc3 != 1 or (o3 / "d").exists() or (o3 / "l").exists():
-            f.append("review P5: a coverage failure aborts with nothing written")
+            f.append("review P5: a held stock without a return aborts with nothing written")
     finally:
         g2["analyse"] = real_an
     with contextlib.redirect_stdout(io.StringIO()):
@@ -654,6 +695,12 @@ def selftest() -> dict:
         rc_ = main(fetch=lambda tk, start=None: miss, balanced=balanced, out_dir=tmp / "d", log_dir=tmp / "l")
     if rc_ != 1 or (tmp / "d").exists():
         f.append("a missing stock aborts with nothing written")
+    with contextlib.redirect_stdout(io.StringIO()):
+        miss = dict(closes); miss.pop("SCHP")
+        rc_ = main(fetch=lambda tk, start=None: miss, balanced=balanced, out_dir=tmp / "d2", log_dir=tmp / "l2",
+                   checks=False)
+    if rc_ != 1 or (tmp / "d2").exists():
+        f.append("v1.0.3: any ticker that did not download (here a Balanced sleeve) aborts with nothing written")
     return {"ok": not f, "failures": f, "version": VERSION}
 
 
