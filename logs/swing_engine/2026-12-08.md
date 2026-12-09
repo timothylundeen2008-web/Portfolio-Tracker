@@ -8,11 +8,11 @@
 
 **Paper account:** $10,003 (+0.03% since 2026-12-01; +0.00% from peak) · holdings {"SGOV": 99} · cash $54
 
-**Data gaps:** {"date": "2026-12-01", "missing_brief": true} — a gap holds the previous position; it is not a signal.
+**Data gaps:** {"date": "2026-12-01", "missing_brief": true}; {"date": "2026-12-09", "missing_brief": true} — a gap holds the previous position; it is not a signal.
 
 **Paper tracks (no money):**
 
-- S3 leveraged trend (failed its test 2026-11-22; forward record only): SPY OFF (-1.2% vs 200-day); QQQ OFF (-5.1% vs 200-day) · since 2026-12-01: 0 trades, paper equity $10,010
+- S3 leveraged trend (failed its test 2026-11-22; forward record only): SPY OFF (-0.9% vs 200-day); QQQ OFF (-4.7% vs 200-day) · since 2026-12-01: 0 trades, paper equity $10,012
 - M0 cards: Swing Desk brief and journal (paper).
 - Radar flags: scored automatically in `logs/radar/latest.md`.
 
