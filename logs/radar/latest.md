@@ -24,8 +24,4 @@ Alert-only. The O11 engine and the swing desk act only on their own rules. Resea
 | XLC Communication | +1.7% | +1.0 | IYT Transports | -1.4% | -0.9 |
 | FDN Internet | +2.1% | +0.9 | XLB Materials | -1.1% | -0.8 |
 
-## Notes
-
-- No data for 1 fund(s): EWJ.
-
 *market_radar.py 1.1*
