@@ -56,7 +56,7 @@ Leaders (in an uptrend and top fifth by strength vs SPY): **15** of 94 ranked.
 | Commodities | 11 | 1 | -8.6% |
 | Currencies & alts | 7 | 2 | -3.9% |
 | International | 17 | 2 | +1.5% |
-| Rates & credit | 8 | 2 | -2.4% |
+| Rates & credit | 8 | 2 | -1.9% |
 | Themes | 13 | 2 | -10.0% |
 | US broad | 9 | 3 | +0.0% |
 | US industries | 18 | 5 | +1.0% |
