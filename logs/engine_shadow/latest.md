@@ -1,4 +1,4 @@
-# Engine shadow v1.2.1 — 2026-12-08
+# Engine shadow v1.2.1 — 2026-12-09
 
 Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no real money). Balanced is the fixed C3 book (trial 51); live regime (context): `transition_ambiguous`.
 
@@ -14,11 +14,11 @@ Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no 
 
 | Book | Return % | Max drawdown % | Drawdown now % |
 |---|---|---|---|
-| O11 | -1.15 | -1.56 | -1.39 |
-| O9 | -1.15 | -1.56 | -1.39 |
-| O7 | -1.15 | -1.56 | -1.39 |
-| SPY | -1.99 | -2.44 | -2.00 |
-| MODEL_BOOK | -1.07 | -1.56 | -1.35 |
+| O11 | -0.52 | -1.56 | -0.76 |
+| O9 | -0.52 | -1.56 | -0.76 |
+| O7 | -0.52 | -1.56 | -0.76 |
+| SPY | -1.93 | -2.44 | -1.95 |
+| MODEL_BOOK | -0.44 | -1.56 | -0.72 |
 
 Judged at the monthly review against the offense-lab bar; a short record proves little either way.
 
