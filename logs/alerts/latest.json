@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:22:01+00:00",
+  "generated_at": "2026-12-10T00:40:41+00:00",
   "date": "2026-12-09",
   "version": "alerts v1.2 (provisional engine switch, 2026-11-29; engine layer 2026-11-13; radar row ignored 2026-11-21)",
   "selftest_ok": true,
@@ -15,24 +15,13 @@
     {
       "key": "LT_DD_10",
       "severity": "alert",
-      "state": "active",
-      "title": "Model book -10.2% from peak \u2014 alert"
-    },
-    {
-      "key": "LT_ENGINE",
-      "severity": "alert",
-      "state": "active",
-      "title": "Engine O11: the model book moved to DEFENSE"
+      "state": "hold",
+      "title": "Model book -9.6% from peak \u2014 alert"
     }
   ],
   "actions": [
     {
-      "action": "still open",
-      "key": "LT_DD_10",
-      "number": 11
-    },
-    {
-      "action": "still open",
+      "action": "close",
       "key": "LT_ENGINE",
       "number": 21
     }
