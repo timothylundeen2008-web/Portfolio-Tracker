@@ -24,8 +24,4 @@ Alert-only. The O11 engine and the swing desk act only on their own rules. Resea
 | DBMF Managed futures | +0.6% | +0.9 | VGK Europe | -3.2% | -3.0 |
 | TLT 20y+ Treasuries | +0.6% | +0.8 | IWD Large value | -2.7% | -2.9 |
 
-## Notes
-
-- No data for 1 fund(s): GLD.
-
 *market_radar.py 1.1*
