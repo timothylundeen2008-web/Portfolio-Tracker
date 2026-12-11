@@ -1,5 +1,6 @@
 """
-intraday_watch.py  (v1.1 — 2026-11-20; v1.1: engine-mode drawdown wording (the breaker is retired),
+intraday_watch.py  (v1.2 — 2026-12-10: N142 — open swing positions are watched (paper books); the
+                    outside clock (cron-job.org) starts it in market hours. v1.1 — 2026-11-20; v1.1: engine-mode drawdown wording (the breaker is retired),
                     moves over 5 and 10 sessions, sharp rallies, sector breadth thrust,
                     SPY/QQQ 200-day closes that drive the O11 engine)
 ──────────────────────────────────────
@@ -33,6 +34,14 @@ WHAT IT CHECKS (against the model portfolio you SHOULD hold)
   9. Engine closes    — SPY/QQQ crossing their 200-day. The O11 engine acts on
                          2 consecutive closes: WARN on the first cross, ALERT
                          when today's close would be the second.
+  10. Swing positions (v1.2, N142) — every open position in the M0-T paper record and the swing
+                         engine book: ALERT at or through its disaster stop (a resting stop would have
+                         filled), WARN below its closing stop (ALERT on a pre-close run: the exit fires at
+                         the next open if it closes there), ALERT when down 7%+ today. A swing source that
+                         cannot be read, or an M0-T record older than the last session, is a WARN, never
+                         silence. The disaster stop is tested against today's LOW (a resting stop fills on a
+                         touch). Positions with an exit already due at today's open are skipped. Positions
+                         FILLED at today's open appear only after the evening run (the books update then).
   In engine mode (breaker column "ENGINE") the -5% / -8% breaker lines are
   retired; the drawdown is shown and a WARN fires near -10% (alerts.py sends
   the close-based -10% / -15% notices).
@@ -60,6 +69,9 @@ from typing import Callable, Optional
 import pandas as pd
 
 BOOK_FILE = Path("data/model_book.csv")
+M0T_FILE = Path("data/m0t_paper/summary.json")          # v1.2 (N142)
+SWING_LEDGER = Path("data/swing_engine/ledger.csv")     # v1.2 (N142)
+SWING_DAY_PCT = -7.0                                    # v1.2: a swing position down this much today
 BRIEF_GLOB = "logs/brief/*_brief.json"
 CASH = {"SGOV", "USFR", "BIL", "SHV"}
 SECTORS = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC"]
@@ -115,8 +127,46 @@ def load_model(book_file: Path = BOOK_FILE, brief_glob: str = BRIEF_GLOB) -> dic
     return out
 
 
-def fetch_daily(tickers: list) -> dict:
-    """1y of daily closes per ticker, including today's live bar."""
+def load_swing(m0t_file: Path = M0T_FILE, ledger: Path = SWING_LEDGER) -> dict:
+    """v1.2 (N142): open swing positions (both books are paper): the M0-T paper record's open list (with
+    its closing and disaster stops) and the swing engine book's last ledger row (no stops; cash skipped)."""
+    out = {"positions": [], "errors": [], "asof": None}
+    try:
+        if Path(m0t_file).exists():
+            _js = json.load(open(m0t_file))
+            out["asof"] = _js.get("asof")
+            for p in (_js.get("open") or []):
+                if p.get("exit_next_open"):          # review: already sold at today's open
+                    continue
+                if p.get("ticker"):
+                    out["positions"].append({"book": "M0-T paper", "ticker": str(p["ticker"]),
+                                             "stop": p.get("stop"), "disaster_stop": p.get("disaster_stop")})
+    except Exception as e:
+        out["errors"].append(f"M0-T paper record unreadable ({type(e).__name__})")
+    try:
+        if Path(ledger).exists():
+            b = pd.read_csv(ledger)
+            if len(b):
+                for t, n in (json.loads(b.iloc[-1]["holdings"] or "{}") or {}).items():
+                    if t not in CASH and float(n) > 0:
+                        out["positions"].append({"book": "swing engine", "ticker": str(t),
+                                                 "stop": None, "disaster_stop": None})
+    except Exception as e:
+        out["errors"].append(f"swing engine ledger unreadable ({type(e).__name__})")
+    return out
+
+
+def _num(x) -> Optional[float]:
+    try:
+        v = float(x)
+        return v if v == v and v > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def fetch_daily(tickers: list, lows: Optional[dict] = None) -> dict:
+    """1y of daily closes per ticker, including today's live bar. v1.2: when `lows` is a dict it is filled
+    with each ticker's daily Low series too (the disaster-stop test)."""
     import yfinance as yf
     df = yf.download(tickers, period="1y", interval="1d", auto_adjust=True,
                      progress=False, group_by="column", threads=True)
@@ -137,6 +187,18 @@ def fetch_daily(tickers: list) -> dict:
             except (ImportError, AttributeError):   # missing or pre-v1.2 market_time
                 pass
             out[t] = s
+            try:                   # v1.2: Lows are extra; a surprise shape must never blank the watch
+                if lows is not None and "Low" in df.columns.get_level_values(0):
+                    lo = df["Low"]
+                    lo = (lo[t] if isinstance(lo, pd.DataFrame) and t in lo.columns
+                          else lo if isinstance(lo, pd.Series) else None)
+                    if isinstance(lo, pd.Series):
+                        lo = lo.dropna().astype(float)
+                        if getattr(lo.index, "tz", None) is not None:
+                            lo.index = lo.index.tz_localize(None)
+                        lows[t] = lo
+            except Exception:
+                pass
     return out
 
 
@@ -154,7 +216,26 @@ def _ret(s: pd.Series, since: Optional[pd.Timestamp] = None) -> Optional[float]:
     return float(s.iloc[-1] / base - 1) * 100 if base else None
 
 
-def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float) -> dict:
+def _pre_close_hour(today: pd.Timestamp) -> float:
+    """Review fix: pre-close = the last 1.5 h before THIS session's close (13:00 on early closes)."""
+    try:
+        import market_time as _mt
+        c = _mt.close_time(pd.Timestamp(today).date())
+        return c.hour + c.minute / 60 - 1.5
+    except Exception:
+        return PRE_CLOSE_HOUR
+
+
+def _prev_session(today: pd.Timestamp):
+    try:
+        import market_time as _mt
+        return pd.Timestamp(_mt.last_trading_day(pd.Timestamp(today).date() - pd.Timedelta(days=1)))
+    except Exception:
+        return pd.Timestamp(today) - pd.offsets.BDay(1)
+
+
+def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float,
+               swing: Optional[dict] = None, lows: Optional[dict] = None) -> dict:
     alerts = []
     notes = []
 
@@ -165,7 +246,7 @@ def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float) 
     if spy is None or spy.empty or pd.Timestamp(spy.index[-1]).normalize() != today:
         notes.append("No live bar for today (market closed, holiday, or data delayed) — nothing checked.")
         return {"alerts": [], "notes": notes, "live": False, "rows": []}
-    pre = now_hour >= PRE_CLOSE_HOUR
+    pre = now_hour >= _pre_close_hour(today)
     tail = ("If this holds to the 4:00 PM close" if pre else "Intraday; re-checked at the next run")
     rows = []
 
@@ -281,6 +362,43 @@ def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float) 
             add(f"engine2:{t}:{e['today_side']}", "ALERT",
                 f"{t} is {e['today_side']} its 200-day again ({e['pct']:+.1f}%). {tail}, that is the 2nd close: "
                 f"the engine rule fires and trades next session ({role}).")
+
+    # 10) v1.2 (N142): open swing positions (paper books)
+    for e in (swing or {}).get("errors", []):
+        add("swing:unreadable", "WARN", f"{e}: swing positions were NOT checked.")
+    _asof = (swing or {}).get("asof")
+    try:
+        _stale = bool(_asof) and pd.Timestamp(_asof).normalize() < _prev_session(today).normalize()
+    except Exception:
+        _stale = True                                     # an unreadable date is treated as stale
+    if _stale:
+        add("swing:stale", "WARN", f"M0-T paper record is as of {_asof}, older than the last session: its stops "
+                                   f"may be out of date (did the evening M0-T run fail?).")
+    for p in (swing or {}).get("positions", []):
+        t, book = p["ticker"], p["book"]
+        s = closes.get(t)
+        if s is None or s.empty or pd.Timestamp(s.index[-1]).normalize() != today:
+            add(f"swing:noprice:{t}", "WARN", f"{book}: no live price for {t}; this position was NOT checked.")
+            continue
+        px, r = float(s.iloc[-1]), _ret(s)
+        lo_s = (lows or {}).get(t)
+        low = (float(lo_s.iloc[-1]) if lo_s is not None and len(lo_s)
+               and pd.Timestamp(lo_s.index[-1]).normalize() == today else px)
+        low = min(low, px)
+        st, ds = _num(p.get("stop")), _num(p.get("disaster_stop"))
+        rows.append((f"{t} ({book})", f"{r:+.2f}%" if r is not None else "—",
+                     f"last {px:,.2f}" + (f", closing stop {st:,.2f}" if st else "")
+                     + (f", disaster stop {ds:,.2f}" if ds else "")))
+        if ds and low <= ds:
+            add(f"swing:disaster:{t}", "ALERT",
+                f"{book}: {t} traded at {low:,.2f} today (now {px:,.2f}), at or through its disaster stop "
+                f"{ds:,.2f}. A resting stop order would have filled; with real money, check the fill.")
+        elif st and px <= st:
+            add(f"swing:stop:{t}:{'pre' if pre else 'day'}", "ALERT" if pre else "WARN",
+                f"{book}: {t} is {px:,.2f}, below its closing stop {st:,.2f}. {tail}, the exit fires and the "
+                f"position sells at the next open.")
+        if r is not None and r <= SWING_DAY_PCT:
+            add(f"swing:fall:{t}", "ALERT", f"{book}: {t} is {r:+.1f}% today (swing line {SWING_DAY_PCT:.0f}%).")
 
     # 5) entry-gate triggers met intraday
     for t, g in (model.get("gates") or {}).items():
@@ -400,14 +518,17 @@ def main() -> int:
     today = pd.Timestamp(now.date())
     when = f"{now:%a %b %d, %I:%M %p} ET"
     model = load_model()
+    swing = load_swing()
     tickers = sorted({t for t, w in (model.get("weights") or {}).items() if float(w) >= MIN_WEIGHT and t not in CASH}
-                     | set(WATCH_EXTRA) | set((model.get("gates") or {}).keys()))
+                     | set(WATCH_EXTRA) | set((model.get("gates") or {}).keys())
+                     | {p["ticker"] for p in swing["positions"]})
+    lows = {}
     try:
-        closes = fetch_daily(tickers)
+        closes = fetch_daily(tickers, lows)
     except Exception as e:
         closes = {}
         print(f"price fetch failed: {e}")
-    result = run_checks(model, closes, today, now.hour + now.minute / 60)
+    result = run_checks(model, closes, today, now.hour + now.minute / 60, swing, lows)
     md = render(result, model, when)
     print(md)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -518,6 +639,72 @@ def selftest() -> dict:
     stale = {k: v.iloc[:-1] for k, v in calm.items()}
     if run_checks(model, stale, today, 11.0)["live"]:
         f.append("no live bar for today must check nothing")
+
+    # v1.2 (N142): swing positions
+    sw = {"positions": [{"book": "M0-T paper", "ticker": "XBI", "stop": 95.0, "disaster_stop": 90.0},
+                        {"book": "swing engine", "ticker": "XLE", "stop": None, "disaster_stop": None}],
+          "errors": []}
+    def at(level, move=0.0):                    # a series whose last bar is `level` after `move` today
+        v = series(move, base=100.0, drift=0.0)
+        return v * (level / float(v.iloc[-1]))
+    base_ = dict(calm, XBI=at(100.0), XLE=series(0.0))
+    if {a["key"] for a in run_checks(model, base_, today, 11.0, sw)["alerts"] if a["key"].startswith("swing")}:
+        f.append("v1.2: swing positions above their stops on a quiet day raise nothing")
+    ks = {a["key"]: a["level"] for a in run_checks(model, dict(base_, XBI=at(94.0)), today, 11.0, sw)["alerts"]}
+    if ks.get("swing:stop:XBI:day") != "WARN" or "swing:disaster:XBI" in ks:
+        f.append(f"v1.2: below the closing stop at midday is a WARN, not a disaster: {ks}")
+    ks = {a["key"]: a["level"] for a in run_checks(model, dict(base_, XBI=at(94.0)), today, 14.75, sw)["alerts"]}
+    if ks.get("swing:stop:XBI:pre") != "ALERT":
+        f.append(f"v1.2: below the closing stop on the pre-close run is an ALERT: {ks}")
+    ks = {a["key"] for a in run_checks(model, dict(base_, XBI=at(90.0)), today, 11.0, sw)["alerts"]}
+    if "swing:disaster:XBI" not in ks or any(k.startswith("swing:stop:XBI") for k in ks):
+        f.append(f"v1.2: at the disaster stop is one ALERT (the stop line is implied): {ks}")
+    ks = {a["key"] for a in run_checks(model, dict(base_, XLE=series(-0.08)), today, 11.0, sw)["alerts"]}
+    if "swing:fall:XLE" not in ks:
+        f.append(f"v1.2: a swing holding down 8% today must ALERT: {ks}")
+    if "swing:fall:XLE" in {a["key"] for a in run_checks(model, dict(base_, XLE=series(-0.06)), today, 11.0, sw)["alerts"]}:
+        f.append("v1.2: down 6% is not past the 7% swing line")
+    ks = {a["key"] for a in run_checks(model, calm, today, 11.0, sw)["alerts"]}
+    if not {"swing:noprice:XBI", "swing:noprice:XLE"} <= ks:
+        f.append(f"v1.2: a swing position with no price is a WARN, never silence: {ks}")
+    ks = {a["key"] for a in run_checks(model, base_, today, 11.0, {"positions": [], "errors": ["x unreadable"]})["alerts"]}
+    if "swing:unreadable" not in ks:
+        f.append("v1.2: an unreadable swing source is a WARN")
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        m0 = Path(td) / "m.json"; lg = Path(td) / "l.csv"
+        m0.write_text(json.dumps({"open": [{"ticker": "XBI", "stop": 154.68, "disaster_stop": 149.51}]}))
+        pd.DataFrame([{"date": "2026-12-09", "equity": 1, "cash": 1, "holdings": json.dumps({"SGOV": 5})},
+                      {"date": "2026-12-10", "equity": 1, "cash": 1, "holdings": json.dumps({"SGOV": 9, "XLE": 3})}]
+                     ).to_csv(lg, index=False)
+        got = load_swing(m0, lg)
+        if [(p["book"], p["ticker"]) for p in got["positions"]] != [("M0-T paper", "XBI"), ("swing engine", "XLE")] \
+                or got["errors"]:
+            f.append(f"v1.2: load_swing reads M0-T open + the LAST ledger row, cash skipped: {got}")
+        m0.write_text("{not json")
+        if not load_swing(m0, Path(td) / "none.csv")["errors"]:
+            f.append("v1.2: a corrupt M0-T file is reported")
+        if load_swing(Path(td) / "a", Path(td) / "b") != {"positions": [], "errors": [], "asof": None}:
+            f.append("v1.2: no swing files = nothing open, no error")
+        m0.write_text(json.dumps({"asof": "2026-10-02", "open": [
+            {"ticker": "XBI", "stop": 95.0, "disaster_stop": 90.0, "exit_next_open": "2026-10-05"},
+            {"ticker": "XLV", "stop": 95.0, "disaster_stop": 90.0, "exit_next_open": None}]}))
+        got = load_swing(m0, Path(td) / "none.csv")
+        if [p["ticker"] for p in got["positions"]] != ["XLV"] or got["asof"] != "2026-10-02":
+            f.append(f"review: a position already exiting at today's open is not watched: {got}")
+    # review: stale M0-T record, the disaster stop on today's LOW, pre-close on early closes
+    _st = dict(sw, asof=str((today - pd.offsets.BDay(3)).date()))
+    if "swing:stale" not in {a["key"] for a in run_checks(model, base_, today, 11.0, _st)["alerts"]}:
+        f.append("review: an M0-T record older than the last session is a WARN")
+    if "swing:stale" in {a["key"] for a in run_checks(model, base_, today, 11.0, dict(sw, asof=str(idx[-2].date())))["alerts"]}:
+        f.append("review: yesterday's M0-T record is current")
+    _lo = {"XBI": pd.Series([99.0] * 259 + [89.5], index=idx)}
+    ks = {a["key"] for a in run_checks(model, base_, today, 11.0, sw, _lo)["alerts"]}
+    if "swing:disaster:XBI" not in ks:
+        f.append(f"review: a touch of the disaster stop that recovers (low 89.5, last 100) still ALERTs: {ks}")
+    _ec = pd.Timestamp("2026-11-27")                        # early close 13:00 ET
+    if _pre_close_hour(_ec) != 11.5 or _pre_close_hour(pd.Timestamp("2026-12-10")) != 14.5:
+        f.append(f"review: pre-close is 1.5 h before the close: {_pre_close_hour(_ec)} {_pre_close_hour(pd.Timestamp('2026-12-10'))}")
 
     # notification: create, dedupe, extend, close yesterday
     class FakeIssues:

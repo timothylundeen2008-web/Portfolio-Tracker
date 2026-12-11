@@ -1,5 +1,5 @@
 """
-daily_brief.py  (v1.8.1 — November 2026)
+daily_brief.py  (v1.8.2 — 2026-12-10: N140 re-mark report; v1.8.1 — November 2026)
 ───────────────────────────────────────
 v1.8.1 (2026-11-23, Matt: "the long term investing book should be modeled with 100k"): the model
   book is shown in dollars on $100,000 (NAV index 100 = $100,000). Display only; the NAV, weights
@@ -1998,6 +1998,7 @@ ENGINE_LIVE = True      # v1.7 (2026-11-13): O11 switching layer on the model bo
 
 
 MODEL_CAPITAL = 100_000.0          # v1.8.1: the long-term model book is shown on $100,000 (NAV 100 = $100k)
+MARKS_NAME = "model_book_marks.json"   # N140: per-sleeve day returns of the re-marked window
 
 
 def usd(v) -> str:
@@ -2121,8 +2122,12 @@ def model_section(inp: dict, rg: dict) -> dict:
             engine = {"state_for": lambda d: None, "overlay": _ov}
     out["engine"] = eread
     try:
-        book = mbk.advance(mbk.load(path), inp["session"], regime_by_date, prices, weights_fn, key, today_w,
-                           engine=engine)
+        _book_before = mbk.load(path)                  # N140: kept to report what the re-mark changed
+    except Exception:
+        _book_before = None
+    try:
+        book = mbk.advance(_book_before.copy() if _book_before is not None else mbk.load(path), inp["session"],
+                           regime_by_date, prices, weights_fn, key, today_w, engine=engine)
     except Exception as e:
         out["conclusion"] = f"Model book failed: {type(e).__name__}: {e}"
         return out
@@ -2243,6 +2248,32 @@ def model_section(inp: dict, rg: dict) -> dict:
              "depend on it — the engine state (or yesterday's, if the engine read failed) picks Offense / "
              "Balanced / Defense and Balanced is the fixed C3 book — so it is booked as usual; only the regime "
              "context is missing. " + c)
+    # N140 (2026-12-10): say when the nightly re-mark moved past rows, and which sleeve moved them; flag any
+    # held sleeve's one-day move beyond ±15% (a payout Yahoo has not adjusted yet, or a bad print).
+    try:
+        _mp = path.parent / MARKS_NAME
+        _old_marks = json.loads(_mp.read_text()) if _mp.exists() else None
+        _new_marks = mbk.step_marks(book, prices)
+        _rs = mbk.restatements(_book_before, book, _old_marks, _new_marks, before=inp["session"])
+        _rs["had_marks"] = _old_marks is not None
+        _sus = mbk.suspect_days({d: v for d, v in _new_marks.items()      # new sessions only: no 30-day repeat
+                                 if not _old_marks or d not in _old_marks})
+        out["restated"], out["suspect_days"] = _rs, _sus
+        if _rs["rows"] or _rs["sleeves"]:
+            _who = ", ".join(f"{x['ticker']} on {x['date']} ({x['book_pts']:+.2f} pt)" for x in _rs["sleeves"][:3])
+            c += (" ⚠ History re-marked:"
+                  + (f" {len(_rs['rows'])} past row(s) from {_rs['first']} moved by up to {_rs['max_pts']:.2f} pt"
+                     if _rs["rows"] else " a past day's sleeve return changed")
+                  + (f" — {_who}" if _who else
+                     " (no sleeve detail: last run's marks were not saved)" if _old_marks is None else "")
+                  + ". Usually a payout Yahoo added late; the new figures replace the old.")
+        if _sus:
+            c += (" ⚠ Suspect day(s): " + ", ".join(f"{x['ticker']} {x['ret_pct']:+.1f}% on {x['date']}"
+                                                   for x in _sus[:3])
+                  + " — beyond ±15% in a day: likely a payout not yet adjusted, or a bad print.")
+        out["_marks"] = _new_marks                      # saved with the book in write(), never alone
+    except Exception as e:
+        out["restated"] = {"error": f"{type(e).__name__}: {e}"}
     # v1.6 (N39-N41): attribution, AI-factor exposure, volatility-target readout (display only)
     try:
         _br = _book_risk
@@ -3072,6 +3103,21 @@ def render_md(b: dict) -> str:
                      f"{sm.get('date')} and books the session on the next run. A day is never booked as 0%.")
         if md_.get("regime_held"):
             L.append("- ⚠ **Regime held through a data failure** — these weights repeat the last confirmed call.")
+        _rs = md_.get("restated") or {}
+        if _rs.get("rows") or _rs.get("sleeves"):                # N140
+            L.append("- ⚠ **History re-marked:**"
+                     + (f" {len(_rs['rows'])} past row(s) from {_rs['first']} moved by up to {_rs['max_pts']:.2f} pt"
+                        if _rs.get("rows") else " a past day's sleeve return changed")
+                     + (" — " + ", ".join(f"{x['ticker']} on {x['date']}: day return {x['old_ret_pct']:+.2f}% → "
+                                          f"{x['new_ret_pct']:+.2f}% ({x['book_pts']:+.2f} pt)" for x in _rs["sleeves"][:4])
+                        if _rs.get("sleeves") else "" if _rs.get("had_marks") else
+                        " (no sleeve detail: last run's marks were not saved)")
+                     + ". Usually a payout Yahoo added late; the new figures replace the old.")
+        elif _rs.get("error"):
+            L.append(f"- Re-mark report unavailable ({_rs['error']}).")
+        for x in (md_.get("suspect_days") or [])[:4]:
+            L.append(f"- ⚠ **Suspect day:** {x['ticker']} {x['ret_pct']:+.1f}% on {x['date']} ({x['book_pts']:+.2f} pt "
+                     f"of the book) — beyond ±15% in a day: likely a payout not yet adjusted, or a bad print.")
         _bm = md_.get("benchmarks") or {}
         if _bm.get("model_pct") is not None:
             L.append(f"- Since {_bm['since']}: model **{_bm['model_pct']:+.2f}%** · SPY "
@@ -3250,10 +3296,14 @@ def write(b: dict) -> dict:
             b.setdefault("errors", []).append(f"signals not saved: {e}")
     md_ = b.get("model") or {}
     book = md_.pop("_book", None)
+    marks = md_.pop("_marks", None)
     if book is not None:
         try:
             import model_book as mbk
-            mbk.save(book, Path(md_.get("path") or mbk.BOOK_FILE))
+            _bp = Path(md_.get("path") or mbk.BOOK_FILE)
+            mbk.save(book, _bp)
+            if marks is not None:                       # N140: next run names the sleeve a re-mark moved
+                (_bp.parent / MARKS_NAME).write_text(json.dumps(marks, sort_keys=True), encoding="utf-8")
         except Exception as e:
             b.setdefault("errors", []).append(f"model book not saved: {e}")
     jp.write_text(json.dumps(b, default=_jsonable, indent=1), encoding="utf-8")
@@ -4060,6 +4110,56 @@ def _selftest_body() -> dict:
             if _last_w(_bk10) != _want_w:
                 f.append(f"N108 ({_nm9}): with engine_layer unimportable, the book holds yesterday's weights "
                          f"(not today's earlier booking): {_last_w(_bk10)}")
+        # N140: the brief reports a re-mark that moved a past row, and saves the marks with the book
+        _tdir = tempfile.mkdtemp()
+        _mA = model_section(dict(inp, data_dir=_tdir), b["regime"])
+        _bkA = _mA.get("_book")
+        if _bkA is None or len(_bkA) < 3:
+            f.append(f"N140: fixture book not built: {None if _bkA is None else len(_bkA)} {_mA.get('conclusion')}")
+        else:
+            if not isinstance(_mA.get("_marks"), dict) or not _mA["_marks"]:
+                f.append("N140: the model section must hand its marks to write()")
+            if (_mA.get("restated") or {}).get("rows"):
+                f.append(f"N140: a first run has nothing to report: {_mA.get('restated')}")
+            _kA = _bkA[pd.to_datetime(_bkA["date"]) < pd.Timestamp(inp["session"]).normalize()].copy()
+            _kA = _kA.reset_index(drop=True)
+            _kA.loc[len(_kA) - 1, "drawdown_pct"] = float(_kA.loc[len(_kA) - 1, "drawdown_pct"]) - 0.6
+            _kA.to_csv(os.path.join(_tdir, "model_book.csv"), index=False)
+            _mB = model_section(dict(inp, data_dir=_tdir), b["regime"])
+            _rsB = _mB.get("restated") or {}
+            if len(_rsB.get("rows") or []) != 1 or "History re-marked" not in (_mB.get("conclusion") or ""):
+                f.append(f"N140: a past row moved 0.6 pt by the re-mark must be reported: {_rsB}")
+            if "- ⚠ **History re-marked:**" not in render_md(dict(b, model=_mB)):
+                f.append("N140: the markdown carries the re-mark bullet")
+            # write() saves the marks next to the book and keeps them out of the brief JSON
+            _wd = Path(tempfile.mkdtemp())
+            _g = globals()
+            _sv = (_g["SUMMARY_DIR"], _g["STATE_DIR"])
+            try:
+                _g["SUMMARY_DIR"], _g["STATE_DIR"] = _wd / "s", _wd / "j"
+                _mW = dict(_mB, path=str(_wd / "model_book.csv"))
+                _wr = write(dict(b, model=_mW, signals={}))          # signals off: never touch data/
+                _js = Path(_wr["json"]).read_text()
+                if not (_wd / MARKS_NAME).exists() or json.loads((_wd / MARKS_NAME).read_text()) != _mB["_marks"]:
+                    f.append("N140: write() saves the marks file next to the book")
+                if '"_marks"' in _js or '"_book"' in _js:
+                    f.append("N140: _marks / _book must not reach the brief JSON")
+            finally:
+                _g["SUMMARY_DIR"], _g["STATE_DIR"] = _sv
+            # old marks are read: a second run on the same inputs names no sleeve, a changed mark names it
+            (Path(_tdir) / MARKS_NAME).write_text(json.dumps(_mB["_marks"]))
+            _bkB = _mB["_book"]
+            _bkB[pd.to_datetime(_bkB["date"]) < pd.Timestamp(inp["session"]).normalize()].to_csv(
+                os.path.join(_tdir, "model_book.csv"), index=False)            # an already re-marked book
+            _fake = {d: {t: [w, (r or 0) + 0.5] for t, (w, r) in day.items()} for d, day in _mB["_marks"].items()}
+            (Path(_tdir) / MARKS_NAME).write_text(json.dumps(_fake))
+            _mC = model_section(dict(inp, data_dir=_tdir), b["regime"])
+            if (_mC.get("restated") or {}).get("rows"):
+                f.append(f"N140: an already re-marked book has no row past the line: {_mC.get('restated')}")
+            if not (_mC.get("restated") or {}).get("sleeves"):
+                f.append("N140: last run's marks are read and a moved sleeve is named")
+            elif "History re-marked" not in (_mC.get("conclusion") or ""):
+                f.append("N140 (review): a sleeve-only re-mark (no row past the line) is still reported")
         _sw = _m2.get("switch") or {}
         _DBG_N78 = (_m2.get("conclusion"), _m2.get("actions"), _m2.get("weekend"), _sw)
         if _sw.get("to") != "DEF" or _sw.get("next_book") != {"SGOV": 60.0, "GLD": 20.0, "TLT": 20.0}:

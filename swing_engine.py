@@ -1,5 +1,5 @@
 """
-swing_engine.py  (v1.1 — 2026-11-22)
+swing_engine.py  (v1.1.2 — 2026-12-10: N141, a run during the session books only closed sessions; v1.1 — 2026-11-22)
 ─────────────────────────────────────
 The $10,000 swing account's ENGINE BOOK (Matt, 2026-11-22: "Good with your recommendation"):
 the swing account mirrors the O11 model book — the only switching rule here that passed
@@ -51,7 +51,7 @@ from typing import Callable, Optional
 import numpy as np
 import pandas as pd
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 MODE = "cash"                     # "cash": hold SGOV until a swing rule passes | "mirror": copy the O11 model book
 CASH_TARGET = {"SGOV": 100.0}
 PAPER_START = date(2026, 12, 1)
@@ -442,15 +442,22 @@ def main(fetch: Optional[Callable] = None, brief_dir: Path = BRIEF_DIR, now: Opt
     if "SPY" not in prices:
         print("[swing_engine] DATA FAILURE: no SPY prices (trading calendar); nothing written.")
         return 1
+    sess = latest_closed_session(now)
+    # N141 (2026-12-10): GitHub's late cron ran this at 11:50 AM ET and it booked 12-10 on the partial
+    # intraday bar. Only sessions that have CLOSED are read; the evening run books the day.
+    cut = pd.Timestamp(sess) if sess else None
+    if cut is not None:
+        prices = {t: df[df.index <= cut] for t, df in prices.items()}
     s3 = None
     try:
         hist = (_fetch(["SPY", "QQQ", "^IRX"], S3_SINCE, adjusted=True) if fetch is None
                 else fetch(["SPY", "QQQ", "^IRX"], S3_SINCE))
+        if cut is not None:
+            hist = {t: df[df.index <= cut] for t, df in hist.items()}
         if all(k in hist for k in ("SPY", "QQQ", "^IRX")):
             s3 = s3_shadow(hist["SPY"], hist["QQQ"], hist["^IRX"]["Close"])
     except Exception as e:
         _log(f"S3 shadow skipped: {type(e).__name__}: {e}")
-    sess = latest_closed_session(now)
     today = sess.isoformat() if sess else None
     r = build(targets, prices, s3, today)
     # N118: one report per session (was the run's UTC calendar day: one session filed as 11-27/28/29)
@@ -599,6 +606,30 @@ def selftest() -> dict:
         rc2 = main(fetch=lambda t, st: {k: fake[k] for k in t if k in fake}, brief_dir=tmp / "nope")
         if rc2 != 1:
             f.append("main: no brief -> DATA FAILURE")
+        # N141: a run during the session books only closed sessions; after the close it books the day
+        from zoneinfo import ZoneInfo as _ZI
+        _bd = tmp / "b141"; _bd.mkdir()
+        (_bd / "2026-11-30_brief.json").write_text(json.dumps(dict(b_sw, session="2026-11-30")))
+        _px = {k: v.loc[:"2026-12-03"] for k, v in prices.items()}
+        _last = lambda: str(pd.read_csv(tmp / "data" / "swing_engine" / "ledger.csv")["date"].iloc[-1])[:10]
+        main(fetch=lambda t, st: {k: _px[k] for k in t if k in _px}, brief_dir=_bd,
+             now=datetime(2026, 12, 3, 11, 50, tzinfo=_ZI("America/New_York")))
+        if _last() != "2026-12-02":
+            f.append(f"N141: at 11:50 AM on 12-03 the last booked session is 12-02, not the open one: {_last()}")
+        main(fetch=lambda t, st: {k: _px[k] for k in t if k in _px}, brief_dir=_bd,
+             now=datetime(2026, 12, 3, 19, 35, tzinfo=_ZI("America/New_York")))
+        if _last() != "2026-12-03":
+            f.append(f"N141: after the close the day is booked: {_last()}")
+        _seen = []
+        _orig_s3 = globals()["s3_shadow"]
+        try:
+            globals()["s3_shadow"] = lambda a, b, c: (_seen.append(str(a.index.max())[:10]), None)[1]
+            main(fetch=lambda t, st: {k: _px[k] for k in t if k in _px} | ({"^IRX": _px["SPY"], "QQQ": _px["SPY"]}),
+                 brief_dir=_bd, now=datetime(2026, 12, 3, 11, 50, tzinfo=_ZI("America/New_York")))
+        finally:
+            globals()["s3_shadow"] = _orig_s3
+        if _seen != ["2026-12-02"]:
+            f.append(f"N141: the S3 history is cut at the closed session too: {_seen}")
     except Exception as e:
         f.append(f"main crashed: {type(e).__name__}: {e}")
     finally:

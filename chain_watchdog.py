@@ -1,5 +1,5 @@
 """
-chain_watchdog.py  (v1.3 — 2026-12-07; named so it never shadows the pip package "watchdog" that Streamlit imports)
+chain_watchdog.py  (v1.4 — 2026-12-10: N142 intraday-watch coverage report. v1.3 — 2026-12-07; named so it never shadows the pip package "watchdog" that Streamlit imports)
 ───────────────────────────────
 Self-healing check of the nightly chain. GitHub's scheduler has fired our crons 12–19 hours late
 (11-30, 12-01): late enough that the session gates correctly skip them after 09:00 ET, so a whole
@@ -80,7 +80,9 @@ from typing import Callable, Optional
 
 import market_time as mt
 
-VERSION = "1.3"
+VERSION = "1.4"
+INTRADAY_WF = "intraday_watch.yml"          # v1.4 (N142): report-only coverage check
+_RUN_BAD = {"failure", "cancelled", "timed_out", "startup_failure"}
 OWNER = "timothylundeen2008-web"
 REPOS = {"PT": f"{OWNER}/portfolio-tracker", "MA": f"{OWNER}/Mechanically-Architected", "MF": f"{OWNER}/Money_Flow"}
 START = time(19, 30)            # on the session's own day: every job's own cron + 45 min (swing brief 18:45)
@@ -298,7 +300,7 @@ class GitHub:
         # so a burst of workflow_run firings can never push this session's re-launches out of view
         for extra in ([], ["--event", "workflow_dispatch"]):
             r = _gh(["run", "list", "-R", REPOS[repo_key], "--workflow", wf, "--limit", "30", *extra,
-                     "--json", "databaseId,status,event,createdAt"], tok)
+                     "--json", "databaseId,status,event,createdAt,conclusion"], tok)
             try:
                 if r.returncode != 0:
                     return None                                  # None = could not list: do not launch
@@ -539,6 +541,53 @@ def follow(now_fn: Callable, gh, root: str = ".", dry: bool = False, read_remote
         _add(p)
     escalate(rounds[-1], start, gh, dry)
     return rounds
+
+
+def intraday_coverage(s: date, gh) -> dict:
+    """v1.4 (N142): did the intraday watch run while session `s` was open (09:30 to the close, ET)?
+    GitHub fired its crons 10-17 h late from 12-04, so it ran only at night and could never warn in time.
+    A run that failed or was cancelled does not count; one still running does. Report-only: a missed
+    session cannot be re-run."""
+    runs = gh.runs("PT", INTRADAY_WF)
+    if runs is None:
+        return {"state": "unknown", "n": None}
+    lo = datetime.combine(s, time(9, 30), tzinfo=mt.ET)
+    hi = _close_utc(s)
+    n = 0
+    for r in runs:
+        try:
+            t = datetime.fromisoformat(str(r.get("createdAt")).replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if lo <= t < hi and r.get("conclusion") not in _RUN_BAD:
+            n += 1
+    return {"state": "ok" if n else "missed", "n": n}
+
+
+def intraday_report(session: Optional[str], gh, dry: bool = False) -> dict:
+    """v1.4: one line for the summary, and ONE issue per missed session (open_issue de-duplicates by title)."""
+    if not session:
+        return {"state": "none", "md": ""}
+    try:
+        cov = intraday_coverage(date.fromisoformat(session), gh)
+    except Exception as e:
+        cov = {"state": "unknown", "n": None, "error": type(e).__name__}
+    if cov["state"] == "ok":
+        cov["md"] = f"Intraday watch: {cov['n']} run(s) in market hours on {session} ✓"
+    elif cov["state"] == "missed":
+        title = f"WATCHDOG: intraday watch did not run in market hours on {session}"
+        body = (f"No Intraday Watch run started between 9:30 AM and the close on **{session}**, so no fast-fall, "
+                f"stop or market-stress alert could arrive while it was actionable.\n\nCheck the cron-job.org "
+                f"job that starts it (\"Github Intraday Watch\", 5 10-15 * * 1-5, America/New_York) and its "
+                f"execution history; a 204 there with no run here means GitHub dropped the dispatch.")
+        try:                                              # review: never turn the watchdog red after follow()
+            cov["issue"] = "dry run" if dry else gh.open_issue(title, body)
+        except Exception as e:
+            cov["issue"] = f"issue not opened ({type(e).__name__})"
+        cov["md"] = f"Intraday watch: **no run in market hours on {session}** ✗ (issue: {cov['issue']})"
+    else:
+        cov["md"] = f"Intraday watch: could not list its runs for {session} (not checked)"
+    return cov
 
 
 def render(p: dict) -> str:
@@ -1099,6 +1148,45 @@ def selftest() -> dict:
         _gh = _real_gh
     if "Watchdog — session 2026-12-02" not in render(pc):
         f.append("render")
+    # v1.4 (N142): intraday-watch coverage
+    class _IW:
+        def __init__(self, runs):
+            self._r, self.issues = runs, []
+        def runs(self, repo, wf):
+            return self._r if (repo, wf) == ("PT", INTRADAY_WF) else []
+        def open_issue(self, title, body):
+            self.issues.append(title); return True, "opened"
+    _s = date(2026, 12, 10)                                 # EST: 9:30 = 14:30Z, close 16:00 = 21:00Z
+    _run = lambda ts, c="success": {"createdAt": ts, "conclusion": c, "status": "completed"}
+    if intraday_coverage(_s, _IW([_run("2026-12-10T15:05:00Z")]))["state"] != "ok":
+        f.append("v1.4: a run at 10:05 ET counts")
+    for ts, why in (("2026-12-10T14:29:00Z", "09:29 ET is before the open"), ("2026-12-10T21:00:00Z", "16:00 ET is the close"),
+                    ("2026-12-11T03:00:00Z", "a late night run"), ("2026-12-09T15:05:00Z", "the previous session")):
+        if intraday_coverage(_s, _IW([_run(ts)]))["state"] != "missed":
+            f.append(f"v1.4: {why} does not count")
+    for _c in ("failure", "cancelled", "timed_out", "startup_failure"):
+        if intraday_coverage(_s, _IW([_run("2026-12-10T15:05:00Z", _c)]))["state"] != "missed":
+            f.append(f"v1.4: a {_c} run does not count")
+    class _Boom(_IW):
+        def open_issue(self, title, body):
+            raise TimeoutError("gh hung")
+    if "issue not opened" not in str(intraday_report("2026-12-10", _Boom([])).get("issue")):
+        f.append("v1.4: a failing issue call is recorded, never raised")
+    if intraday_coverage(_s, _IW([dict(_run("2026-12-10T20:59:00Z"), conclusion=None, status="in_progress")]))["state"] != "ok":
+        f.append("v1.4: a run still in progress at 15:59 ET counts")
+    if intraday_coverage(_s, type("N", (), {"runs": lambda self, r, w: None})())["state"] != "unknown":
+        f.append("v1.4: a failed listing is 'unknown', never 'missed'")
+    if intraday_coverage(date(2026, 11, 27), _IW([_run("2026-11-27T18:05:00Z")]))["state"] != "missed":
+        f.append("v1.4: early close (11-27, 13:00 ET): a 13:05 ET run is after the close")
+    _g = _IW([])
+    r1, r2 = intraday_report("2026-12-10", _g), intraday_report("2026-12-10", _g, dry=True)
+    if r1["state"] != "missed" or len(_g.issues) != 1 or r2.get("issue") != "dry run" or "no run in market hours" not in r1["md"]:
+        f.append(f"v1.4: a missed session opens one issue (none on a dry run): {r1} {_g.issues}")
+    _g = _IW([_run("2026-12-10T17:05:00Z")])
+    if intraday_report("2026-12-10", _g)["state"] != "ok" or _g.issues:
+        f.append("v1.4: a covered session opens no issue")
+    if intraday_report(None, _IW([]))["state"] != "none":
+        f.append("v1.4: outside the window there is nothing to report")
     return {"ok": not f, "failures": f, "version": VERSION}
 
 
@@ -1109,6 +1197,9 @@ if __name__ == "__main__":
         sys.exit(0 if r["ok"] else 1)
     rounds = follow(mt.now_et, GitHub(), dry="--dry-run" in sys.argv)
     md = render_rounds(rounds)
+    _iw = intraday_report((rounds[-1] if rounds else {}).get("session"), GitHub(), dry="--dry-run" in sys.argv)
+    if _iw.get("md"):
+        md += "\n" + _iw["md"] + "\n"
     print(md)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:

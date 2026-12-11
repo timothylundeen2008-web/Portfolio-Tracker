@@ -1,5 +1,5 @@
 """
-model_book.py  (v1 — October 2026)
+model_book.py  (v1 — October 2026; N140 re-mark report 2026-12-10)
 ──────────────────────────────────
 The MODEL PORTFOLIO: what you SHOULD hold, tracked as if it were real, so
 the framework can be battle-tested before any real money follows it.
@@ -94,6 +94,9 @@ RISK_EXEMPT = {"SGOV", "USFR", "BIL", "SHV", "KMLM"}
 PARK = "SGOV"
 COVERAGE_MIN = 0.95     # share of held weight that must have a valid return to book a day
 REMARK_WINDOW = 30      # trailing rows re-marked from stored weights every run
+RESTATE_PTS = 0.25      # N140: a re-mark that moves a past row's drawdown this much is reported
+SLEEVE_PTS = 0.05       # N140: a sleeve whose re-marked day moved the book this much is named
+SUSPECT_DAY = 0.15      # N140: a held sleeve's one-day move this large is flagged (missing payout or bad print)
 
 COLS = ["date", "regime", "nav", "peak", "drawdown_pct", "breaker", "release_count",
         "warn", "source", "weights", "engine"]
@@ -197,6 +200,79 @@ def remark(book: pd.DataFrame, closes: dict, window: int = REMARK_WINDOW) -> pd.
         b.loc[i, "drawdown_pct"] = round(dd, 2)
         b.loc[i, "warn"] = dd <= WARN_DD
     return b
+
+
+def step_marks(book: pd.DataFrame, prices: dict, window: int = REMARK_WINDOW) -> dict:
+    """N140 (2026-12-10): for the trailing `window` steps, each held sleeve's day return and weight,
+    {"YYYY-MM-DD": {ticker: [weight_pct, return]}} (the prior row's stored weights earn the day; None when
+    the sleeve has no return). Saved after each brief so the next run can say WHICH sleeve a re-mark moved."""
+    out = {}
+    if book is None or len(book) < 2:
+        return out
+    closes = {t: _close(prices, t) for t in prices}
+    b = book.copy().reset_index(drop=True)
+    b["date"] = pd.to_datetime(b["date"]).dt.normalize()
+    for i in range(max(1, len(b) - window), len(b)):
+        prev, cur = b.loc[i - 1], b.loc[i]
+        w = json.loads(prev["weights"]) if isinstance(prev["weights"], str) else (prev["weights"] or {})
+        day = {}
+        for t, wt in w.items():
+            if float(wt) <= 0:
+                continue
+            dr = _day_return(closes, t, prev["date"], cur["date"])
+            day[t] = [round(float(wt), 4), None if dr is None else round(dr, 8)]
+        out[cur["date"].date().isoformat()] = day
+    return out
+
+
+def restatements(old_book: Optional[pd.DataFrame], new_book: pd.DataFrame, old_marks: Optional[dict],
+                 new_marks: dict, pts: float = RESTATE_PTS, before=None) -> dict:
+    """N140: rows booked BEFORE this run whose drawdown the re-mark moved by `pts` or more, and the sleeves
+    whose re-marked day return moved the book by SLEEVE_PTS or more (needs last run's marks).
+    Review fix: NAV is compared as well as drawdown (at a new high drawdown stays 0 either way), and
+    rows on or after `before` (this run's session) are not "past" rows."""
+    cut = pd.Timestamp(before).normalize() if before is not None else None
+    rows, sleeves = [], []
+    if old_book is not None and len(old_book) and new_book is not None and len(new_book):
+        o = old_book.assign(date=pd.to_datetime(old_book["date"]).dt.normalize()).set_index("date")
+        n = new_book.assign(date=pd.to_datetime(new_book["date"]).dt.normalize()).set_index("date")
+        for d in o.index.intersection(n.index):
+            if cut is not None and d >= cut:
+                continue
+            a, b = float(o.at[d, "drawdown_pct"]), float(n.at[d, "drawdown_pct"])
+            on, nn = float(o.at[d, "nav"]), float(n.at[d, "nav"])
+            nav_pts = (nn / on - 1) * 100 if on else 0.0
+            if max(abs(b - a), abs(nav_pts)) >= pts - 1e-9:
+                rows.append({"date": d.date().isoformat(), "old_dd": a, "new_dd": b,
+                             "pts": round(nav_pts if abs(nav_pts) >= abs(b - a) else b - a, 2)})
+    for d, day in (new_marks or {}).items():
+        if cut is not None and pd.Timestamp(d) >= cut:
+            continue
+        was = (old_marks or {}).get(d) or {}
+        for t, (wt, r) in day.items():
+            r0 = (was.get(t) or [None, None])[1]
+            if r is None or r0 is None:
+                continue
+            bp = float(wt) / 100.0 * (r - r0) * 100
+            if abs(bp) >= SLEEVE_PTS:
+                sleeves.append({"date": d, "ticker": t, "old_ret_pct": round(r0 * 100, 2),
+                                "new_ret_pct": round(r * 100, 2), "book_pts": round(bp, 2)})
+    sleeves.sort(key=lambda x: -abs(x["book_pts"]))
+    return {"rows": rows, "sleeves": sleeves,
+            "max_pts": max((abs(r["pts"]) for r in rows), default=0.0),
+            "first": min((r["date"] for r in rows), default=None)}
+
+
+def suspect_days(marks: dict, limit: float = SUSPECT_DAY) -> list:
+    """N140: held sleeves whose one-day return is beyond ±limit — a payout Yahoo has not yet adjusted for,
+    or a bad print. Flagged, never blocked: the next run's re-mark heals a real payout."""
+    out = []
+    for d, day in sorted((marks or {}).items()):
+        for t, (wt, r) in day.items():
+            if r is not None and abs(r) >= limit - 1e-12:
+                out.append({"date": d, "ticker": t, "ret_pct": round(r * 100, 2), "weight": wt,
+                            "book_pts": round(float(wt) / 100.0 * r * 100, 2)})
+    return out
 
 
 def pending_session(book: pd.DataFrame, session) -> bool:
@@ -453,6 +529,50 @@ def selftest() -> dict:
         f.append("turning the engine on must not rewrite earlier rows")
     if mixed["breaker"].iloc[-1] != "ENGINE" or json.loads(mixed["weights"].iloc[-1]) != {"SGOV": 100.0}:
         f.append("the first engine row must use the engine's book")
+    # N140: re-mark report — a payout Yahoo adds late (the 12-03 PDBC case) is named, a quiet re-run is not
+    d5 = pd.bdate_range("2026-12-01", periods=5)
+    bk = pd.DataFrame({"date": d5, "regime": "x", "nav": 100.0, "peak": 100.0, "drawdown_pct": 0.0,
+                       "breaker": "ENGINE", "release_count": 0, "warn": False, "source": "live",
+                       "weights": json.dumps({"VGT": 97.0, "PDBC": 3.0}), "engine": "BAL"})
+    px0 = {"VGT": pd.DataFrame({"Close": [100.0, 101, 100, 102, 101]}, index=d5),
+           "PDBC": pd.DataFrame({"Close": [14.0, 14, 10.5, 10.6, 10.5]}, index=d5)}      # -25% on day 3 (unadjusted)
+    m0 = step_marks(bk, px0)
+    sus = suspect_days(m0)
+    if [(x["date"], x["ticker"]) for x in sus] != [(d5[2].date().isoformat(), "PDBC")]:
+        f.append(f"N140: a -25% day in a held sleeve is flagged, the others are not: {sus}")
+    old = remark(bk, {t: _close(px0, t) for t in px0})
+    px1 = dict(px0, PDBC=pd.DataFrame({"Close": [10.5, 10.5, 10.5, 10.6, 10.5]}, index=d5))  # adjusted later
+    new = remark(old, {t: _close(px1, t) for t in px1})
+    m1 = step_marks(new, px1)
+    rs = restatements(old, new, m0, m1)
+    if not rs["rows"] or rs["first"] != d5[2].date().isoformat() or abs(rs["max_pts"] - 0.75) > 0.05:
+        f.append(f"N140: the restated rows start on the payout day, about +0.75 pt: {rs}")
+    if [(x["date"], x["ticker"]) for x in rs["sleeves"]] != [(d5[2].date().isoformat(), "PDBC")]:
+        f.append(f"N140: the sleeve that moved is named, and only it: {rs['sleeves']}")
+    elif abs(rs["sleeves"][0]["book_pts"] - 0.75) > 0.01:
+        f.append(f"N140: PDBC 3% x +25 pts = +0.75 pt of the book: {rs['sleeves']}")
+    # review fix: at a new high drawdown is 0 before and after; NAV still shows the restatement
+    up = bk.copy(); up["weights"] = json.dumps({"VGT": 97.0, "PDBC": 3.0})
+    pxu0 = dict(px0, VGT=pd.DataFrame({"Close": [100.0, 103, 107, 111, 115]}, index=d5))
+    pxu1 = dict(pxu0, PDBC=px1["PDBC"])
+    ou = remark(up, {t: _close(pxu0, t) for t in pxu0}); nu = remark(ou, {t: _close(pxu1, t) for t in pxu1})
+    ru = restatements(ou, nu, step_marks(ou, pxu0), step_marks(nu, pxu1))
+    if not ru["rows"] or float(nu["drawdown_pct"].abs().max()) > 0:
+        f.append(f"N140 (review): a re-mark in a rising book (drawdown 0) is still reported via NAV: {ru}")
+    if restatements(old, new, m0, m1, before=d5[2])["rows"] or restatements(old, new, m0, m1, before=d5[2])["sleeves"]:
+        f.append("N140 (review): rows on/after this run's session are not past rows")
+    if restatements(old, new, m0, m1, pts=0.55)["rows"] == [] or restatements(old, new, m0, m1, pts=0.80)["rows"]:
+        f.append("N140: the line sits between 0.55 (reported) and 0.80 (not) for a 0.75 pt move")
+    if suspect_days(m1):
+        f.append("N140: once adjusted there is nothing suspect")
+    same = restatements(new, remark(new, {t: _close(px1, t) for t in px1}), m1, step_marks(new, px1))
+    if same["rows"] or same["sleeves"]:
+        f.append(f"N140: an unchanged re-run reports nothing: {same}")
+    if restatements(None, new, None, m1)["rows"] or restatements(old, new, None, m1)["sleeves"]:
+        f.append("N140: no earlier book / marks -> nothing to compare")
+    small = old.copy(); small.loc[4, "drawdown_pct"] = float(small.loc[4, "drawdown_pct"]) + 0.2
+    if restatements(old, small, None, {})["rows"]:
+        f.append("N140: a 0.2 pt move is below the line")
     return {"ok": not f, "failures": f}
 
 

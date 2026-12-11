@@ -12,6 +12,14 @@ name: Intraday Watch
 #    17:30 UTC =  1:30 PM EDT / 12:30 PM EST   — midday
 #    18:45 UTC =  2:45 PM EDT /  1:45 PM EST   — pre-close verdict
 #  The script itself skips holidays and anything outside 9:30–4:00 ET.
+#
+#  N142 (2026-12-10): GitHub fired these crons 10–17 h late on every day from
+#  12-04, so the watch never ran in market hours. The OUTSIDE CLOCK
+#  (cron-job.org, America/New_York, "5 10-15 * * 1-5") now starts it hourly
+#  at :05 from 10:05 AM to 3:05 PM ET, sending inputs {"source": "clock"}.
+#  A clock start obeys the market-hours gate like a cron start; a manual
+#  start from the Actions page (source "hand") runs at any hour of a trading
+#  day. The crons stay as backup.
 # ─────────────────────────────────────────────────────────────────────────────
 
 on:
@@ -20,6 +28,13 @@ on:
     - cron: '30 17 * * 1-5'
     - cron: '45 18 * * 1-5'
   workflow_dispatch:
+    inputs:
+      source:
+        description: "Who started it: hand = by hand (runs outside market hours too); clock = cron-job.org (market hours only)"
+        type: choice
+        options: [hand, clock]
+        required: false
+        default: hand
 
 concurrency:
   group: intraday-watch
@@ -43,13 +58,16 @@ jobs:
       # Gate BEFORE installing anything: a skipped run then costs seconds.
       - name: Market open?
         id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          SOURCE: ${{ inputs.source }}
         run: |
           python - <<'PY'
           import os, sys
           sys.path.insert(0, '.')
           import market_time as mt
           now = mt.now_et()
-          manual = "${{ github.event_name }}" == "workflow_dispatch"
+          manual = os.environ.get("EVENT") == "workflow_dispatch" and os.environ.get("SOURCE", "") != "clock"
           mins = now.hour * 60 + now.minute
           if not mt.is_trading_day(now.date()):
               ok, why = False, f"{now.date()} is not a trading day"
