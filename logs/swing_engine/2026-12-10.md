@@ -1,6 +1,6 @@
 # Swing account (paper) · 2026-12-10
 
-*swing_engine.py 1.1.1. The $10,000 swing account holds SGOV until a swing strategy passes a pre-registered test (limits: 1-2% risk per trade, -10% month stand-down, -20% high-water stop). Paper from 2026-12-01; live target 2027-01-04. Research, not personalized advice.*
+*swing_engine.py 1.1.2. The $10,000 swing account holds SGOV until a swing strategy passes a pre-registered test (limits: 1-2% risk per trade, -10% month stand-down, -20% high-water stop). Paper from 2026-12-01; live target 2027-01-04. Research, not personalized advice.*
 
 **Target for 2026-12-11** — engine CASH (no swing rule has passed yet): SGOV 100
 
