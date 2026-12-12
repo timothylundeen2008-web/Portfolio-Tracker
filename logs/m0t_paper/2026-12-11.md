@@ -16,8 +16,8 @@ Paper only, no money. The swing account itself stays in SGOV. Research, not pers
 
 | Fund | Status | Confluence | Detail |
 |---|---|---|---|
+| XLC | no order | 3-of-3 | SPY below its 200-day: no new entries |
 | XLY | no order | 2-of-3 | SPY below its 200-day: no new entries |
-| XLC | no order | 2-of-3 | SPY below its 200-day: no new entries |
 | IBB | no order | 2-of-3 | SPY below its 200-day: no new entries |
 | XBI | no order | 2-of-3 | SPY below its 200-day: no new entries |
 
