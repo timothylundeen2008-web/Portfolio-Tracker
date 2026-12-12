@@ -1,31 +1,35 @@
 {
- "asof": "2026-12-10",
- "scan": false,
- "generated_at": "2026-12-11T11:35:42+00:00",
- "pulse": [
-  {
-   "key": "multi:QQQ:5:down",
-   "level": "ALERT",
-   "text": "QQQ closed -5.9% over 5 sessions."
-  }
- ],
+ "asof": "2026-12-11",
+ "scan": true,
+ "generated_at": "2026-12-12T00:36:17+00:00",
+ "pulse": [],
  "leaders": [
+  "BKLN",
   "CIBR",
   "DBMF",
   "IBB",
   "IWD",
-  "KIE",
-  "KMLM",
   "RSP",
-  "SKYY",
   "USMV",
-  "USO",
   "UUP",
   "XBI",
-  "XLE",
   "XLP",
+  "XLRE",
   "XLV"
  ],
- "flags": [],
+ "flags": [
+  {
+   "ticker": "BKLN",
+   "kind": "new_leader"
+  },
+  {
+   "ticker": "DBMF",
+   "kind": "new_leader"
+  },
+  {
+   "ticker": "XLRE",
+   "kind": "new_leader"
+  }
+ ],
  "notes": []
 }
