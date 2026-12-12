@@ -1,23 +1,22 @@
-# M0-T paper record — 2026-12-10 (PAPER)
+# M0-T paper record — 2026-12-11 (PAPER)
 
 Paper only, no money. The swing account itself stays in SGOV. Research, not personalized advice.
 
-- Account: **$9,852.47** on $10,000 (-1.48%); SPY since start: -4.35%
-- This month -1.48% (limit −10%) · from the high -1.48% (limit −20%)
+- Account: **$9,852.54** on $10,000 (-1.47%); SPY since start: -4.11%
+- This month -1.47% (limit −10%) · from the high -1.47% (limit −20%)
 - Sizing: 1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses
 
 ## Open positions
 
 | Fund | Since | Shares | Entry | Close | Stop | Disaster stop | Open R | Next open |
 |---|---|---|---|---|---|---|---|---|
-| XBI | 2026-12-03 | 9 | 165.02 | 156.48 | 154.68 | 149.51 | -0.83 | hold |
+| XBI | 2026-12-03 | 9 | 165.02 | 156.33 | 154.68 | 149.51 | -0.84 | hold |
 
 ## Orders for the next open
 
 | Fund | Status | Confluence | Detail |
 |---|---|---|---|
-| TLT | no order | 2-of-3 | SPY below its 200-day: no new entries |
-| XLU | no order | 2-of-3 | SPY below its 200-day: no new entries |
+| XLY | no order | 2-of-3 | SPY below its 200-day: no new entries |
 | XLC | no order | 2-of-3 | SPY below its 200-day: no new entries |
 | IBB | no order | 2-of-3 | SPY below its 200-day: no new entries |
 | XBI | no order | 2-of-3 | SPY below its 200-day: no new entries |
