@@ -1,65 +1,65 @@
-# Swing leaders — session 2026-12-10
+# Swing leaders — session 2026-12-11
 
-**Market filter CLOSED:** SPY 703.50 vs its 200-day 733.13. No new swing entries; this is a watchlist only.
+**Market filter CLOSED:** SPY 705.29 vs its 200-day 733.24. No new swing entries; this is a watchlist only.
 Regime `transition_ambiguous`. Swing book only; nothing here touches the long-term book.
 
-**Funnel:** 518 in the index → 518 priced → 513 liquid and ranked → 82 in a confirmed uptrend → **67 leaders** (strength 80+); top 25 shown.
+**Funnel:** 518 in the index → 518 priced → 513 liquid and ranked → 82 in a confirmed uptrend → **70 leaders** (strength 80+); top 25 shown.
 
 | # | Stock | Sector (rotation) | Close | Strength | 3m / 6m / 12m % | From high | Tight | Pick | Trigger | Stop | Earnings |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **MRNA** | Health Care (Leading) | 238.70 | 100 | +66 / +381 / +745 | -11.3% | 0.55 | — | — | — | 2027-02-12 (63d) |
-| 2 | **SN** | — | 246.83 | 100 | +54 / +82 / +124 | -6.6% | 0.41 | — | — | — | 2027-02-10 (61d) |
-| 3 | **PANW** | Information Technology (Lagging) | 439.12 | 100 | +33 / +57 / +125 | -6.8% | 0.79 | — | — | — | 2027-02-16 (67d) |
-| 4 | **BIIB** | Health Care (Leading) | 301.41 | 99 | +39 / +51 / +71 | -2.2% | 0.59 | — | — | — | 2027-02-05 (56d) |
-| 5 | **REGN** | Health Care (Leading) | 1035.60 | 99 | +33 / +70 / +50 | -2.3% | 0.30 ✓ | — | — | — | 2027-01-28 (48d) |
-| 6 | **HAS** | Consumer Discretionary (Improving) | 117.33 | 99 | +29 / +42 / +51 | -4.8% | 0.35 ✓ | Basing (watch) | 123.29 | — | 2027-02-09 (60d) |
-| 7 | **AMGN** | Health Care (Leading) | 471.67 | 98 | +26 / +35 / +54 | -2.8% | 0.26 ✓ | Near pivot (watch) | 485.35 | — | 2027-02-02 (53d) |
-| 8 | **LH** | Health Care (Leading) | 378.08 | 98 | +22 / +43 / +48 | -2.1% | 0.25 ✓ | Near pivot (watch) | 386.38 | — | 2027-02-23 (74d) |
-| 9 | **CBOE** | Financials (Improving) | 373.58 | 98 | +33 / +27 / +49 | -3.9% | 0.36 ✓ | Basing (watch) | 388.74 | — | 2027-02-05 (56d) |
-| 10 | **MCK** | Health Care (Leading) | 1081.65 | 98 | +23 / +38 / +37 | -2.0% | 0.23 ✓ | Near pivot (watch) | 1104.08 | — | 2027-02-03 (54d) |
-| 11 | **GILD** | Health Care (Leading) | 169.39 | 98 | +18 / +36 / +45 | -5.0% | 0.24 ✓ | Basing (watch) | 178.29 | — | 2027-02-09 (60d) |
-| 12 | **MSI** | Information Technology (Lagging) | 544.66 | 97 | +17 / +34 / +48 | -3.9% | 0.29 ✓ | Basing (watch) | 566.97 | — | 2027-02-09 (60d) |
-| 13 | **BDX** | Health Care (Leading) | 205.30 | 97 | +15 / +40 / +41 | -7.2% | 0.39 ✓ | Basing (watch) | 221.24 | — | 2027-02-09 (60d) |
-| 14 | **VTRS** | Health Care (Leading) | 19.31 | 96 | +18 / +20 / +78 | -7.7% | 0.32 ✓ | Basing (watch) | 20.93 | — | 2027-02-25 (76d) |
-| 15 | **DGX** | Health Care (Leading) | 265.94 | 96 | +14 / +32 / +50 | -2.1% | 0.29 ✓ | Near pivot (watch) | 271.62 | — | 2027-02-09 (60d) |
-| 16 | **LLY** | Health Care (Leading) | 1369.98 | 96 | +23 / +18 / +40 | -5.1% | 0.25 ✓ | Basing (watch) | 1443.50 | — | 2027-02-03 (54d) |
-| 17 | **A** | Health Care (Leading) | 176.63 | 96 | +20 / +37 / +26 | -4.5% | 0.39 ✓ | M1 VCP (watch) | 183.52 | 178.01 (3.0%) | 2027-02-24 (75d) |
-| 18 | **V** | Financials (Improving) | 430.51 | 96 | +16 / +35 / +33 | -2.1% | 0.22 ✓ | Near pivot (watch) | 439.72 | — | 2027-01-26 (46d) |
-| 19 | **ADP** | Industrials (Lagging) | 316.38 | 95 | +18 / +42 / +26 | -1.7% | 0.24 ✓ | Near pivot (watch) | 321.89 | — | 2027-01-27 (47d) |
-| 20 | **DIS** | Communication Services (Improving) | 132.41 | 95 | +24 / +33 / +26 | -0.6% | 0.26 ✓ | Near pivot (watch) | 133.17 | — | 2027-02-01 (52d) |
-| 21 | **CCEP** † | Consumer Staples (Weakening) | 119.29 | 95 | +18 / +24 / +36 | -2.5% | 0.33 ✓ | Near pivot (watch) | 122.39 | — | 2027-02-18 (69d) |
-| 22 | **NDAQ** | Financials (Improving) | 112.17 | 95 | +23 / +31 / +25 | -3.3% | 0.36 ✓ | Basing (watch) | 116.02 | — | 2027-01-28 (48d) |
-| 23 | **ABBV** | Health Care (Leading) | 293.04 | 94 | +15 / +32 / +35 | -2.4% | 0.24 ✓ | Near pivot (watch) | 300.28 | — | 2027-02-03 (54d) |
-| 24 | **EW** | Health Care (Leading) | 105.06 | 94 | +24 / +22 / +26 | -2.6% | 0.21 ✓ | Near pivot (watch) | 107.88 | — | 2027-02-09 (60d) |
-| 25 | **ABNB** | Consumer Discretionary (Improving) | 184.07 | 94 | +8 / +41 / +47 | -3.4% | 0.45 | Near pivot (watch) | 189.58 | — | 2027-02-11 (62d) |
+| 1 | **MRNA** | Health Care (Leading) | 235.11 | 100 | +60 / +371 / +710 | -12.6% | 0.40 ✓ | — | — | — | 2027-02-12 (62d) |
+| 2 | **SN** | — | 241.23 | 100 | +42 / +80 / +113 | -8.7% | 0.41 | — | — | — | 2027-02-10 (60d) |
+| 3 | **BIIB** | Health Care (Leading) | 301.84 | 100 | +39 / +51 / +70 | -2.1% | 0.59 | — | — | — | 2027-02-05 (55d) |
+| 4 | **PANW** | Information Technology (Lagging) | 439.82 | 99 | +18 / +57 / +128 | -6.6% | 0.57 | — | — | — | 2027-02-16 (66d) |
+| 5 | **REGN** | Health Care (Leading) | 1041.10 | 99 | +31 / +70 / +44 | -1.8% | 0.30 ✓ | — | — | — | 2027-01-28 (47d) |
+| 6 | **HAS** | Consumer Discretionary (Improving) | 118.85 | 99 | +32 / +44 / +49 | -3.6% | 0.38 ✓ | Near pivot (watch) | 120.76 | — | 2027-02-09 (59d) |
+| 7 | **AMGN** | Health Care (Leading) | 472.32 | 99 | +24 / +34 / +54 | -2.7% | 0.26 ✓ | Near pivot (watch) | 485.35 | — | 2027-02-02 (52d) |
+| 8 | **LH** | Health Care (Leading) | 377.94 | 98 | +20 / +43 / +46 | -2.2% | 0.24 ✓ | Near pivot (watch) | 386.38 | — | 2027-02-23 (73d) |
+| 9 | **CBOE** | Financials (Improving) | 374.47 | 98 | +32 / +28 / +52 | -3.7% | 0.33 ✓ | Basing (watch) | 388.74 | — | 2027-02-05 (55d) |
+| 10 | **MSI** | Information Technology (Lagging) | 549.02 | 98 | +16 / +34 / +50 | -3.2% | 0.27 ✓ | Basing (watch) | 566.97 | — | 2027-02-09 (59d) |
+| 11 | **BDX** | Health Care (Leading) | 209.73 | 98 | +15 / +45 / +38 | -4.7% | 0.35 ✓ | Basing (watch) | 220.13 | — | 2027-02-09 (59d) |
+| 12 | **MCK** | Health Care (Leading) | 1071.00 | 97 | +18 / +37 / +32 | -3.0% | 0.23 ✓ | Basing (watch) | 1104.08 | — | 2027-02-03 (53d) |
+| 13 | **ABNB** | Consumer Discretionary (Improving) | 189.61 | 97 | +11 / +43 / +49 | -0.5% | 0.41 | — | — | — | 2027-02-11 (61d) |
+| 14 | **LLY** | Health Care (Leading) | 1374.86 | 97 | +21 / +22 / +39 | -4.8% | 0.26 ✓ | Basing (watch) | 1443.50 | — | 2027-02-03 (53d) |
+| 15 | **GILD** | Health Care (Leading) | 166.23 | 97 | +14 / +34 / +40 | -6.8% | 0.32 ✓ | Basing (watch) | 178.29 | — | 2027-02-09 (59d) |
+| 16 | **VTRS** | Health Care (Leading) | 19.20 | 96 | +16 / +18 / +70 | -8.3% | 0.35 ✓ | Basing (watch) | 20.69 | — | 2027-02-25 (75d) |
+| 17 | **DGX** | Health Care (Leading) | 264.44 | 96 | +12 / +31 / +50 | -2.6% | 0.29 ✓ | Near pivot (watch) | 271.62 | — | 2027-02-09 (59d) |
+| 18 | **MTD** | Health Care (Leading) | 1669.49 | 96 | +30 / +48 / +19 | -5.3% | 0.28 ✓ | Basing (watch) | 1738.91 | — | 2027-02-04 (54d) |
+| 19 | **A** | Health Care (Leading) | 176.13 | 96 | +20 / +36 / +24 | -4.8% | 0.45 | Basing (watch) | 184.95 | — | 2027-02-24 (74d) |
+| 20 | **V** | Financials (Improving) | 429.40 | 95 | +15 / +34 / +33 | -2.3% | 0.21 ✓ | Near pivot (watch) | 439.72 | — | 2027-01-26 (45d) |
+| 21 | **EW** | Health Care (Leading) | 105.83 | 95 | +24 / +24 / +26 | -1.9% | 0.21 ✓ | Near pivot (watch) | 107.88 | — | 2027-02-09 (59d) |
+| 22 | **DIS** | Communication Services (Improving) | 131.70 | 95 | +21 / +33 / +23 | -1.1% | 0.22 ✓ | Near pivot (watch) | 133.17 | — | 2027-02-01 (51d) |
+| 23 | **VLTO** | Industrials (Lagging) | 115.61 | 95 | +20 / +39 / +19 | -3.9% | 0.25 ✓ | Basing (watch) | 120.33 | — | 2027-02-02 (52d) |
+| 24 | **ALLE** | Industrials (Lagging) | 186.15 | 94 | +20 / +40 / +18 | -3.4% | 0.25 ✓ | Basing (watch) | 192.74 | — | 2027-02-16 (66d) |
+| 25 | **DLTR** | Consumer Staples (Weakening) | 147.88 | 94 | +24 / +30 / +19 | -4.4% | 0.31 ✓ | Basing (watch) | 154.65 | — | 2027-03-15 (93d) |
 
 **Why each pick reads as it does**
 
 - **MRNA**: no base: last 20 sessions span 33% (over 15%)
 - **SN**: no base: last 20 sessions span 24% (over 15%)
-- **PANW**: no base: last 20 sessions span 52% (over 15%)
 - **BIIB**: no base: last 20 sessions span 25% (over 15%)
+- **PANW**: no base: last 20 sessions span 52% (over 15%)
 - **REGN**: no base: last 20 sessions span 15% (over 15%)
-- **HAS**: 5.1% below its 20-day pivot; base 13% wide
-- **AMGN**: 2.9% below its 20-day pivot; base 11% wide
+- **HAS**: 1.6% below its 20-day pivot; base 11% wide
+- **AMGN**: 2.8% below its 20-day pivot; base 11% wide
 - **LH**: 2.2% below its 20-day pivot; base 5% wide
-- **CBOE**: 4.1% below its 20-day pivot; base 11% wide
-- **MCK**: 2.1% below its 20-day pivot; base 6% wide
-- **GILD**: 5.3% below its 20-day pivot; base 7% wide
-- **MSI**: 4.1% below its 20-day pivot; base 9% wide
-- **BDX**: 7.8% below its 20-day pivot; base 5% wide
-- **VTRS**: 8.4% below its 20-day pivot; base 8% wide
-- **DGX**: 2.1% below its 20-day pivot; base 6% wide
-- **LLY**: 5.4% below its 20-day pivot; base 7% wide
-- **A**: watch only — this setup is not proven on stocks
-- **V**: 2.1% below its 20-day pivot; base 9% wide
-- **ADP**: 1.7% below its 20-day pivot; base 7% wide
-- **DIS**: 0.6% below its 20-day pivot; base 14% wide
-- **CCEP**: 2.6% below its 20-day pivot; base 7% wide
-- **NDAQ**: 3.4% below its 20-day pivot; base 13% wide
-- **ABBV**: 2.5% below its 20-day pivot; base 6% wide
-- **EW**: 2.7% below its 20-day pivot; base 6% wide
-- **ABNB**: 3.0% below its 20-day pivot; base 11% wide
+- **CBOE**: 3.8% below its 20-day pivot; base 11% wide
+- **MSI**: 3.3% below its 20-day pivot; base 9% wide
+- **BDX**: 5.0% below its 20-day pivot; base 7% wide
+- **MCK**: 3.1% below its 20-day pivot; base 6% wide
+- **ABNB**: closed 0.0% above its 20-day pivot 189.58 with no setup confirmed
+- **LLY**: 5.0% below its 20-day pivot; base 7% wide
+- **GILD**: 7.3% below its 20-day pivot; base 7% wide
+- **VTRS**: 7.8% below its 20-day pivot; base 7% wide
+- **DGX**: 2.7% below its 20-day pivot; base 6% wide
+- **MTD**: 4.2% below its 20-day pivot; base 4% wide
+- **A**: 5.0% below its 20-day pivot; base 9% wide
+- **V**: 2.4% below its 20-day pivot; base 9% wide
+- **EW**: 1.9% below its 20-day pivot; base 6% wide
+- **DIS**: 1.1% below its 20-day pivot; base 14% wide
+- **VLTO**: 4.1% below its 20-day pivot; base 4% wide
+- **ALLE**: 3.5% below its 20-day pivot; base 5% wide
+- **DLTR**: 4.6% below its 20-day pivot; base 12% wide
 
 **How to read this**
 - **LIVE** means the stock shows the one setup the swing rules already trade (M0). The order ticket still comes from the nightly swing brief, not from this list. None today.
@@ -67,7 +67,6 @@ Regime `transition_ambiguous`. Swing book only; nothing here touches the long-te
 - **Strength** is the stock's rank in the index on 3-, 6- and 12-month returns (100 = strongest).
 - **Tight** is the 10-day range over the 50-day range; ✓ at 0.40 or less. A display flag, untested.
 - **Earnings** dates are Yahoo estimates. Confirm on the company's site before any entry.
-- **†** a Nasdaq-100 stock that is not in the S&P 500. It is outside the universe the historical stock test can cover, so its record is forward-only.
 
 **Data**
 - Universe: State Street SPY daily holdings (503 names); sectors: public S&P 500 list, refreshed (503 names); Nasdaq-100: Wikipedia, read today (101 names), 15 not in the S&P 500.
