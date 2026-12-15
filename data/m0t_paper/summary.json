@@ -1,19 +1,19 @@
 {
  "version": "1.2",
- "asof": "2026-12-14",
+ "asof": "2026-12-15",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -1.5,
- "dd_from_high_pct": -1.5,
- "max_dd_pct": -1.5,
- "exposure_avg_pct": 17.2,
- "equity": 9850.01,
- "cash": 8447.0,
- "ret_pct": -1.5,
- "spy_ret_pct": -5.18,
+ "month_pct": -1.56,
+ "dd_from_high_pct": -1.56,
+ "max_dd_pct": -1.56,
+ "exposure_avg_pct": 17.0,
+ "equity": 9843.51,
+ "cash": 8448.42,
+ "ret_pct": -1.56,
+ "spy_ret_pct": -6.38,
  "open": [
   {
    "ticker": "XBI",
@@ -24,11 +24,11 @@
    "shares": 9,
    "conf": 3,
    "stop0": 154.68,
-   "stop": 154.68,
-   "disaster_stop": 149.51,
-   "close": 155.89,
-   "open_R": -0.88,
-   "value": 1403.01,
+   "stop": 155.77,
+   "disaster_stop": 150.6,
+   "close": 155.01,
+   "open_R": -0.97,
+   "value": 1395.09,
    "exit_next_open": null
   }
  ],
@@ -67,14 +67,14 @@
  "exits_next_open": {},
  "orders": [
   {
-   "ticker": "XLY",
-   "signal_date": "2026-12-14",
-   "buy_stop": 116.67,
-   "stop": 112.42,
+   "ticker": "TLT",
+   "signal_date": "2026-12-15",
+   "buy_stop": 82.36,
+   "stop": 80.83,
    "conf": 2,
    "size_mult": 0.5,
-   "sector": "XLY",
-   "quad": "Improving",
+   "sector": "OTHER:TLT",
+   "quad": null,
    "mkt_ok": false,
    "asset": "etf",
    "running": true,
@@ -85,26 +85,9 @@
   },
   {
    "ticker": "IBB",
-   "signal_date": "2026-12-14",
-   "buy_stop": 220.25,
-   "stop": 210.3,
-   "conf": 2,
-   "size_mult": 0.5,
-   "sector": "XLV",
-   "quad": "Leading",
-   "mkt_ok": false,
-   "asset": "etf",
-   "running": true,
-   "risk_pct": 0.5,
-   "shares": 0,
-   "status": "no order",
-   "why": "SPY below its 200-day: no new entries"
-  },
-  {
-   "ticker": "XBI",
-   "signal_date": "2026-12-14",
-   "buy_stop": 159.56,
-   "stop": 150.85,
+   "signal_date": "2026-12-15",
+   "buy_stop": 218.9,
+   "stop": 210.01,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLV",
@@ -189,6 +172,10 @@
   {
    "date": "2026-12-14",
    "equity": 9850.01
+  },
+  {
+   "date": "2026-12-15",
+   "equity": 9843.51
   }
  ],
  "closed_stats": {
