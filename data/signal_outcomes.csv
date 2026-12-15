@@ -226,3 +226,6 @@ signal_id,date,signal_type,subject,direction,price_at_signal,benchmark_at_signal
 2026-12-11_flow_divergence_SKYY,2026-12-11,flow_divergence,SKYY,long,,,"ACCUMULATION (price down, money in) · flow 4.59% AUM",,rotation
 2026-12-11_flow_divergence_XBI,2026-12-11,flow_divergence,XBI,short,,,"DISTRIBUTION (price up, money out) · flow -2.96% AUM",,rotation
 2026-12-11_regime_weekly_PORT,2026-12-11,regime_weekly,PORT,long,,,regime=neutral,"{""weights"": {""SGOV"": 60.0, ""GLD"": 20.0, ""TLT"": 20.0}, ""bench_weights"": {""VGT"": 20, ""SMH"": 4, ""QQQ"": 4, ""GLD"": 12, ""SLV"": 5, ""RING"": 5, ""XLE"": 5, ""PDBC"": 3, ""SCHD"": 13, ""XLV"": 4, ""XLU"": 3, ""SGOV"": 5, ""USFR"": 3, ""TLT"": 10, ""KMLM"": 4}, ""bench"": ""BASE""}",daily_log
+2026-12-14_flow_divergence_PBJ,2026-12-14,flow_divergence,PBJ,long,,,"ACCUMULATION (price down, money in) · flow 1.45% AUM",,rotation
+2026-12-14_flow_divergence_XTN,2026-12-14,flow_divergence,XTN,long,,,"ACCUMULATION (price down, money in) · flow 1.95% AUM",,rotation
+2026-12-14_regime_transition_PORT,2026-12-14,regime_transition,PORT,long,,,transition_ambiguous -> neutral (confirmed),"{""weights"": {""SGOV"": 60.0, ""GLD"": 20.0, ""TLT"": 20.0}, ""bench_weights"": {""SGOV"": 60.0, ""GLD"": 20.0, ""TLT"": 20.0}, ""bench"": ""transition_ambiguous""}",daily_log
