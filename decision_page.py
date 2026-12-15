@@ -21,6 +21,12 @@ v1.0.1 (independent review): a switch is decided by the engine STATE (O11 state 
 engine column, or switched_today), never by comparing weights (the model book holds the GATED regime
 weights, engine_shadow lists ungated ones, so BAL/OUT always "differed"); odd or corrupt files degrade to
 "unreadable"/"missing" instead of breaking the tab; the fast-exit wording names the missing-credit case.
+
+v1.1.0 (2026-12-14, Matt: "i would like the data published in the app"): a collapsed "Reference line — CM
+crash mode" box under the long-term book. It shows engine_shadow's status["reference"] (trial 57, fragile pass,
+NOT adopted) beside O11, and the shadow NAV since 2026-12-01 (O11, CM, SPY, model book) from nav.csv. Display
+only: it never feeds the switch, the "Needs attention" box or the sources table. Missing or odd files show a
+note, never an error.
 """
 from __future__ import annotations
 
@@ -32,7 +38,7 @@ from typing import Optional
 
 import pandas as pd
 
-VERSION = "1.0.3"
+VERSION = "1.1.0"
 START_LT, START_SW = 100_000.0, 10_000.0
 WORD = {"OFF": "OFFENSE", "BAL": "BALANCED", "DEF": "DEFENSE", "OUT": "OUT (fast exit → Balanced book)"}
 
@@ -251,9 +257,42 @@ def build_view(root: Path = Path("."), today: Optional[date] = None) -> dict:
                              for x in (pap.get(k) if isinstance(pap.get(k), list) else [])],
                    "expected": pap.get("expected") if isinstance(pap.get("expected"), dict) else {}})
     events = (brief or {}).get("next48") if isinstance((brief or {}).get("next48"), dict) else {}
-    return {"version": VERSION, "today": str(today), "expected_session": str(exp), "sources": sources,
+    try:
+        cm = cm_reference(root, eng, o11)
+    except Exception:                                             # display-only: never break the page
+        cm = {"read": None, "warning": None, "asof": None, "differs": False, "nav": None, "since": None}
+    return {"version": VERSION, "today": str(today), "expected_session": str(exp), "sources": sources, "cm": cm,
             "blocked": blocked, "health": health, "alerts": _dicts((alr or {}).get("findings")),
             "lt": lt, "sw": sw, "events": events, "evidence": EVIDENCE, "evidence_asof": EVIDENCE_ASOF}
+
+
+def cm_reference(root: Path, eng: Optional[dict], o11: Optional[dict]) -> dict:
+    """v1.1.0: the CM reference line for display. Never raises; never feeds a decision."""
+    ref = (eng or {}).get("reference")
+    ref = ref if isinstance(ref, dict) and ref.get("engine") == "CM" and isinstance(ref.get("state"), str) else None
+    warn = (eng or {}).get("reference_warning")
+    err = (eng or {}).get("error")
+    out = {"read": None if err else ref, "error": str(err) if err else None,
+           "warning": str(warn) if warn else None, "asof": (eng or {}).get("last_bar"),
+           "differs": bool(ref and o11 and ref.get("state") != o11.get("state")), "nav": None, "since": None}
+    try:
+        nav = pd.read_csv(root / "data" / "engine_shadow" / "nav.csv", index_col=0, parse_dates=True)
+        cols = [c for c in ("O11", "CM", "SPY", "MODEL_BOOK") if c in nav.columns]
+        if "CM" in cols and "O11" in cols:
+            nav.index = pd.to_datetime(nav.index, errors="coerce")
+            nav = nav[nav.index.notna()]
+            nav = nav[cols].apply(pd.to_numeric, errors="coerce").dropna(how="all")
+            if len(nav):
+                out["nav"] = nav
+                out["since"] = {}
+                for c in cols:
+                    s_ = nav[c].dropna()
+                    s_ = s_[s_ > 0]
+                    if s_.size:
+                        out["since"][c] = round(float(s_.iloc[-1] / s_.iloc[0] - 1) * 100, 2)
+    except Exception:
+        pass
+    return out
 
 
 # ── rendering ───────────────────────────────────────────────────────────────
@@ -265,6 +304,47 @@ def _book_df(w: dict, total: float) -> pd.DataFrame:
 
 def _pct(x, signed=True):
     return "—" if x is None else (f"{x:+.2f}%" if signed else f"{x:.2f}%")
+
+
+def _render_cm(st, cm: dict, lt: dict) -> None:
+    """v1.1.0: CM crash-mode reference line. Information only; the model book follows O11."""
+    r = cm.get("read")
+    title = "Reference line — CM crash mode (trial 57, fragile pass, NOT adopted)"
+    if r and cm.get("differs"):
+        title += f" · says {WORD.get(r.get('state'), r.get('state'))}, O11 says {lt['word']}"
+    with st.expander(title, expanded=False):
+        st.caption("Monitored only: the model book and the switch above follow O11. Adopting CM needs a new "
+                   "pre-registered decision on the forward record (claude/crash_lab_shadow_2026-12-14.md).")
+        if cm.get("error"):
+            st.warning(f"The last engine shadow run failed ({cm['error']}); the record below is from the last good run.")
+        elif not r:
+            st.info("CM was not booked on the last shadow run"
+                    + (f": {cm['warning']}." if cm.get("warning") else " (no reference line in the shadow status yet)."))
+        else:
+            a, b, c = st.columns(3)
+            a.metric("CM says", WORD.get(r.get("state"), str(r.get("state"))))
+            a.caption(" · ".join(x for x in (f"since {r.get('since')}" if r.get("since") else "", r.get("mode") or "") if x))
+            b.metric("O11 says", lt["word"])
+            b.caption("differs from CM" if cm.get("differs") else "same state as CM")
+            fired = r.get("flag_last_fired")
+            c.metric("Crash flag last fired", str(fired) if fired else "not in window")
+            if r.get("flag_armed_window"):
+                c.caption("inside its 10-session window")
+            bn = r.get("book_next")
+            if isinstance(bn, dict) and bn:
+                st.markdown("**CM would hold next session (reference only):** " +
+                            ", ".join(f"{k} {float(x):g}%" for k, x in bn.items() if _num(x) is not None))
+            if cm.get("warning"):
+                st.caption(f"Note: {cm['warning']}")
+        nav = cm.get("nav")
+        if nav is not None and len(nav):
+            sn = cm.get("since") or {}
+            lab = {"O11": "O11 (live)", "CM": "CM (reference)", "SPY": "SPY", "MODEL_BOOK": "Model book"}
+            st.markdown("**Shadow record since " + str(nav.index[0].date()) + ":** " +
+                        " · ".join(f"{lab.get(k, k)} {_pct(x)}" for k, x in sn.items()))
+            st.line_chart(nav.rename(columns=lab))
+            st.caption("Each line's return is measured from its own first value (the model book's may start later).")
+        st.caption(f"engine_shadow as of {cm.get('asof') or '—'}.")
 
 
 def render(st, root: Path = Path("."), view: Optional[dict] = None) -> dict:
@@ -305,6 +385,10 @@ def render(st, root: Path = Path("."), view: Optional[dict] = None) -> dict:
     st.markdown("**What would change it:**\n" + "\n".join(f"- {x}" for x in lt["changes"]))
     if lt["dist"].get("asof"):
         st.caption(f"Distances from the radar metrics as of {lt['dist']['asof']}.")
+    try:
+        _render_cm(st, v.get("cm") or {}, lt)
+    except Exception as e:                                        # display-only: never break the page
+        st.caption(f"CM reference line could not be shown ({type(e).__name__}).")
 
     st.markdown("### Swing book — $10,000")
     st.markdown(f"**Account:** {sw.get('account_state') or '—'} → " +
@@ -537,6 +621,63 @@ def selftest() -> dict:
     _vp = build_view(tmp / "p", today=date(2026, 11, 25))["lt"]
     if not _vp.get("provisional") or _vp.get("credit_note") != "PROVISIONAL: x":
         f.append("the brief's provisional credit read must reach the long-term card")
+    # v1.1.0: CM reference line — shown, never a decision input
+    _fixture(tmp / "cm", state="DEF")
+    _es = json.loads((tmp / "cm" / "data" / "engine_shadow" / "status.json").read_text())
+    _es["reference"] = {"engine": "CM", "state": "BAL", "mode": "", "since": "2026-12-08", "flag_last_fired": "2026-11-20",
+                        "flag_armed_window": False, "book_next": {"VGT": 17.0, "SGOV": 10.0}}
+    (tmp / "cm" / "data" / "engine_shadow" / "status.json").write_text(json.dumps(_es))
+    pd.DataFrame({"O11": [100.0, 99.0], "CM": [100.0, 97.5], "O9": [100.0, 99.0], "SPY": [100.0, 98.0], "MODEL_BOOK": [100.0, 99.2]},
+                 index=pd.to_datetime(["2026-12-01", "2026-12-02"])).rename_axis("date").to_csv(
+        tmp / "cm" / "data" / "engine_shadow" / "nav.csv")
+    _vcm = build_view(tmp / "cm", today=date(2026, 11, 25))
+    _base = build_view(tmp / "a", today=date(2026, 11, 25))
+    if not _vcm["cm"]["differs"] or _vcm["cm"]["since"].get("CM") != -2.5 or "O9" in _vcm["cm"]["nav"].columns:
+        f.append("v1.1.0: CM read, its difference from O11 and its since-start return must be shown")
+    if _vcm["lt"]["state"] != "DEF" or _vcm["lt"]["next"] != _base["lt"]["next"] or \
+            [s["source"] for s in _vcm["sources"]] != [s["source"] for s in _base["sources"]] or \
+            len(_vcm["blocked"]) != len(_base["blocked"]):
+        f.append("v1.1.0: CM must never change the long-term state, the switch, the sources or the attention box")
+    if any("CM" in str(x.get("source")) for x in _vcm["sources"] + _vcm["blocked"]):
+        f.append("v1.1.0: CM is never a source or an attention item")
+    _stb = Stub()
+    render(_stb, tmp / "cm", _vcm)
+    _tx = " ".join(str(a) for _, args in _stb.calls for a in args)
+    if "CM crash mode" not in _tx or "CM (reference)" not in _tx or "BALANCED, O11 says DEFENSE" not in _tx:
+        f.append("v1.1.0: the CM box must render with its title, chart labels and the difference")
+    if _base["cm"]["read"] is not None or _base["cm"]["nav"] is not None:
+        f.append("v1.1.0: no reference in the status -> nothing booked")
+    _stb = Stub(); render(_stb, tmp / "a", _base)
+    if "not booked" not in " ".join(str(a) for _, args in _stb.calls for a in args):
+        f.append("v1.1.0: a missing CM line must say it was not booked")
+    _es["reference"] = "junk"; _es["reference_warning"] = "ValueError: VIX missing"
+    (tmp / "cm" / "data" / "engine_shadow" / "status.json").write_text(json.dumps(_es))
+    (tmp / "cm" / "data" / "engine_shadow" / "nav.csv").write_text("garbage,,\n1,x")
+    try:
+        _vj = build_view(tmp / "cm", today=date(2026, 11, 25))
+        _stb = Stub(); render(_stb, tmp / "cm", _vj)
+        if _vj["cm"]["read"] is not None or "VIX missing" not in " ".join(str(a) for _, args in _stb.calls for a in args):
+            f.append("v1.1.0: an odd reference must show the warning, not a read")
+    except Exception as e:
+        f.append(f"v1.1.0: odd CM files crashed the page: {type(e).__name__}: {e}")
+    # review fixes: unparseable dates, odd state types, a failed run, zero first value
+    _es2 = dict(_es); _es2["reference"] = {"engine": "CM", "state": ["x"]}; _es2.pop("reference_warning", None)
+    (tmp / "cm" / "data" / "engine_shadow" / "status.json").write_text(json.dumps(_es2))
+    (tmp / "cm" / "data" / "engine_shadow" / "nav.csv").write_text("date,O11,CM\nnotadate,100,100\n2026-12-02,99,0\n2026-12-03,98,97\n")
+    try:
+        _v2 = build_view(tmp / "cm", today=date(2026, 11, 25))
+        _stb = Stub(); render(_stb, tmp / "cm", _v2)
+        if _v2["cm"]["read"] is not None or len(_v2["cm"]["nav"]) != 2 or "inf" in str(_v2["cm"]["since"]):
+            f.append("review: odd state, bad dates and zero values must be dropped")
+    except Exception as e:
+        f.append(f"review: odd CM inputs crashed the page: {type(e).__name__}: {e}")
+    _es3 = dict(_es); _es3["error"] = "N64: stale"
+    _es3["reference"] = {"engine": "CM", "state": "BAL"}
+    (tmp / "cm" / "data" / "engine_shadow" / "status.json").write_text(json.dumps(_es3))
+    _v3 = build_view(tmp / "cm", today=date(2026, 11, 25))
+    _stb = Stub(); render(_stb, tmp / "cm", _v3)
+    if _v3["cm"]["read"] is not None or "run failed" not in " ".join(str(a) for _, args in _stb.calls for a in args):
+        f.append("review: a failed shadow run must say so")
     return {"ok": not f, "failures": f, "version": VERSION}
 
 
