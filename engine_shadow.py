@@ -22,6 +22,11 @@ WHAT
   engine_layer.balanced_book(): the fixed C3 book every O11 lab held (since
   2026-11-29, trial 51; before that the live regime's ungated book on each date). Trades: one session late, 5bp per unit of turnover.
 
+  v1.3 (Matt 2026-12-14, "add the shadow and lets monitor"): CM, the crash-mode rule of trial 57
+  (crash_lab.py; PASS (fragile), NOT adopted), is booked beside them as a REFERENCE line only. It never
+  drives the model book or the Decision page: its read sits in status["reference"], not in "reads". It needs
+  VIX; without it the line is skipped with a warning and the engines are booked as usual.
+
   Before SHADOW_START it only reports what each engine says today.
   The whole series is recomputed from prices on every run (no stored state to
   corrupt); nav.csv is the result, never an input.
@@ -50,7 +55,7 @@ import pandas as pd
 import hedge_lab as hl
 import offense_lab as ol
 
-VERSION = "v1.2.1"   # v1.2.1 (2026-11-29): N106 unavailable-regime guard; v1.2 (2026-11-29): Balanced = fixed C3 (trial 51); v1.0.1 (N66): drop bars after the expected session; v1.1: O11 added
+VERSION = "v1.3.1"   # v1.3 (2026-12-14): CM crash-mode reference line (trial 57, fragile pass, NOT adopted); v1.3.1 review fixes (stale-VIX guard, CM label); v1.2.1 (2026-11-29): N106 unavailable-regime guard; v1.2 (2026-11-29): Balanced = fixed C3 (trial 51); v1.0.1 (N66): drop bars after the expected session; v1.1: O11 added
 SHADOW_START = "2026-12-01"
 ENGINES = ("O11", "O9", "O7")     # O11 = best of the lab (v1.4); O9 and O7 for comparison
 FETCH_DAYS = 700                      # >= 200-day average + warm-up + slack
@@ -167,6 +172,45 @@ def today_read(states: dict, bal_on, asof: pd.Timestamp) -> list:
     return rows
 
 
+# ── v1.3: CM crash-mode reference line (not adopted) ───────────────────────
+
+def crash_reference(data: dict, closes: dict, bal_on, start: str) -> dict:
+    """CM states and NAV with crash_lab's own state machine and the O11 books. Raises on bad input."""
+    import crash_lab as cl
+    if cl.VIX not in closes or closes[cl.VIX] is None or not len(closes[cl.VIX]):
+        raise ValueError("VIX missing")
+    d = dict(data)
+    cl.add_vix(d, closes)
+    vraw = hl._norm(closes[cl.VIX]).dropna()                     # v1.3.1: stale VIX would silently turn CM into R2
+    if not len(vraw) or vraw.index.max() < d["cal"][-1]:
+        raise ValueError(f"VIX has no bar for the {d['cal'][-1].date()} session")
+    if d["vix"].iloc[-(cl.VIX_AVG + cl.SPEED_WIN + 1):].isna().any():
+        raise ValueError("VIX has a gap of more than 3 sessions inside its last 84 sessions")
+    st, md, _bl, fire, _cx = cl.states_cm(d)
+    days = d["cal"][d["cal"] >= pd.Timestamp(start)]
+    nav = None
+    if len(days):
+        sim = hl.simulate(days, d["rets"], weights_on_fn(st, ol.CANDIDATES["O11"], bal_on), None,
+                          breaker=False, cost_bps=ol.COST_BPS)
+        nav = (sim["nav"] / sim["nav"].iloc[0] * 100).round(4)
+    now, prev = st.iloc[-1], (st.iloc[-2] if len(st) > 1 else st.iloc[-1])
+    other = st.index[st != now]
+    since = st.index[st.index > other[-1]] if len(other) else st.index[:0]
+    fired = fire[fire].index
+    last_fire = fired[-1].date().isoformat() if len(fired) else None
+    pos = len(st) - 1
+    armed = bool(len(fired)) and (pos - st.index.get_loc(fired[-1]) < cl.ARM)
+    mode = md.iloc[-1]
+    read = {"engine": "CM", "state": now, "word": STATE_WORDS.get(now, now),
+            "mode": {"CRASH": "crash mode", "ORD": "ordinary (falling 200-day)"}.get(mode, ""),
+            "since": since[0].date().isoformat() if len(since) else "start", "switched_today": now != prev,
+            "previous": prev, "flag_last_fired": last_fire, "flag_armed_window": armed,
+            "book_next": {t: w for t, w in sorted(ol.book_for(now, ol.CANDIDATES["O11"], bal_on(d["cal"][-1])).items(),
+                                                  key=lambda x: -x[1]) if w > 0},
+            "note": "trial 57 PASS (fragile): reference only, not adopted; the model book follows O11"}
+    return {"states": st, "nav": nav, "read": read}
+
+
 # ── output ─────────────────────────────────────────────────────────────────
 
 def _bal_fixed() -> bool:
@@ -177,7 +221,7 @@ def _bal_fixed() -> bool:
         return True          # as the brief and the Decision tab: the fixed book is held on an import failure
 
 
-def render(status: dict, reads: list, summ: dict, regime: str, asof: str) -> str:
+def render(status: dict, reads: list, summ: dict, regime: str, asof: str, ref: Optional[dict] = None) -> str:
     L = [f"# Engine shadow {VERSION} — {asof}", "",
          f"Forward record of the frozen engines from **{status.get('start', SHADOW_START)}** (offense_lab rules; no real money). "
          + (f"Balanced is the fixed C3 book (trial 51); live regime (context): `{regime}`." if _bal_fixed()
@@ -195,12 +239,24 @@ def render(status: dict, reads: list, summ: dict, regime: str, asof: str) -> str
         sw = f"**yes** ({STATE_WORDS.get(r['previous'], r['previous'])} → {r['word']})" if r["switched_today"] else "no"
         L.append(f"| {r['engine']} {ol.CANDIDATES[r['engine']]['label']} | **{r['word']}** | {r['since']} | {sw} | {bk} |")
     L += [""]
+    if ref:                                                       # v1.3
+        o11 = next((r for r in reads if r["engine"] == "O11"), None)
+        differs = o11 is not None and o11["state"] != ref["state"]
+        L += ["## Reference line — CM crash mode (trial 57, fragile pass, NOT adopted)", "",
+              f"- Says **{ref['word']}**" + (f" ({ref['mode']})" if ref["mode"] else "") + f" since {ref['since']}"
+              + (f"; switched today from {STATE_WORDS.get(ref['previous'], ref['previous'])}" if ref["switched_today"] else "")
+              + (f". **Differs from O11** ({o11['word']})." if differs else ". Same state as O11."),
+              f"- Crash flag last fired: {ref['flag_last_fired'] or 'never in the fetched window'}"
+              + (" — inside its 10-session window" if ref["flag_armed_window"] else "") + ".",
+              "- Monitored only: it never changes the model book or the Decision page.", ""]
+    elif status.get("reference_warning"):
+        L += [f"*Reference line CM not booked today: {status['reference_warning']}.*", ""]
     if not summ:
         L += [f"The forward record starts on {status.get('start', SHADOW_START)}; until then this page only reports the engines' reads."]
     else:
         L += ["## Since the start", "", "| Book | Return % | Max drawdown % | Drawdown now % |", "|---|---|---|---|"]
         for k, v in summ.items():
-            L.append(f"| {k} | {v['since_start_pct']:+.2f} | {v['max_dd_pct']:.2f} | {v.get('dd_now_pct', 0):.2f} |")
+            L.append(f"| {'CM (reference, not adopted)' if k == 'CM' else k} | {v['since_start_pct']:+.2f} | {v['max_dd_pct']:.2f} | {v.get('dd_now_pct', 0):.2f} |")
         L += ["", "Judged at the monthly review against the offense-lab bar; a short record proves little either way."]
     L += ["", f"*engine_shadow.py {VERSION}. Research, not personalized advice.*"]
     return "\n".join(L) + "\n"
@@ -245,9 +301,18 @@ def build(closes: dict, book: Optional[pd.DataFrame], expected: Optional[date], 
     st = engine_states(data)
     reads = today_read(st, bal_on, data["cal"][-1])
     nav = run_shadow(data, st, bal_on, start, book)
+    ref = None
+    try:                                                          # v1.3: reference only; never blocks the engines
+        cm = crash_reference(data, closes, bal_on, start)
+        if cm["nav"] is not None and len(nav):
+            nav.insert(1, "CM", cm["nav"].reindex(nav.index))
+        ref = cm["read"]
+        status["reference"] = ref
+    except Exception as e:
+        status["reference_warning"] = f"{type(e).__name__}: {e}"
     summ = summarise(nav) if len(nav) else {}
     return {"status": status, "nav": nav, "reads": reads, "summary": summ,
-            "md": render(status, reads, summ, regime, asof)}
+            "md": render(status, reads, summ, regime, asof, ref)}
 
 
 def main() -> int:
@@ -359,6 +424,48 @@ def selftest() -> dict:
     r2 = build(c2, book, exp, "T", start=start)
     if not r2["status"]["error"] or "XLK" not in r2["status"]["error"]:
         f.append("a missing sector must block the run (breadth-free engines still need the full input set)")
+    # v1.3: CM reference line (crash_lab's machine + O11 books), kept out of reads, skipped without VIX
+    import crash_lab as _cl
+    cv = dict(closes)
+    spy_ = hl._norm(closes["SPY"])
+    dd20 = (spy_ / spy_.rolling(20, min_periods=1).max() - 1).clip(upper=0)
+    cv[_cl.VIX] = 15 * (1 - 8 * dd20)
+    rv = build(cv, book, exp, "T", start=start)
+    if "CM" not in rv["nav"] or rv["status"].get("reference", {}).get("engine") != "CM" or \
+            any(x["engine"] == "CM" for x in rv["reads"]) or "Reference line" not in rv["md"]:
+        f.append("v1.3: CM must be booked as a reference column, with its read outside 'reads'")
+    else:
+        dv = _cl.add_vix(ol.build_data(cv), cv)
+        stc = _cl.states_cm(dv)[0]
+        balx = balanced_fn(regime_by_date(book), hl.REGIME)
+        dys = dv["cal"][dv["cal"] >= pd.Timestamp(start)]
+        labc = hl.simulate(dys, dv["rets"], weights_on_fn(stc, ol.CANDIDATES["O11"], balx), None,
+                           breaker=False, cost_bps=ol.COST_BPS)["nav"]
+        if not np.allclose((labc / labc.iloc[0] * 100).round(4).to_numpy(), rv["nav"]["CM"].to_numpy()):
+            f.append("v1.3: the CM line must equal crash_lab's machine with the O11 books")
+        if rv["status"]["reference"]["state"] != stc.iloc[-1]:
+            f.append("v1.3: the CM read is the machine's last state")
+        if not rv["nav"][["O11", "O9", "O7", "SPY"]].equals(nav[["O11", "O9", "O7", "SPY"]]):
+            f.append("v1.3: adding CM must not change any engine's record")
+    if "CM" in nav or r["status"].get("reference") or not r["status"].get("reference_warning") or r["status"]["error"]:
+        f.append("v1.3: without VIX the CM line is skipped with a warning, never an error")
+    # v1.3.1: a VIX series that stops short of the session must skip CM with a warning
+    if "CM" not in rv["nav"]:
+        pass
+    else:
+        cs = dict(cv); cs[_cl.VIX] = cv[_cl.VIX].iloc[:-4]
+        rs = build(cs, book, exp, "T", start=start)
+        if "CM" in rs["nav"] or not rs["status"].get("reference_warning") or rs["status"]["error"] or \
+                not rs["nav"][["O11", "O9", "O7", "SPY"]].equals(nav[["O11", "O9", "O7", "SPY"]]):
+            f.append("v1.3.1: stale VIX must skip CM with a warning and leave the engines unchanged")
+        c2 = dict(cv); c2[_cl.VIX] = cv[_cl.VIX].iloc[:-2]          # inside the 3-session fill: only the as-of check sees it
+        if "CM" in build(c2, book, exp, "T", start=start)["nav"]:
+            f.append("v1.3.1: VIX with no bar for the session must skip CM")
+        cg = dict(cv); vg = cv[_cl.VIX].copy(); vg.iloc[-30:-25] = np.nan; cg[_cl.VIX] = vg
+        if "CM" in build(cg, book, exp, "T", start=start)["nav"]:
+            f.append("v1.3.1: a >3-session VIX gap inside the last 84 sessions must skip CM")
+        if "CM (reference, not adopted)" not in rv["md"]:
+            f.append("v1.3.1: the CM row is labelled as a reference")
     # model book is re-based to 100 at its first value inside the window
     if "MODEL_BOOK" not in nav or abs(nav["MODEL_BOOK"].dropna().iloc[0] - 100) > 1e-9:
         f.append("model book must be re-based to 100")
