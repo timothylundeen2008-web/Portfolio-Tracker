@@ -54,9 +54,9 @@ Leaders (in an uptrend and top fifth by strength vs SPY): **14** of 93 ranked.
 |---|---|---|---|
 | Commodities | 11 | 0 | -10.7% |
 | Currencies & alts | 7 | 3 | +0.4% |
-| International | 17 | 1 | -2.3% |
+| International | 16 | 1 | -2.1% |
 | Rates & credit | 8 | 2 | +2.7% |
-| Themes | 12 | 2 | -8.3% |
+| Themes | 13 | 2 | -9.1% |
 | US broad | 9 | 2 | +0.0% |
 | US industries | 18 | 3 | -0.6% |
 | US sectors | 11 | 3 | +2.3% |
@@ -67,6 +67,6 @@ No flag is old enough to score yet (first scores after 63 sessions).
 
 ## Notes
 
-- No data for 1 fund(s): NLR.
+- No data for 1 fund(s): EWW.
 
 *market_radar.py 1.1*
