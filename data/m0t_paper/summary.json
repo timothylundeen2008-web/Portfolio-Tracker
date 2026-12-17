@@ -1,19 +1,19 @@
 {
  "version": "1.2",
- "asof": "2026-12-15",
+ "asof": "2026-12-16",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -1.56,
- "dd_from_high_pct": -1.56,
+ "month_pct": -1.42,
+ "dd_from_high_pct": -1.42,
  "max_dd_pct": -1.56,
- "exposure_avg_pct": 16.9,
- "equity": 9843.61,
- "cash": 8448.52,
- "ret_pct": -1.56,
- "spy_ret_pct": -6.38,
+ "exposure_avg_pct": 16.7,
+ "equity": 9858.45,
+ "cash": 8449.95,
+ "ret_pct": -1.42,
+ "spy_ret_pct": -5.35,
  "open": [
   {
    "ticker": "XBI",
@@ -26,9 +26,9 @@
    "stop0": 154.68,
    "stop": 155.77,
    "disaster_stop": 150.6,
-   "close": 155.01,
-   "open_R": -0.97,
-   "value": 1395.09,
+   "close": 156.5,
+   "open_R": -0.82,
+   "value": 1408.5,
    "exit_next_open": null
   }
  ],
@@ -68,9 +68,9 @@
  "orders": [
   {
    "ticker": "TLT",
-   "signal_date": "2026-12-15",
-   "buy_stop": 82.36,
-   "stop": 80.83,
+   "signal_date": "2026-12-16",
+   "buy_stop": 81.96,
+   "stop": 80.46,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "OTHER:TLT",
@@ -85,9 +85,26 @@
   },
   {
    "ticker": "IBB",
-   "signal_date": "2026-12-15",
-   "buy_stop": 218.9,
-   "stop": 210.02,
+   "signal_date": "2026-12-16",
+   "buy_stop": 218.7,
+   "stop": 210.07,
+   "conf": 2,
+   "size_mult": 0.5,
+   "sector": "XLV",
+   "quad": "Leading",
+   "mkt_ok": false,
+   "asset": "etf",
+   "running": true,
+   "risk_pct": 0.5,
+   "shares": 0,
+   "status": "no order",
+   "why": "SPY below its 200-day: no new entries"
+  },
+  {
+   "ticker": "XBI",
+   "signal_date": "2026-12-16",
+   "buy_stop": 157.48,
+   "stop": 150.1,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLV",
@@ -176,6 +193,10 @@
   {
    "date": "2026-12-15",
    "equity": 9843.61
+  },
+  {
+   "date": "2026-12-16",
+   "equity": 9858.45
   }
  ],
  "closed_stats": {
