@@ -21,7 +21,7 @@ Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no 
 | Book | Return % | Max drawdown % | Drawdown now % |
 |---|---|---|---|
 | O11 | -0.60 | -1.46 | -1.46 |
-| CM (reference, not adopted) | -1.26 | -4.62 | -2.12 |
+| CM (reference, not adopted) | -1.07 | -4.62 | -1.93 |
 | O9 | -0.60 | -1.46 | -1.46 |
 | O7 | -0.60 | -1.46 | -1.46 |
 | SPY | -2.69 | -6.85 | -2.71 |
