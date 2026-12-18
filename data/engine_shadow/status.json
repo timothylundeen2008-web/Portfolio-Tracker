@@ -2,79 +2,8 @@
   "version": "v1.3.1",
   "asof": "2026-12-17",
   "start": "2026-12-01",
-  "error": null,
-  "generated_at": "2026-12-18T00:42:23+00:00",
-  "last_bar": "2026-12-17",
-  "reference": {
-    "engine": "CM",
-    "state": "BAL",
-    "word": "BALANCED",
-    "mode": "",
-    "since": "2026-12-01",
-    "switched_today": false,
-    "previous": "BAL",
-    "flag_last_fired": "2026-11-20",
-    "flag_armed_window": false,
-    "book_next": {
-      "VGT": 17.0,
-      "SCHD": 14.0,
-      "GLD": 10.0,
-      "TLT": 7.0,
-      "KMLM": 7.0,
-      "XLE": 5.0,
-      "XLV": 5.0,
-      "DBMF": 5.0,
-      "SCHP": 5.0,
-      "SLV": 4.0,
-      "RING": 4.0,
-      "SMH": 3.0,
-      "QQQ": 3.0,
-      "PDBC": 3.0,
-      "XLU": 3.0,
-      "SGOV": 3.0,
-      "USFR": 2.0
-    },
-    "note": "trial 57 PASS (fragile): reference only, not adopted; the model book follows O11"
-  },
-  "reads": [
-    {
-      "engine": "O11",
-      "state": "DEF",
-      "word": "DEFENSE",
-      "since": "2026-12-07",
-      "switched_today": false,
-      "previous": "DEF",
-      "book_next": {
-        "SGOV": 60.0,
-        "GLD": 20.0,
-        "TLT": 20.0
-      }
-    },
-    {
-      "engine": "O9",
-      "state": "DEF",
-      "word": "DEFENSE",
-      "since": "2026-12-07",
-      "switched_today": false,
-      "previous": "DEF",
-      "book_next": {
-        "SGOV": 60.0,
-        "GLD": 20.0,
-        "TLT": 20.0
-      }
-    },
-    {
-      "engine": "O7",
-      "state": "DEF",
-      "word": "DEFENSE",
-      "since": "2026-12-07",
-      "switched_today": false,
-      "previous": "DEF",
-      "book_next": {
-        "SGOV": 60.0,
-        "GLD": 20.0,
-        "TLT": 20.0
-      }
-    }
-  ]
+  "error": "prices end 2026-12-16, the 2026-12-17 session is missing (N64): nothing booked",
+  "generated_at": "2026-12-18T01:45:38+00:00",
+  "last_bar": "2026-12-16",
+  "reads": []
 }
