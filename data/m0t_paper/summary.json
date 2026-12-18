@@ -1,19 +1,19 @@
 {
  "version": "1.2",
- "asof": "2026-12-16",
+ "asof": "2026-12-17",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -1.42,
- "dd_from_high_pct": -1.42,
+ "month_pct": -1.04,
+ "dd_from_high_pct": -1.04,
  "max_dd_pct": -1.56,
- "exposure_avg_pct": 16.7,
- "equity": 9858.45,
- "cash": 8449.95,
- "ret_pct": -1.42,
- "spy_ret_pct": -5.35,
+ "exposure_avg_pct": 16.5,
+ "equity": 9896.07,
+ "cash": 8451.39,
+ "ret_pct": -1.04,
+ "spy_ret_pct": -2.23,
  "open": [
   {
    "ticker": "XBI",
@@ -26,9 +26,9 @@
    "stop0": 154.68,
    "stop": 155.77,
    "disaster_stop": 150.6,
-   "close": 156.5,
-   "open_R": -0.82,
-   "value": 1408.5,
+   "close": 160.52,
+   "open_R": -0.44,
+   "value": 1444.68,
    "exit_next_open": null
   }
  ],
@@ -67,10 +67,27 @@
  "exits_next_open": {},
  "orders": [
   {
+   "ticker": "IBB",
+   "signal_date": "2026-12-17",
+   "buy_stop": 224.28,
+   "stop": 215.29,
+   "conf": 3,
+   "size_mult": 1.0,
+   "sector": "XLV",
+   "quad": "Leading",
+   "mkt_ok": false,
+   "asset": "etf",
+   "running": true,
+   "risk_pct": 1.0,
+   "shares": 0,
+   "status": "no order",
+   "why": "SPY below its 200-day: no new entries"
+  },
+  {
    "ticker": "TLT",
-   "signal_date": "2026-12-16",
-   "buy_stop": 81.96,
-   "stop": 80.46,
+   "signal_date": "2026-12-17",
+   "buy_stop": 80.98,
+   "stop": 79.47,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "OTHER:TLT",
@@ -84,17 +101,17 @@
    "why": "SPY below its 200-day: no new entries"
   },
   {
-   "ticker": "IBB",
-   "signal_date": "2026-12-16",
-   "buy_stop": 218.7,
-   "stop": 210.07,
+   "ticker": "XLC",
+   "signal_date": "2026-12-17",
+   "buy_stop": 111.35,
+   "stop": 106.68,
    "conf": 2,
    "size_mult": 0.5,
-   "sector": "XLV",
-   "quad": "Leading",
+   "sector": "XLC",
+   "quad": "Improving",
    "mkt_ok": false,
    "asset": "etf",
-   "running": true,
+   "running": false,
    "risk_pct": 0.5,
    "shares": 0,
    "status": "no order",
@@ -102,9 +119,9 @@
   },
   {
    "ticker": "XBI",
-   "signal_date": "2026-12-16",
-   "buy_stop": 157.48,
-   "stop": 150.1,
+   "signal_date": "2026-12-17",
+   "buy_stop": 161.83,
+   "stop": 154.13,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLV",
@@ -197,6 +214,10 @@
   {
    "date": "2026-12-16",
    "equity": 9858.45
+  },
+  {
+   "date": "2026-12-17",
+   "equity": 9896.07
   }
  ],
  "closed_stats": {
