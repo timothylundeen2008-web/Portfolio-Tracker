@@ -12,7 +12,7 @@
 
 **Paper tracks (no money):**
 
-- S3 leveraged trend (failed its test 2026-11-22; forward record only): SPY OFF (-2.0% vs 200-day); QQQ OFF (-2.7% vs 200-day) · since 2026-12-01: 0 trades, paper equity $10,022
+- S3 leveraged trend (failed its test 2026-11-22; forward record only): SPY OFF (-5.1% vs 200-day); QQQ OFF (-6.8% vs 200-day) · since 2026-12-01: 0 trades, paper equity $10,020
 - M0 cards: Swing Desk brief and journal (paper).
 - Radar flags: scored automatically in `logs/radar/latest.md`.
 
