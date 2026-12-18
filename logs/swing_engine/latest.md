@@ -6,7 +6,7 @@
 
 **No orders for the next session** — the account is on target.
 
-**Paper account:** $54 (-99.46% since 2026-12-01; -99.46% from peak) · holdings {"SGOV": 99} · cash $54
+**Paper account:** $10,012 (+0.12% since 2026-12-01; +0.00% from peak) · holdings {"SGOV": 99} · cash $54
 
 **Data gaps:** {"date": "2026-12-01", "missing_brief": true} — a gap holds the previous position; it is not a signal.
 
