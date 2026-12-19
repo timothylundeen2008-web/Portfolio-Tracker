@@ -1,16 +1,12 @@
 {
-  "published_at": "2026-12-18T00:36:57+00:00",
-  "notes": "auto-published by the nightly Markets Bridge workflow (no browser) | deficit gt 5pct gdp = True is STALE \u2014 manual value from 2026-08-13 (126d old).",
+  "published_at": "2026-12-19T00:36:45+00:00",
+  "notes": "auto-published by the nightly Markets Bridge workflow (no browser) | deficit gt 5pct gdp = True is STALE \u2014 manual value from 2026-08-13 (127d old).",
   "regime": {
-    "key": "credit_stress",
-    "label": "Credit Stress \u2014 spreads widening",
+    "key": "neutral",
+    "label": "Neutral / Transition",
     "transition_reason": null,
     "drivers": [
-      "HY OAS 3.89% \u2014 out of the calm zone (>= 3.5%)",
-      "Spreads widening +0.41pp over ~2 weeks (threshold +0.25pp)",
-      "Long real yield +0.19pp/3mo (rising \u2014 rates and credit both tightening)",
-      "Short real rate +0.46%",
-      "Not yet a liquidity crisis (needs HY > 5.0% AND +0.5pp/2wk)"
+      "Signals mixed / transitioning"
     ]
   },
   "repression": {
@@ -21,31 +17,31 @@
     "missing": []
   },
   "growth": {
-    "state": "DETERIORATING",
-    "score": -2,
+    "state": "NEUTRAL",
+    "score": -1,
     "confirmed": true
   },
-  "kmlm_stance": "HOLD KMLM",
+  "kmlm_stance": "REDUCE KMLM",
   "tripwires": [],
   "rs_quartiles": {},
   "trend_scalars": {},
   "trend_states": {},
   "conviction": {},
   "regime_targets": {
-    "VGT": 14.0,
-    "SMH": 2.0,
-    "QQQ": 1.0,
-    "GLD": 10.0,
-    "SLV": 4.0,
-    "RING": 4.0,
-    "XLE": 4.0,
-    "PDBC": 2.0,
-    "SCHD": 14.5,
-    "XLV": 5.5,
-    "XLU": 1.0,
-    "SGOV": 20.5,
-    "USFR": 9.0,
-    "TLT": 2.0,
-    "KMLM": 6.5
+    "VGT": 20.0,
+    "SMH": 4.0,
+    "QQQ": 4.0,
+    "GLD": 12.0,
+    "SLV": 5.0,
+    "RING": 5.0,
+    "XLE": 5.0,
+    "PDBC": 3.0,
+    "SCHD": 13.0,
+    "XLV": 4.0,
+    "XLU": 3.0,
+    "SGOV": 5.0,
+    "USFR": 3.0,
+    "TLT": 10.0,
+    "KMLM": 4.0
   }
 }
