@@ -1,6 +1,11 @@
 """
 m0t_paper.py  (v1.2 — 2026-11-25)
 ──────────────────────────────────
+v1.2.1 (N143, 2026-12-17): a late re-run (after Yahoo blanks the close, ~20:00 ET) whose prices fail
+      the data checks for a session that is ALREADY booked (summary.json asof >= the expected session)
+      exits 0 with a SKIP notice instead of failing. Nothing is written either way; a session not yet
+      booked still fails loudly. A DataFailure raised inside build()/write_outputs() is not a fetch-data
+      check and still exits 1 (deliberate). The expected session is computed once (auto_expect()).
 v1.2: independent review 2026-11-25 (claude/review_protocol.md).
       B1 a fund whose earlier M0 trade is still running in the backtest (taken by the book or not)
          gets no order: the backtest drops such signals, so an order would never reach the ledger.
@@ -58,7 +63,7 @@ import swing_backtest as bt
 import swing_desk as sd
 import m0t_lab as m0t
 
-VERSION = "1.2"
+VERSION = "1.2.1"
 PAPER_START = date(2026, 12, 1)
 FETCH_START = "2022-01-01"        # >= 252 + 320 bars of warm-up before PAPER_START
 START_EQUITY = 10_000.0
@@ -477,7 +482,42 @@ def write_outputs(r: dict, seen: pd.DataFrame, stamp: str, out_data: Path = OUT_
     return md
 
 
+def booked_session(out_data: Path) -> Optional[str]:
+    """N143: the session already booked in summary.json (None if missing or unreadable)."""
+    try:
+        a = json.loads((Path(out_data) / "summary.json").read_text()).get("asof")
+        return str(a)[:10] if a else None
+    except Exception:
+        return None
+
+
 def main(fetch=None, out_data: Path = OUT_DATA, out_logs: Path = OUT_LOGS, expect_session: Optional[str] = "auto") -> int:
+    rc = _main(fetch, out_data, out_logs, expect_session)
+    return rc
+
+
+def auto_expect(now=None):
+    """The session this run must describe, and today's date if today's partial bar must be dropped
+    (a run before, or within PARTIAL_BAR_MINUTES of, the close). Single source for main()."""
+    import market_time as mt
+    today = (now or mt.now_et()).date()
+    if mt.is_trading_day(today) and (mt.minutes_since_close() or 0) < PARTIAL_BAR_MINUTES:
+        return mt.last_trading_day(today - pd.Timedelta(days=1)).isoformat(), today
+    return mt.last_trading_day(today).isoformat(), None
+
+
+def _fail(msg: str, out_data: Path, expect: Optional[str]) -> int:
+    """N143: a data failure on a session already booked is a late re-run: SKIP (exit 0), nothing written."""
+    booked = booked_session(out_data)
+    if expect and booked and booked >= expect:
+        print(f"::notice::[m0t_paper] SKIP — the {booked} session is already booked; this re-run saw bad data "
+              f"({msg}). Nothing written.")
+        return 0
+    print(f"[m0t_paper] DATA FAILURE: {msg}; nothing written.")
+    return 1
+
+
+def _main(fetch, out_data: Path, out_logs: Path, expect_session: Optional[str]) -> int:
     etfs, _s = universe()
     fetch = fetch or bt.fetch_ohlcv
     _log("fetching prices ...")
@@ -490,30 +530,32 @@ def main(fetch=None, out_data: Path = OUT_DATA, out_logs: Path = OUT_LOGS, expec
         for t in miss:
             ohlcv.update(fetch([t], FETCH_START))
     miss = sorted(set(etfs) - set(ohlcv))
-    if miss or "SPY" not in ohlcv:
-        print(f"[m0t_paper] DATA FAILURE: no prices for {', '.join(miss) or 'SPY'} after retries; nothing written.")
-        return 1
+    partial_today = None
     if expect_session == "auto":
-        import market_time as mt
-        today = mt.now_et().date()
-        if mt.is_trading_day(today) and (mt.minutes_since_close() or 0) < PARTIAL_BAR_MINUTES:
-            ohlcv = drop_partial(ohlcv, today)   # run before (or just after) the close: today's bar is incomplete
-            expect_session = mt.last_trading_day(today - pd.Timedelta(days=1)).isoformat()
-            _log(f"run before today's close is final: using bars through {expect_session}")
-        else:
-            expect_session = mt.last_trading_day(today).isoformat()
+        try:
+            exp0, partial_today = auto_expect()
+        except Exception:
+            exp0 = None
+    else:
+        exp0 = expect_session or None
+    if miss or "SPY" not in ohlcv:
+        return _fail(f"no prices for {', '.join(miss) or 'SPY'} after retries", out_data, exp0)
+    if expect_session == "auto":
+        if exp0 is None:
+            exp0, partial_today = auto_expect()                 # raise loudly, as before, if market_time fails
+        if partial_today is not None:
+            ohlcv = drop_partial(ohlcv, partial_today)   # run before (or just after) the close: today's bar is incomplete
+            _log(f"run before today's close is final: using bars through {exp0}")
+        expect_session = exp0
     last = ohlcv["SPY"].index[-1].date().isoformat()
     stale = sorted(t for t, df in ohlcv.items() if df.index[-1] != ohlcv["SPY"].index[-1])
     if stale:
-        print(f"[m0t_paper] DATA FAILURE: last bar differs from SPY's ({last}) for {', '.join(stale)}; nothing written.")
-        return 1
+        return _fail(f"last bar differs from SPY's ({last}) for {', '.join(stale)}", out_data, expect_session)
     if expect_session and last < expect_session:
-        print(f"[m0t_paper] DATA FAILURE: prices end {last}, expected the {expect_session} session; nothing written.")
-        return 1
+        return _fail(f"prices end {last}, expected the {expect_session} session", out_data, expect_session)
     novol = sorted(t for t, df in ohlcv.items() if not (np.isfinite(df["Volume"].iloc[-1]) and df["Volume"].iloc[-1] > 0))
     if novol:
-        print(f"[m0t_paper] DATA FAILURE: no volume on the {last} bar for {', '.join(novol)}; nothing written.")
-        return 1
+        return _fail(f"no volume on the {last} bar for {', '.join(novol)}", out_data, expect_session)
     rates = fetch(["^IRX"], FETCH_START)
     try:
         seen, fills = load_seen(out_data), load_fills(out_data)
@@ -883,6 +925,48 @@ def selftest() -> dict:
                 rc4 = main(fetch=lambda tks, start=None: {t: nov[t] for t in tks if t in nov}, expect_session=None)
             if rc1 != 1 or rc2 != 1 or rc3 != 1 or rc4 != 1 or (tmp / "data" / "m0t_paper").exists():
                 f.append(f"main: missing / stale / old data / no volume must stop with nothing written ({rc1}, {rc2}, {rc3}, {rc4})")
+            # N143: the same bad data on a session already booked is a SKIP (exit 0), and nothing changes
+            bd = tmp / "booked"
+            bd.mkdir()
+            exp_next = (cal[-1] + pd.Timedelta(days=1)).date().isoformat()
+            (bd / "summary.json").write_text(json.dumps({"asof": exp_next}))
+            with contextlib.redirect_stdout(io.StringIO()):
+                s1 = main(fetch=lambda tks, start=None: {t: full_ok[t] for t in tks if t in full_ok}, out_data=bd,
+                          out_logs=tmp / "bl", expect_session=exp_next)
+                s2 = main(fetch=lambda tks, start=None: {t: full_u[t] for t in tks if t in full_u}, out_data=bd,
+                          out_logs=tmp / "bl", expect_session=exp_next)
+                (bd / "summary.json").write_text(json.dumps({"asof": cal[-1].date().isoformat()}))
+                s3 = main(fetch=lambda tks, start=None: {t: nov[t] for t in tks if t in nov}, out_data=bd,
+                          out_logs=tmp / "bl", expect_session=cal[-1].date().isoformat())
+            if (s1, s2, s3) != (0, 0, 0) or sorted(x.name for x in bd.iterdir()) != ["summary.json"] or (tmp / "bl").exists():
+                f.append(f"N143: bad data on an already-booked session must SKIP with nothing written ({s1}, {s2}, {s3})")
+            (bd / "summary.json").write_text(json.dumps({"asof": cal[-1].date().isoformat()}))   # booked one session earlier
+            with contextlib.redirect_stdout(io.StringIO()):
+                s4 = main(fetch=lambda tks, start=None: {t: full_ok[t] for t in tks if t in full_ok}, out_data=bd,
+                          out_logs=tmp / "bl", expect_session=exp_next)
+            if s4 != 1:
+                f.append("N143: a session not yet booked must still fail loudly")
+            (bd / "summary.json").write_text("{not json")
+            with contextlib.redirect_stdout(io.StringIO()):
+                s5 = main(fetch=lambda tks, start=None: {t: full_ok[t] for t in tks if t in full_ok}, out_data=bd,
+                          out_logs=tmp / "bl", expect_session=exp_next)
+            if s5 != 1:
+                f.append("N143: an unreadable summary is not 'booked'")
+            # review nit 2: the 'auto' expected session (one helper)
+            import market_time as _mte
+            _sv = (_mte.now_et, _mte.minutes_since_close)
+            try:
+                from datetime import datetime as _dt
+                _mte.now_et = lambda: _dt(2026, 12, 17, 15, 0, tzinfo=_mte.ET); _mte.minutes_since_close = lambda: -60
+                e1 = auto_expect()
+                _mte.now_et = lambda: _dt(2026, 12, 17, 20, 30, tzinfo=_mte.ET); _mte.minutes_since_close = lambda: 270
+                e2 = auto_expect()
+                _mte.now_et = lambda: _dt(2026, 12, 19, 10, 0, tzinfo=_mte.ET); _mte.minutes_since_close = lambda: None
+                e3 = auto_expect()
+            finally:
+                _mte.now_et, _mte.minutes_since_close = _sv
+            if e1 != ("2026-12-16", _dt(2026, 12, 17).date()) or e2 != ("2026-12-17", None) or e3 != ("2026-12-18", None):
+                f.append(f"auto_expect: in-session / evening / Saturday must be 12-16+drop / 12-17 / 12-18 ({e1}, {e2}, {e3})")
         finally:
             os.chdir(cwd)
     except Exception as e:

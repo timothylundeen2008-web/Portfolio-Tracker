@@ -25,6 +25,10 @@ v1.1 (2026-11-21): brief_summary() — one reader of the radar's saved files for
   daily brief (section 7A) and the app, so the two can never disagree. A missing or
   stale radar is reported as such, never as "no signal".
 
+v1.1.1 (N143, 2026-12-17): never moves backwards. A late run that sees an older last bar than the
+  saved radar (Yahoo blanks the session close for some hours after ~20:00 ET) writes nothing and exits 0;
+  on 12-17 an 8:29 PM scheduled run replaced the 12-17 radar with 12-16's.
+
 ALERT-ONLY. Nothing here changes the model book or the swing book.
 
 Run:  python market_radar.py [--scan]     (Actions)
@@ -39,11 +43,12 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import pandas as pd
 
-VERSION = "1.1"
+VERSION = "1.1.1"
 UNIVERSE = {
     # US broad, size and style
     "SPY": ("US broad", "S&P 500"), "QQQ": ("US broad", "Nasdaq-100"), "IWM": ("US broad", "Small caps"),
@@ -436,6 +441,15 @@ def should_notify(last, expect, now, event: str = "") -> bool:
     return event == "schedule" or 16 <= now.hour <= 23
 
 
+def saved_session(out_data: Path) -> Optional[str]:
+    """N143: the session of the radar already saved (None if missing or unreadable)."""
+    try:
+        a = json.loads((Path(out_data) / "latest.json").read_text()).get("asof")
+        return str(a)[:10] if a else None
+    except Exception:
+        return None
+
+
 def main() -> int:
     import market_time as mt
     ap = argparse.ArgumentParser()
@@ -452,6 +466,13 @@ def main() -> int:
     # N136 (2026-12-07): the run is dated, and its scan day chosen, by the session it describes (the last
     # SPY bar), not the calendar day it ran on. A late run after midnight is still that session's radar.
     stamp = last.isoformat()
+    saved_asof = saved_session(OUT_DATA)                                  # N143: never write an older session
+    if saved_asof and saved_asof > now.date().isoformat():               # review nit: a future/corrupt asof is ignored
+        saved_asof = None
+    if saved_asof and stamp < saved_asof:
+        print(f"::notice::[radar] SKIP — last bar {stamp} is older than the saved radar ({saved_asof}); "
+              "Yahoo has likely blanked the close. Nothing written.")
+        return 0
     scan = a.scan or last.weekday() in SCAN_DAYS
     try:
         expect = mt.evening_session(now, 18) or now.date()
@@ -708,6 +729,23 @@ def selftest() -> dict:
             f.append(f"second review B1: latest.json keeps every field the brief and app read: missing {sorted(missing_keys)}")
         if any("not the expected session" in n for n in lj.get("notes", [])):
             f.append(f"N136: a late run for the expected session raises no 'delayed' note: {lj.get('notes')}")
+        # N143: a later run whose last bar is older (blanked close) writes nothing and exits 0
+        before = {q.name: q.read_bytes() for q in (tmp / "data").iterdir()}
+        g["fetch"] = lambda tickers, period="3y": closes.iloc[:-1].reindex(columns=list(dict.fromkeys(["SPY"] + list(closes.columns))))
+        _o = io.StringIO()
+        with contextlib.redirect_stdout(_o):
+            rc_old = main()
+        after = {q.name: q.read_bytes() for q in (tmp / "data").iterdir()}
+        if rc_old != 0 or before != after or (tmp / "logs" / "2026-11-19.md").exists() or "SKIP" not in _o.getvalue():
+            f.append("N143: an older last bar must leave every saved radar file unchanged and exit 0")
+        g["fetch"] = lambda tickers, period="3y": closes.reindex(columns=list(dict.fromkeys(["SPY"] + list(closes.columns))))
+        _o = io.StringIO()
+        with contextlib.redirect_stdout(_o):
+            rc_same = main()
+        if rc_same != 0 or "SKIP" in _o.getvalue():
+            f.append("N143: the same session may be rewritten")
+        if saved_session(tmp / "nope") is not None:
+            f.append("N143: a missing radar has no saved session")
     except Exception as e:
         f.append(f"N136: offline main() run failed: {type(e).__name__}: {e}")
     finally:
