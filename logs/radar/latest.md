@@ -1,4 +1,4 @@
-# Market Radar 1.1 — 2026-12-18
+# Market Radar 1.1.1 — 2026-12-18
 
 Alert-only. The O11 engine and the swing desk act only on their own rules. Research, not personalized advice.
 
@@ -67,4 +67,4 @@ Leaders (in an uptrend and top fifth by strength vs SPY): **16** of 94 ranked.
 
 No flag is old enough to score yet (first scores after 63 sessions).
 
-*market_radar.py 1.1*
+*market_radar.py 1.1.1*
