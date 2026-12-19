@@ -1,19 +1,19 @@
 {
- "asof": "2026-12-18",
- "scan": true,
- "generated_at": "2026-12-19T00:36:51+00:00",
+ "asof": "2026-12-17",
+ "scan": false,
+ "generated_at": "2026-12-19T01:19:25+00:00",
  "pulse": [
   {
    "key": "multi:QQQ:5:up",
    "level": "ALERT",
-   "text": "QQQ closed +5.8% over 5 sessions \u2014 a sharp rally."
+   "text": "QQQ closed +5.5% over 5 sessions \u2014 a sharp rally."
   }
  ],
  "leaders": [
   "CIBR",
   "DBMF",
   "IBB",
-  "IGV",
+  "INDA",
   "IWD",
   "KMLM",
   "RSP",
@@ -22,28 +22,12 @@
   "USO",
   "UUP",
   "XBI",
-  "XLE",
   "XLP",
   "XLRE",
   "XLV"
  ],
- "flags": [
-  {
-   "ticker": "IGV",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "RSP",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "USO",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "XLE",
-   "kind": "new_leader"
-  }
- ],
- "notes": []
+ "flags": [],
+ "notes": [
+  "Latest SPY bar is 2026-12-17, not the expected session 2026-12-18: data delayed or not a session."
+ ]
 }
