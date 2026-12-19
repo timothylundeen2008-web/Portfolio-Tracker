@@ -29,4 +29,4 @@ Paper only, no money. The swing account itself stays in SGOV. Research, not pers
 | XLC | 2026-12-02 | 2026-12-04 | trend: close below falling trail MA | -0.45 | $-43.72 |
 | ITB | 2026-12-04 | 2026-12-09 | trend: close below falling trail MA | -0.76 | $-35.67 |
 
-*m0t_paper.py 1.2*
+*m0t_paper.py 1.2.1*
