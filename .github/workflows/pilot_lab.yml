@@ -1,0 +1,67 @@
+name: Pilot Lab
+
+# Long-term book: pilot-then-add re-entry during Defense (pilot_lab.py), trial 60.
+# Manual only. Rules and bars are pre-registered in claude/pilot_lab_2026-12-20.md.
+# Needs the FRED_API_KEY secret (BAA10Y and the 10-year); data from Ken French and the World Bank gold series.
+# Selftest first; a failing selftest stops the run before anything is written.
+# A second dispatch writes only logs/pilot_lab/rerun_<date>.md: the first run's verdict stands.
+# Dispatch after 4:15 PM ET (or before the open): during the session Yahoo returns today's partial bar.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: pilot-lab
+  cancel-in-progress: false
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Selftest (offline)
+        run: python pilot_lab.py --selftest
+      - name: Run the pilot lab
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python pilot_lab.py
+      - name: Commit results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pilot_lab/ logs/pilot_lab/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "pilot lab: report $(date -u +%Y-%m-%d)"
+            ok=0
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && { ok=1; break; }
+              sleep 5
+            done
+            # review M1: an unsaved trial log would let a second dispatch count as a first run
+            [ "$ok" = 1 ] || { echo "::error::PUSH FAILED: the result and trial log were not saved. Do not re-run; tell Claude."; exit 1; }
+          fi
+      - name: Publish to the run page
+        if: always()
+        run: |
+          # review m5: never let an earlier report pass for this run's result
+          if [ "${{ job.status }}" != "success" ]; then
+            echo "## THIS RUN FAILED — nothing below is its result. Read the log of the failed step." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          f=$(ls -t logs/pilot_lab/*.md 2>/dev/null | head -1)
+          if [ -n "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; fi
