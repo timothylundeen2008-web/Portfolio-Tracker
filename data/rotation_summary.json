@@ -1,242 +1,250 @@
 {
-  "published_at": "2026-12-19T00:54:30+00:00",
-  "notes": "published by publish_to_checklist.py; etf_flow coverage: 122d history, ready=True",
+  "published_at": "2026-12-22T00:38:34+00:00",
+  "notes": "published by publish_to_checklist.py; etf_flow coverage: 123d history, ready=True",
   "cot_schema_ok": true,
   "sectors": [
-    {
-      "ticker": "XLU",
-      "sector": "Utilities",
-      "quadrant": "Improving",
-      "rotation_direction": "Weakening",
-      "rs_ratio": 92.60592633619498,
-      "rs_momentum": 102.19370661480636,
-      "spread": -3.2233333333333336,
-      "signal_score": 13.278988272021923,
-      "accumulation_score": 16.56,
-      "event_score": 0.0,
-      "stealth_label": "Stealth",
-      "cmf": -0.0279,
-      "vol_ratio": 1.15
-    },
     {
       "ticker": "XLI",
       "sector": "Industrials",
       "quadrant": "Lagging",
       "rotation_direction": "Topping",
-      "rs_ratio": 97.96373825076971,
-      "rs_momentum": 91.36460918133156,
-      "spread": 1.5833333333333335,
-      "signal_score": 4.191414524606446,
-      "accumulation_score": 12.66,
+      "rs_ratio": 98.02727198497591,
+      "rs_momentum": 93.6244530584496,
+      "spread": 4.029999999999999,
+      "signal_score": 5.8463514681375015,
+      "accumulation_score": 26.99,
       "event_score": 0.0,
-      "stealth_label": "Weak / Mixed",
-      "cmf": 0.0431,
-      "vol_ratio": 1.07
+      "stealth_label": "Stealth",
+      "cmf": 0.1116,
+      "vol_ratio": 1.04
+    },
+    {
+      "ticker": "XLU",
+      "sector": "Utilities",
+      "quadrant": "Improving",
+      "rotation_direction": "Weakening",
+      "rs_ratio": 91.65020004899159,
+      "rs_momentum": 102.16621374164406,
+      "spread": -2.3000000000000003,
+      "signal_score": 12.366900594639166,
+      "accumulation_score": 22.97,
+      "event_score": 0.0,
+      "stealth_label": "Stealth",
+      "cmf": 0.0089,
+      "vol_ratio": 0.98
     },
     {
       "ticker": "XLC",
       "sector": "Communication Services",
       "quadrant": "Improving",
       "rotation_direction": "Bottoming",
-      "rs_ratio": 89.28193265675144,
-      "rs_momentum": 117.2016716023281,
-      "spread": 8.19,
-      "signal_score": 17.439774990973472,
-      "accumulation_score": 9.8,
+      "rs_ratio": 89.96162325467462,
+      "rs_momentum": 117.1500647859268,
+      "spread": 11.64,
+      "signal_score": 18.0,
+      "accumulation_score": 11.5,
       "event_score": 0.0,
       "stealth_label": "Weak / Mixed",
-      "cmf": 0.0659,
-      "vol_ratio": 0.96
-    },
-    {
-      "ticker": "XLY",
-      "sector": "Consumer Cyclical",
-      "quadrant": "Improving",
-      "rotation_direction": "Bottoming",
-      "rs_ratio": 88.19782690146123,
-      "rs_momentum": 113.74227698049644,
-      "spread": -2.8966666666666665,
-      "signal_score": 13.717533370056106,
-      "accumulation_score": -1.76,
-      "event_score": 0.0,
-      "stealth_label": "Weak / Mixed",
-      "cmf": -0.0027,
-      "vol_ratio": 0.92
+      "cmf": 0.0657,
+      "vol_ratio": 1.09
     },
     {
       "ticker": "XLK",
       "sector": "Technology",
       "quadrant": "Weakening",
       "rotation_direction": "Topping",
-      "rs_ratio": 108.71520028670567,
-      "rs_momentum": 78.84845323937276,
-      "spread": 7.2666666666666675,
-      "signal_score": 12.436304436304436,
-      "accumulation_score": -5.27,
+      "rs_ratio": 107.53000734873848,
+      "rs_momentum": 83.34073733891579,
+      "spread": 9.620000000000001,
+      "signal_score": 13.046448130723997,
+      "accumulation_score": 9.87,
+      "event_score": 0.0,
+      "stealth_label": "Stealth",
+      "cmf": 0.0758,
+      "vol_ratio": 0.85
+    },
+    {
+      "ticker": "XLY",
+      "sector": "Consumer Cyclical",
+      "quadrant": "Improving",
+      "rotation_direction": "Bottoming",
+      "rs_ratio": 87.00661386461991,
+      "rs_momentum": 116.38573929183838,
+      "spread": -0.1166666666666667,
+      "signal_score": 12.91641379999563,
+      "accumulation_score": 7.98,
       "event_score": 0.0,
       "stealth_label": "Weak / Mixed",
-      "cmf": 0.0059,
-      "vol_ratio": 0.87
+      "cmf": 0.0396,
+      "vol_ratio": 0.92
     },
     {
       "ticker": "XLRE",
       "sector": "Real Estate",
       "quadrant": "Weakening",
       "rotation_direction": "Weakening",
-      "rs_ratio": 100.88455210386564,
-      "rs_momentum": 98.35314015179299,
-      "spread": 0.2200000000000002,
-      "signal_score": 5.367890193514965,
-      "accumulation_score": -20.34,
+      "rs_ratio": 100.93737241773495,
+      "rs_momentum": 96.1665883782588,
+      "spread": 1.34,
+      "signal_score": 6.2461664720656245,
+      "accumulation_score": -14.51,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.1509,
-      "vol_ratio": 1.04
-    },
-    {
-      "ticker": "XLP",
-      "sector": "Consumer Defensive",
-      "quadrant": "Leading",
-      "rotation_direction": "Bottoming",
-      "rs_ratio": 103.0258849593562,
-      "rs_momentum": 103.61656200157083,
-      "spread": -5.176666666666668,
-      "signal_score": 11.67330816479513,
-      "accumulation_score": -21.55,
-      "event_score": 0.0,
-      "stealth_label": "None",
-      "cmf": -0.1033,
-      "vol_ratio": 0.88
+      "cmf": -0.1045,
+      "vol_ratio": 1.01
     },
     {
       "ticker": "XLB",
       "sector": "Basic Materials",
       "quadrant": "Lagging",
       "rotation_direction": "Topping",
-      "rs_ratio": 98.82385521364458,
-      "rs_momentum": 94.26975933039925,
-      "spread": -2.466666666666667,
-      "signal_score": 1.3068391510041195,
-      "accumulation_score": -26.77,
+      "rs_ratio": 98.88952396505266,
+      "rs_momentum": 95.39902270004144,
+      "spread": -0.043333333333333224,
+      "signal_score": 2.78621866415365,
+      "accumulation_score": -17.95,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.142,
-      "vol_ratio": 1.03
+      "cmf": -0.0794,
+      "vol_ratio": 0.98
     },
     {
       "ticker": "XLV",
       "sector": "Healthcare",
       "quadrant": "Leading",
       "rotation_direction": "Strengthening",
-      "rs_ratio": 105.45392346913842,
-      "rs_momentum": 110.42857321732198,
-      "spread": -3.51,
-      "signal_score": 11.621979213976928,
-      "accumulation_score": -37.99,
+      "rs_ratio": 105.6438311423206,
+      "rs_momentum": 108.72034257114937,
+      "spread": -1.2633333333333332,
+      "signal_score": 10.068087551657689,
+      "accumulation_score": -24.29,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.1478,
-      "vol_ratio": 1.1
+      "cmf": -0.0717,
+      "vol_ratio": 1.02
+    },
+    {
+      "ticker": "XLP",
+      "sector": "Consumer Defensive",
+      "quadrant": "Leading",
+      "rotation_direction": "Weakening",
+      "rs_ratio": 101.68286110884297,
+      "rs_momentum": 100.89532944784607,
+      "spread": -4.716666666666667,
+      "signal_score": 10.1826763692076,
+      "accumulation_score": -29.05,
+      "event_score": 0.0,
+      "stealth_label": "None",
+      "cmf": -0.1457,
+      "vol_ratio": 0.92
     },
     {
       "ticker": "XLF",
       "sector": "Financial",
       "quadrant": "Improving",
       "rotation_direction": "Bottoming",
-      "rs_ratio": 91.47702282242169,
-      "rs_momentum": 109.68631102886388,
-      "spread": -2.0900000000000003,
-      "signal_score": 12.64979062952725,
-      "accumulation_score": -46.16,
+      "rs_ratio": 91.91965379276559,
+      "rs_momentum": 108.88834587393374,
+      "spread": -1.22,
+      "signal_score": 12.078861798689628,
+      "accumulation_score": -39.62,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.2169,
-      "vol_ratio": 1.35
+      "cmf": -0.1635,
+      "vol_ratio": 1.27
     },
     {
       "ticker": "XLE",
       "sector": "Energy",
       "quadrant": "Weakening",
-      "rotation_direction": "Strengthening",
-      "rs_ratio": 123.5701369996905,
-      "rs_momentum": 88.41533175527766,
-      "spread": -0.7333333333333334,
-      "signal_score": 6.195394741860829,
-      "accumulation_score": -49.23,
+      "rotation_direction": "Topping",
+      "rs_ratio": 126.75104107128277,
+      "rs_momentum": 86.28743450013268,
+      "spread": 0.10333333333333328,
+      "signal_score": 7.443077613720641,
+      "accumulation_score": -48.51,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.3122,
-      "vol_ratio": 1.29
+      "cmf": -0.2435,
+      "vol_ratio": 1.22
     }
   ],
   "flow_divergences": [
     {
       "ticker": "KRE",
-      "price_chg_pct": -13.13,
-      "net_flow_pct_aum": 34.51,
+      "price_chg_pct": -11.69,
+      "net_flow_pct_aum": 43.02,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true
     },
     {
       "ticker": "XRT",
-      "price_chg_pct": -6.03,
-      "net_flow_pct_aum": 19.71,
-      "verdict": "ACCUMULATION (price down, money in)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "SOXX",
-      "price_chg_pct": 4.88,
-      "net_flow_pct_aum": 16.78,
-      "verdict": "CONFIRMED UPTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "IAI",
-      "price_chg_pct": -3.72,
-      "net_flow_pct_aum": 15.4,
+      "price_chg_pct": -1.97,
+      "net_flow_pct_aum": 26.5,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true
     },
     {
       "ticker": "HACK",
-      "price_chg_pct": 22.97,
-      "net_flow_pct_aum": 12.8,
+      "price_chg_pct": 26.17,
+      "net_flow_pct_aum": 20.83,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true
     },
     {
+      "ticker": "SOXX",
+      "price_chg_pct": 7.77,
+      "net_flow_pct_aum": 20.52,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "IAI",
+      "price_chg_pct": -1.73,
+      "net_flow_pct_aum": 15.72,
+      "verdict": "ACCUMULATION (price down, money in)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
       "ticker": "XHB",
-      "price_chg_pct": -4.72,
-      "net_flow_pct_aum": 8.44,
+      "price_chg_pct": -2.0,
+      "net_flow_pct_aum": 11.14,
+      "verdict": "ACCUMULATION (price down, money in)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "INDA",
+      "price_chg_pct": 1.99,
+      "net_flow_pct_aum": 8.64,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "HYG",
+      "price_chg_pct": -0.54,
+      "net_flow_pct_aum": 8.03,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true
     },
     {
       "ticker": "TLT",
-      "price_chg_pct": 0.46,
-      "net_flow_pct_aum": 7.77,
-      "verdict": "CONFIRMED UPTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "INDA",
-      "price_chg_pct": 3.21,
-      "net_flow_pct_aum": 7.69,
+      "price_chg_pct": 0.3,
+      "net_flow_pct_aum": 7.41,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "SGOV",
-      "price_chg_pct": -0.01,
+      "price_chg_pct": -0.02,
       "net_flow_pct_aum": 6.84,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
@@ -244,393 +252,385 @@
     },
     {
       "ticker": "USFR",
-      "price_chg_pct": -0.09,
-      "net_flow_pct_aum": 6.13,
-      "verdict": "ACCUMULATION (price down, money in)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "HYG",
-      "price_chg_pct": -0.57,
-      "net_flow_pct_aum": 5.27,
+      "price_chg_pct": -0.1,
+      "net_flow_pct_aum": 6.53,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true
     },
     {
       "ticker": "SCHD",
-      "price_chg_pct": -6.05,
-      "net_flow_pct_aum": 4.97,
+      "price_chg_pct": -4.62,
+      "net_flow_pct_aum": 5.15,
+      "verdict": "ACCUMULATION (price down, money in)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "IHI",
+      "price_chg_pct": -0.58,
+      "net_flow_pct_aum": 4.89,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true
     },
     {
       "ticker": "XLP",
-      "price_chg_pct": -3.5,
-      "net_flow_pct_aum": 4.91,
+      "price_chg_pct": -0.86,
+      "net_flow_pct_aum": 3.93,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true
     },
     {
       "ticker": "LQD",
-      "price_chg_pct": 0.19,
-      "net_flow_pct_aum": 4.49,
-      "verdict": "CONFIRMED UPTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "IHI",
-      "price_chg_pct": -2.11,
-      "net_flow_pct_aum": 4.46,
-      "verdict": "ACCUMULATION (price down, money in)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "IWM",
-      "price_chg_pct": -1.97,
-      "net_flow_pct_aum": 4.44,
-      "verdict": "ACCUMULATION (price down, money in)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "IBB",
-      "price_chg_pct": 8.0,
-      "net_flow_pct_aum": 2.63,
+      "price_chg_pct": 0.17,
+      "net_flow_pct_aum": 3.63,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "EFA",
-      "price_chg_pct": -2.88,
-      "net_flow_pct_aum": 2.46,
+      "price_chg_pct": -1.35,
+      "net_flow_pct_aum": 2.49,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true
     },
     {
       "ticker": "PBJ",
-      "price_chg_pct": -5.08,
-      "net_flow_pct_aum": 2.13,
+      "price_chg_pct": -3.22,
+      "net_flow_pct_aum": 2.17,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true
     },
     {
       "ticker": "MDY",
-      "price_chg_pct": 1.02,
-      "net_flow_pct_aum": 2.04,
+      "price_chg_pct": 4.06,
+      "net_flow_pct_aum": 1.96,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "XLK",
-      "price_chg_pct": 0.99,
-      "net_flow_pct_aum": 1.78,
+      "price_chg_pct": 4.65,
+      "net_flow_pct_aum": 1.52,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "EEM",
-      "price_chg_pct": -0.58,
-      "net_flow_pct_aum": 1.06,
-      "verdict": "ACCUMULATION (price down, money in)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "XTN",
-      "price_chg_pct": -4.65,
-      "net_flow_pct_aum": 0.6,
-      "verdict": "ACCUMULATION (price down, money in)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "XLRE",
-      "price_chg_pct": 1.32,
-      "net_flow_pct_aum": 0.43,
+      "price_chg_pct": 1.7,
+      "net_flow_pct_aum": 1.09,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "QQQ",
-      "price_chg_pct": 1.16,
-      "net_flow_pct_aum": 0.4,
+      "price_chg_pct": 3.43,
+      "net_flow_pct_aum": 1.06,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "XTN",
+      "price_chg_pct": -2.03,
+      "net_flow_pct_aum": 0.62,
+      "verdict": "ACCUMULATION (price down, money in)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "IWM",
+      "price_chg_pct": 0.21,
+      "net_flow_pct_aum": 0.56,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "IBB",
+      "price_chg_pct": 8.93,
+      "net_flow_pct_aum": 0.51,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "KBE",
+      "price_chg_pct": -9.87,
+      "net_flow_pct_aum": 0.5,
+      "verdict": "ACCUMULATION (price down, money in)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "SMH",
+      "price_chg_pct": 4.6,
+      "net_flow_pct_aum": 0.38,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "XLRE",
+      "price_chg_pct": 3.31,
+      "net_flow_pct_aum": 0.3,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "IGV",
+      "price_chg_pct": 5.25,
+      "net_flow_pct_aum": 0.21,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "IWO",
-      "price_chg_pct": 1.48,
+      "price_chg_pct": 3.9,
       "net_flow_pct_aum": 0.12,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true
     },
     {
-      "ticker": "SMH",
-      "price_chg_pct": 1.85,
-      "net_flow_pct_aum": -0.43,
-      "verdict": "DISTRIBUTION (price up, money out)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
       "ticker": "AMLP",
-      "price_chg_pct": -0.06,
-      "net_flow_pct_aum": -0.92,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "XLF",
-      "price_chg_pct": -3.92,
-      "net_flow_pct_aum": -1.02,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "XLY",
-      "price_chg_pct": -3.25,
-      "net_flow_pct_aum": -1.1,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "XLU",
-      "price_chg_pct": -1.92,
-      "net_flow_pct_aum": -1.14,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "PAVE",
-      "price_chg_pct": -0.86,
-      "net_flow_pct_aum": -1.17,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "XLC",
-      "price_chg_pct": 5.22,
-      "net_flow_pct_aum": -1.26,
+      "price_chg_pct": 0.65,
+      "net_flow_pct_aum": -0.59,
       "verdict": "DISTRIBUTION (price up, money out)",
       "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "SKYY",
-      "price_chg_pct": 5.68,
-      "net_flow_pct_aum": -1.35,
-      "verdict": "DISTRIBUTION (price up, money out)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "TIP",
-      "price_chg_pct": -0.36,
-      "net_flow_pct_aum": -1.48,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "XLI",
-      "price_chg_pct": -0.66,
-      "net_flow_pct_aum": -1.61,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
       "measurable": true
     },
     {
       "ticker": "SLV",
-      "price_chg_pct": -5.68,
-      "net_flow_pct_aum": -1.69,
+      "price_chg_pct": -4.21,
+      "net_flow_pct_aum": -0.77,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "GLD",
-      "price_chg_pct": -5.63,
-      "net_flow_pct_aum": -1.86,
+      "price_chg_pct": -5.13,
+      "net_flow_pct_aum": -0.82,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true
     },
     {
-      "ticker": "EWJ",
-      "price_chg_pct": 0.34,
-      "net_flow_pct_aum": -2.39,
+      "ticker": "PAVE",
+      "price_chg_pct": 1.24,
+      "net_flow_pct_aum": -0.84,
       "verdict": "DISTRIBUTION (price up, money out)",
       "divergence": true,
       "measurable": true
     },
     {
-      "ticker": "XLB",
-      "price_chg_pct": -3.92,
-      "net_flow_pct_aum": -2.59,
+      "ticker": "XLY",
+      "price_chg_pct": 1.52,
+      "net_flow_pct_aum": -1.21,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "XLF",
+      "price_chg_pct": -1.24,
+      "net_flow_pct_aum": -1.31,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true
     },
     {
-      "ticker": "RING",
-      "price_chg_pct": 3.29,
-      "net_flow_pct_aum": -2.83,
-      "verdict": "DISTRIBUTION (price up, money out)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "PDBC",
-      "price_chg_pct": -26.04,
-      "net_flow_pct_aum": -2.84,
+      "ticker": "TIP",
+      "price_chg_pct": -0.48,
+      "net_flow_pct_aum": -1.4,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "XBI",
-      "price_chg_pct": 10.65,
-      "net_flow_pct_aum": -2.89,
-      "verdict": "DISTRIBUTION (price up, money out)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "IGV",
-      "price_chg_pct": 4.28,
-      "net_flow_pct_aum": -3.08,
-      "verdict": "DISTRIBUTION (price up, money out)",
-      "divergence": true,
-      "measurable": true
-    },
-    {
-      "ticker": "ITA",
-      "price_chg_pct": 2.95,
-      "net_flow_pct_aum": -3.14,
-      "verdict": "DISTRIBUTION (price up, money out)",
-      "divergence": true,
       "measurable": true
     },
     {
       "ticker": "SPY",
-      "price_chg_pct": -1.61,
-      "net_flow_pct_aum": -3.7,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
+      "price_chg_pct": 1.53,
+      "net_flow_pct_aum": -1.65,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
       "measurable": true
     },
     {
-      "ticker": "XLV",
-      "price_chg_pct": -1.9,
-      "net_flow_pct_aum": -3.79,
+      "ticker": "XLC",
+      "price_chg_pct": 10.94,
+      "net_flow_pct_aum": -1.77,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "XLI",
+      "price_chg_pct": 2.85,
+      "net_flow_pct_aum": -1.82,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "XLU",
+      "price_chg_pct": -0.11,
+      "net_flow_pct_aum": -2.15,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "XLE",
-      "price_chg_pct": -4.24,
-      "net_flow_pct_aum": -4.04,
+      "price_chg_pct": -1.33,
+      "net_flow_pct_aum": -2.32,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true
     },
     {
-      "ticker": "OIH",
-      "price_chg_pct": -3.98,
-      "net_flow_pct_aum": -4.1,
+      "ticker": "EWJ",
+      "price_chg_pct": 1.97,
+      "net_flow_pct_aum": -2.43,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "XBI",
+      "price_chg_pct": 9.91,
+      "net_flow_pct_aum": -2.69,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "SKYY",
+      "price_chg_pct": 7.92,
+      "net_flow_pct_aum": -2.76,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "PDBC",
+      "price_chg_pct": -26.08,
+      "net_flow_pct_aum": -2.76,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "XLB",
+      "price_chg_pct": -0.94,
+      "net_flow_pct_aum": -2.92,
+      "verdict": "CONFIRMED DOWNTREND",
+      "divergence": false,
+      "measurable": true
+    },
+    {
+      "ticker": "XLV",
+      "price_chg_pct": 0.32,
+      "net_flow_pct_aum": -2.97,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "ITA",
+      "price_chg_pct": 4.7,
+      "net_flow_pct_aum": -3.19,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true
+    },
+    {
+      "ticker": "RING",
+      "price_chg_pct": 7.17,
+      "net_flow_pct_aum": -3.89,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
       "measurable": true
     },
     {
       "ticker": "KMLM",
-      "price_chg_pct": -0.84,
-      "net_flow_pct_aum": -5.47,
+      "price_chg_pct": -0.54,
+      "net_flow_pct_aum": -5.48,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "XOP",
-      "price_chg_pct": -8.64,
-      "net_flow_pct_aum": -6.19,
+      "price_chg_pct": -5.77,
+      "net_flow_pct_aum": -7.52,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "EMB",
-      "price_chg_pct": -0.78,
-      "net_flow_pct_aum": -6.83,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
-      "measurable": true
-    },
-    {
-      "ticker": "KBE",
-      "price_chg_pct": -11.68,
-      "net_flow_pct_aum": -11.73,
+      "price_chg_pct": -0.48,
+      "net_flow_pct_aum": -8.02,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true
     },
     {
       "ticker": "PPH",
-      "price_chg_pct": -2.29,
-      "net_flow_pct_aum": -16.27,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
+      "price_chg_pct": 0.19,
+      "net_flow_pct_aum": -12.84,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
       "measurable": true
     },
     {
       "ticker": "DBA",
-      "price_chg_pct": -0.04,
+      "price_chg_pct": -0.69,
       "net_flow_pct_aum": NaN,
-      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 23 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 24 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
       "divergence": false,
       "measurable": false
     },
     {
       "ticker": "FXI",
-      "price_chg_pct": -5.81,
+      "price_chg_pct": -4.19,
       "net_flow_pct_aum": NaN,
-      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 16 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 17 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+      "divergence": false,
+      "measurable": false
+    },
+    {
+      "ticker": "OIH",
+      "price_chg_pct": -2.34,
+      "net_flow_pct_aum": NaN,
+      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 5 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
       "divergence": false,
       "measurable": false
     },
     {
       "ticker": "USO",
-      "price_chg_pct": -0.18,
+      "price_chg_pct": -0.34,
       "net_flow_pct_aum": NaN,
-      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 23 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 24 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
       "divergence": false,
       "measurable": false
     },
     {
       "ticker": "VGT",
-      "price_chg_pct": -0.01,
+      "price_chg_pct": 1.96,
       "net_flow_pct_aum": NaN,
-      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 9 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+      "verdict": "UNRELIABLE \u2014 thirdparty_stockanalysis: shares unchanged for the last 10 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
       "divergence": false,
       "measurable": false
     }
@@ -640,7 +640,7 @@
       "contract": "SP500",
       "sleeve": "VGT / QQQ / SMH",
       "report_date": "2026-12-16",
-      "age_days": 3,
+      "age_days": 6,
       "stale": false,
       "matched_by": "code=13874A",
       "asset_mgr_net": 890877.0,
@@ -661,7 +661,7 @@
       "contract": "UST10Y",
       "sleeve": "TLT",
       "report_date": "2026-12-16",
-      "age_days": 3,
+      "age_days": 6,
       "stale": false,
       "matched_by": "code=043602",
       "asset_mgr_net": 3194654.0,
@@ -682,7 +682,7 @@
       "contract": "UST30Y",
       "sleeve": "TLT",
       "report_date": "2026-12-16",
-      "age_days": 3,
+      "age_days": 6,
       "stale": false,
       "matched_by": "code=020601",
       "asset_mgr_net": 306844.0,
@@ -703,7 +703,7 @@
       "contract": "UST2Y",
       "sleeve": "USFR / SGOV",
       "report_date": "2026-12-16",
-      "age_days": 3,
+      "age_days": 6,
       "stale": false,
       "matched_by": "code=042601",
       "asset_mgr_net": 1691431.0,
@@ -724,7 +724,7 @@
       "contract": "DXY",
       "sleeve": "Daily Step 4 dollar check",
       "report_date": "2026-12-16",
-      "age_days": 3,
+      "age_days": 6,
       "stale": false,
       "matched_by": "code=098662",
       "asset_mgr_net": 22006.0,
@@ -745,7 +745,7 @@
       "contract": "GOLD",
       "sleeve": "GLD / SLV / RING",
       "report_date": "2026-12-16",
-      "age_days": 3,
+      "age_days": 6,
       "stale": false,
       "matched_by": "code=088691",
       "asset_mgr_net": NaN,
@@ -766,7 +766,7 @@
       "contract": "SILVER",
       "sleeve": "SLV",
       "report_date": "2026-12-16",
-      "age_days": 3,
+      "age_days": 6,
       "stale": false,
       "matched_by": "code=084691",
       "asset_mgr_net": NaN,
@@ -787,7 +787,7 @@
       "contract": "WTI",
       "sleeve": "XLE / XOP / PDBC",
       "report_date": "2026-12-16",
-      "age_days": 3,
+      "age_days": 6,
       "stale": false,
       "matched_by": "code=067651",
       "asset_mgr_net": NaN,
@@ -808,80 +808,80 @@
   "breadth": [
     {
       "etf": "XLK",
-      "signal_quality": "NARROW",
+      "signal_quality": "BROAD",
       "pct_positive_cmf": 0.9,
-      "top3_return_share": 0.41,
-      "dispersion": 0.1566
+      "top3_return_share": 0.259,
+      "dispersion": 0.1637
     },
     {
       "etf": "XLF",
       "signal_quality": "CONCENTRATED",
-      "pct_positive_cmf": 0.1,
-      "top3_return_share": 0.49,
-      "dispersion": 0.0376
+      "pct_positive_cmf": 0.3,
+      "top3_return_share": 0.545,
+      "dispersion": 0.043
     },
     {
       "etf": "XLE",
       "signal_quality": "CONCENTRATED",
-      "pct_positive_cmf": 0.1,
-      "top3_return_share": 0.553,
-      "dispersion": 0.0444
+      "pct_positive_cmf": 0.3,
+      "top3_return_share": 0.342,
+      "dispersion": 0.0503
     },
     {
       "etf": "XLV",
-      "signal_quality": "CONCENTRATED",
-      "pct_positive_cmf": 0.2,
-      "top3_return_share": 0.615,
-      "dispersion": 0.0435
+      "signal_quality": "NARROW",
+      "pct_positive_cmf": 0.4,
+      "top3_return_share": 0.541,
+      "dispersion": 0.0432
     },
     {
       "etf": "XLI",
-      "signal_quality": "BROAD",
+      "signal_quality": "CONCENTRATED",
       "pct_positive_cmf": 0.5,
-      "top3_return_share": 0.383,
-      "dispersion": 0.0336
+      "top3_return_share": 0.672,
+      "dispersion": 0.0372
     },
     {
       "etf": "XLY",
       "signal_quality": "CONCENTRATED",
-      "pct_positive_cmf": 0.2,
-      "top3_return_share": 0.493,
-      "dispersion": 0.04
+      "pct_positive_cmf": 0.3,
+      "top3_return_share": 0.764,
+      "dispersion": 0.0318
     },
     {
       "etf": "XLU",
       "signal_quality": "NARROW",
       "pct_positive_cmf": 0.4,
-      "top3_return_share": 0.44,
-      "dispersion": 0.0367
+      "top3_return_share": 0.252,
+      "dispersion": 0.0433
     },
     {
       "etf": "XLRE",
       "signal_quality": "CONCENTRATED",
-      "pct_positive_cmf": 0.1,
-      "top3_return_share": 0.549,
-      "dispersion": 0.0368
+      "pct_positive_cmf": 0.2,
+      "top3_return_share": 0.586,
+      "dispersion": 0.0413
     },
     {
       "etf": "XLB",
       "signal_quality": "CONCENTRATED",
-      "pct_positive_cmf": 0.1,
-      "top3_return_share": 0.496,
-      "dispersion": 0.0533
+      "pct_positive_cmf": 0.3,
+      "top3_return_share": 0.261,
+      "dispersion": 0.057
     },
     {
       "etf": "XLC",
       "signal_quality": "CONCENTRATED",
       "pct_positive_cmf": 0.889,
-      "top3_return_share": 0.752,
-      "dispersion": 0.052
+      "top3_return_share": 0.818,
+      "dispersion": 0.0534
     },
     {
       "etf": "XLP",
       "signal_quality": "CONCENTRATED",
       "pct_positive_cmf": 0.3,
-      "top3_return_share": 0.513,
-      "dispersion": 0.0266
+      "top3_return_share": 0.587,
+      "dispersion": 0.0246
     }
   ],
   "constituents": {
