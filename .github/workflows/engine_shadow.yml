@@ -36,6 +36,7 @@ jobs:
       - name: Selftest (offline)
         run: python engine_shadow.py --selftest
       - name: Book the shadow
+        id: shadow
         run: |
           git pull --ff-only origin main || true
           python engine_shadow.py
@@ -43,16 +44,51 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/engine_shadow/ logs/engine_shadow/ 2>/dev/null || true
+          for p in data/engine_shadow logs/engine_shadow; do if [ -e "$p" ]; then git add "$p"; fi; done
           if git diff --cached --quiet; then
             echo "No change."
           else
             git commit -m "engine shadow: $(date -u +%Y-%m-%dT%H:%MZ)"
+            ok=0
             for i in 1 2 3; do
-              git pull --rebase --autostash origin main && git push && break
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
               sleep 5
             done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub after 3 tries."; exit 1; fi
           fi
       - name: Publish to the run page
         run: |
           if [ -f logs/engine_shadow/latest.md ]; then cat logs/engine_shadow/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      # Book B (mix_book.py): runs after the shadow is saved, so a failure here never costs the engine record.
+      - name: Book B - selftest and record
+        id: bookb
+        timeout-minutes: 8
+        if: always() && steps.shadow.outcome == 'success'
+        run: |
+          set +e
+          python mix_book.py --selftest && { git pull --rebase --autostash origin main || git rebase --abort 2>/dev/null || true; python mix_book.py; }
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: Book B - save
+        if: always() && steps.bookb.outcome == 'success'
+        run: |
+          for p in data/mix_book logs/mix_book; do if [ -e "$p" ]; then git add "$p"; fi; done
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "book B: $(date -u +%Y-%m-%dT%H:%MZ)"
+            ok=0
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub after 3 tries."; exit 1; fi
+          fi
+          if [ -f logs/mix_book/latest.md ]; then cat logs/mix_book/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Book B - report a failure
+        if: always() && steps.bookb.outputs.rc != '0' && steps.bookb.outcome == 'success'
+        run: |
+          echo "::error::Book B was not booked. The engine shadow above is saved. See the Book B step."
+          exit 1

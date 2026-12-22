@@ -57,7 +57,7 @@ jobs:
 
       - name: Install (minimal)
         if: steps.gate.outputs.proceed == 'true'
-        run: pip install yfinance pandas numpy requests
+        run: pip install "yfinance>=0.2.40,<2" "pandas>=2.0,<4" "numpy>=1.24,<3" "requests>=2.31,<3"
 
       - name: Selftest (offline)
         if: steps.gate.outputs.proceed == 'true'
@@ -86,8 +86,11 @@ jobs:
             echo "No change."
           else
             git commit -m "market radar: $(python -c 'import json; print(json.load(open("data/radar/latest.json")).get("asof", "?"))' 2>/dev/null || date -u +%Y-%m-%d)"   # N136: the session, not the UTC date
+            ok=0
             for i in 1 2 3; do
-              git pull --rebase --autostash origin main && git push && break
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
               sleep 5
             done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub after 3 tries."; exit 1; fi
           fi

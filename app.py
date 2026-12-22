@@ -1130,9 +1130,10 @@ if _SW:
 st.markdown("---")
 
 # ─── TABS ─────────────────────────────────────────────────────────────────────
-(tab_dec,tab1,tab2,tab3,tab4,tab5,tab6,tab7,tab8,tab9,tab_sug,tab_cand,tab_exp,
+(tab_dec,tab_bb,tab1,tab2,tab3,tab4,tab5,tab6,tab7,tab8,tab9,tab_sug,tab_cand,tab_exp,
  tab_swing, tab_13f, tab_logs) = st.tabs([
     "📍 Decision",
+    "🎛️ Book B (yours)",
     "🏠 Overview",
     "📈 Holding vs Benchmark",
     "🗂️ Category Performance",
@@ -1157,6 +1158,14 @@ with tab_dec:
         decision_page.render(st)
     except Exception as _e:
         st.error(f"Decision page could not load ({type(_e).__name__}: {_e}). The other tabs are unaffected.")
+
+# ─── BOOK B (2026-12-22): Matt's separate mix, changed only here with a PIN; never touches the model book ───
+with tab_bb:
+    try:
+        import mix_panel
+        mix_panel.render(st)
+    except Exception as _e:
+        st.error(f"Book B could not load ({type(_e).__name__}: {_e}). Nothing was changed; the other tabs are unaffected.")
 
 # ════════════════════════════════════════════════════════════
 # TAB 1 — OVERVIEW

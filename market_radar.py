@@ -25,6 +25,7 @@ v1.1 (2026-11-21): brief_summary() — one reader of the radar's saved files for
   daily brief (section 7A) and the app, so the two can never disagree. A missing or
   stale radar is reported as such, never as "no signal".
 
+v1.1.2 (2026-12-22): a ticker lost in the parallel download ("database is locked") is fetched again, once.
 v1.1.1 (N143, 2026-12-17): never moves backwards. A late run that sees an older last bar than the
   saved radar (Yahoo blanks the session close for some hours after ~20:00 ET) writes nothing and exits 0;
   on 12-17 an 8:29 PM scheduled run replaced the 12-17 radar with 12-16's.
@@ -48,7 +49,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 UNIVERSE = {
     # US broad, size and style
     "SPY": ("US broad", "S&P 500"), "QQQ": ("US broad", "Nasdaq-100"), "IWM": ("US broad", "Small caps"),
@@ -422,6 +423,15 @@ def fetch(tickers: list, period: str = "3y") -> pd.DataFrame:
     df = yf.download(tickers, period=period, interval="1d", auto_adjust=True, progress=False,
                      group_by="column", threads=True)
     c = df["Close"] if "Close" in df.columns.get_level_values(0) else df
+    lost = [t for t in tickers if t not in c.columns or c[t].dropna().empty]
+    for t in lost:                 # one retry each: parallel downloads can hit "database is locked"
+        try:
+            one = yf.download(t, period=period, interval="1d", auto_adjust=True, progress=False, threads=False)["Close"]
+            one = one.iloc[:, 0] if isinstance(one, pd.DataFrame) else one
+            if len(one.dropna()):
+                c = c.drop(columns=[t], errors="ignore").join(one.rename(t), how="outer")
+        except Exception as e:
+            print(f"[market_radar] retry {t}: {type(e).__name__}")
     if getattr(c.index, "tz", None) is not None:
         c.index = c.index.tz_localize(None)
     try:                           # N113: no bar for a session that has not opened (23/5 trading)
@@ -536,6 +546,29 @@ def main() -> int:
 
 def selftest() -> dict:
     f = []
+    # v1.1.2: a ticker lost in the parallel download is fetched again, once; the others are untouched
+    import types
+    _i = pd.bdate_range(end="2026-11-20", periods=5)
+    _calls = []
+
+    def _dl(t, **k):
+        _calls.append(t)
+        if isinstance(t, list):
+            return pd.DataFrame({("Close", "AAA"): [1., 2, 3, 4, 5], ("Close", "BBB"): [float("nan")] * 5}, index=_i)
+        if t == "CCC":
+            raise OSError("database is locked")
+        return pd.DataFrame({("Close", t): [10., 11, 12, 13, 14]}, index=_i)
+    _was = sys.modules.get("yfinance")
+    sys.modules["yfinance"] = types.SimpleNamespace(download=_dl)
+    try:
+        _c = fetch(["AAA", "BBB", "CCC"])
+        if list(_c["AAA"]) != [1, 2, 3, 4, 5] or list(_c.get("BBB", [])) != [10, 11, 12, 13, 14] or "CCC" in _c \
+                or _calls != [["AAA", "BBB", "CCC"], "BBB", "CCC"]:
+            f.append(f"v1.1.2: a lost ticker must be retried once: {_calls}, {_c.to_dict('list')}")
+    finally:
+        sys.modules.pop("yfinance", None)
+        if _was is not None:
+            sys.modules["yfinance"] = _was
     idx = pd.bdate_range(end="2026-11-20", periods=400)
     n = len(idx)
 

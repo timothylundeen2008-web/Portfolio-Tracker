@@ -22,6 +22,7 @@ engine column, or switched_today), never by comparing weights (the model book ho
 weights, engine_shadow lists ungated ones, so BAL/OUT always "differed"); odd or corrupt files degrade to
 "unreadable"/"missing" instead of breaking the tab; the fast-exit wording names the missing-credit case.
 
+v1.1.1 (2026-12-22): the long-term book is labeled Book A; Book B (mix_panel.py) is separate and not shown here.
 v1.1.0 (2026-12-14, Matt: "i would like the data published in the app"): a collapsed "Reference line — CM
 crash mode" box under the long-term book. It shows engine_shadow's status["reference"] (trial 57, fragile pass,
 NOT adopted) beside O11, and the shadow NAV since 2026-12-01 (O11, CM, SPY, model book) from nav.csv. Display
@@ -38,7 +39,7 @@ from typing import Optional
 
 import pandas as pd
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 START_LT, START_SW = 100_000.0, 10_000.0
 WORD = {"OFF": "OFFENSE", "BAL": "BALANCED", "DEF": "DEFENSE", "OUT": "OUT (fast exit → Balanced book)"}
 
@@ -361,7 +362,8 @@ def render(st, root: Path = Path("."), view: Optional[dict] = None) -> dict:
         lines += [f"🔔 {a.get('title')} ({a.get('state')})" for a in v["alerts"]]
         st.warning("**Needs attention**\n\n" + "\n".join(f"- {x}" for x in lines))
 
-    st.markdown("### Long-term book — $100,000 model")
+    st.markdown("### 🅰️ Book A — MODEL BOOK (O11), $100,000 model")
+    st.caption("Runs by its own rules. Your separate mix, Book B, is in its own tab and is not included here.")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Engine O11", lt["word"], f"since {lt['since']}" if lt["since"] else None)
     c2.metric("Model book", f"${lt['value']:,.0f}" if lt["value"] is not None else "missing",
@@ -640,6 +642,8 @@ def selftest() -> dict:
         f.append("v1.1.0: CM must never change the long-term state, the switch, the sources or the attention box")
     if any("CM" in str(x.get("source")) for x in _vcm["sources"] + _vcm["blocked"]):
         f.append("v1.1.0: CM is never a source or an attention item")
+    if "Book A — MODEL BOOK" not in Path(__file__).read_text().split("def _fixture")[0]:
+        f.append("v1.1.1: the long-term book must be labeled Book A")
     _stb = Stub()
     render(_stb, tmp / "cm", _vcm)
     _tx = " ".join(str(a) for _, args in _stb.calls for a in args)

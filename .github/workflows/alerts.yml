@@ -66,8 +66,11 @@ jobs:
           git add -A logs/alerts/ || true
           git diff --cached --quiet -- logs/alerts/ && echo "nothing new" || {
             git commit -m "alerts: $(date -u +%Y-%m-%dT%H:%MZ)"
+            ok=0
             for i in 1 2 3; do
-              git pull --rebase --autostash origin main && git push && break
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
               sleep 5
             done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub after 3 tries."; exit 1; fi
           }

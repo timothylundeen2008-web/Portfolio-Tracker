@@ -1,9 +1,9 @@
-streamlit>=1.30
-pandas>=2.0
-numpy>=1.24
-plotly>=5.18
-requests>=2.31
-yfinance>=0.2.40   # optional: only for the stock/bond correlation signal
+streamlit>=1.30,<1.70   # the app uses use_container_width, which Streamlit has scheduled for removal
+pandas>=2.0,<4
+numpy>=1.24,<3
+plotly>=5.18,<8
+requests>=2.31,<3
+yfinance>=0.2.40,<2   # optional: only for the stock/bond correlation signal
 openpyxl>=3.1.0    # macro_flags.py reads SPY's daily holdings workbook
 PyJWT>=2.8          # GitHub App auth (storage_backend.github_token)
 cryptography>=42.0  # RS256 signing for PyJWT
