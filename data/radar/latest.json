@@ -1,12 +1,17 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-21",
  "scan": true,
- "generated_at": "2026-12-19T11:15:08+00:00",
+ "generated_at": "2026-12-22T00:36:50+00:00",
  "pulse": [
+  {
+   "key": "multi:SPY:5:up",
+   "level": "ALERT",
+   "text": "SPY closed +5.2% over 5 sessions \u2014 a sharp rally."
+  },
   {
    "key": "multi:QQQ:5:up",
    "level": "ALERT",
-   "text": "QQQ closed +5.8% over 5 sessions \u2014 a sharp rally."
+   "text": "QQQ closed +7.3% over 5 sessions \u2014 a sharp rally."
   }
  ],
  "leaders": [
@@ -14,6 +19,7 @@
   "DBMF",
   "IBB",
   "IGV",
+  "INDA",
   "IWD",
   "KMLM",
   "RSP",
@@ -29,19 +35,7 @@
  ],
  "flags": [
   {
-   "ticker": "IGV",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "RSP",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "USO",
-   "kind": "new_leader"
-  },
-  {
-   "ticker": "XLE",
+   "ticker": "INDA",
    "kind": "new_leader"
   }
  ],
