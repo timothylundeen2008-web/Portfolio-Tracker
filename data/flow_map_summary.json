@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-23T00:38:04+00:00",
+  "published_at": "2026-12-23T01:45:26+00:00",
   "window": 20,
   "data_through": "2026-12-22",
   "coverage": {
@@ -9,9 +9,9 @@
   "asset_classes": [
     {
       "asset_class": "US equity",
-      "flow_usd": 34837265859.9715,
+      "flow_usd": 34800244773.4715,
       "aum": 1909747450022.0906,
-      "pct_aum": 1.8241818236002108,
+      "pct_aum": 1.8222432904973354,
       "measured": 35,
       "total": 39,
       "missing": [
@@ -179,8 +179,8 @@
       "group": "Biotech",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 318294036.55205077,
-      "pct_aum": 1.594164949426504,
+      "flow_usd": 185189940.55205077,
+      "pct_aum": 0.9275175727842432,
       "measured": 2,
       "total": 2,
       "tickers": "XBI, IBB"
@@ -269,8 +269,8 @@
       "group": "Tech & growth",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 13182658079.914911,
-      "pct_aum": 2.1119399658203117,
+      "flow_usd": 13278741089.414911,
+      "pct_aum": 2.127333033483086,
       "measured": 7,
       "total": 8,
       "tickers": "SMH, SKYY, IGV, HACK, XLK, QQQ, SOXX"
@@ -287,24 +287,24 @@
     }
   ],
   "risk_split": {
-    "risk-on": 33718213527.15977,
+    "risk-on": 33681192440.65977,
     "risk-off": 14270872944.250841,
     "neutral": 1686917848.15
   },
   "verdict": {
     "kind": "new_money",
-    "verdict": "New money, not a move out of stocks: stocks +$36.83B (+1.81% of measured assets); Treasuries + cash +$11.94B (+5.87%)",
+    "verdict": "New money, not a move out of stocks: stocks +$36.80B (+1.81% of measured assets); Treasuries + cash +$11.94B (+5.87%)",
     "evidence": [
-      "US equity: +$34.84B (+1.82%, in) \u2014 35 of 39 funds; not measured: IAI, OIH, PBJ, VGT",
+      "US equity: +$34.80B (+1.82%, in) \u2014 35 of 39 funds; not measured: IAI, OIH, PBJ, VGT",
       "International equity: +$2.00B (+1.55%, in) \u2014 5 of 5 funds",
       "Treasuries: +$3.63B (+5.78%, in) \u2014 2 of 2 funds",
       "Credit: +$1.86B (+2.96%, in) \u2014 3 of 3 funds",
       "Cash-like: +$8.32B (+5.92%, in) \u2014 2 of 2 funds",
       "Gold & commodities: \u2212$943M (-0.70%, out) \u2014 3 of 6 funds; not measured: DBA, SLV, USO",
       "Alternatives: \u2212$23M (-4.70%, out) \u2014 1 of 1 funds",
-      "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +1.63% (in) \u2014 agrees",
+      "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +1.62% (in) \u2014 agrees",
       "Stock reading, last 5 sessions: 12-16 -0.88%, 12-17 -0.87%, 12-18 +0.28%, 12-21 +1.84%, 12-22 +1.81%; typical day 0.52 points; 3.0 typical days from the line",
-      "Within stocks: out of Energy & materials (\u2212$1.35B), Industrials (\u2212$797M); into Broad US market (+$18.59B), Tech & growth (+$13.18B), Defensives (+$3.09B)",
+      "Within stocks: out of Energy & materials (\u2212$1.35B), Industrials (\u2212$797M); into Broad US market (+$18.59B), Tech & growth (+$13.28B), Defensives (+$3.09B)",
       "\u2020 SPY is among the largest moves and is a hedging vehicle: share counts also move with short selling and market-maker hedging, not only investor money"
     ],
     "rule": "Net 20-session ETF creations minus redemptions, from trusted share counts only (integrity test passed and at least 80% of sessions measured). A bucket counts as in or out when its net flow is at least 0.25% of its measured assets. Stocks = US + international equity; safety = Treasuries + cash-like; a class with under 50% of its funds measured is shown but left out of the verdict. A reading within 1 typical day of the \u00b10.25% line is borderline (a typical day = one standard deviation of the reading's daily change over the last 20 sessions, each recomputed as of that day). ETF data shows where money left and where it arrived, not which dollar went where.",
@@ -321,19 +321,19 @@
     ],
     "record": {
       "date": "2026-12-22",
-      "published_at": "2026-12-23T00:38:04+00:00",
+      "published_at": "2026-12-23T01:45:26+00:00",
       "measured": 51,
       "total": 58,
-      "stocks_pct": 1.8071987682193442,
-      "stocks_all_pct": 1.8071987682193442,
-      "stocks_ex_hedge_pct": 1.6252065947298986,
+      "stocks_pct": 1.8053824333661102,
+      "stocks_all_pct": 1.8053824333661102,
+      "stocks_ex_hedge_pct": 1.620236397951491,
       "safety_pct": 5.873017922889206,
-      "stocks_flow_usd": 36834872051.16412,
+      "stocks_flow_usd": 36797850964.66412,
       "safety_flow_usd": 11944345463.434568,
-      "typical_day": 0.5170517352982958,
+      "typical_day": 0.5170627422397179,
       "line": 0.25,
-      "distance_pts": 1.5571987682193442,
-      "margin_days": 3.0116885060272933,
+      "distance_pts": 1.5553824333661102,
+      "margin_days": 3.0081116009805475,
       "kind": "new_money",
       "borderline": false,
       "state": "new_money",
@@ -465,7 +465,7 @@
       },
       {
         "date": "2026-12-22",
-        "stocks": 1.8071987682193442,
+        "stocks": 1.8053824333661102,
         "safety": 5.873017922889206,
         "kind": "new_money"
       }
