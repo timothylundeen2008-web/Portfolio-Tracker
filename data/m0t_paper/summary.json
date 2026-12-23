@@ -1,19 +1,19 @@
 {
  "version": "1.2.1",
- "asof": "2026-12-21",
+ "asof": "2026-12-22",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -1.23,
- "dd_from_high_pct": -1.23,
+ "month_pct": -1.45,
+ "dd_from_high_pct": -1.45,
  "max_dd_pct": -1.56,
- "exposure_avg_pct": 16.3,
- "equity": 9877.48,
- "cash": 8454.4,
- "ret_pct": -1.23,
- "spy_ret_pct": -0.23,
+ "exposure_avg_pct": 16.1,
+ "equity": 9855.35,
+ "cash": 8455.85,
+ "ret_pct": -1.45,
+ "spy_ret_pct": -0.6,
  "open": [
   {
    "ticker": "XBI",
@@ -26,10 +26,10 @@
    "stop0": 154.68,
    "stop": 155.77,
    "disaster_stop": 150.6,
-   "close": 158.12,
-   "open_R": -0.67,
-   "value": 1423.08,
-   "exit_next_open": null
+   "close": 155.5,
+   "open_R": -0.92,
+   "value": 1399.5,
+   "exit_next_open": "closing-basis stop"
   }
  ],
  "closed": [
@@ -64,13 +64,15 @@
    "pnl": -35.67
   }
  ],
- "exits_next_open": {},
+ "exits_next_open": {
+  "XBI": "closing-basis stop"
+ },
  "orders": [
   {
    "ticker": "XLY",
-   "signal_date": "2026-12-21",
-   "buy_stop": 118.58,
-   "stop": 114.52,
+   "signal_date": "2026-12-22",
+   "buy_stop": 118.1,
+   "stop": 114.08,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLY",
@@ -85,30 +87,13 @@
   },
   {
    "ticker": "XLC",
-   "signal_date": "2026-12-21",
-   "buy_stop": 116.33,
-   "stop": 111.52,
+   "signal_date": "2026-12-22",
+   "buy_stop": 116.3,
+   "stop": 111.53,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLC",
    "quad": "Improving",
-   "mkt_ok": false,
-   "asset": "etf",
-   "running": true,
-   "risk_pct": 1.0,
-   "shares": 0,
-   "status": "no order",
-   "why": "SPY below its 200-day: no new entries"
-  },
-  {
-   "ticker": "XBI",
-   "signal_date": "2026-12-21",
-   "buy_stop": 159.61,
-   "stop": 152.4,
-   "conf": 3,
-   "size_mult": 1.0,
-   "sector": "XLV",
-   "quad": "Leading",
    "mkt_ok": false,
    "asset": "etf",
    "running": true,
@@ -209,6 +194,10 @@
   {
    "date": "2026-12-21",
    "equity": 9877.48
+  },
+  {
+   "date": "2026-12-22",
+   "equity": 9855.35
   }
  ],
  "closed_stats": {
