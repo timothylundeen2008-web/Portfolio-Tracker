@@ -1,7 +1,7 @@
 {
  "version": "1.0.1",
- "session": "2026-12-22",
- "generated_at": "2026-12-23T00:37:25+00:00",
+ "session": "2026-12-23",
+ "generated_at": "2026-12-24T00:37:07+00:00",
  "indexes": {
   "spx": {
    "name": "S&P 500",
@@ -10,13 +10,13 @@
    "index": {
     "available": true,
     "label": "Bull",
-    "from_high_pct": -6.16,
+    "from_high_pct": -5.42,
     "high_date": "2026-10-06",
-    "above_200": false,
-    "vs_200_pct": -0.47,
+    "above_200": true,
+    "vs_200_pct": 0.27,
     "ma200_rising": true,
-    "ma200_slope_20d_pct": 0.56,
-    "asof": "2026-12-22"
+    "ma200_slope_20d_pct": 0.58,
+    "asof": "2026-12-23"
    },
    "members": {
     "members": 501,
@@ -29,37 +29,37 @@
     "stale": [],
     "stale_n": 0,
     "available": true,
-    "pct_correction": 64.0,
-    "pct_bear": 35.4,
-    "pct_above_200": 55.8,
-    "pct_above_50": 42.8,
-    "median_from_high": -13.7,
+    "pct_correction": 61.6,
+    "pct_bear": 34.6,
+    "pct_above_200": 57.6,
+    "pct_above_50": 47.0,
+    "median_from_high": -13.2,
     "membership": {
      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
-     "asof": "2026-12-22",
+     "asof": "2026-12-23",
      "live": true
     }
    },
    "weight": {
     "available": true,
     "1m": {
-     "cap": 5.98,
-     "equal": 3.8,
-     "gap": 2.18
+     "cap": 2.01,
+     "equal": 1.9,
+     "gap": 0.11
     },
     "3m": {
-     "cap": -4.78,
-     "equal": 1.9,
-     "gap": -6.69
+     "cap": -3.96,
+     "equal": 3.15,
+     "gap": -7.1
     },
     "12m": {
-     "cap": 8.26,
-     "equal": 13.42,
-     "gap": -5.17
+     "cap": 8.43,
+     "equal": 13.4,
+     "gap": -4.96
     },
     "label": "Broad"
    },
-   "summary": "Index: bull (-6.2% from its high, below a rising 200-day) \u00b7 Members: majority in correction (35% down 20%+, 64% down 10%+) \u00b7 Broad (equal-weight leading) (-6.7 pts over 3 months)"
+   "summary": "Index: bull (-5.4% from its high, above a rising 200-day) \u00b7 Members: majority in correction (35% down 20%+, 62% down 10%+) \u00b7 Broad (equal-weight leading) (-7.1 pts over 3 months)"
   },
   "ndx": {
    "name": "Nasdaq-100",
@@ -68,13 +68,13 @@
    "index": {
     "available": true,
     "label": "Correction",
-    "from_high_pct": -11.76,
+    "from_high_pct": -10.69,
     "high_date": "2026-10-06",
     "above_200": false,
-    "vs_200_pct": -2.43,
+    "vs_200_pct": -1.31,
     "ma200_rising": true,
-    "ma200_slope_20d_pct": 0.7,
-    "asof": "2026-12-22"
+    "ma200_slope_20d_pct": 0.74,
+    "asof": "2026-12-23"
    },
    "members": {
     "members": 101,
@@ -87,38 +87,38 @@
     "stale": [],
     "stale_n": 0,
     "available": true,
-    "pct_correction": 67.0,
+    "pct_correction": 65.0,
     "pct_bear": 45.0,
-    "pct_above_200": 55.1,
-    "pct_above_50": 43.0,
-    "median_from_high": -18.3,
+    "pct_above_200": 57.1,
+    "pct_above_50": 46.0,
+    "median_from_high": -18.0,
     "membership": {
      "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
-     "asof": "2026-12-22",
+     "asof": "2026-12-23",
      "live": true
     }
    },
    "weight": {
     "available": true,
     "1m": {
-     "cap": 10.17,
-     "equal": 12.44,
-     "gap": -2.26
+     "cap": 4.21,
+     "equal": 6.3,
+     "gap": -2.09
     },
     "3m": {
-     "cap": -9.56,
-     "equal": -9.04,
-     "gap": -0.52
+     "cap": -8.45,
+     "equal": -7.72,
+     "gap": -0.73
     },
     "12m": {
-     "cap": 9.15,
-     "equal": 4.02,
-     "gap": 5.12
+     "cap": 9.94,
+     "equal": 3.99,
+     "gap": 5.94
     },
     "label": "Even"
    },
-   "summary": "Index: correction (-11.8% from its high, below a rising 200-day) \u00b7 Members: majority in correction (45% down 20%+, 67% down 10%+) \u00b7 Cap and equal weight even (-0.5 pts over 3 months)"
+   "summary": "Index: correction (-10.7% from its high, below a rising 200-day) \u00b7 Members: majority in correction (45% down 20%+, 65% down 10%+) \u00b7 Cap and equal weight even (-0.7 pts over 3 months)"
   }
  },
- "price_asof": "2026-12-22"
+ "price_asof": "2026-12-23"
 }
