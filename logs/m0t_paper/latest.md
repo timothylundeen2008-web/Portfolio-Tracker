@@ -12,7 +12,7 @@ Paper only, no money. The swing account itself stays in SGOV. Research, not pers
 |---|---|---|---|
 | XLY | no order | 3-of-3 | an earlier M0 trade on this fund is still running in the backtest (one per fund) |
 | XLC | no order | 3-of-3 | an earlier M0 trade on this fund is still running in the backtest (one per fund) |
-| XBI | ORDER | 2-of-3 | buy-stop 157.31, stop 150.28, 3 sh ≈ $472, risk ≈ $21 |
+| XBI | ORDER | 2-of-3 | buy-stop 157.32, stop 150.29, 3 sh ≈ $472, risk ≈ $21 |
 
 ## Closed trades: 3 · win 0.0% · expectancy -0.694R · PF 0.0 (backtest: 0.44R, PF 1.83)
 
