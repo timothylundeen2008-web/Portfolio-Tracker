@@ -1,37 +1,20 @@
 {
  "version": "1.2.1",
- "asof": "2026-12-22",
+ "asof": "2026-12-23",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -1.45,
- "dd_from_high_pct": -1.45,
+ "month_pct": -1.39,
+ "dd_from_high_pct": -1.39,
  "max_dd_pct": -1.56,
- "exposure_avg_pct": 16.1,
- "equity": 9855.35,
- "cash": 8455.85,
- "ret_pct": -1.45,
- "spy_ret_pct": -0.6,
- "open": [
-  {
-   "ticker": "XBI",
-   "sector": "XLV",
-   "signal_date": "2026-12-02",
-   "entry_date": "2026-12-03",
-   "entry": 165.02,
-   "shares": 9,
-   "conf": 3,
-   "stop0": 154.68,
-   "stop": 155.77,
-   "disaster_stop": 150.6,
-   "close": 155.5,
-   "open_R": -0.92,
-   "value": 1399.5,
-   "exit_next_open": "closing-basis stop"
-  }
- ],
+ "exposure_avg_pct": 16.0,
+ "equity": 9860.88,
+ "cash": 9860.88,
+ "ret_pct": -1.39,
+ "spy_ret_pct": 0.18,
+ "open": [],
  "closed": [
   {
    "ticker": "XLC",
@@ -62,49 +45,79 @@
    "exit": 92.54,
    "r": -0.756,
    "pnl": -35.67
+  },
+  {
+   "ticker": "XBI",
+   "sector": "XLV",
+   "signal_date": "2026-12-02",
+   "entry_date": "2026-12-03",
+   "entry": 165.02,
+   "shares": 9,
+   "conf": 3,
+   "stop0": 154.68,
+   "exit_date": "2026-12-23",
+   "exit_reason": "closing-basis stop",
+   "exit": 156.0,
+   "r": -0.882,
+   "pnl": -82.05
   }
  ],
- "exits_next_open": {
-  "XBI": "closing-basis stop"
- },
+ "exits_next_open": {},
  "orders": [
   {
    "ticker": "XLY",
-   "signal_date": "2026-12-22",
-   "buy_stop": 118.1,
-   "stop": 114.08,
+   "signal_date": "2026-12-23",
+   "buy_stop": 118.47,
+   "stop": 114.58,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLY",
    "quad": "Improving",
-   "mkt_ok": false,
+   "mkt_ok": true,
    "asset": "etf",
    "running": true,
-   "risk_pct": 1.0,
+   "risk_pct": 0.5,
    "shares": 0,
    "status": "no order",
-   "why": "SPY below its 200-day: no new entries"
+   "why": "an earlier M0 trade on this fund is still running in the backtest (one per fund)"
   },
   {
    "ticker": "XLC",
-   "signal_date": "2026-12-22",
-   "buy_stop": 116.3,
-   "stop": 111.53,
+   "signal_date": "2026-12-23",
+   "buy_stop": 116.81,
+   "stop": 112.25,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLC",
    "quad": "Improving",
-   "mkt_ok": false,
+   "mkt_ok": true,
    "asset": "etf",
    "running": true,
-   "risk_pct": 1.0,
+   "risk_pct": 0.5,
    "shares": 0,
    "status": "no order",
-   "why": "SPY below its 200-day: no new entries"
+   "why": "an earlier M0 trade on this fund is still running in the backtest (one per fund)"
+  },
+  {
+   "ticker": "XBI",
+   "signal_date": "2026-12-23",
+   "buy_stop": 157.31,
+   "stop": 150.28,
+   "conf": 2,
+   "size_mult": 0.5,
+   "sector": "XLV",
+   "quad": "Leading",
+   "mkt_ok": true,
+   "asset": "etf",
+   "running": false,
+   "risk_pct": 0.25,
+   "shares": 3,
+   "status": "ORDER",
+   "why": "buy-stop 157.31, stop 150.28, 3 sh \u2248 $472, risk \u2248 $21"
   }
  ],
  "limit_block": null,
- "streak_reduced": false,
+ "streak_reduced": true,
  "placed": [
   [
    "2026-12-01",
@@ -198,18 +211,22 @@
   {
    "date": "2026-12-22",
    "equity": 9855.35
+  },
+  {
+   "date": "2026-12-23",
+   "equity": 9860.88
   }
  ],
  "closed_stats": {
-  "n": 2,
+  "n": 3,
   "win_rate": 0.0,
   "avg_win_R": 0.0,
-  "avg_loss_R": -0.6,
-  "expectancy_R": -0.601,
+  "avg_loss_R": -0.69,
+  "expectancy_R": -0.694,
   "profit_factor": 0.0,
-  "worst_R": -0.76,
+  "worst_R": -0.88,
   "best_R": -0.45,
-  "max_consec_losses": 2
+  "max_consec_losses": 3
  },
  "expected": {
   "expectancy_R": 0.44,
