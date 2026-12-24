@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-24T00:37:24+00:00",
+  "published_at": "2026-12-24T01:54:50+00:00",
   "window": 20,
   "data_through": "2026-12-23",
   "coverage": {
@@ -9,9 +9,9 @@
   "asset_classes": [
     {
       "asset_class": "US equity",
-      "flow_usd": 20012200021.94137,
+      "flow_usd": 19814350723.94137,
       "aum": 1998800512378.5105,
-      "pct_aum": 1.0012104708802316,
+      "pct_aum": 0.9913120694752527,
       "measured": 36,
       "total": 39,
       "missing": [
@@ -207,8 +207,8 @@
       "group": "Biotech",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 855848611.475,
-      "pct_aum": 4.021687576897576,
+      "flow_usd": 921690631.475,
+      "pct_aum": 4.331083456404213,
       "measured": 2,
       "total": 2,
       "tickers": "IBB, XBI"
@@ -277,32 +277,32 @@
       "group": "Tech & growth",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 14041216413.93637,
-      "pct_aum": 2.1330462923508677,
+      "flow_usd": 13777525095.93637,
+      "pct_aum": 2.0929880971344796,
       "measured": 7,
       "total": 8,
-      "tickers": "SMH, SKYY, IGV, HACK, XLK, QQQ, SOXX"
+      "tickers": "SMH, IGV, SKYY, HACK, XLK, QQQ, SOXX"
     }
   ],
   "risk_split": {
-    "risk-on": 18008689484.191372,
+    "risk-on": 17810840186.191372,
     "risk-off": 17521260879.022266,
     "neutral": 2466291145.8
   },
   "verdict": {
     "kind": "new_money",
-    "verdict": "New money, not a move out of stocks: stocks +$22.44B (+1.05% of measured assets); Treasuries + cash +$12.78B (+6.24%)",
+    "verdict": "New money, not a move out of stocks: stocks +$22.24B (+1.04% of measured assets); Treasuries + cash +$12.78B (+6.24%)",
     "evidence": [
-      "US equity: +$20.01B (+1.00%, in) \u2014 36 of 39 funds; not measured: IAI, PBJ, VGT",
+      "US equity: +$19.81B (+0.99%, in) \u2014 36 of 39 funds; not measured: IAI, PBJ, VGT",
       "International equity: +$2.42B (+1.82%, in) \u2014 5 of 5 funds",
       "Treasuries: +$4.69B (+7.47%, in) \u2014 2 of 2 funds",
       "Credit: +$3.03B (+4.82%, in) \u2014 3 of 3 funds",
       "Cash-like: +$8.10B (+5.70%, in) \u2014 2 of 2 funds",
       "Gold & commodities: \u2212$225M (-0.15%, flat) \u2014 4 of 6 funds; not measured: DBA, USO",
       "Alternatives: \u2212$29M (-5.89%, out) \u2014 1 of 1 funds",
-      "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +1.95% (in) \u2014 agrees",
-      "Stock reading, last 5 sessions: 12-17 -0.87%, 12-18 +0.28%, 12-21 +1.84%, 12-22 +1.07%, 12-23 +1.05%; typical day 0.55 points; 1.5 typical days from the line",
-      "Within stocks: out of Energy & materials (\u2212$887M), Small & mid caps (\u2212$461M); into Tech & growth (+$14.04B), Defensives (+$4.78B), International (+$2.42B)",
+      "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +1.93% (in) \u2014 agrees",
+      "Stock reading, last 5 sessions: 12-17 -0.87%, 12-18 +0.28%, 12-21 +1.84%, 12-22 +1.07%, 12-23 +1.04%; typical day 0.55 points; 1.5 typical days from the line",
+      "Within stocks: out of Energy & materials (\u2212$887M), Small & mid caps (\u2212$461M); into Tech & growth (+$13.78B), Defensives (+$4.78B), International (+$2.42B)",
       "\u2020 QQQ is among the largest moves and is a hedging vehicle: share counts also move with short selling and market-maker hedging, not only investor money"
     ],
     "rule": "Net 20-session ETF creations minus redemptions, from trusted share counts only (integrity test passed and at least 80% of sessions measured). A bucket counts as in or out when its net flow is at least 0.25% of its measured assets. Stocks = US + international equity; safety = Treasuries + cash-like; a class with under 50% of its funds measured is shown but left out of the verdict. A reading within 1 typical day of the \u00b10.25% line is borderline (a typical day = one standard deviation of the reading's daily change over the last 20 sessions, each recomputed as of that day). ETF data shows where money left and where it arrived, not which dollar went where.",
@@ -314,24 +314,24 @@
     "steps": [
       "Model portfolio: flow confirms money entering stocks. That confirms a risk-on regime tilt; it never raises equity weights on its own (flow does not override the regime).",
       "Swing book: supports long candidates whose own fund shows creations. Each Tier A leg is still scored per ticker.",
-      "Invalidated when the stock reading falls below +0.80% (back to borderline); today +1.05%.",
+      "Invalidated when the stock reading falls below +0.80% (back to borderline); today +1.04%.",
       "Readmission would change the reading: not measured in stocks or safety: IAI, PBJ, VGT."
     ],
     "record": {
       "date": "2026-12-23",
-      "published_at": "2026-12-24T00:37:24+00:00",
+      "published_at": "2026-12-24T01:54:50+00:00",
       "measured": 53,
       "total": 58,
-      "stocks_pct": 1.0524518089317048,
-      "stocks_all_pct": 1.0524518089317048,
-      "stocks_ex_hedge_pct": 1.9543785772029132,
+      "stocks_pct": 1.0431705755558631,
+      "stocks_all_pct": 1.0431705755558631,
+      "stocks_ex_hedge_pct": 1.928593276554557,
       "safety_pct": 6.243926334772875,
-      "stocks_flow_usd": 22435256516.441372,
+      "stocks_flow_usd": 22237407218.441372,
       "safety_flow_usd": 12781571444.0,
-      "typical_day": 0.5465715356864786,
+      "typical_day": 0.5465815430985465,
       "line": 0.25,
-      "distance_pts": 0.8024518089317048,
-      "margin_days": 1.4681551389679441,
+      "distance_pts": 0.7931705755558631,
+      "margin_days": 1.451147748347693,
       "kind": "new_money",
       "borderline": false,
       "state": "new_money",
@@ -463,7 +463,7 @@
       },
       {
         "date": "2026-12-23",
-        "stocks": 1.0524518089317048,
+        "stocks": 1.0431705755558631,
         "safety": 6.243926334772875,
         "kind": "new_money"
       }
