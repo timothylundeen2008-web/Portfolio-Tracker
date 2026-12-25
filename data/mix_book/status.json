@@ -1,18 +1,34 @@
 {
   "version": "v1.0",
   "error": null,
-  "warnings": [],
-  "last_bar": "2026-12-23",
+  "warnings": [
+    "credit fund prices end 2026-12-23: tonight's O11 read can still change"
+  ],
+  "last_bar": "2026-12-24",
   "record_start": "2026-12-23",
-  "generated_at": "2026-12-24T08:50:41+00:00",
+  "generated_at": "2026-12-25T00:41:37+00:00",
   "parts": {
     "O11": {
-      "state": "DEF",
-      "word": "DEFENSE",
+      "state": "BAL",
+      "word": "BALANCED",
       "book_next": {
-        "SGOV": 60.0,
-        "GLD": 20.0,
-        "TLT": 20.0
+        "VGT": 17.0,
+        "SMH": 3.0,
+        "QQQ": 3.0,
+        "GLD": 10.0,
+        "SLV": 4.0,
+        "RING": 4.0,
+        "XLE": 5.0,
+        "PDBC": 3.0,
+        "SCHD": 14.0,
+        "XLV": 5.0,
+        "XLU": 3.0,
+        "SGOV": 3.0,
+        "USFR": 2.0,
+        "TLT": 7.0,
+        "KMLM": 7.0,
+        "DBMF": 5.0,
+        "SCHP": 5.0
       }
     },
     "ROT": {
@@ -52,7 +68,7 @@
   "book_b": {
     "engaged": true,
     "since": "2026-12-23",
-    "value": 100000.0,
+    "value": 100039.87,
     "dd_pct": 0.0,
     "mix": "OFF",
     "countdown": false,
@@ -87,19 +103,19 @@
       "traded": "2026-12-23",
       "from": "OFF",
       "to": "OFF",
-      "book_b_pct": 0.0,
-      "old_mix_pct": 0.0
+      "book_b_pct": 0.04,
+      "old_mix_pct": 0.04
     }
   },
   "since_start": {
-    "O11": 0.0,
-    "CORE": 0.0,
-    "GROW": 0.0,
-    "STEADY": 0.0,
-    "OFF": 0.0,
-    "SPY": 0.0,
-    "60/40": 0.0,
-    "BOOK_A": 0.0,
-    "BOOK_B": 0.0
+    "O11": 0.04,
+    "CORE": 0.06,
+    "GROW": 0.01,
+    "STEADY": -0.14,
+    "OFF": 0.04,
+    "SPY": 0.79,
+    "60/40": 0.48,
+    "BOOK_A": 0.04,
+    "BOOK_B": 0.04
   }
 }
