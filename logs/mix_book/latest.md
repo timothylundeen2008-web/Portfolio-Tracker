@@ -2,7 +2,6 @@
 
 Separate $100,000 model that only Matt changes. **Not the model book (Book A, O11).** No real money.
 
-- Note: credit fund prices end 2026-12-23: tonight's O11 read can still change
 - Setting: **Off (all T-bills)**, countdown off
 - Value **$100,040** (+0.00% from its high), started 2026-12-23
 - Holds: SGOV 100%
