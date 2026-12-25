@@ -1,6 +1,6 @@
 {
  "version": "1.2.1",
- "asof": "2026-12-23",
+ "asof": "2026-12-24",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
@@ -9,12 +9,29 @@
  "month_pct": -1.39,
  "dd_from_high_pct": -1.39,
  "max_dd_pct": -1.56,
- "exposure_avg_pct": 16.0,
- "equity": 9860.88,
- "cash": 9860.88,
+ "exposure_avg_pct": 15.1,
+ "equity": 9861.41,
+ "cash": 9389.99,
  "ret_pct": -1.39,
- "spy_ret_pct": 0.18,
- "open": [],
+ "spy_ret_pct": 0.97,
+ "open": [
+  {
+   "ticker": "XBI",
+   "sector": "XLV",
+   "signal_date": "2026-12-23",
+   "entry_date": "2026-12-24",
+   "entry": 157.48,
+   "shares": 3,
+   "conf": 2,
+   "stop0": 150.29,
+   "stop": 150.29,
+   "disaster_stop": 146.77,
+   "close": 157.14,
+   "open_R": -0.05,
+   "value": 471.42,
+   "exit_next_open": null
+  }
+ ],
  "closed": [
   {
    "ticker": "XLC",
@@ -66,9 +83,9 @@
  "orders": [
   {
    "ticker": "XLY",
-   "signal_date": "2026-12-23",
-   "buy_stop": 118.48,
-   "stop": 114.59,
+   "signal_date": "2026-12-24",
+   "buy_stop": 119.29,
+   "stop": 115.55,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLY",
@@ -83,9 +100,9 @@
   },
   {
    "ticker": "XLC",
-   "signal_date": "2026-12-23",
-   "buy_stop": 116.82,
-   "stop": 112.26,
+   "signal_date": "2026-12-24",
+   "buy_stop": 118.09,
+   "stop": 113.73,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLC",
@@ -99,21 +116,38 @@
    "why": "an earlier M0 trade on this fund is still running in the backtest (one per fund)"
   },
   {
+   "ticker": "XLF",
+   "signal_date": "2026-12-24",
+   "buy_stop": 56.1,
+   "stop": 54.51,
+   "conf": 2,
+   "size_mult": 0.5,
+   "sector": "XLF",
+   "quad": "Improving",
+   "mkt_ok": true,
+   "asset": "etf",
+   "running": false,
+   "risk_pct": 0.25,
+   "shares": 15,
+   "status": "ORDER",
+   "why": "buy-stop 56.1, stop 54.51, 15 sh \u2248 $842, risk \u2248 $24"
+  },
+  {
    "ticker": "XBI",
-   "signal_date": "2026-12-23",
-   "buy_stop": 157.32,
-   "stop": 150.29,
+   "signal_date": "2026-12-24",
+   "buy_stop": 158.51,
+   "stop": 151.56,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLV",
    "quad": "Leading",
    "mkt_ok": true,
    "asset": "etf",
-   "running": false,
+   "running": true,
    "risk_pct": 0.25,
-   "shares": 3,
-   "status": "ORDER",
-   "why": "buy-stop 157.32, stop 150.29, 3 sh \u2248 $472, risk \u2248 $21"
+   "shares": 0,
+   "status": "no order",
+   "why": "an earlier M0 trade on this fund is still running in the backtest (one per fund)"
   }
  ],
  "limit_block": null,
@@ -142,6 +176,12 @@
    "ITB",
    "fill",
    10
+  ],
+  [
+   "2026-12-23",
+   "XBI",
+   "fill",
+   3
   ]
  ],
  "unseen_trades": [],
@@ -215,6 +255,10 @@
   {
    "date": "2026-12-23",
    "equity": 9860.88
+  },
+  {
+   "date": "2026-12-24",
+   "equity": 9861.41
   }
  ],
  "closed_stats": {
