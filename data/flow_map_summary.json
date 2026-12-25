@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-25T00:37:25+00:00",
+  "published_at": "2026-12-25T01:48:49+00:00",
   "window": 20,
   "data_through": "2026-12-24",
   "coverage": {
@@ -9,9 +9,9 @@
   "asset_classes": [
     {
       "asset_class": "US equity",
-      "flow_usd": 6767677895.754992,
+      "flow_usd": 7120289352.754992,
       "aum": 2002975204168.9448,
-      "pct_aum": 0.3378812619182159,
+      "pct_aum": 0.35548564644909186,
       "measured": 36,
       "total": 39,
       "missing": [
@@ -217,8 +217,8 @@
       "group": "Biotech",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 1158115601.575,
-      "pct_aum": 5.347293517879387,
+      "flow_usd": 1246630953.575,
+      "pct_aum": 5.755989823618395,
       "measured": 2,
       "total": 2,
       "tickers": "IBB, XBI"
@@ -267,8 +267,8 @@
       "group": "Tech & growth",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 7180702447.049994,
-      "pct_aum": 1.090134047611597,
+      "flow_usd": 7444798552.049994,
+      "pct_aum": 1.130227639850666,
       "measured": 7,
       "total": 8,
       "tickers": "SMH, SKYY, IGV, HACK, XLK, SOXX, QQQ"
@@ -285,24 +285,24 @@
     }
   ],
   "risk_split": {
-    "risk-on": 4714661250.554993,
+    "risk-on": 5067272707.554993,
     "risk-off": 17071157652.122265,
     "neutral": 1896250735.15
   },
   "verdict": {
     "kind": "new_money",
-    "verdict": "Borderline \u2014 new money, not a move out of stocks: stocks +$8.88B (+0.42% of measured assets); Treasuries + cash +$12.20B (+5.93%). The stock reading is 0.17 points from the +0.25% line, under one typical day (0.55): not a signal",
+    "verdict": "Borderline \u2014 new money, not a move out of stocks: stocks +$9.23B (+0.43% of measured assets); Treasuries + cash +$12.20B (+5.93%). The stock reading is 0.18 points from the +0.25% line, under one typical day (0.55): not a signal",
     "evidence": [
-      "US equity: +$6.77B (+0.34%, in) \u2014 36 of 39 funds; not measured: IAI, PBJ, VGT",
+      "US equity: +$7.12B (+0.36%, in) \u2014 36 of 39 funds; not measured: IAI, PBJ, VGT",
       "International equity: +$2.11B (+1.58%, in) \u2014 5 of 5 funds",
       "Treasuries: +$4.05B (+6.37%, in) \u2014 2 of 2 funds",
       "Credit: +$2.55B (+4.01%, in) \u2014 3 of 3 funds",
       "Cash-like: +$8.14B (+5.74%, in) \u2014 2 of 2 funds",
       "Gold & commodities: +$86M (+0.06%, flat) \u2014 4 of 6 funds; not measured: DBA, USO",
       "Alternatives: \u2212$29M (-5.91%, out) \u2014 1 of 1 funds",
-      "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +1.33% (in) \u2014 agrees",
-      "Stock reading, last 5 sessions: 12-18 +0.28%, 12-21 +1.84%, 12-22 +1.07%, 12-23 +0.74%, 12-24 +0.42%; typical day 0.55 points; 0.3 typical days from the line",
-      "Within stocks: out of Broad US market (\u2212$3.34B), Financials (\u2212$2.24B); into Tech & growth (+$7.18B), Defensives (+$4.63B), International (+$2.11B)"
+      "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +1.37% (in) \u2014 agrees",
+      "Stock reading, last 5 sessions: 12-18 +0.28%, 12-21 +1.84%, 12-22 +1.07%, 12-23 +0.74%, 12-24 +0.43%; typical day 0.55 points; 0.3 typical days from the line",
+      "Within stocks: out of Broad US market (\u2212$3.34B), Financials (\u2212$2.24B); into Tech & growth (+$7.44B), Defensives (+$4.63B), International (+$2.11B)"
     ],
     "rule": "Net 20-session ETF creations minus redemptions, from trusted share counts only (integrity test passed and at least 80% of sessions measured). A bucket counts as in or out when its net flow is at least 0.25% of its measured assets. Stocks = US + international equity; safety = Treasuries + cash-like; a class with under 50% of its funds measured is shown but left out of the verdict. A reading within 1 typical day of the \u00b10.25% line is borderline (a typical day = one standard deviation of the reading's daily change over the last 20 sessions, each recomputed as of that day). ETF data shows where money left and where it arrived, not which dollar went where.",
     "changes_if": "The stock reading moving more than one typical day (0.55 points) past the +0.25% line.",
@@ -313,25 +313,25 @@
     "steps": [
       "Model portfolio: treat Level 2 as unconfirmed. Hold the regime's weights; make no add or cut justified by market-wide flow (checklist v4 Step 5: flow never overrides the regime).",
       "Swing book: market-wide flow cannot serve as the Tier A confirmation leg today. Score each candidate's Tier A leg on its own fund's creations.",
-      "Resolves when the stock reading closes above +0.80% (firm in: about +$8.17B more net creations) or below -0.80% (firm out: about \u2212$25.92B); today +0.42%. With a typical day (0.55) wider than half the gap between the lines, no reading counts as a firm 'no move'.",
+      "Resolves when the stock reading closes above +0.80% (firm in: about +$7.81B more net creations) or below -0.80% (firm out: about \u2212$26.27B); today +0.43%. With a typical day (0.55) wider than half the gap between the lines, no reading counts as a firm 'no move'.",
       "Re-check after the next poll (2 sessions at borderline so far). Log the day's reading; do not act on it.",
       "Readmission would change the reading: not measured in stocks or safety: IAI, PBJ, VGT."
     ],
     "record": {
       "date": "2026-12-24",
-      "published_at": "2026-12-25T00:37:25+00:00",
+      "published_at": "2026-12-25T01:48:49+00:00",
       "measured": 53,
       "total": 58,
-      "stocks_pct": 0.4154999785236782,
-      "stocks_all_pct": 0.4154999785236782,
-      "stocks_ex_hedge_pct": 1.325316205693036,
+      "stocks_pct": 0.43200673754823055,
+      "stocks_all_pct": 0.43200673754823055,
+      "stocks_ex_hedge_pct": 1.371171492858339,
       "safety_pct": 5.934018916254459,
-      "stocks_flow_usd": 8875761292.254993,
+      "stocks_flow_usd": 9228372749.254993,
       "safety_flow_usd": 12198808071.0,
-      "typical_day": 0.5480432358214017,
+      "typical_day": 0.5476326849825641,
       "line": 0.25,
-      "distance_pts": 0.1654999785236782,
-      "margin_days": 0.30198343434643166,
+      "distance_pts": 0.18200673754823055,
+      "margin_days": 0.33235185287383895,
       "kind": "new_money",
       "borderline": true,
       "state": "borderline",
@@ -463,7 +463,7 @@
       },
       {
         "date": "2026-12-24",
-        "stocks": 0.4154999785236782,
+        "stocks": 0.43200673754823055,
         "safety": 5.934018916254459,
         "kind": "new_money"
       }
