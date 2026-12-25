@@ -1,22 +1,12 @@
 {
- "asof": "2026-12-23",
- "scan": true,
- "generated_at": "2026-12-24T02:39:49+00:00",
+ "asof": "2026-12-24",
+ "scan": false,
+ "generated_at": "2026-12-25T00:36:29+00:00",
  "pulse": [
   {
-   "key": "multi:SPY:5:up",
+   "key": "engine2:SPY:above",
    "level": "ALERT",
-   "text": "SPY closed +5.8% over 5 sessions \u2014 a sharp rally."
-  },
-  {
-   "key": "multi:QQQ:5:up",
-   "level": "ALERT",
-   "text": "QQQ closed +6.2% over 5 sessions \u2014 a sharp rally."
-  },
-  {
-   "key": "engine1:SPY:above",
-   "level": "WARN",
-   "text": "SPY closed above its 200-day (+0.3%): close #1 of 2 (Defense rule)."
+   "text": "SPY closed above its 200-day for the 2nd day (+1.0%): the O11 Defense rule fires; the model trades next session."
   }
  ],
  "leaders": [
