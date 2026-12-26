@@ -1,4 +1,5 @@
-"""mix_book.py  (v1.0 — 2026-12-22)
+"""mix_book.py  (v1.0.1 — 2026-12-26: the O11 part uses its credit rule (N147, fixed in engine_shadow); a late
+re-run whose credit prices went backwards never replaces a booked session)
 ───────────────────────────────────
 BOOK B — YOUR MIX: a separate $100,000 model book that only Matt changes (mix_panel.py, with a PIN).
 BOOK A — MODEL BOOK (O11) is a different book. Nothing here writes to it, the brief, alerts or orders.
@@ -30,7 +31,7 @@ from typing import Callable, Optional
 
 import pandas as pd
 
-VERSION = "v1.0"
+VERSION = "v1.0.1"
 RECORD_START = "2026-12-23"          # every mix is tracked watch-only from this close
 FETCH_START = "2024-06-01"           # fixed: 200-day average, 252-session momentum and slack before the start
 START_USD = 100_000.0
@@ -218,6 +219,7 @@ def build(closes: dict, events: list, expected: Optional[date], model: Optional[
     if late:
         return fail(f"no {last} close for {', '.join(late)}")
     credit = min(closes[t].index[-1] for t in ol.CREDIT_PAIR)
+    S["credit_asof"] = credit.date().isoformat()
     if credit < cal[-1]:
         S["warnings"].append(f"credit fund prices end {credit.date()}: tonight's O11 read can still change")
 
@@ -364,6 +366,10 @@ def save(res: dict, expected: Optional[date], out_dir: Path = OUT_DIR, log_dir: 
     S, prev = res["status"], _read_json(out_dir / "status.json")
     good = prev and not prev.get("error")
     if S["error"] and not S.get("settings_error") and good and expected and prev.get("last_bar") == expected.isoformat():
+        return "kept"
+    if (good and not S["error"] and expected and prev.get("last_bar") == expected.isoformat()
+            and (S.get("credit_asof") or "") < (prev.get("credit_asof") or "")
+            and (prev.get("book_b") or {}).get("event_at") == (S.get("book_b") or {}).get("event_at")):
         return "kept"
     out_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -610,6 +616,10 @@ def selftest() -> dict:
             j = _read_json(o / "status.json")
             ck(j["error"] and j["book_b"]["engaged"] and j["last_bar"] == last.isoformat() and (o / "nav.csv").read_text() == n0,
                "the last good record stays under the error")
+            old = {**r, "status": {**r["status"], "credit_asof": "2000-01-01"}}
+            ck(r["status"]["credit_asof"] == last.isoformat(), "the credit date is recorded")
+            save(r, last, o, l)
+            ck(save(old, last, o, l) == "kept" and save(r, last, o, l) == "saved", "credit prices going backwards keep the booked session")
             sb_ = {"status": {"error": "log", "settings_error": True, "generated_at": "x"}, "nav": pd.DataFrame()}
             save(r, last, o, l)
             ck(save(sb_, last, o, l) == "failed", "a damaged settings log is reported even when the session is booked")

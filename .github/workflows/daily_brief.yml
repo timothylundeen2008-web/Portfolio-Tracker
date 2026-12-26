@@ -164,7 +164,8 @@ jobs:
           if [ ! -d logs/summaries ] && [ ! -d logs/brief ] && [ ! -f data/model_book.csv ]; then
             echo "Nothing produced."; exit 0
           fi
-          git add -A logs/summaries/*_brief.md logs/brief/ 2>/dev/null || true
+          git add -A logs/brief/ 2>/dev/null || true             # one path per command: a missing one would stage nothing
+          git add -A logs/summaries/*_brief.md 2>/dev/null || true
           git add data/model_book.csv 2>/dev/null || true       # the model portfolio book (NAV, drawdown, breaker)
           git add data/model_book_marks.json 2>/dev/null || true   # N140: per-sleeve day returns, names re-marks
           git add data/signal_outcomes.csv 2>/dev/null || true  # signal log: base rates for every rule (fix_status N4)
@@ -172,8 +173,13 @@ jobs:
             echo "No change to the brief."
           else
             git commit -m "brief: consolidated daily $(ls -t logs/brief/*_brief.json | head -1 | xargs -n1 basename | cut -c1-10)"
-            git pull --rebase --autostash origin main || true
-            git push
+            ok=0
+            for i in 1 2 3 4; do
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub after 4 tries."; exit 1; fi
           fi
 
       - name: Publish to the run page

@@ -275,8 +275,13 @@ jobs:
             echo "No new log data — nothing staged."
           else
             git commit -m "logs: ${{ steps.gate.outputs.mode }} checklist ${{ steps.gate.outputs.et }}"
-            git pull --rebase --autostash origin ${{ github.ref_name }} || true
-            git push
+            ok=0
+            for i in 1 2 3 4; do
+              if git pull --rebase --autostash origin ${{ github.ref_name }} && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+            done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub after 4 tries."; exit 1; fi
             echo "Committed:"
             git show --stat --oneline HEAD | tail -n +2
           fi

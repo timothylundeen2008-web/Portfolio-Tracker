@@ -29,6 +29,9 @@ v1.0.2 (second review): the "could not verify" escalation fires only on the MORN
 window's 08:45 end), never on evening passes, when Yahoo's blank close is normal; an empty intraday fetch is
 named as such; a failure of the guard itself is written to the step summary as an error.
 
+v1.0.3 (2026-12-26): when Yahoo's 1-minute bars stop before the final five minutes (SPY and GLD on the 12-24 early
+close, issue #49), the 5-minute bars are tried; still missing = NOT CHECKED, as before.
+
 Run:  python close_guard.py              (Actions)
       python close_guard.py --selftest
 Research tooling, not personalized advice.
@@ -44,7 +47,7 @@ from typing import Callable, Optional
 
 import market_time as mt
 
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 TICKERS = ("SPY", "QQQ", "GLD", "TLT")          # the engine's signals and the Defense sleeves
 TOL = 0.0025                                     # 0.25%
 
@@ -57,6 +60,11 @@ def _fetch_daily(t: str):
 def _fetch_1m(t: str):
     import yfinance as yf
     return yf.Ticker(t).history(period="5d", interval="1m", prepost=True, auto_adjust=False)
+
+
+def _fetch_5m(t: str):
+    import yfinance as yf
+    return yf.Ticker(t).history(period="5d", interval="5m", prepost=True, auto_adjust=False)
 
 
 def _num(x) -> Optional[float]:
@@ -77,7 +85,7 @@ def _to_et(ix):
 ESCALATE_FROM = time(7, 30)
 
 
-def check_one(t: str, s: date, daily, bars, now: Optional[datetime] = None) -> dict:
+def check_one(t: str, s: date, daily, bars, now: Optional[datetime] = None, bar_minutes: int = 1) -> dict:
     """One ticker. status: OK | MISMATCH | NOT CHECKED."""
     row = {"ticker": t, "status": "NOT CHECKED", "daily": None, "close_4pm": None, "diff_pct": None, "note": ""}
     try:
@@ -121,12 +129,17 @@ def check_one(t: str, s: date, daily, bars, now: Optional[datetime] = None) -> d
     last_i, last_c = reg[-1]
     if last_i < close_t - timedelta(minutes=5):
         row["note"] = f"last regular bar is {last_i:%H:%M}, not the minute before the close"
+        row["cut_short"] = True
         return row
     row["close_4pm"] = round(last_c, 4)
     diff = abs(dc / last_c - 1)
     row["diff_pct"] = round(diff * 100, 3)
     if diff <= TOL:
         row["status"] = "OK"
+        return row
+    if auction and bar_minutes > 1 and abs(dc / auction[-1] - 1) <= TOL:
+        # a 16:00 five-minute bar runs to 16:05: its price may be the closing cross or an after-hours trade
+        row["note"] = f"matches only the {ct:%H:%M} {bar_minutes}-minute bar, which also holds after-hours trades"
         return row
     if auction and abs(dc / auction[-1] - 1) <= TOL:
         row["status"] = "OK"
@@ -143,7 +156,7 @@ def check_one(t: str, s: date, daily, bars, now: Optional[datetime] = None) -> d
 
 
 def check(s: date, fetch_daily: Callable = _fetch_daily, fetch_1m: Callable = _fetch_1m,
-          tickers=TICKERS, now: Optional[datetime] = None) -> dict:
+          tickers=TICKERS, now: Optional[datetime] = None, fetch_5m: Optional[Callable] = None) -> dict:
     rows = []
     for t in tickers:
         try:
@@ -152,7 +165,19 @@ def check(s: date, fetch_daily: Callable = _fetch_daily, fetch_1m: Callable = _f
             rows.append({"ticker": t, "status": "NOT CHECKED", "daily": None, "close_4pm": None, "diff_pct": None,
                          "note": f"Yahoo could not be read: {type(e).__name__}"})
             continue
-        rows.append(check_one(t, s, daily, bars, now))
+        row = check_one(t, s, daily, bars, now)
+        if row.pop("cut_short", None):
+            try:
+                again = check_one(t, s, daily, (fetch_5m or _fetch_5m)(t), now, bar_minutes=5)
+                if again["status"] != "NOT CHECKED":
+                    again["note"] = (again["note"] + "; " if again["note"] else "") + "from 5-minute bars"
+                    row = again
+                elif not again.get("cut_short"):
+                    row["note"] += f"; 5-minute bars: {again['note']}"
+            except Exception as e:
+                row["note"] += f"; 5-minute bars could not be read: {type(e).__name__}"
+            row.pop("cut_short", None)
+        rows.append(row)
     st = [r["status"] for r in rows]
     ok = False if "MISMATCH" in st else (True if st and all(x == "OK" for x in st) else None)
     return {"version": VERSION, "session": s.isoformat(), "ok": ok, "rows": rows,
@@ -285,6 +310,37 @@ def selftest() -> dict:
                                                              post=[(15, 59, 515.0)]))
     if r["status"] != "OK" or r["close_4pm"] != 510.0:
         f.append(f"early close: the 12:59 print is the reference: {r}")
+    # v1.0.3: 1-minute bars cut short (issue #49) fall back to 5-minute bars, whose last bar starts 5 minutes before the close
+    xm = date(2026, 12, 24)
+    short = bars_df(day=xm, last_reg=740.0, close_h=13)
+    short = short[short.index <= datetime.combine(xm, time(12, 45), tzinfo=ET)]
+    five = lambda px, last=(12, 55): (lambda t: pd.DataFrame({"Close": [739.0, px]}, index=pd.DatetimeIndex(
+        [datetime.combine(xm, time(12, 40), tzinfo=ET), datetime.combine(xm, time(*last), tzinfo=ET)])))
+    c5 = lambda daily, f5: check(xm, lambda t: daily_df(daily, day=xm), lambda t: short, tickers=("SPY",), fetch_5m=f5)["rows"][0]
+    if c5(740.2, five(740.1))["status"] != "OK" or "5-minute" not in c5(740.2, five(740.1))["note"]:
+        f.append(f"5-minute fallback: a matching close is OK: {c5(740.2, five(740.1))}")
+    if c5(748.0, five(740.1))["status"] != "MISMATCH":
+        f.append("5-minute fallback: a wrong close is still a MISMATCH")
+    if c5(740.2, five(740.1, (12, 50)))["status"] != "NOT CHECKED" or c5(740.2, lambda t: 1 / 0)["status"] != "NOT CHECKED":
+        f.append("5-minute fallback: still short, or unreadable, stays NOT CHECKED")
+    b16 = lambda t: pd.DataFrame({"Close": [740.1, 748.0]}, index=pd.DatetimeIndex(
+        [datetime.combine(xm, time(12, 55), tzinfo=ET), datetime.combine(xm, time(13, 0), tzinfo=ET)]))
+    if c5(748.0, b16)["status"] != "NOT CHECKED" or "after-hours" not in c5(748.0, b16)["note"]:
+        f.append(f"5-minute fallback: a close matching only the bar after the bell is never OK: {c5(748.0, b16)}")
+    import types
+    got_, was_yf = [], sys.modules.get("yfinance")
+    try:
+        sys.modules["yfinance"] = types.SimpleNamespace(Ticker=lambda t: types.SimpleNamespace(
+            history=lambda **k: (got_.append((k["interval"], k.get("prepost"))), short if k["interval"] == "1m" else five(740.1)(t))[1]))
+        r = check(xm, lambda t: daily_df(740.2, day=xm), tickers=("SPY",))["rows"][0]
+    finally:
+        sys.modules.pop("yfinance", None)
+        if was_yf is not None:
+            sys.modules["yfinance"] = was_yf
+    if got_ != [("1m", True), ("5m", True)] or r["status"] != "OK":
+        f.append(f"the default fetch falls back from 1m to 5m, with after-hours bars: {got_} {r}")
+    if "cut_short" in c5(740.2, five(740.1, (12, 50))):
+        f.append("the internal flag must not reach the report")
     # UTC-indexed bars are converted to ET
     bu = bars_df(last_reg=500.0)
     bu.index = bu.index.tz_convert("UTC")

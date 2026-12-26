@@ -89,10 +89,13 @@ jobs:
             echo "No change."
           else
             git commit -m "swing leaders: ${{ steps.gate.outputs.et }}"
-            for i in 1 2 3; do
-              git pull --rebase --autostash origin main && git push && break
-              sleep 5
+            ok=0
+            for i in 1 2 3 4; do
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
             done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub after 4 tries."; exit 1; fi
           fi
 
       - name: Publish to the run page

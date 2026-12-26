@@ -34,6 +34,8 @@ v1.1 (2026-11-22, Matt): the two books must be DIFFERENT, so the swing account n
   -20% high-water stop ("A"). Until a swing strategy passes a pre-registered test, the account
   holds SGOV (MODE = "cash"). The mirror code stays (MODE = "mirror") but is not used.
 
+v1.1.3 (2026-12-26, N145): a late re-run on blanked prices never replaces a session already booked.
+
 Run:  python swing_engine.py             (Actions, after the Daily Brief)
       python swing_engine.py --selftest  (offline)
 """
@@ -51,7 +53,7 @@ from typing import Callable, Optional
 import numpy as np
 import pandas as pd
 
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 MODE = "cash"                     # "cash": hold SGOV until a swing rule passes | "mirror": copy the O11 model book
 CASH_TARGET = {"SGOV": 100.0}
 PAPER_START = date(2026, 12, 1)
@@ -430,6 +432,25 @@ def latest_closed_session(now: Optional[datetime] = None) -> Optional[date]:
     return mt.last_trading_day(d.date() - timedelta(days=1))
 
 
+def keep_booked(prev: Optional[dict], r: dict, prices: dict, session: Optional[str]) -> Optional[str]:
+    """N145: why this re-run must not replace the session already booked, or None to write (see engine_shadow)."""
+    if not prev or not session or prev.get("price_date") != session:
+        return None
+    if r.get("price_date") != session:                         # even with a newer brief: the morning run books both
+        return f"SPY has no {session} close now"
+    if str(r.get("latest_brief")) > str(prev.get("latest_brief")):
+        return None
+    led = prev.get("ledger") or []
+    held = json.loads(led[-1]["holdings"]) if led else {}
+    late = sorted(t for t, n in held.items() if n and (t not in prices or not len(prices[t].dropna(subset=["Close"]))
+                                                     or str(prices[t].dropna(subset=["Close"]).index[-1].date()) < session))
+    if late:
+        return f"no {session} close now for {', '.join(late)}"
+    if prev.get("s3") and not r.get("s3"):
+        return "the S3 shadow cannot be read now"
+    return None
+
+
 def main(fetch: Optional[Callable] = None, brief_dir: Path = BRIEF_DIR, now: Optional[datetime] = None) -> int:
     targets = load_targets(brief_dir)
     if not targets:
@@ -454,12 +475,25 @@ def main(fetch: Optional[Callable] = None, brief_dir: Path = BRIEF_DIR, now: Opt
                 else fetch(["SPY", "QQQ", "^IRX"], S3_SINCE))
         if cut is not None:
             hist = {t: df[df.index <= cut] for t, df in hist.items()}
-        if all(k in hist for k in ("SPY", "QQQ", "^IRX")):
+        short = [k for k in ("SPY", "QQQ") if k in hist and cut is not None
+                 and (not len(hist[k].dropna(subset=["Close"])) or hist[k].dropna(subset=["Close"]).index[-1] < cut)]
+        if short:
+            _log(f"S3 shadow skipped: no {sess} close for {', '.join(short)}")
+        elif all(k in hist for k in ("SPY", "QQQ", "^IRX")):
             s3 = s3_shadow(hist["SPY"], hist["QQQ"], hist["^IRX"]["Close"])
     except Exception as e:
         _log(f"S3 shadow skipped: {type(e).__name__}: {e}")
     today = sess.isoformat() if sess else None
     r = build(targets, prices, s3, today)
+    try:
+        prev = json.loads((OUT_DATA / "latest.json").read_text())
+    except Exception:
+        prev = None
+    kept = keep_booked(prev, r, prices, today)
+    if kept:
+        print(f"[swing_engine] {VERSION} SKIP: the {today} session is already booked and this re-run is worse: {kept}. "
+              "Nothing written.")
+        return 0
     # N118: one report per session (was the run's UTC calendar day: one session filed as 11-27/28/29)
     md = write_outputs(r, today or datetime.now(timezone.utc).date().isoformat())
     print(md)
@@ -620,6 +654,28 @@ def selftest() -> dict:
              now=datetime(2026, 12, 3, 19, 35, tzinfo=_ZI("America/New_York")))
         if _last() != "2026-12-03":
             f.append(f"N141: after the close the day is booked: {_last()}")
+        # a stale adjusted QQQ must not produce an S3 read (it would replace a good one)
+        _s3o = globals()["s3_shadow"]
+        try:
+            _calls = []
+            globals()["s3_shadow"] = lambda a, b, c: (_calls.append(1), _s3o(a, b, c))[1]
+            _hf = lambda q: (lambda t, st: {k: _px[k] for k in t if k in _px} if "^IRX" not in t else {"SPY": _px["SPY"], "QQQ": q, "^IRX": _px["SPY"]})
+            _at = datetime(2026, 12, 3, 19, 36, tzinfo=_ZI("America/New_York"))
+            main(fetch=_hf(_px["SPY"]), brief_dir=_bd, now=_at)
+            _n, _s3was = len(_calls), json.loads((tmp / "data" / "swing_engine" / "latest.json").read_text())["s3"]
+            main(fetch=_hf(_px["SPY"].loc[:"2026-12-02"]), brief_dir=_bd, now=_at)
+            if _n != 1 or len(_calls) != 1 or json.loads((tmp / "data" / "swing_engine" / "latest.json").read_text())["s3"] != _s3was or not _s3was:
+                f.append(f"N145: a blanked QQQ must not replace the S3 read: {_n} {_calls}")
+        finally:
+            globals()["s3_shadow"] = _s3o
+        # N145 through main(): at 10 PM Yahoo has blanked the day; the booked session must not move
+        _files = lambda: [p.read_text() for p in sorted((tmp / "data" / "swing_engine").glob("*")) + sorted((tmp / "logs" / "swing_engine").glob("*"))]
+        _was145 = _files()
+        _cut145 = {k: v.loc[:"2026-12-02"] for k, v in _px.items()}
+        _rc145 = main(fetch=lambda t, st: {k: _cut145[k] for k in t if k in _cut145}, brief_dir=_bd,
+                      now=datetime(2026, 12, 3, 22, 0, tzinfo=_ZI("America/New_York")))
+        if _rc145 != 0 or _files() != _was145:
+            f.append("N145: a re-run on blanked prices must leave every file of the booked session untouched")
         _seen = []
         _orig_s3 = globals()["s3_shadow"]
         try:
@@ -634,6 +690,28 @@ def selftest() -> dict:
         f.append(f"main crashed: {type(e).__name__}: {e}")
     finally:
         os.chdir(cwd)
+    # N145
+    _k = pd.bdate_range("2026-12-01", "2026-12-04")
+    _d = lambda n=4: pd.DataFrame({"Close": np.arange(1.0, n + 1)}, index=_k[:n])
+    _pv = {"price_date": "2026-12-04", "latest_brief": "2026-12-04", "s3": {"x": 1},
+           "ledger": [{"date": "2026-12-04", "holdings": json.dumps({"SGOV": 5, "GLD": 0})}]}
+    _nw = {"price_date": "2026-12-04", "latest_brief": "2026-12-04", "s3": {"x": 1}}
+    _pr = {"SPY": _d(), "SGOV": _d()}
+    _bl = _d(); _bl.iloc[-1] = np.nan
+    for _nm, _a, _want in (("a complete re-run is written", (_pv, _nw, _pr, "2026-12-04"), None),
+                           ("blanked SPY", (_pv, {**_nw, "price_date": "2026-12-03"}, _pr, "2026-12-04"), "SPY"),
+                           ("blanked holding (row gone)", (_pv, _nw, {**_pr, "SGOV": _d(3)}, "2026-12-04"), "SGOV"),
+                           ("holding not fetched", (_pv, _nw, {"SPY": _d()}, "2026-12-04"), "SGOV"),
+                           ("the LAST ledger row is the holding", ({**_pv, "ledger": [{"holdings": json.dumps({"TLT": 1})}, *_pv["ledger"]]}, _nw, _pr, "2026-12-04"), None),
+                           ("blanked holding (row empty)", (_pv, _nw, {**_pr, "SGOV": _bl}, "2026-12-04"), "SGOV"),
+                           ("lost S3 read", (_pv, {**_nw, "s3": None}, _pr, "2026-12-04"), "S3"),
+                           ("a newer brief is written", (_pv, {**_nw, "latest_brief": "2026-12-07", "s3": None}, _pr, "2026-12-04"), None),
+                           ("a newer brief on blanked SPY is not", (_pv, {**_nw, "latest_brief": "2026-12-07", "price_date": "2026-12-03"}, _pr, "2026-12-04"), "SPY"),
+                           ("a new session is written", ({**_pv, "price_date": "2026-12-03"}, {**_nw, "price_date": "2026-12-03"}, _pr, "2026-12-04"), None),
+                           ("nothing booked yet", (None, _nw, _pr, "2026-12-04"), None)):
+        _got = keep_booked(*_a)
+        if (_want is None) != (_got is None) or (_want and _want not in _got):
+            f.append(f"N145 {_nm}: {_got}")
     # N113 (2026-11-29, 23/5 trading): a daily bar for a session that has not opened is never read
     try:
         import market_time as _mt113

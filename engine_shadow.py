@@ -55,7 +55,7 @@ import pandas as pd
 import hedge_lab as hl
 import offense_lab as ol
 
-VERSION = "v1.3.1"   # v1.3 (2026-12-14): CM crash-mode reference line (trial 57, fragile pass, NOT adopted); v1.3.1 review fixes (stale-VIX guard, CM label); v1.2.1 (2026-11-29): N106 unavailable-regime guard; v1.2 (2026-11-29): Balanced = fixed C3 (trial 51); v1.0.1 (N66): drop bars after the expected session; v1.1: O11 added
+VERSION = "v1.3.2"   # v1.3.2 (2026-12-26): N147 O11 uses its credit rule; N145 a late re-run on blanked prices never replaces a booked session; v1.3 (2026-12-14): CM crash-mode reference line (trial 57, fragile pass, NOT adopted); v1.3.1 review fixes (stale-VIX guard, CM label); v1.2.1 (2026-11-29): N106 unavailable-regime guard; v1.2 (2026-11-29): Balanced = fixed C3 (trial 51); v1.0.1 (N66): drop bars after the expected session; v1.1: O11 added
 SHADOW_START = "2026-12-01"
 ENGINES = ("O11", "O9", "O7")     # O11 = best of the lab (v1.4); O9 and O7 for comparison
 FETCH_DAYS = 700                      # >= 200-day average + warm-up + slack
@@ -110,7 +110,33 @@ def expected_session(now_et: Optional[datetime] = None) -> Optional[date]:
 # ── engine ─────────────────────────────────────────────────────────────────
 
 def engine_states(data: dict) -> dict:
-    return {k: ol.states(ol.CANDIDATES[k]["kind"], data["levels"], ol.MA, rets=data["rets"]) for k in ENGINES}
+    """N147 (2026-12-26): O11's credit confirmation was never passed here, so the shadow's O11 was O9 by another name
+    (no booked day had differed yet). Same call as offense_lab's lab run and engine_layer's live engine."""
+    out = {}
+    for k in ENGINES:
+        c = ol.CANDIDATES[k]
+        extra = {"credit": True} if c.get("credit") else {}
+        out[k] = ol.states(c["kind"], data["levels"], ol.MA, rets=data["rets"], **extra)
+    return out
+
+
+def _asof(closes: dict, t: str, cut: Optional[date] = None) -> Optional[date]:
+    """Last date on or before `cut` with a close for t (a later 23/5 night row never hides a blanked close)."""
+    v = closes.get(t)
+    x = hl._norm(v).dropna() if v is not None and len(v) else None
+    if x is not None and cut:
+        x = x[x.index <= pd.Timestamp(cut)]
+    return x.index[-1].date() if x is not None and len(x) else None
+
+
+def _credit_asof(closes: dict, cut: Optional[date] = None) -> Optional[str]:
+    d = [_asof(closes, t, cut) for t in ol.CREDIT_PAIR]
+    return min(d).isoformat() if all(d) else None
+
+
+def _day_funds(st: pd.Series, bal_on, asof) -> set:
+    """Funds the session's record rests on: held into it (state two closes back), traded at it, and held next."""
+    return {t for s in st.iloc[-3:] for t, w in ol.book_for(s, ol.CANDIDATES["O11"], bal_on(asof)).items() if w > 0}
 
 
 def weights_on_fn(st: pd.Series, cand: dict, bal_on):
@@ -310,9 +336,66 @@ def build(closes: dict, book: Optional[pd.DataFrame], expected: Optional[date], 
         status["reference"] = ref
     except Exception as e:
         status["reference_warning"] = f"{type(e).__name__}: {e}"
+    asof_d = data["cal"][-1]
+    funds = {"SPY", "QQQ"}.union(*(_day_funds(s, bal_on, asof_d) for s in st.values()))
+    if ref:
+        funds |= _day_funds(cm["states"], bal_on, asof_d)
+    status["funds"] = sorted(funds)
+    status["late_funds"] = sorted(t for t in funds if expected and (_asof(closes, t) or date.min) < expected)
+    status["credit_asof"] = _credit_asof(closes)
+    if status["late_funds"]:
+        status["warning"] = "; ".join(x for x in (status.get("warning"), f"no {expected} close for {', '.join(status['late_funds'])}: "
+                                                  "this session's figures are incomplete until a full run") if x)
+    if status["credit_asof"] and status["credit_asof"] < status["last_bar"]:
+        lv = data["levels"].copy()                             # as engine_layer: does tonight's O11 rest on the carried ratio?
+        lv.loc[lv.index > pd.Timestamp(status["credit_asof"]), "CREDIT"] = np.nan
+        if ol.states("fast", lv, ol.MA, rets=data["rets"], credit=True).iloc[-1] != st["O11"].iloc[-1]:
+            status["provisional"] = True
+            status["warning"] = "; ".join(x for x in (status.get("warning"), f"O11 is PROVISIONAL: credit prices end "
+                                                      f"{status['credit_asof']} and today's state depends on them") if x)
     summ = summarise(nav) if len(nav) else {}
     return {"status": status, "nav": nav, "reads": reads, "summary": summ,
             "md": render(status, reads, summ, regime, asof, ref)}
+
+
+def keep_booked(prev: Optional[dict], res: dict, closes: dict, expected: Optional[date]) -> Optional[str]:
+    """N145: why this re-run must not replace the session already booked, or None to write.
+    Yahoo blanks some or all of the day's closes from about 8 PM ET until early morning. A re-run then either
+    fails (and wiped the good read) or carries a blanked fund's old price as a 0% day."""
+    if not prev or prev.get("error") or not expected or prev.get("last_bar") != expected.isoformat():
+        return None                                            # nothing good is booked for this session yet
+    if res["status"].get("error"):
+        return str(res["status"]["error"])
+    new = res["status"]
+    if prev.get("funds"):
+        funds = set(prev["funds"]) | set(new.get("funds") or [])
+    else:                                                      # a file written before v1.3.2
+        funds = {"SPY", "QQQ"} | {t for r in [*(prev.get("reads") or []), *res["reads"]] for t in (r.get("book_next") or {})}
+    late = {t for t in funds if (_asof(closes, t, expected) or date.min) < expected}
+    if late and not late < set(prev.get("late_funds") or []):  # fewer gaps than the booked run is an improvement
+        return f"no {expected} close now for {', '.join(sorted(late))}"
+    was, now = prev.get("credit_asof"), _credit_asof(closes, expected)
+    if was and (now or "") < was:                              # fund NAVs may post late, but never go backwards
+        return f"the credit funds' prices now end {now}, before {was}"
+    if prev.get("reference") and not res["status"].get("reference"):
+        return f"the CM reference line cannot be read now ({res['status'].get('reference_warning')})"
+    return None
+
+
+def credit_update(prev: Optional[dict], res: dict, closes: dict, expected: Optional[date]) -> bool:
+    """A re-run that would be skipped only because some HELD fund is blank, but whose credit prices are newer than the
+    booked run's: O11's read may have been wrong and is corrected, while the booked NAV stays (review 2)."""
+    if not prev or prev.get("error") or res["status"].get("error") or not expected or not prev.get("credit_asof"):
+        return False
+    return (prev.get("last_bar") == expected.isoformat() and (res["status"].get("credit_asof") or "") > prev["credit_asof"]
+            and all(_asof(closes, t, expected) == expected for t in ("SPY", "QQQ")))
+
+
+def _prev_status() -> Optional[dict]:
+    try:
+        return json.loads((OUT_DIR / "status.json").read_text())
+    except Exception:
+        return None
 
 
 def main() -> int:
@@ -323,6 +406,28 @@ def main() -> int:
     exp = expected_session()
     asof = (exp or date.today()).isoformat()
     res = build(closes, book, exp, asof)
+    prev = _prev_status()
+    kept = keep_booked(prev, res, closes, exp)
+    if kept and credit_update(prev, res, closes, exp):
+        s = res["status"]
+        s["late_funds"], s["funds"] = prev.get("late_funds") or [], sorted(set(prev.get("funds") or []) | set(s["funds"]))
+        s["warning"] = f"the engines' reads use credit prices to {s['credit_asof']} (posted late); the NAVs stay as first booked"
+        if prev.get("reference") and not s.get("reference"):
+            s["reference"] = prev["reference"]
+        try:
+            old = pd.read_csv(OUT_DIR / "nav.csv", index_col=0, parse_dates=True)
+        except Exception:
+            old = pd.DataFrame()
+        regimes = regime_by_date(book)
+        md = render(s, res["reads"], summarise(old) if len(old) else {}, regimes.iloc[-1] if len(regimes) else hl.REGIME, asof,
+                    s.get("reference"))
+        write(pd.DataFrame(), res["reads"], s, md, asof)
+        print(f"[engine_shadow] {VERSION} reads corrected with late credit prices; NAVs unchanged ({kept})")
+        return 0
+    if kept:
+        print(f"[engine_shadow] {VERSION} SKIP: the {exp} session is already booked and this re-run is worse: {kept}. "
+              "Nothing written.")
+        return 0
     write(res["nav"], res["reads"], res["status"], res["md"], asof)
     print(json.dumps({"status": res["status"], "reads": [{k: r[k] for k in ("engine", "word", "since",
                                                                               "switched_today")}
@@ -479,6 +584,128 @@ def selftest() -> dict:
             f.append("outputs not written")
     finally:
         os.chdir(cwd)
+    # N147: the shadow's O11 is the live engine's O11 (engine_layer), and on this fixture that differs from O9
+    import engine_layer as _el7
+    _live = _el7.states({t: closes[t] for t in ("SPY", "QQQ", *ol.CREDIT_PAIR)})
+    if not st["O11"].equals(_live.reindex(st["O11"].index)) and list(st["O11"]) != list(_live):
+        f.append("N147: the shadow's O11 must equal engine_layer's live O11")
+    if st["O11"].equals(st["O9"]):
+        f.append("N147 fixture: credit must matter somewhere, or the check is vacuous")
+    # N145: re-runs of a booked session, through main() itself
+    import contextlib
+    import io
+    _G = globals()
+    _keep = {k: _G[k] for k in ("OUT_DIR", "LOG_DIR", "BOOK_FILE", "expected_session", "SHADOW_START", "build")}
+    _yf, _b0 = hl.yf_fetch, _keep["build"]
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            _G.update(OUT_DIR=Path(tmp) / "o", LOG_DIR=Path(tmp) / "l", BOOK_FILE=Path(tmp) / "none", expected_session=lambda: exp)
+            _G["build"] = lambda c, b, x, a: _b0(c, b, x, a, start=start)
+
+            def _run(c):
+                hl.yf_fetch = lambda *a, **k: c
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc = main()
+                return rc, (Path(tmp) / "o/status.json").read_text(), (Path(tmp) / "o/nav.csv").read_text(), \
+                    (Path(tmp) / "l/latest.md").read_text()
+            _full = {**closes}                                  # every Balanced fund present, as in production
+            for _t in hl.all_tickers():
+                if _t not in _full:
+                    _full[_t] = pd.Series(np.linspace(50, 60, len(cal)), index=cal)
+            _cut = lambda ts: {t: (v[v.index < pd.Timestamp(exp)] if t in ts else v) for t, v in _full.items()}
+            _good = _run(_full)
+            if json.loads(_good[1])["error"] or json.loads(_good[1])["last_bar"] != exp.isoformat():
+                f.append("N145 fixture: the first run must book the session")
+            for _t in ("VGT", "KMLM", "GLD"):
+                if _run(_cut({_t})) != _good:
+                    f.append(f"N145: a blanked {_t} must leave the booked session untouched")
+            if _run(_cut(set(_full))) != _good:
+                f.append("N145: a re-run on blanked closes must leave the booked session untouched")
+            if _run(_cut({"QQQ"})) != _good:
+                f.append("N145: one blanked signal fund must leave the booked session untouched")
+            _p = json.loads(_good[1])
+            if not _p.get("funds") or not {"SPY", "QQQ"} <= set(_p["funds"]) or _p["late_funds"] or _p["credit_asof"] != exp.isoformat():
+                f.append(f"N145: the saved status must name its funds and credit date: {_p.get('funds')} {_p.get('credit_asof')}")
+            for _c in ol.CREDIT_PAIR:
+                if _run(_cut({_c})) != _good or _run({t: v for t, v in _full.items() if t != _c}) != _good:
+                    f.append(f"N145: credit prices going backwards ({_c}) must leave the booked session untouched")
+            # late credit: the read is corrected although a held fund is blank by then; the NAV file stays
+            def _fresh(c):
+                for _q in (Path(tmp) / "o").glob("*"):
+                    _q.unlink()
+                return _run(c)
+            _es0 = _G["engine_states"]
+            try:
+                _G["engine_states"] = lambda d: {**_es0(d), "O11": pd.Series(
+                    "OFF" if _asof(d["closes"], "VWEHX") == exp else "OUT", index=d["cal"])}
+                _a1 = _fresh(_cut({"VWEHX"}))
+                _a2 = _run(_cut({"KMLM"}))
+                _o11 = lambda x: next(q["state"] for q in json.loads(x[1])["reads"] if q["engine"] == "O11")
+                if _o11(_a1) != "OUT" or _o11(_a2) != "OFF" or _a2[2] != _a1[2] or "NAVs stay" not in _a2[3]:
+                    f.append(f"review 2: late credit prices must correct the read and leave the NAVs: {_o11(_a1)} {_o11(_a2)}")
+                if _o11(_run(_cut({"QQQ", "KMLM"}))) != "OFF" or _o11(_run(_cut({"VWEHX", "KMLM"}))) != "OFF":
+                    f.append("review 2: a blanked signal fund, or credit going back, never touches the corrected read")
+                if _run(_full)[2] == _a1[2] and _a1[2] != _good[2]:
+                    f.append("review 2: a complete run must still rewrite the NAVs")
+            finally:
+                _G["engine_states"] = _es0
+            _again = _fresh(_full)                              # leave a clean booking behind (only the time stamp may differ)
+            if _again[2:] != _good[2:]:
+                f.append("review 2: the clean booking must be reproducible")
+            _good = _again
+            _c1 = {**_full, "VWEHX": _full["VWEHX"].iloc[:-1]}
+            _st1 = _b0(_c1, None, exp, "T", start=start)["status"]
+            _real = ol.states
+            try:                                               # force dependence on the carried ratio
+                ol.states = lambda kind, lv, *a, **k: (pd.Series("OUT" if pd.isna(lv["CREDIT"].iloc[-1]) else "OFF", index=lv.index)
+                                                       if k.get("credit") else _real(kind, lv, *a, **k))
+                _st2 = _b0(_c1, None, exp, "T", start=start)["status"]
+            finally:
+                ol.states = _real
+            if not _st2.get("provisional") or "PROVISIONAL" not in (_st2.get("warning") or "") or _st1.get("credit_asof") == exp.isoformat():
+                f.append("review 2: a state resting on carried credit must be marked provisional")
+            _pn = {**_p, "funds": ["GLD", "QQQ", "SPY"], "late_funds": []}
+            _night = pd.concat([pd.Series([1.0], index=[cal[-2]]), pd.Series([3.0], index=[cal[-1] + pd.offsets.BDay(1)])])
+            _rn = {"status": {**_p, "funds": ["SPY"]}, "reads": []}
+            _cn = {**closes, "GLD": _night}
+            if "GLD" not in (keep_booked(_pn, _rn, _cn, exp) or ""):
+                f.append("N145: a night-session row must not hide a blanked close, nor a fund only the booked run held")
+            if "GLD" not in (keep_booked(_pn, _rn, {t: v for t, v in closes.items() if t != "GLD"}, exp) or ""):
+                f.append("N145: a fund missing from the fetch counts as blanked")
+            if keep_booked({**_pn, "late_funds": ["GLD", "TLT"]}, _rn, _cn, exp) is not None \
+                    or keep_booked({**_pn, "late_funds": ["GLD"]}, _rn, _cn, exp) is None:
+                f.append("N145: a re-run with fewer gaps than the booked one is written; an equal one is not")
+            _sw = pd.Series(["BAL", "BAL", "DEF"], index=cal[-3:])
+            if not {"VGT", "KMLM", "GLD"} <= _day_funds(_sw, bal, cal[-1]) or "QQQ" not in _day_funds(pd.Series(["OFF", "DEF", "DEF"], index=cal[-3:]), bal, cal[-1]):
+                f.append("N145: the outgoing book's funds count on a switch day and the day after")
+            _p = {k: v for k, v in _p.items() if k not in ("funds", "late_funds", "credit_asof")}      # an older file
+            _p2 = {**_p, "reads": [{**_p["reads"][0], "book_next": {"GLD": 100.0}}]}
+            _gl = pd.Series([1.0, 2.0], index=pd.DatetimeIndex([cal[-2], cal[-1]]))
+            _c3 = {"SPY": closes["SPY"], "QQQ": closes["QQQ"], "GLD": _gl}
+            _r3 = {"status": {"error": None, "reference": _p.get("reference")}, "reads": _p2["reads"]}
+            if keep_booked(_p2, _r3, _c3, exp) is not None:
+                f.append("N145: a complete re-run must be written")
+            if "GLD" not in (keep_booked(_p2, _r3, {**_c3, "GLD": _gl.iloc[:-1]}, exp) or ""):
+                f.append("N145: one blanked held fund must keep the booked session")
+            if "CM" not in (keep_booked({**_p2, "reference": {"state": "BAL"}}, {**_r3, "status": {"error": None}}, _c3, exp) or ""):
+                f.append("N145: a lost reference line must keep the booked session")
+            if keep_booked({**_p2, "reference": None}, {"status": {"error": "credit inputs unreadable"}, "reads": []}, _c3, exp) is None:
+                f.append("N145: any failed re-run of a booked session must be skipped, complete prices or not")
+            _spy = [{**_p["reads"][0], "book_next": {"SPY": 100.0}}]
+            if keep_booked(_p2, {**_r3, "reads": _spy}, {**_c3, "GLD": _gl.iloc[:-1]}, exp) is None:
+                f.append("N145: a fund the booked session holds counts even when the re-run no longer holds it")
+            _nx = exp + timedelta(days=1)
+            if keep_booked(_p, {"status": {"error": "x"}, "reads": []}, closes, _nx) is not None \
+                    or keep_booked({**_p, "error": "x"}, {"status": {"error": "x"}, "reads": []}, closes, exp) is not None \
+                    or keep_booked(None, {"status": {"error": "x"}, "reads": []}, closes, exp) is not None:
+                f.append("N145: a failure on a NEW session, or over a failed one, must still be written")
+            _G["expected_session"] = lambda: _nx
+            _bad = _run(_full)
+            if not json.loads(_bad[1])["error"] or _bad[2] != _good[2]:
+                f.append("N145: a new session with no prices is reported, and nav.csv stays")
+        finally:
+            _G.update(_keep)
+            hl.yf_fetch = _yf
     import builtins as _bi
     _ri = _bi.__import__
     _bi.__import__ = lambda n, *a, **k: (_ for _ in ()).throw(ImportError("t")) if n == "engine_layer" else _ri(n, *a, **k)
