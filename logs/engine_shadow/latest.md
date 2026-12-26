@@ -1,4 +1,4 @@
-# Engine shadow v1.3.1 — 2026-12-24
+# Engine shadow v1.3.2 — 2026-12-24
 
 Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no real money). Balanced is the fixed C3 book (trial 51); live regime (context): `neutral`.
 
@@ -29,4 +29,4 @@ Forward record of the frozen engines from **2026-12-01** (offense_lab rules; no 
 
 Judged at the monthly review against the offense-lab bar; a short record proves little either way.
 
-*engine_shadow.py v1.3.1. Research, not personalized advice.*
+*engine_shadow.py v1.3.2. Research, not personalized advice.*
