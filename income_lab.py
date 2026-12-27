@@ -1,5 +1,5 @@
 """
-income_lab.py  (v1.0.3, 2026-12-26)
+income_lab.py  (v1.0.4, 2026-12-26)
 ─────────────────────────────────
 BOOK C (income book, PAPER ONLY, separate from Books A and B). Pre-registered income trials I1-I5
 (claude/book_c_income_draft_2026-12-26.md; Matt 2026-12-26: "good with the rules"). Bars fixed BEFORE any run on real
@@ -29,10 +29,13 @@ Choices the rules left open, fixed here before any run:
   * the 5.5% check is made in the January review, after the raise decision
   * a CPI month never published (October 2025) is filled by interpolation, one month at most
   * (amended before any result existed: the first run stopped because free BXM files start in March 2002) Cboe's put-write
-    index PUT, the same trade built from puts and T-bills, stands in for BXM only before BXM's first date. PUT's file must
-    reproduce its published 2000 and 2001 returns; its drift is then reset so each year equals BXM's own PUBLISHED return
-    (2000 +7.4%, 2001 -10.9%, 2002 -7.6%), so the stand-in cannot flatter covered calls. BXM must start by 2002-04-30, the
-    two must overlap 120+ months with monthly correlation >= 0.90, and early daily moves must fit the S&P 500's
+    index PUT, the same trade built from puts and T-bills, lends its DAILY SHAPE for the time before BXM's first date. The
+    LEVEL is BXM's own PUBLISHED yearly return (2000 +7.4%, 2001 -10.9%, 2002 -7.6%): the drift is reset inside each year,
+    so at year-ends the stand-in cannot flatter covered calls. PUT's file must reproduce its own published returns, fit the S&P 500's
+    daily moves and correlate >= 0.90 monthly with BXM; if not, the S&P 500 scaled to BXM's up-day and down-day
+    sensitivity lends the shape instead, at the same level (also when PUT's file is unavailable, lacks over 1% of sessions
+    or needs a correction over 10 points a year). This backup was added after a second run stopped on PUT's file, still
+    before any result. BXM itself must start by 2002-04-30
   * BXM (or that stand-in) must exist from 2000-01; if not, I3/I4 are reported from their first date and cannot PASS (and cost no trial)
 
 Guards (abort, nothing written, no trial spent; reviews 1 and 2): inputs late, holed while in use, starting later than they
@@ -65,7 +68,7 @@ import offense_lab as ol
 import oos_lab as oos
 import pilot_lab as pl
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 OUT_DIR, LOG_DIR = Path("data/income_lab"), Path("logs/income_lab")
 START = "2000-01-03"
 COST = 5.0 / 1e4
@@ -318,52 +321,83 @@ def funds_table(closes: dict, cal: pd.DatetimeIndex, bill: pd.Series) -> dict:
 
 # ── inputs ──────────────────────────────────────────────────────────────────
 
-def put_standin(closes: dict, put: pd.Series, cal: pd.DatetimeIndex) -> tuple:
-    """(series, note): PUT up to BXM's first date, its drift reset inside each year so that every calendar year equals
-    BXM's PUBLISHED return (2002: published year divided by what BXM's own file shows after its first date).
-    (None, why) if the file is unfit. The daily shape is PUT's; the level is BXM's."""
-    own = [hl._norm(closes[t]) for t in ("CBOE_BXM", "^BXM") if closes.get(t) is not None and len(closes[t])]
-    if not own:
-        return None, "no covered-call history to compare with"
-    b = min(own, key=lambda x: x.index[0])
-    raw, first = hl._norm(put), b.index[0]
-    y0, y1, y2, y3 = (cal[cal <= pd.Timestamp(d)][-1] for d in ("1999-12-31", "2000-12-31", "2001-12-31", "2002-12-31"))
-    if not y2 < first <= pd.Timestamp(STANDIN_BY) or first not in cal or first not in raw.index or raw.index[0] > y0:
-        return None, f"covered-call history starts {first.date()}, put-write history {raw.index[0].date()}"
-    seg = cal[(cal >= y0) & (cal <= first)]
-    if raw.reindex(seg).notna().mean() < 0.99 or pl.max_gap(raw, seg) > END_TOL or not {y0, y1, y2} <= set(raw.index):
-        return None, "put-write history has holes before covered calls begin"
-    if y3 not in b.index or y3 not in raw.index:
-        return None, "a history lacks the last session of 2002"
-    p = raw.reindex(cal).ffill(limit=END_TOL)
-    for y, a, z in (("2000", y0, y1), ("2001", y1, y2), ("2002", y2, y3)):
-        if abs(p[z] / p[a] - 1 - PUBLISHED["PUT"][y]) > PUB_TOL:
-            return None, f"put-write returned {_p(p[z] / p[a] - 1)} in {y}, Cboe published {_p(PUBLISHED['PUT'][y])}"
-    both = pd.concat([p, b.reindex(cal)], axis=1, keys=["p", "b"]).dropna()
-    m = both.groupby(both.index.to_period("M")).last().pct_change().dropna()
-    if len(m) < 120:
-        return None, "the two histories overlap too little"
-    corr = float(m["p"].corr(m["b"]))
-    if not corr >= STANDIN_CORR:
-        return None, f"put-write and covered calls move together too little (correlation {corr:.2f})"
-    x, spy = p[seg].pct_change().dropna(), hl._norm(closes["SPY"]).reindex(seg).pct_change().dropna()
-    halves = [x[g].corr(spy[g]) for _, g in x.groupby([x.index.year, x.index.month > 6]).groups.items() if len(g) > 40]
-    if not x.corr(spy) >= STANDIN_SPY or not min(halves) >= 0.3 or (x == 0).mean() > 0.02 or \
-            ((x < spy.clip(upper=0) - CC_SLACK) | (x > spy.clip(lower=0) + CC_SLACK)).any():
-        return None, "put-write daily moves before covered calls begin are not believable"
+def pinned(lr: pd.Series, b: pd.Series, first, ys: tuple, caps: tuple) -> tuple:
+    """Shift the drift of daily log returns `lr` evenly inside each year so every calendar year equals BXM's PUBLISHED
+    return (2002: published year divided by what BXM's own file shows after its first date). -> (level, corrections, why)"""
+    y0, y1, y2, y3 = ys
     goal = {"2000": (y0, y1, 1 + PUBLISHED["BXM"]["2000"]), "2001": (y1, y2, 1 + PUBLISHED["BXM"]["2001"]),
             "early 2002": (y2, first, (1 + PUBLISHED["BXM"]["2002"]) / (b[y3] / b[first]))}
-    lr, moved = np.log(p[seg]).diff(), []
+    lr, moved = lr.copy(), []
     for k, (a, z, g) in goal.items():
-        w = (seg > a) & (seg <= z)
+        w = (lr.index > a) & (lr.index <= z)
         d = np.log(g) - lr[w].sum()
-        if abs(d) > (0.05 if k == "early 2002" else 0.10):
-            return None, f"{k} would need a {d:.1%} correction"
+        if abs(d) > caps[k == "early 2002"]:
+            return None, [], f"{k} would need a {d:.1%} correction"
         lr[w] += d / w.sum()
         moved.append(f"{k} {d:+.1%}")
-    return 100 * np.exp(lr.fillna(0.0).cumsum()), (f"covered calls before {first.date()} are Cboe's put-write index, reset to the covered-call index's own "
-                                                    f"published yearly returns ({', '.join(moved)}); monthly correlation since then {corr:.2f}. "
-                                                    "Year-ends are exact, days between them approximate: read a pass or fail by under 2 points as marginal")
+    return 100 * np.exp(lr.fillna(0.0).cumsum()), moved, ""
+
+
+def put_problems(p: pd.Series, raw: pd.Series, b: pd.Series, spy: pd.Series, seg: pd.DatetimeIndex, ys: tuple) -> list:
+    """Every reason PUT's file is unfit to stand in ([] = fit). p = raw on the session calendar, gaps of up to 3 filled."""
+    y0, y1, y2, y3 = ys
+    gone = seg[~seg.isin(raw.index)]
+    if len(gone) > 0.01 * len(seg) or p[seg].isna().any() or p[y3] != p[y3]:
+        return [f"{len(gone)} of {len(seg)} sessions have no row (first: {', '.join(str(d.date()) for d in gone[:5])})"]
+    bad = []
+    for y, a, z in (("2000", y0, y1), ("2001", y1, y2), ("2002", y2, y3)):
+        if abs(p[z] / p[a] - 1 - PUBLISHED["PUT"][y]) > PUB_TOL:
+            bad.append(f"it shows {_p(p[z] / p[a] - 1)} for {y}, Cboe published {_p(PUBLISHED['PUT'][y])}")
+    both = pd.concat([p, b.reindex(p.index)], axis=1, keys=["p", "b"]).dropna()
+    m = both.groupby(both.index.to_period("M")).last().pct_change().dropna()
+    corr = float(m["p"].corr(m["b"])) if len(m) >= 120 else 0.0
+    if not corr >= STANDIN_CORR:
+        bad.append(f"monthly correlation with covered calls {corr:.2f} over {len(m)} months")
+    x, y_ = p[seg].pct_change().dropna(), spy.reindex(seg).pct_change().dropna()
+    halves = [x[g].corr(y_[g]) for _, g in x.groupby([x.index.year, x.index.month > 6]).groups.items() if len(g) > 40]
+    odd = (x < y_.clip(upper=0) - CC_SLACK) | (x > y_.clip(lower=0) + CC_SLACK)
+    if not x.corr(y_) >= STANDIN_SPY or not all(h >= 0.3 for h in halves) or (x == 0).mean() > 0.02 or odd.any():
+        bad.append(f"daily moves not believable (correlation with the S&P 500 {x.corr(y_):.2f}, {int(odd.sum())} odd days)")
+    return bad
+
+
+def standin(closes: dict, put: Optional[pd.Series], cal: pd.DatetimeIndex, why_none: str = "file unavailable") -> tuple:
+    """(series, note): covered calls from the end of 1999 to BXM's first date. The level is always BXM's own published
+    yearly returns. The daily shape is PUT's; if that file is unfit, the S&P 500's, scaled to how BXM has moved with it on
+    up days and on down days since 2002. (None, why) if BXM itself starts too late."""
+    own = [hl._norm(closes[t]) for t in ("CBOE_BXM", "^BXM") if closes.get(t) is not None and len(closes[t])]
+    if not own:
+        return None, "no covered-call history to extend"
+    b = min(own, key=lambda x: x.index[0])
+    first, spy = b.index[0], hl._norm(closes["SPY"]).reindex(cal)
+    b = b.reindex(cal).ffill(limit=END_TOL)
+    ys = tuple(cal[cal <= pd.Timestamp(d)][-1] for d in ("1999-12-31", "2000-12-31", "2001-12-31", "2002-12-31"))
+    if not ys[2] < first <= pd.Timestamp(STANDIN_BY) or first not in cal or b[ys[3]] != b[ys[3]]:
+        return None, f"covered-call history starts {first.date()} or lacks the last session of 2002"
+    seg = cal[(cal >= ys[0]) & (cal <= first)]
+    tail = ". Year-ends match Cboe's published returns, days between them are approximate: read a pass or fail by under {} points as marginal"
+    head = f"before {first.date()}, reset to the covered-call index's own published yearly returns"
+    why = [why_none]
+    if put is not None:
+        raw = hl._norm(put)
+        p = raw.reindex(cal).ffill(limit=END_TOL)
+        why = put_problems(p, raw, b, spy, seg, ys)
+        if not why:
+            lvl, moved, no = pinned(np.log(p[seg]).diff(), b, first, ys, (0.10, 0.05))
+            if lvl is not None:
+                return lvl, f"daily moves from Cboe's put-write index {head} ({', '.join(moved)}){tail.format(2)}"
+            why = [no]
+    r = pd.concat([b.pct_change(fill_method=None), spy.pct_change(fill_method=None)], axis=1, keys=["b", "s"])
+    r = r[r.index > first].dropna()
+    up, dn = (float((r["b"] * r["s"])[g].sum() / (r["s"] ** 2)[g].sum()) for g in (r["s"] > 0, r["s"] < 0))
+    if len(r) < 2500 or not 0.3 <= min(up, dn) <= max(up, dn) <= 0.95 or not r["b"].corr(r["s"]) >= STANDIN_SPY:
+        return None, f"put-write unfit ({'; '.join(why)}) and covered calls do not track the S&P 500 (up {up:.2f}, down {dn:.2f})"
+    s_ = spy[seg].pct_change()
+    lvl, moved, no = pinned(np.log1p(s_.clip(lower=0) * up + s_.clip(upper=0) * dn), b, first, ys, (0.40, 0.15))
+    if lvl is None:
+        return None, f"put-write unfit ({'; '.join(why)}) and {no}: the covered-call file itself may be wrong"
+    return lvl, (f"daily moves from the S&P 500 (x{up:.2f} up, x{dn:.2f} down) {head} ({', '.join(moved)}); "
+                 f"Cboe's put-write file was not used: {'; '.join(why)}{tail.format(4)}. This shape tends to understate the 2000-02 fall by 1 to 2 points of the covered-call slice")
 
 
 def parse_cboe(raw: bytes, name: str = "BXM") -> pd.Series:
@@ -642,7 +676,7 @@ def main(fetch: Optional[Callable] = None, get=None, pause: float = 10.0, fred_k
     prob = bxm_problem(closes)
     if prob:
         cb = hl._norm(closes["CBOE_BXM"]).index
-        if cb[0] > pd.Timestamp(STANDIN_BY) or (end - cb[-1]).days > 5:
+        if cb[0] > pd.Timestamp(START) - pd.Timedelta(days=2) or (end - cb[-1]).days > 5:
             return fail(prob)
         print(f"[income_lab] WARNING: {prob}. Cboe's own file is complete and is used alone.")
         closes.pop("^BXM")
@@ -659,11 +693,12 @@ def main(fetch: Optional[Callable] = None, get=None, pause: float = 10.0, fred_k
     note = ""
     if min((hl._norm(closes[t]).index[0] for t in ("CBOE_BXM", "^BXM") if closes.get(t) is not None and len(closes[t])),
            default=end) > pd.Timestamp(START) - pd.Timedelta(days=2):
+        put, lost = None, ""
         try:
-            st, note = put_standin(closes, parse_cboe(oos.fetch_source(g, "PUT", pause=pause, url=PUT_URL), "PUT"),
-                                   pd.DatetimeIndex(hl._norm(closes["SPY"]).index))
+            put = parse_cboe(oos.fetch_source(g, "PUT", pause=pause, url=PUT_URL), "PUT")
         except Exception as e:
-            st, note = None, f"put-write history unavailable ({type(e).__name__})"
+            lost = f"file unavailable ({type(e).__name__})"
+        st, note = standin(closes, put, pd.DatetimeIndex(hl._norm(closes["SPY"]).index), lost)
         if st is not None:
             closes["PUT_STANDIN"] = st
     o11 = ol.run_candidate("O11", ol.build_data(closes), balanced)["nav"]
@@ -907,7 +942,7 @@ def selftest() -> dict:
             dn = bx * np.exp(-0.0001 * n_)                                           # poorer than covered calls: raised to their level too
             was = dict(PUBLISHED["PUT"])
             PUBLISHED["PUT"] = {y: yr(dn, y) for y in ("2000", "2001", "2002")}
-            got, why = put_standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":]}, dn, pd.DatetimeIndex(cl["SPY"].index))
+            got, why = standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":]}, dn, pd.DatetimeIndex(cl["SPY"].index))
             PUBLISHED["PUT"] = was
             if got is None or not near(yr(got, "2000"), yr(bx, "2000"), 1e-9) or not near(got.iloc[-1] / got[:"2001-12-31"].iloc[-1],
                                                                                           bx["2002-03-22"] / bx[:"2001-12-31"].iloc[-1], 1e-9):
@@ -922,24 +957,38 @@ def selftest() -> dict:
             smooth[w_] = np.exp(np.linspace(np.log(up[w_[0]]), np.log(up[w_[-1]]), len(w_)) + 0.0002 * (np.arange(len(w_)) % 2))
             step = up.where(up.index < pd.Timestamp("2001-06-15"), up * 1.025)
             lone = up.where(up.index < pd.Timestamp("2003-01-02"), 100 * np.exp(np.cumsum(np.random.default_rng(5).normal(0, 0.01, len(up)))))
-            for nm, pt_, want in (("unlike", lone, "too little"), ("alsolate", up["2001-01-01":], "history starts"), ("sparse", up[keep], "holes"),
-                                  ("flat", flat, "believable"), ("step", step, "published"), ("smooth half", smooth, "believable"), ("no year-end", up.drop(pd.Timestamp("2002-12-31")), "last session of 2002"),
-                                  ("nojoin", up.drop(pd.Timestamp("2002-03-22")), "history starts")):
-                got, why = put_standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":]}, pt_, pd.DatetimeIndex(cl["SPY"].index))
-                if got is not None or want not in why:
-                    f.append(f"{nm}: an unfit stand-in must be refused for the right reason: {why}")
+            for nm, pt_, want in (("unlike", lone, "correlation with covered"), ("alsolate", up["2001-01-01":], "no row"), ("sparse", up[keep], "no row"),
+                                  ("flat", flat, "believable"), ("step", step, "published"), ("smooth half", smooth, "believable"), ("no 2002", up[:"2002-10-01"], "no row"), ("missing", None, "gone")):
+                got, why = standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":]}, pt_, pd.DatetimeIndex(cl["SPY"].index), "gone")
+                if got is None or "was not used" not in why or want not in why or "S&P 500 (x" not in why:
+                    f.append(f"{nm}: an unfit put-write file gives way to the S&P 500's shape, with the reason: {why}")
+                elif not near(yr(got, "2000"), yr(bx, "2000"), 1e-9) or not near(yr(got, "2001"), yr(bx, "2001"), 1e-9) or \
+                        not near(got.iloc[-1] / got[:"2001-12-31"].iloc[-1], bx["2002-03-22"] / bx[:"2001-12-31"].iloc[-1], 1e-9):
+                    f.append(f"{nm}: the level is the covered-call index's whatever lends the shape")
+            for nm, pt_ in (("no join row", up.drop(pd.Timestamp("2002-03-22"))), ("no year-end row", up.drop(pd.Timestamp("2002-12-31")))):
+                got, why = standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":]}, pt_, pd.DatetimeIndex(cl["SPY"].index))
+                if got is None or "was not used" in why or got.index[-1] != pd.Timestamp("2002-03-22"):
+                    f.append(f"{nm}: one missing row does not matter: {why}")
+            got, why = standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":]}, None, pd.DatetimeIndex(cl["SPY"].index))
+            g_, t_ = got.pct_change().dropna(), bx.pct_change()
+            if not 0.55 < g_.std() / cl["SPY"].pct_change()[g_.index].std() < 0.65 or g_.corr(t_[g_.index]) < 0.95:
+                f.append("the S&P 500 shape is scaled to how covered calls move")
+            if standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":].drop(pd.Timestamp("2002-12-31"))}, up, pd.DatetimeIndex(cl["SPY"].index))[0] is None:
+                f.append("one missing covered-call row at the year-end does not matter")
+            nz = np.random.default_rng(8).normal(0, 0.02, len(bx))
+            noisy = (bx * np.exp(np.cumsum(nz - np.where(bx.index < pd.Timestamp("2003-01-01"), nz, 0))))["2002-03-22":]
+            for bad_b in (bx["2002-05-02":], bx["2002-03-22":].drop(bx["2002-12-24":"2003-01-03"].index), bx["2002-03-22":] * 0 + 100, cl["SPY"]["2002-03-22":], noisy,
+                          bx["2002-03-22":] * np.exp(0.5 * np.clip(np.arange(len(bx["2002-03-22":])) / 200, 0, 1))):
+                if standin({"SPY": cl["SPY"], "CBOE_BXM": bad_b}, None, pd.DatetimeIndex(cl["SPY"].index))[0] is not None:
+                    f.append("covered calls that start late, lack a year-end or do not track the S&P 500 cannot be extended")
             rcx, o = go(late, "sparse", cboe(up[keep]))
-            if rcx != 1 or o.exists():
-                f.append("an unfit stand-in must not spend the test")
-            if go(late, "sparse2", cboe(up[keep]), True)[0] != 0:
-                f.append("a refused stand-in must leave the deliberate short run possible")
-            elif "NOT USED" not in json.loads((Path(td) / "sparse2" / "summary.json").read_text())["standin"]:
-                f.append("a refused stand-in must be recorded")
+            if rcx != 0 or "not used" not in json.loads((o / "summary.json").read_text())["standin"]:
+                f.append("the report must say which shape was used")
             wide = up.where(~((up.index > pd.Timestamp("2001-12-31")) & (up.index < pd.Timestamp("2002-12-31"))),
                             up * np.where(up.index <= pd.Timestamp("2002-03-22"), np.exp(0.08 * np.clip((up.index - pd.Timestamp("2001-12-31")).days, 0, 81) / 81),
                                           np.exp(0.08 * np.clip((pd.Timestamp("2002-12-31") - up.index).days, 0, 284) / 284)))
-            got, why = put_standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":]}, wide, pd.DatetimeIndex(cl["SPY"].index))
-            if got is not None or "correction" not in why:
+            got, why = standin({"SPY": cl["SPY"], "CBOE_BXM": bx["2002-03-22":]}, wide, pd.DatetimeIndex(cl["SPY"].index))
+            if got is None or "was not used: early 2002 would need" not in why:
                 f.append(f"a large early-2002 correction must be refused: {why}")
         finally:
             PUBLISHED.clear()
