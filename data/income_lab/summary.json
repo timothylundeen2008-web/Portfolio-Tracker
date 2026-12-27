@@ -1,0 +1,366 @@
+{
+ "version": "1.0.4",
+ "asof": "2026-12-27",
+ "chosen": null,
+ "passed": [],
+ "judged": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5"
+ ],
+ "fails": {
+  "I1": [
+   "1 drop"
+  ],
+  "I2": [
+   "1 drop",
+   "3 principal",
+   "4 hurdle"
+  ],
+  "I3": [
+   "3 principal",
+   "4 hurdle"
+  ],
+  "I4": [
+   "1 drop",
+   "3 principal",
+   "4 hurdle"
+  ],
+  "I5": [
+   "4 hurdle"
+  ]
+ },
+ "figs": {
+  "I1": {
+   "max_dd": -0.23544423489047817,
+   "real_pay_min": 0.8256897705541641,
+   "end_median": 0.9271417061655471,
+   "end_worst": 0.6538271101182247,
+   "win": {
+    "all": 0.8235294117647058,
+    "first": 0.6470588235294118,
+    "second": 1.0
+   }
+  },
+  "I2": {
+   "max_dd": -0.26396645340107505,
+   "real_pay_min": 0.83919404250248,
+   "end_median": 0.8942449568412714,
+   "end_worst": 0.724034753773379,
+   "win": {
+    "all": 0.7352941176470589,
+    "first": 0.47058823529411764,
+    "second": 1.0
+   }
+  },
+  "I3": {
+   "max_dd": -0.17389504626360752,
+   "real_pay_min": 0.8581359642985624,
+   "end_median": 0.7754265449791531,
+   "end_worst": 0.6246078921923425,
+   "win": {
+    "all": 0.5147058823529411,
+    "first": 0.0392156862745098,
+    "second": 0.9901960784313726
+   }
+  },
+  "I4": {
+   "max_dd": -0.255864708084497,
+   "real_pay_min": 0.8334064973817733,
+   "end_median": 0.8020413955116897,
+   "end_worst": 0.6566139789260045,
+   "win": {
+    "all": 0.5637254901960784,
+    "first": 0.12745098039215685,
+    "second": 1.0
+   }
+  },
+  "I5": {
+   "max_dd": -0.10408705457823031,
+   "real_pay_min": 0.8702962440453093,
+   "end_median": 0.9018495937592187,
+   "end_worst": 0.7777722501856328,
+   "win": {
+    "all": 0.7990196078431373,
+    "first": 0.5980392156862745,
+    "second": 1.0
+   }
+  },
+  "I0": {
+   "max_dd": -0.1380429338137502,
+   "real_pay_min": 0.7062768105762856,
+   "end_median": 0.7718060907235056,
+   "end_worst": 0.5082458783520606,
+   "win": null
+  }
+ },
+ "cc_vs_i1": {
+  "I3": 0.10294117647058823,
+  "I4": 0.07352941176470588
+ },
+ "cc_place": [],
+ "bxm_ok": true,
+ "standin": "daily moves from the S&P 500 (x0.62 up, x0.70 down) before 2002-03-22, reset to the covered-call index's own published yearly returns (2000 +24.1%, 2001 +6.0%, early 2002 +3.2%); Cboe's put-write file was not used: 556 of 557 sessions have no row (first: 1999-12-31, 2000-01-03, 2000-01-04, 2000-01-05, 2000-01-06). Year-ends match Cboe's published returns, days between them are approximate: read a pass or fail by under 4 points as marginal. This shape tends to understate the 2000-02 fall by 1 to 2 points of the covered-call slice",
+ "funds": {
+  "TSPY": {
+   "months": 28.3,
+   "since": "2024-08-16",
+   "beta": 0.9168702003929774,
+   "fund": 0.13949471397506819,
+   "owns": 0.14622677401237905,
+   "twin": 0.13841456124956242,
+   "gap": {
+    "all": 0.0010801527255057675,
+    "first": 0.007531620526274541,
+    "second": -0.004863984698757706
+   },
+   "dd_fund": -0.18015304324558967,
+   "dd_owns": -0.18755227033294308,
+   "eligible": false,
+   "why": [
+    "28 months of history (needs 36)",
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "SPY",
+   "payout": 0.14971159482253937
+  },
+  "GPIX": {
+   "months": 37.8,
+   "since": "2023-10-30",
+   "beta": 0.8791594356293639,
+   "fund": 0.20300665361087722,
+   "owns": 0.22143280522128084,
+   "twin": 0.20025744291372827,
+   "gap": {
+    "all": 0.0027492106971489516,
+    "first": -0.008858904834906145,
+    "second": 0.01358705688595574
+   },
+   "dd_fund": -0.17501087883037547,
+   "dd_owns": -0.18755227033294297,
+   "eligible": false,
+   "why": [
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "SPY",
+   "payout": 0.0866654511582956
+  },
+  "SPYI": {
+   "months": 51.8,
+   "since": "2022-08-31",
+   "beta": 0.7771927770613447,
+   "fund": 0.13452897109428363,
+   "owns": 0.17104411918047902,
+   "twin": 0.14442842593879623,
+   "gap": {
+    "all": -0.0098994548445126,
+    "first": -0.027233687464531364,
+    "second": 0.006831164910993781
+   },
+   "dd_fund": -0.1647474325403122,
+   "dd_owns": -0.1875522703329433,
+   "eligible": false,
+   "why": [
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "SPY",
+   "payout": 0.12359632919711783
+  },
+  "QQQI": {
+   "months": 34.8,
+   "since": "2024-01-31",
+   "beta": 0.8339637782420555,
+   "fund": 0.15506365680911638,
+   "owns": 0.1832065095764357,
+   "twin": 0.16290728447023062,
+   "gap": {
+    "all": -0.007843627661114239,
+    "first": 0.005470021590898044,
+    "second": -0.02042633597261223
+   },
+   "dd_fund": -0.19998351227789357,
+   "dd_owns": -0.22768310164917438,
+   "eligible": false,
+   "why": [
+    "35 months of history (needs 36)",
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "QQQ",
+   "payout": 0.14935124170299807
+  },
+  "GPIQ": {
+   "months": 37.8,
+   "since": "2023-10-30",
+   "beta": 0.8744402362901388,
+   "fund": 0.22348483373995776,
+   "owns": 0.24849953265834102,
+   "twin": 0.22412218478775725,
+   "gap": {
+    "all": -0.0006373510477994948,
+    "first": -0.010809663732319175,
+    "second": 0.00882986194459412
+   },
+   "dd_fund": -0.21058617409747893,
+   "dd_owns": -0.22768310164917427,
+   "eligible": false,
+   "why": [
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "QQQ",
+   "payout": 0.10821479996490457
+  },
+  "JEPQ": {
+   "months": 55.7,
+   "since": "2022-05-05",
+   "beta": 0.7345793322992561,
+   "fund": 0.13870039199684547,
+   "owns": 0.17729534728677598,
+   "twin": 0.14597421166311997,
+   "gap": {
+    "all": -0.007273819666274495,
+    "first": -0.008656472942730531,
+    "second": -0.005889601731189353
+   },
+   "dd_fund": -0.20069910605290753,
+   "dd_owns": -0.22768310164917438,
+   "eligible": false,
+   "why": [
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "QQQ",
+   "payout": 0.11773270790391366
+  },
+  "QYLD": {
+   "months": 156.4,
+   "since": "2013-12-13",
+   "beta": 0.6075417699462551,
+   "fund": 0.08097756177046311,
+   "owns": 0.18316786181021594,
+   "twin": 0.12201882746561288,
+   "gap": {
+    "all": -0.041041265695149765,
+    "first": -0.053940883920813976,
+    "second": -0.02792091328565438
+   },
+   "dd_fund": -0.24752778916359186,
+   "dd_owns": -0.35118727489929324,
+   "eligible": false,
+   "why": [
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "QQQ",
+   "payout": 0.11299304359191287
+  },
+  "IWMI": {
+   "months": 29.9,
+   "since": "2024-06-26",
+   "beta": 0.792216454125266,
+   "fund": 0.12547508622044412,
+   "owns": 0.13633107782649523,
+   "twin": 0.12039734833870064,
+   "gap": {
+    "all": 0.005077737881743483,
+    "first": -0.011458299956036866,
+    "second": 0.021147352616934345
+   },
+   "dd_fund": -0.2388100729648951,
+   "dd_owns": -0.2750307885866735,
+   "eligible": false,
+   "why": [
+    "30 months of history (needs 36)",
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "IWM",
+   "payout": 0.15587484968901544
+  },
+  "XLEI": {
+   "months": 16.8,
+   "since": "2025-07-31",
+   "beta": 0.671729790009153,
+   "fund": 0.24545942475584326,
+   "owns": 0.32106316382139477,
+   "twin": 0.22757662807015233,
+   "gap": {
+    "all": 0.017882796685690927,
+    "first": -0.0008114645818666499,
+    "second": 0.03439643337919174
+   },
+   "dd_fund": -0.1498915702821233,
+   "dd_owns": -0.18651805950597122,
+   "eligible": false,
+   "why": [
+    "17 months of history (needs 36)",
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "XLE",
+   "payout": 0.21755603171664473
+  },
+  "WEEI": {
+   "months": 31.7,
+   "since": "2024-05-02",
+   "beta": 0.7628153533702443,
+   "fund": 0.1292391632160701,
+   "owns": 0.15627000361492094,
+   "twin": 0.1339012711528753,
+   "gap": {
+    "all": -0.004662107936805215,
+    "first": 0.0012893893812360169,
+    "second": -0.011816086582117524
+   },
+   "dd_fund": -0.1878268633164657,
+   "dd_owns": -0.2013729376105423,
+   "eligible": false,
+   "why": [
+    "32 months of history (needs 36)",
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "XLE",
+   "payout": 0.12319197187836295
+  },
+  "IGLD": {
+   "months": 69.7,
+   "since": "2021-03-05",
+   "beta": 0.8151647106742586,
+   "fund": 0.08976790842839999,
+   "owns": 0.13571298975656698,
+   "twin": 0.11924665565504444,
+   "gap": {
+    "all": -0.029478747226644453,
+    "first": -0.01953186878763402,
+    "second": -0.0404920660941408
+   },
+   "dd_fund": -0.32670915351909946,
+   "dd_owns": -0.34892115529127343,
+   "eligible": false,
+   "why": [
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "GLD",
+   "payout": 0.11223806581642481
+  },
+  "IAUI": {
+   "months": 18.6,
+   "since": "2025-06-06",
+   "beta": 0.7641105284319542,
+   "fund": 0.0039755174735027765,
+   "owns": 0.04753189053822138,
+   "twin": 0.05241608554533195,
+   "gap": {
+    "all": -0.04844056807182917,
+    "first": -0.026269436622206044,
+    "second": -0.05439369531179772
+   },
+   "dd_fund": -0.30957799040722056,
+   "dd_owns": -0.34892115529127377,
+   "eligible": false,
+   "why": [
+    "19 months of history (needs 36)",
+    "does not beat its same-risk mix by 0.5 pt/yr throughout"
+   ],
+   "owns_ticker": "GLD",
+   "payout": 0.12612125574965827
+  }
+ }
+}
