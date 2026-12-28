@@ -1,5 +1,5 @@
 """
-model_book.py  (v1 — October 2026; N140 re-mark report 2026-12-10)
+model_book.py  (v1 — October 2026; N140 re-mark report 2026-12-10; N149 trading costs 2026-12-27)
 ──────────────────────────────────
 The MODEL PORTFOLIO: what you SHOULD hold, tracked as if it were real, so
 the framework can be battle-tested before any real money follows it.
@@ -15,7 +15,7 @@ the framework's own answer, every session:
                   (blocked adds parked in SGOV), after the circuit breaker
   NAV           = the value of holding yesterday's should_hold through
                   today's closes (daily rebalanced to target — a model,
-                  not a broker statement; no costs, no taxes)
+                  not a broker statement; trading costs from 2026-12-28, no taxes)
   drawdown      = NAV vs its running peak
 
 PORTFOLIO-LEVEL CIRCUIT BREAKER
@@ -65,6 +65,13 @@ ENGINE LAYER  (v1.2 — 2026-11-13, Matt: "option 2")
   gap), the previous row's engine state is held, never guessed. Rows booked
   before the engine went live keep their record (decisions are never rewritten).
 
+TRADING COSTS  (N149 — 2026-12-27, Matt: yes)
+  From the 2026-12-28 session, a change in the weights costs 5 bp per unit of
+  one-way turnover, taken from that session's NAV: the same charge as the engine
+  shadow and every lab (hedge_lab.simulate). Rows before that date are never
+  charged, so the record already published does not move. Daily rebalancing back
+  to unchanged targets stays free, as in the labs.
+
 PERSISTENCE
   data/model_book.csv, one row per session (idempotent per session). On the
   first run it is RECONSTRUCTED from logs/daily_log.csv (the regime each
@@ -97,6 +104,9 @@ REMARK_WINDOW = 30      # trailing rows re-marked from stored weights every run
 RESTATE_PTS = 0.25      # N140: a re-mark that moves a past row's drawdown this much is reported
 SLEEVE_PTS = 0.05       # N140: a sleeve whose re-marked day moved the book this much is named
 SUSPECT_DAY = 0.15      # N140: a held sleeve's one-day move this large is flagged (missing payout or bad print)
+
+COST_BPS = 5.0          # N149: per unit of one-way turnover, as in the shadow and the labs
+COST_FROM = "2026-12-28"                    # first session charged; earlier rows are the published record
 
 COLS = ["date", "regime", "nav", "peak", "drawdown_pct", "breaker", "release_count",
         "warn", "source", "weights", "engine"]
@@ -173,6 +183,14 @@ def _book_return(closes: dict, weights: dict, d0, d1) -> tuple:
     return r, (have / tot if tot else 1.0)
 
 
+def switch_cost(prev_w: dict, w: dict, d) -> float:
+    """N149: share of NAV paid at d's close to move from prev_w to w (0 before COST_FROM)."""
+    if pd.Timestamp(d) < pd.Timestamp(COST_FROM):
+        return 0.0
+    turn = sum(abs(float(w.get(k, 0.0)) - float(prev_w.get(k, 0.0))) for k in set(w) | set(prev_w)) / 2.0
+    return turn / 100.0 * COST_BPS / 1e4
+
+
 def remark(book: pd.DataFrame, closes: dict, window: int = REMARK_WINDOW) -> pd.DataFrame:
     """Recompute NAV / peak / drawdown / warn for the trailing `window` rows
     from each row's STORED weights and the closes now available. Rows whose
@@ -192,7 +210,8 @@ def remark(book: pd.DataFrame, closes: dict, window: int = REMARK_WINDOW) -> pd.
             step = (float(book.loc[i, "nav"]) / old_prev - 1) if old_prev else 0.0
             nav = float(prev["nav"]) * (1 + step)
         else:
-            nav = float(prev["nav"]) * (1 + r)
+            w_cur = json.loads(cur["weights"]) if isinstance(cur["weights"], str) else cur["weights"]
+            nav = float(prev["nav"]) * (1 + r) * (1 - switch_cost(w_prev, w_cur, cur["date"]))
         peak = max(float(prev["peak"]), nav)
         dd = (nav / peak - 1) * 100
         b.loc[i, "nav"] = round(nav, 4)
@@ -359,10 +378,15 @@ def advance(book: pd.DataFrame, session: date, regime_by_date: dict, prices: dic
             w = engine["overlay"](est, base_w)
         else:
             w = apply_breaker(base_w, reg) if state == "ON" else dict(base_w)
+        w = {k: round(float(v), 2) for k, v in w.items()}
+        if rows:                                                  # N149: paid at the close that trades
+            nav *= 1 - switch_cost(w_prev, w, d)
+            peak = max(float(prev["peak"]), nav)
+            dd = (nav / peak - 1) * 100
         rows.append({"date": d, "regime": reg, "nav": round(nav, 4), "peak": round(peak, 4),
                      "drawdown_pct": round(dd, 2), "breaker": state, "release_count": rc,
                      "warn": dd <= WARN_DD, "source": "live" if is_today else source,
-                     "weights": json.dumps({k: round(float(v), 2) for k, v in w.items()}),
+                     "weights": json.dumps(w),
                      "engine": est})
     out = pd.DataFrame(rows, columns=COLS)
     out["date"] = pd.to_datetime(out["date"]).dt.strftime("%Y-%m-%d")
@@ -529,6 +553,38 @@ def selftest() -> dict:
         f.append("turning the engine on must not rewrite earlier rows")
     if mixed["breaker"].iloc[-1] != "ENGINE" or json.loads(mixed["weights"].iloc[-1]) != {"SGOV": 100.0}:
         f.append("the first engine row must use the engine's book")
+    # N149: trading costs — charged once, on the session that trades, from COST_FROM; equal to the shadow's formula
+    dc = pd.bdate_range("2026-12-22", periods=8)                 # 12-22 .. 12-31
+    pc = {t: pd.DataFrame({"Close": 100 * np.cumprod(1 + np.random.default_rng(i).normal(0, .01, 8))}, index=dc)
+          for i, t in enumerate(("SPY", "SGOV", "GLD", "TLT", "VGT"))}
+    A, B = {"SGOV": 60.0, "GLD": 20.0, "TLT": 20.0}, {"VGT": 80.0, "SGOV": 10.0, "GLD": 10.0}
+    plan = dict(zip(dc, (A, B, B, B, A, A, B, B)))               # trades 12-23 (free), 12-28, 12-30
+    go = lambda bk0, d_: advance(bk0, d_.date(), {dc[0]: "x"}, pc, lambda r_, d2: plan[pd.Timestamp(d2)], "x",
+                                 engine={"state_for": lambda d2: "BAL", "overlay": lambda s_, w_: dict(w_)})
+    cb = go(pd.DataFrame(), dc[-1])
+    cl_, exp_n = {t: _close(pc, t) for t in pc}, 100.0
+    for i in range(1, 8):
+        r_ = sum(plan[dc[i - 1]][t] / 100 * (cl_[t].iloc[i] / cl_[t].iloc[i - 1] - 1) for t in plan[dc[i - 1]])
+        exp_n *= (1 + r_) * (1 - (0.0004 if str(dc[i].date()) in ("2026-12-28", "2026-12-30") else 0.0))
+        if abs(float(cb["nav"].iloc[i]) - exp_n) > 2e-3:
+            f.append(f"N149: {dc[i].date()} NAV {cb['nav'].iloc[i]} vs {exp_n:.4f} (80% turnover costs 0.04% from 12-28 only)")
+            break
+    rm = remark(cb.assign(date=pd.to_datetime(cb["date"])), cl_)
+    if (rm["nav"].astype(float) - cb["nav"].astype(float)).abs().max() > 2e-3:
+        f.append("N149: a re-mark keeps the cost, once")
+    day = pd.DataFrame()
+    for d_ in dc:
+        day = go(go(day, d_), d_)                                 # booked nightly, each night twice
+    if (day["nav"].astype(float) - cb["nav"].astype(float)).abs().max() > 2e-3:
+        f.append("N149: nightly re-runs never charge twice")
+    pu = {t: pd.DataFrame({"Close": 100 * 1.005 ** np.arange(8.0)}, index=dc) for t in pc}
+    hi = advance(pd.DataFrame(), dc[-1].date(), {dc[0]: "x"}, pu, lambda r_, d2: plan[pd.Timestamp(d2)], "x")
+    if not np.allclose(hi["peak"].astype(float), hi["nav"].astype(float)) or (hi["drawdown_pct"].astype(float) != 0).any():
+        f.append("N149: at a new high the peak is the NAV after costs")
+    if (COST_FROM, COST_BPS) != ("2026-12-28", 5.0) or switch_cost(A, B, "2026-12-24") or abs(switch_cost(A, B, "2026-12-28") - 4e-4) > 1e-12:
+        f.append("N149: Defense to Balanced-size turnover of 80% costs 4 bp, from 2026-12-28")
+    if (cb["peak"].astype(float) < cb["nav"].astype(float) - 1e-9).any() or (cb["drawdown_pct"].astype(float) > 0).any():
+        f.append("N149: peak and drawdown follow the NAV after costs")
     # N140: re-mark report — a payout Yahoo adds late (the 12-03 PDBC case) is named, a quiet re-run is not
     d5 = pd.bdate_range("2026-12-01", periods=5)
     bk = pd.DataFrame({"date": d5, "regime": "x", "nav": 100.0, "peak": 100.0, "drawdown_pct": 0.0,

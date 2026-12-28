@@ -1130,10 +1130,11 @@ if _SW:
 st.markdown("---")
 
 # ─── TABS ─────────────────────────────────────────────────────────────────────
-(tab_dec,tab_bb,tab1,tab2,tab3,tab4,tab5,tab6,tab7,tab8,tab9,tab_sug,tab_cand,tab_exp,
+(tab_dec,tab_bb,tab_bc,tab1,tab2,tab3,tab4,tab5,tab6,tab7,tab8,tab9,tab_sug,tab_cand,tab_exp,
  tab_swing, tab_13f, tab_logs) = st.tabs([
     "📍 Decision",
     "🎛️ Book B (yours)",
+    "💵 Book C (income)",
     "🏠 Overview",
     "📈 Holding vs Benchmark",
     "🗂️ Category Performance",
@@ -1166,6 +1167,14 @@ with tab_bb:
         mix_panel.render(st)
     except Exception as _e:
         st.error(f"Book B could not load ({type(_e).__name__}: {_e}). Nothing was changed; the other tabs are unaffected.")
+
+# ─── BOOK C (2026-12-27): the paper income book; read-only, nothing here trades or saves ───
+with tab_bc:
+    try:
+        import income_panel
+        income_panel.render(st)
+    except Exception as _e:
+        st.error(f"Book C could not load ({type(_e).__name__}: {_e}). The other tabs are unaffected.")
 
 # ════════════════════════════════════════════════════════════
 # TAB 1 — OVERVIEW
@@ -1766,7 +1775,7 @@ with tab4:
                    f"on $100,000 (NAV {_sm.get('nav', 0):.2f}), tracked since "
                    f"{_sm.get('since')}. Regime targets → entry gate (adds must be above a rising 200-day and "
                    "their 50-day; blocked adds wait in SGOV) → circuit breaker. A model, not a broker "
-                   "statement: daily-rebalanced, before costs and taxes. Full reasoning: Logs tab → "
+                   "statement: daily-rebalanced, 0.05% trading costs from 2026-12-28, before taxes. Full reasoning: Logs tab → "
                    "Consolidated brief, sections 3 and 8.")
         if _mdl.get("conclusion"):
             st.info(_mdl["conclusion"])
@@ -1860,7 +1869,7 @@ with tab4:
                 f"{_st['n']} sessions from {_st['since']}; the first {_st['n_reconstructed']} are "
                 "RECONSTRUCTED (the framework replayed on past data, so they flatter the model — weigh the "
                 "live period more)." + _lv + " Same dividend-adjusted closes as the model book; daily-rebalanced, "
-                "before costs and taxes; 60/40 = 60% SPY / 40% AGG. This is the model's own NAV, "
+                "model after 0.05% trading costs from 2026-12-28, before taxes; 60/40 = 60% SPY / 40% AGG. This is the model's own NAV, "
                 "not the static-weight chart on the Overview tab.")
     else:
         st.info("The model portfolio appears here after the next Consolidated Daily Brief run "

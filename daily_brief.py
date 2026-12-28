@@ -3124,7 +3124,7 @@ def render_md(b: dict) -> str:
                      + (f"{_bm['spy_pct']:+.2f}%" if _bm.get("spy_pct") is not None else "n/a")
                      + " · 60/40 (SPY/AGG, daily rebalanced) "
                      + (f"{_bm['sixty_forty_pct']:+.2f}%" if _bm.get("sixty_forty_pct") is not None else "n/a")
-                     + " _(before costs and taxes)_")
+                     + " _(model after 0.05% trading costs from 2026-12-28; before taxes)_")
         _gcol = ("Entry gate (info only: Balanced is held ungated)" if md_.get("balanced_fixed")
                  else "Entry gate (adds)")
         L += ["", f"| Sleeve | Should hold | Change today | {_gcol} | Hold trend (200-day) "
@@ -3190,7 +3190,7 @@ def render_md(b: dict) -> str:
         if md_.get("actions"):
             L += ["", "**Authorized today:**", *[f"- {x}" for x in md_["actions"]]]
         L.append("_Model: regime targets → entry gate (blocked adds parked in SGOV) → circuit breaker "
-                 "(halve risk sleeves at −8% drawdown). Daily-rebalanced, before costs and taxes._")
+                 "(halve risk sleeves at −8% drawdown). Daily-rebalanced; 0.05% trading costs on weight changes from 2026-12-28; before taxes._")
     pf = b["portfolio"]
     if pf.get("available"):
         L += ["", "**Your real positions vs the model** (ledger)"]

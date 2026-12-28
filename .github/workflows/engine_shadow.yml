@@ -18,7 +18,7 @@ concurrency:
 jobs:
   shadow:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -91,4 +91,42 @@ jobs:
         if: always() && steps.bookb.outputs.rc != '0' && steps.bookb.outcome == 'success'
         run: |
           echo "::error::Book B was not booked. The engine shadow above is saved. See the Book B step."
+          exit 1
+
+      # Book C (income_book.py): paper income book, after Book B because its watch-only O11 line reads Book B's record.
+      - name: Book C - selftest and record
+        id: bookc
+        timeout-minutes: 8
+        if: always() && steps.shadow.outcome == 'success'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          set +e
+          python income_book.py --selftest && { git pull --rebase --autostash origin main || git rebase --abort 2>/dev/null || true; python income_book.py; }
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: Book C - save
+        if: always() && steps.shadow.outcome == 'success'
+        run: |
+          for p in data/income_book logs/income_book; do if [ -e "$p" ]; then git add "$p"; fi; done
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "book C: $(date -u +%Y-%m-%dT%H:%MZ)"
+            ok=0
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub after 3 tries."; exit 1; fi
+          fi
+          if [ -f logs/income_book/latest.md ]; then cat logs/income_book/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Book C - report a failure
+        if: always() && steps.shadow.outcome == 'success' && steps.bookc.outputs.rc != '0'
+        run: |
+          if [ "${{ steps.bookc.outcome }}" = "failure" ]; then
+            echo "::error::Book C ran out of time. Its held book may already be saved; the extras may not be. See the Book C step."
+          else
+            echo "::error::Book C was not booked. Everything above it is saved. See the Book C step."
+          fi
           exit 1
