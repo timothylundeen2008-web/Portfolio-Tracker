@@ -197,6 +197,20 @@ def upcoming_macro(within_days: int = 7, today: date | None = None) -> list[dict
     return sorted(events, key=lambda e: e["days_away"])
 
 
+def fomc_minutes(within_days: int = 7, today: date | None = None) -> list[dict]:
+    """FOMC minutes due inside the window. The Fed publishes them three weeks
+    after the decision, 2:00 PM ET. Computed, information only: not a binary
+    event, so never in upcoming_macro() and never a blackout."""
+    t = today or date.today()
+    out = []
+    for d in _parse(FOMC_ALL):
+        m = d + timedelta(days=21)
+        if 0 <= (m - t).days <= within_days:
+            out.append({"event": "FOMC minutes", "date": m.isoformat(), "days_away": (m - t).days,
+                        "decision": d.isoformat(), "time": "2:00 PM ET", "blackout": False, "computed": True})
+    return out
+
+
 def earnings_dates(tickers: list[str]) -> dict:
     """
     Best-effort next-earnings date per ticker. ADVISORY ONLY.
@@ -305,6 +319,11 @@ def selftest() -> dict:
         f.append(f"with no date ahead, coverage must be STALE: {cs['status']}")
     if not [e for e in upcoming_macro(3, today=date(2028, 11, 5)) if e["event"] == "ELECTION"]:
         f.append("elections must keep appearing after every typed list has expired (computed, not typed)")
+    mn = fomc_minutes(7, today=date(2026, 12, 24))
+    if len(mn) != 1 or mn[0]["date"] != "2026-12-30" or mn[0]["blackout"]:
+        f.append(f"minutes of the 12-09 decision are due 12-30 and are not a blackout: {mn}")
+    if fomc_minutes(5, today=date(2026, 12, 24)) or any("minutes" in e["event"] for e in upcoming_macro(30, today=date(2026, 12, 24))):
+        f.append("minutes must respect the window and stay out of the binary-event list")
     return {"ok": not f, "failures": f}
 
 

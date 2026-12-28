@@ -465,6 +465,17 @@ def evaluate(benchmark: str = "SPY", closes: Optional[dict] = None,
     return pd.DataFrame(out)
 
 
+def separate_windows(dates, sessions: int) -> int:
+    """How many of these signal dates give forward windows that do not overlap.
+    Twenty signals in one month share one month of market; they are not twenty tests."""
+    ds = sorted({pd.Timestamp(x).date() for x in dates})
+    k, last = 0, None
+    for d in ds:
+        if last is None or np.busday_count(last, d) >= sessions:
+            k, last = k + 1, d
+    return k
+
+
 def base_rates(benchmark: str = "SPY", horizon: str = "4w", closes: Optional[dict] = None,
                path: str = None, fetch: bool = True, ev: Optional[pd.DataFrame] = None) -> pd.DataFrame:
     """Per-signal-type observations, hit rate (only at MIN_SAMPLE+), mean and
@@ -479,19 +490,24 @@ def base_rates(benchmark: str = "SPY", horizon: str = "4w", closes: Optional[dic
         g = g[pd.to_numeric(g[col], errors="coerce").notna()]
         n = len(g)
         rec = {"signal_type": stype, "logged": logged, "n": n, "hit_rate": None,
-               "avg_rel": None, "med_rel": None}
+               "avg_rel": None, "med_rel": None, "windows": None}
         if n:
             sign = g["direction"].map({"long": 1, "short": -1}).fillna(1)
             adj = pd.to_numeric(g[col]) * sign
             hit = float((adj > 0).mean() * 100)
             rec.update(hit_rate=round(hit, 1) if n >= MIN_SAMPLE else None,
                        avg_rel=round(float(adj.mean()), 2), med_rel=round(float(adj.median()), 2))
+            # N156 (2026-12-28): a verdict needs MIN_SAMPLE windows that do not overlap, not just scores
+            k = rec["windows"] = separate_windows(g["date"], HORIZONS[horizon])
+            few = f"{n} scores, but only {k} separate {horizon} window{'s' if k != 1 else ''}"
             if n < MIN_SAMPLE:
                 rec["verdict"] = f"INSUFFICIENT — {n}/{MIN_SAMPLE} scored, no rate reported"
             elif hit >= 60 and adj.mean() > 0.5:
-                rec["verdict"] = "EDGE — keep and consider sizing up"
+                rec["verdict"] = (f"POSITIVE SO FAR, NOT PROVEN — {few}" if k < MIN_SAMPLE else
+                                  f"EDGE — holds over {k} separate windows; sizing up still needs its own test")
             elif hit <= 45 or adj.mean() < -0.5:
-                rec["verdict"] = "NEGATIVE — candidate for removal from the checklist"
+                rec["verdict"] = (f"NEGATIVE SO FAR — {few}; do not act on it" if k < MIN_SAMPLE else
+                                  f"NEGATIVE — over {k} separate windows; candidate for removal from the checklist")
             else:
                 rec["verdict"] = "NOISE — no demonstrated edge; keep logging or drop"
         else:
@@ -627,6 +643,19 @@ def selftest() -> dict:
         s = scorecard(closes, p, fetch=False)
         if not s["coverage"]["signals"] or "1w" not in s["rates"]:
             f.append("scorecard must carry coverage and rates")
+    # N156: overlapping signals are not independent evidence
+    def _ev(dates_, rel_):
+        return pd.DataFrame({"signal_type": "x", "direction": "long", "date": dates_, "rel_4w": rel_})
+    _clump = [d.strftime("%Y-%m-%d") for d in pd.bdate_range("2026-10-01", periods=30)]
+    _apart = [d.strftime("%Y-%m-%d") for d in pd.bdate_range("2022-01-03", periods=25 * 21)[::21]]
+    _v1, _v2, _v3 = (base_rates(ev=_ev(a_, r_), horizon="4w").iloc[0] for a_, r_ in
+                     ((_clump, 3.0), (_apart, 3.0), (_clump, -3.0)))
+    if not _v1["verdict"].startswith("POSITIVE SO FAR, NOT PROVEN") or _v1["windows"] != 2 or "sizing" in _v1["verdict"]:
+        f.append(f"30 signals in six weeks are two windows, not an edge: {_v1.to_dict()}")
+    if not _v2["verdict"].startswith("EDGE") or _v2["windows"] != 25:
+        f.append(f"25 separate windows with a clear edge must read EDGE: {_v2.to_dict()}")
+    if not _v3["verdict"].startswith("NEGATIVE SO FAR"):
+        f.append(f"the same test applies to a negative signal: {_v3.to_dict()}")
     # 2026-11-29: a Sunday "daily" row (the old weekly run's) is not a close
     _wk = pd.DataFrame({"et_date": ["2026-11-20", "2026-11-22", "2026-11-23"], "regime": ["a", "a", "b"],
                         "short_real_rate": [1.0, 1.0, 1.0], "hy_oas": [3.0, 3.0, 3.0]})

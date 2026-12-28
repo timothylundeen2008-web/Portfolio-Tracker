@@ -89,6 +89,24 @@ ALERT_RULES = {
 }
 
 
+BREADTH_EVEN_PTS = 0.5       # a weekly cap- vs equal-weight gap under this is not a signal (N154)
+
+
+def _credit_words(mom_2w, mom_20d) -> str:
+    """Direction of high-yield spreads in words (cross_asset.credit_direction)."""
+    def n(x):
+        try:
+            x = float(x)
+            return x if x == x else None
+        except (TypeError, ValueError):
+            return None
+    try:
+        import cross_asset as ca
+        return ca.CREDIT_DIRECTION_TEXT[ca.credit_direction(n(mom_2w), n(mom_20d))]
+    except Exception:
+        return "elevated."
+
+
 def expected_last_bar(now=None):
     """The session whose close a post-close fetch SHOULD contain.
 
@@ -234,8 +252,8 @@ def alerts(ctx: dict, signals: Optional[dict] = None) -> list[dict]:
                 f"crisis line.", "Verify velocity, then apply the override.")
         elif hy > R["hy_oas_watch"]:
             add("WARNING", "hy_oas_watch",
-                f"HY OAS {hy:.2f}% crossed the {R['hy_oas_watch']:.2f}% "
-                f"complacency line — credit is repricing risk.",
+                f"HY OAS {hy:.2f}% is above the {R['hy_oas_watch']:.2f}% line — "
+                + _credit_words(s.get("hy_oas_mom_2w"), s.get("hy_oas_mom_20d")),
                 "Not same-day actionable. Flag for the weekly review.")
         m20 = s.get("hy_oas_mom_20d")
         if hy <= R["hy_oas_crisis"] and m20 not in (None, "") and float(m20) == float(m20) \
@@ -394,7 +412,8 @@ def context_block(ctx: dict) -> str:
     if ctx.get("breadth_divergence_1w") is not None:
         bd = ctx["breadth_divergence_1w"]
         L.append(f"**Breadth:** cap-weight vs equal-weight {bd:+.1f}pts this "
-                 f"week — " + ("narrow, carried by the largest names."
+                 f"week — " + ("about even." if abs(bd) < BREADTH_EVEN_PTS else
+                               "narrow, carried by the largest names."
                                if bd > 0 else "broadening participation."))
         L.append("")
     return "\n".join(L)

@@ -1,6 +1,15 @@
 """
-daily_brief.py  (v1.8.2 — 2026-12-10: N140 re-mark report; v1.8.1 — November 2026)
+daily_brief.py  (v1.9 — 2026-12-28: accuracy pass, N150-N160)
 ───────────────────────────────────────
+v1.9 (2026-12-28, Matt: "as accurate as possible"): reporting only. No engine state, weight, swing
+  rule or logged signal definition is changed here.
+  * Section 11 leads with the action and what would change the book (N152).
+  * Retired regime-book text is gone while the O11 engine sets the book: the rebalance tables, the
+    entry-gate list, the "execute the rebalance plan" item and the old footnote (N151).
+  * Flow returns count payouts and name the session they run through; flows under 0.25% of assets
+    read FLAT; the outflow list starts with the largest (N150, N159).
+  * Credit wording follows the direction of spreads; "majority" needs more than half (N153-N155).
+  * Swing cards say when the swing book is in cash (N157). FOMC minutes are listed, not a blackout.
 v1.8.1 (2026-11-23, Matt: "the long term investing book should be modeled with 100k"): the model
   book is shown in dollars on $100,000 (NAV index 100 = $100,000). Display only; the NAV, weights
   and every rule are unchanged.
@@ -247,7 +256,7 @@ FLIP_GUARDS = [("cape", "Shiller CAPE", "", 0.1, 25.0),
 RRG_CLOCKWISE = {"Improving": "Leading", "Leading": "Weakening",
                  "Weakening": "Lagging", "Lagging": "Improving"}
 
-DAILY_RULE = ("the only trades authorized on a weekday are the HY crisis override, a stop "
+DAILY_RULE = ("the only trades authorized on a weekday are an engine switch, the HY crisis override, a stop "
               "execution, and the three mechanical options rules. Everything else waits for "
               "the weekend review.")
 
@@ -643,7 +652,8 @@ def gather(today_et: Optional[datetime] = None, fred_key: str = "",
     # ── Events ────────────────────────────────────────────────────────────
     try:
         import event_calendar as ec
-        inp["events"] = (macro_lookup or (lambda d: ec.upcoming_macro(d, today=now.date())))(10)
+        inp["events"] = (macro_lookup or (lambda d: ec.upcoming_macro(d, today=now.date())))(EVENT_LOOKAHEAD)
+        inp["info_events"] = ec.fomc_minutes(7, today=now.date()) if hasattr(ec, "fomc_minutes") else []
         inp["calendar_asof"] = getattr(ec, "CALENDAR_ASOF", None)
         inp["calendar_coverage"] = ec.coverage(now.date()) if hasattr(ec, "coverage") else None
     except Exception as e:
@@ -915,6 +925,10 @@ def nearest_flips(assessment: dict) -> list[dict]:
     return out
 
 
+class _NoPlans(Exception):
+    """The engine sets the book: no regime rebalance plan to build."""
+
+
 def regime_section(inp: dict) -> dict:
     a = inp.get("assessment")
     log = inp.get("daily_log")
@@ -1004,14 +1018,21 @@ def regime_section(inp: dict) -> dict:
     # v7.1: gated rebalance plans. Entry gate evaluated on the 2y closes the
     # brief already fetched (no extra network). Shown for (a) a regime change
     # still being executed and (b) the nearest flip, as a ready contingency.
+    # N151: while the O11 engine sets the book, a regime change moves no model weight. No rebalance
+    # table is built; the regime still sets the swing book's direction.
     out["plans"], out["gates_today"] = [], {}
+    if ENGINE_LIVE:
+        out["plan_note"] = ("A change of regime label moves no model weight: the O11 engine sets the book and Balanced "
+                            "is a fixed mix. The label sets the swing book's direction only.")
     try:
         import regime_classifier as rc
         prices = inp.get("prices") or {}
         gate_fp = lambda t, p="2y": _price_close(prices, t)
         out["gates_today"] = {t: rc.entry_gate(t, gate_fp)
                               for t, d in rc.regime_overlay(key, sig).items()
-                              if d > 0 and t not in rc.ENTRY_EXEMPT}
+                              if d > 0 and t not in rc.ENTRY_EXEMPT}      # still saved: intraday_watch reads it
+        if ENGINE_LIVE:
+            raise _NoPlans
         if n <= 2 and prev_key and prev_key != key and prev_key in rc.REGIMES:
             pl = rc.transition_plan(prev_key, key, gate_fp, sig)
             pl["title"] = (f"Rebalance QUEUED: `{prev_key}` → `{key}` — executes only if the next close "
@@ -1029,6 +1050,8 @@ def regime_section(inp: dict) -> dict:
             pl = rc.transition_plan(key, t_, gate_fp, sig)
             pl["title"] = f"Contingency — if `{t_}` confirms on two closes"
             out["plans"].append(pl)
+    except _NoPlans:
+        pass
     except Exception as e:
         out["plan_error"] = f"{type(e).__name__}: {e}"
     # v7: spread-peak re-entry state (from the assessment, else from the scoreboard history)
@@ -1082,7 +1105,11 @@ def cross_asset_section(inp: dict, regime_key: Optional[str]) -> dict:
     _r10 = fred.get("DFII10", pd.Series(dtype=float)).dropna()
     hy20 = _f(_hy.iloc[-1] - _hy.iloc[-21]) if len(_hy) > 20 else None
     r10_20 = _f(_r10.iloc[-1] - _r10.iloc[-21]) if len(_r10) > 20 else None
-    d = ca.divergence(hy_oas=g("hy_oas"), hy_mom_2w=g("hy_oas_mom_2w"),
+    def _m20(sid):
+        x = fred.get(sid, pd.Series(dtype=float)).dropna()
+        return _f(x.iloc[-1] - x.iloc[-21]) if len(x) > 20 else None
+    d = ca.divergence(nom_2y_mom_20d=_m20("DGS2"), nom_10y_mom_20d=_m20("DGS10"),
+                      hy_oas=g("hy_oas"), hy_mom_2w=g("hy_oas_mom_2w"),
                       hy_mom_20d=hy20, long_real_mom_20d=r10_20,
                       long_real=g("long_real_yield"), long_real_mom_3m=g("long_real_mom_3m"),
                       breakeven=g("breakeven_10y"),
@@ -1100,7 +1127,7 @@ def cross_asset_section(inp: dict, regime_key: Optional[str]) -> dict:
         c = ("The pressure is confined to rates: credit and vol are calm, so this is multiple COMPRESSION "
              "(a discount-rate problem for long-duration assets), not stress. It becomes stress only if credit joins.")
     elif d.get("dissenters"):
-        c = f"{d.get('headline')}. {d.get('flag', '')[:220]}"
+        c = f"{d.get('headline')}. {d.get('flag', '')}"
     else:
         c = d.get("headline") or "Cross-asset read unavailable."
     fit = None
@@ -1289,6 +1316,16 @@ def _usd(x) -> str:
     return sign + (f"${a / 1e9:.2f}B" if a >= 1e9 else f"${a / 1e6:.0f}M")
 
 
+def flow_label(d: dict) -> str:
+    """The label shown for a fund. Display only: the published verdict, and the signals
+    logged from it, are unchanged. A flow too small to be a direction reads FLAT."""
+    x = _f(d.get("net_flow_pct_aum"))
+    if x is not None and abs(x) < FLOW_FLAT_PCT:
+        return f"FLAT (under {FLOW_FLAT_PCT:.2f}% of assets)"
+    return (str(d.get("verdict") or "").replace("price down, money in", "return down, money in")
+            .replace("price up, money out", "return up, money out"))
+
+
 def flow_section(inp: dict) -> dict:
     rot = inp.get("rotation") or {}
     divs = rot.get("flow_divergences") or []
@@ -1306,22 +1343,30 @@ def flow_section(inp: dict) -> dict:
                          "age_days": age, "stale": bool(c.get("stale")) or (age is not None and age > 14),
                          "flag": c.get("flag")})
     ins = [d["ticker"] for d in ok if (_f(d.get("net_flow_pct_aum")) or 0) > 1]
-    outs = [d["ticker"] for d in ok if (_f(d.get("net_flow_pct_aum")) or 0) < -1]
-    acc_div = [d["ticker"] for d in ok if "ACCUMULATION" in str(d.get("verdict"))]
+    outs = [d["ticker"] for d in reversed(ok) if (_f(d.get("net_flow_pct_aum")) or 0) < -1]     # N159: largest first
+    for d in ok:
+        d["label"] = flow_label(d)
+    # N150: payouts are counted only when Money_Flow v2.7+ published the row (it carries price_to)
+    basis_ok = bool(ok) and all("price_to" in d for d in ok)
+    unchecked = [d["ticker"] for d in ok if isinstance(d.get("price_note"), str) and d["price_note"]]
+    acc_div = [d["ticker"] for d in ok if d["label"].startswith("ACCUMULATION")] if basis_ok else []
     crowded = [f"{c['contract']} ({c['flag']})" for c in cot_rows if not c["stale"] and c["flag"] and "crowded" in c["flag"]]
     if not divs and not cot:
         c = "No flow data published."
     else:
         c = (f"{len(ok)} of {len(divs)} ETFs pass the integrity test (20-session window). "
-             + (f"Inflows >1% of AUM: {', '.join(ins[:6])}. " if ins else "")
-             + (f"Outflows >1%: {', '.join(outs[:6])}. " if outs else ""))
+             + (f"Largest inflows (>1% of assets): {', '.join(ins[:6])}. " if ins else "")
+             + (f"Largest outflows: {', '.join(outs[:6])}. " if outs else ""))
         if acc_div:
-            c += (f"Price down / money in (possible stealth accumulation): {', '.join(acc_div[:6])} — "
-                  "a watch signal only until price structure confirms. ")
+            c += f"Return down / money in: {', '.join(acc_div[:6])}{' and others' if len(acc_div) > 6 else ''} — context, not a signal. "
+        if ok and not basis_ok:
+            c += ("⚠ These price changes do not count fund payouts, so price-versus-flow labels are not reliable "
+                  "tonight and none is named. ")
         if crowded:
             c += "Crowded COT positioning: " + "; ".join(crowded[:3]) + "."
     return {"available": bool(divs or cot), "confirmed": ok, "unreliable": [d["ticker"] for d in bad],
-            "cot": cot_rows, "conclusion": c.strip()}
+            "cot": cot_rows, "conclusion": c.strip(), "payouts_counted": basis_ok, "unchecked": unchecked,
+            "divergent": acc_div}
 
 
 # ── Breadth ────────────────────────────────────────────────────────────────
@@ -1635,8 +1680,10 @@ def read_rates(s20: Optional[dict], s1: Optional[dict], growth_r20: Optional[flo
         up = nom > 0
         if real / nom >= READ_RATE_SHARE:
             driver = "real"
-            verdict = ("Over 20 days, long yields ROSE on real yields, not inflation expectations — a discount-rate squeeze on "
-                       "long-duration assets (growth, tech, long bonds)" if up else
+            defied = up and growth_r20 is not None and growth_r20 >= READ_GROWTH_TILT      # N160
+            verdict = (("Over 20 days, long yields ROSE on real yields, not inflation expectations — "
+                        + ("pressure on long bonds, but growth stocks rose against value, so it is not squeezing them so far"
+                           if defied else "a discount-rate squeeze on long-duration assets (growth, tech, long bonds)")) if up else
                        "Over 20 days, long yields FELL on real yields — discount-rate pressure on long-duration assets is easing")
             changes = "Breakevens supplying two-thirds of the 20-day move would make it an inflation story."
         elif be / nom >= READ_RATE_SHARE:
@@ -1737,6 +1784,17 @@ def _tdays(x: float) -> str:
     return f"about {x:.0f} typical day{'s' if round(x) != 1 else ''}"
 
 
+def _credit_state_words(hy, m2w, m20) -> str:
+    try:
+        import cross_asset as ca
+        d_ = ca.credit_direction(m2w, m20)
+    except Exception:
+        d_ = "unknown"
+    lvl = "elevated" if hy is not None and hy > LANE_HY_WATCH else "below the line"
+    return {"narrowing": f"{lvl} but narrowing", "widening": f"{lvl} and widening",
+            "mixed": f"{lvl}, with no clear direction", "steady": f"{lvl} and steady"}.get(d_, lvl)
+
+
 def read_stress(hy, hy_mom, hy_sd, hy_asof, vix, vix_sd, flips, hy_mom20=None) -> dict:
     topic = "Distance to stress"
     rule = (f"Lines are the cross-asset lanes' own thresholds: credit WATCH above {LANE_HY_WATCH:.2f}% HY OAS or a "
@@ -1796,14 +1854,16 @@ def read_stress(hy, hy_mom, hy_sd, hy_asof, vix, vix_sd, flips, hy_mom20=None) -
         verdict = f"STRESS in {', '.join(hot)}"
         changes = "The lane falling back below its STRESS line."
     elif warm:
-        verdict = f"WATCH in {', '.join(warm)}: risk is being repriced"
+        verdict = f"WATCH in {', '.join(warm)}"
+        if "credit" in warm:
+            verdict += f": spreads are {_credit_state_words(hy, hy_mom, hy_mom20)}"
         changes = "The lane falling back inside its CALM range, or credit crossing its STRESS line."
     elif near:
         near.sort(key=lambda x: x[1])
         verdict = "Calm, but close: " + " and ".join(
             f"{k} is {_tdays(d_)}" for k, d_ in near) + \
             f" from {'its' if len(near) == 1 else 'their'} WATCH line{'s' if len(near) > 1 else ''}"
-        changes = "Crossing either WATCH line flips that lane's vote, and with it the brief's cross-asset majority."
+        changes = "Crossing either WATCH line flips that lane's vote, and can change the cross-asset reading."
     else:
         verdict = "Calm, with room: neither credit nor vol is near its WATCH line"
         changes = f"Either line coming within {READ_NEAR_DAYS:.0f} typical days."
@@ -1994,6 +2054,8 @@ def portfolio_section(inp: dict, targets: dict, regime_key: Optional[str], force
 
 # ── Model portfolio (what you SHOULD hold) ──────────────────────────────────
 
+EVENT_LOOKAHEAD = 45    # days: far enough to always name the next scheduled release
+FLOW_FLAT_PCT = 0.25    # a 20-session flow under this % of assets is not a direction (the Flow Map's own line)
 ENGINE_LIVE = True      # v1.7 (2026-11-13): O11 switching layer on the model book (Matt: "option 2")
 
 
@@ -2013,6 +2075,55 @@ def next_session(d: date) -> date:
             return n
         n += timedelta(days=1)
     return n
+
+
+def engine_watch(ep: dict, eread: dict) -> dict:
+    """Where SPY and QQQ stand against the engine's own lines, and which closes would move the book.
+    Display only: it reads the same dividend-adjusted closes and averages as offense_lab.states_fast and
+    never decides a state. {available, levels, lines, text}."""
+    import engine_layer as el
+    ol = el.ol
+    lv = {}
+    for name, tk, n in (("spy200", "SPY", ol.MA), ("qqq200", "QQQ", ol.MA), ("qqq50", "QQQ", ol.FAST_SMA)):
+        c = el._close(ep.get(tk))
+        ma = c.rolling(n, min_periods=n).mean()
+        up = (c > ma)[ma.notna()]
+        if not len(up):
+            return {"available": False, "reason": f"{tk} history too short", "lines": []}
+        run = int((up[::-1] == up.iloc[-1]).cumprod().sum())
+        lv[name] = {"ticker": tk, "days": n, "close": float(c.iloc[-1]), "line": float(ma.iloc[-1]),
+                    "pct": (float(c.iloc[-1]) / float(ma.iloc[-1]) - 1) * 100, "up": bool(up.iloc[-1]), "run": run}
+    say = lambda k: (f"{lv[k]['ticker']} is {abs(lv[k]['pct']):.1f}% {'above' if lv[k]['up'] else 'below'} its "
+                     f"{lv[k]['days']}-day average ({lv[k]['line']:.2f}), close {lv[k]['run']} on that side")
+    state = eread.get("state")
+    to_def = f"To DEFENSE: two closes in a row with SPY below its 200-day. Now {say('spy200')}."
+    need = [k for k in ("spy200", "qqq200", "qqq50") if not (lv[k]["up"] and lv[k]["run"] >= 2)]
+    to_off = ("To OFFENSE: SPY and QQQ above their 200-day and QQQ above its 50-day, two closes each"
+              + (", and 20 sessions since the fast exit" if state == "OUT" else "") + ". "
+              + ("Still missing: " + "; ".join(say(k) for k in need) + "." if need else "All three price tests are met."))
+    # the 50-day exit needs credit to confirm only while the credit funds are readable (states_fast)
+    blind = eread.get("credit_data") is False or (eread.get("credit_sessions_behind") or 0) > 3
+    if state == "DEF":
+        lines = [f"To BALANCED: two closes in a row with SPY above its 200-day. Now {say('spy200')}.", to_off]
+    elif state == "OFF":
+        lines = [to_def, f"To BALANCED: two closes in a row with QQQ below its 200-day, or below its 50-day "
+                         + ("(credit funds unreadable, so no confirmation is needed)" if blind else "with credit confirming")
+                         + f", or the Offense book {ol.FAST_STOP:.0f}% from its high. Now {say('qqq50')}; {say('qqq200')}."]
+    else:
+        lines = [to_def, to_off]
+    return {"available": True, "levels": lv, "lines": lines, "state": state}
+
+
+def gate_wait_text(blocked: list, ungated: bool) -> str:
+    """Balanced is the fixed book, held ungated: nothing waits and nothing is parked (N151)."""
+    return "" if ungated or not blocked else f"Adds waiting on the entry gate (parked in SGOV): {', '.join(blocked)}. "
+
+
+def switch_effective(eread: dict, session: date) -> str:
+    """The session a switch trades: the one after the CLOSE it switched on (not after the brief's own
+    session, which can be a day later when tonight's closes have not posted)."""
+    a = str(eread.get("asof") or "")[:10]
+    return next_session(date.fromisoformat(a) if a else session).isoformat()
 
 
 def model_section(inp: dict, rg: dict) -> dict:
@@ -2121,6 +2232,11 @@ def model_section(inp: dict, rg: dict) -> dict:
                 _ov = (lambda s_, bw, _p=_w0: dict(_p) if _p else dict(bw))
             engine = {"state_for": lambda d: None, "overlay": _ov}
     out["engine"] = eread
+    if engine and eread and eread.get("available"):
+        try:
+            out["engine_watch"] = engine_watch(ep, eread)
+        except Exception as e:
+            out["engine_watch"] = {"available": False, "reason": f"{type(e).__name__}: {e}", "lines": []}
     try:
         _book_before = mbk.load(path)                  # N140: kept to report what the re-mark changed
     except Exception:
@@ -2193,7 +2309,7 @@ def model_section(inp: dict, rg: dict) -> dict:
         switch = {"from": eread.get("previous"), "to": eread["state"], "word": eread.get("word"),
                   "provisional": bool(eread.get("credit_provisional")),
                   "from_word": _words.get(eread.get("previous"), eread.get("previous")),
-                  "asof": eread.get("asof"), "effective": next_session(inp["session"]).isoformat(),
+                  "asof": eread.get("asof"), "effective": switch_effective(eread, inp["session"]),
                   "next_book": _nb, "book_txt": " / ".join(f"{t} {w:g}" for t, w in _nb.items())}
         out["switch"] = switch
         if not switch["provisional"]:
@@ -2230,9 +2346,9 @@ def model_section(inp: dict, rg: dict) -> dict:
         c += (f"Release needs drawdown back above {mbk.RELEASE_DD:.0f}% and SPY above its 50-day on "
               f"{mbk.RELEASE_CLOSES} closes ({sm['release_count']}/{mbk.RELEASE_CLOSES} so far). ")
     blocked = [r["ticker"] for r in rows if r["gate"] in ("BLOCKED", "UNAVAILABLE")]
-    if blocked:
-        c += f"Adds waiting on the entry gate (parked in SGOV): {', '.join(blocked)}. "
-    c += "No change today." if not sm["changes"] else f"{len(sm['changes'])} weight change(s) vs the prior session."
+    c += gate_wait_text(blocked, bool(sm.get("engine") and fixed_bal))
+    c += ("No trade today; the switch trades next session." if switch and not switch.get("provisional") else
+          "No change today.") if not sm["changes"] else f"{len(sm['changes'])} weight change(s) vs the prior session."
     bm = out.get("benchmarks") or {}
     if bm.get("model_pct") is not None and bm.get("spy_pct") is not None:
         c += (f" Since {bm['since']}: model {bm['model_pct']:+.2f}% vs SPY {bm['spy_pct']:+.2f}%"
@@ -2369,16 +2485,28 @@ def swing_section(inp: dict) -> dict:
     c = "" if same else f"⚠ Latest swing brief is from {b.get('date')}, not this session. "
     if (b.get("data_health") or {}).get("failed"):
         c += "The swing scan FAILED on data — no verdict on setups today. "
-    c += (f"{len(ok)} entry-permitted card{'s' if len(ok) != 1 else ''}"
+    # N157: the swing book itself (swing_engine) is in cash until a swing rule passes its test
+    eng = {}
+    try:
+        eng = json.loads((Path(inp.get("data_dir") or "data") / "swing_engine" / "latest.json").read_text())
+    except Exception:
+        pass
+    mode = eng.get("mode")
+    cash = mode == "cash"
+    c += (f"{len(ok)} card{'s' if len(ok) != 1 else ''} pass{'' if len(ok) != 1 else 'es'} the entry rules"
           + (f" ({', '.join(x['ticker'] + ' ' + x['side'] + ' ' + x['confluence'] for x in ok)})" if ok else "")
           + f"; {len(near)} near-miss{'es' if len(near) != 1 else ''} building on watch.")
     secs = {c2.get("sector") for c2 in ok if c2.get("sector")}
     if len(ok) >= 2 and len(secs) == 1:
         c += f" All permitted cards are in {secs.pop()} — one sector bet, size them as one position."
+    if cash:
+        c += " No trade: the swing book is in cash (SGOV) because no swing rule has passed its test yet. Cards are paper only."
+    elif not mode:
+        c += " The swing book's mode is not on file, so these cards are not an instruction to trade."
     return {"available": True, "date": b.get("date"), "file": fname, "same_session": same,
             "regime": (b.get("regime") or {}).get("key"), "grounds": hg,
             "cards": cards, "permitted": ok, "near_misses": near, "refusals": b.get("refusals", []),
-            "breadth": b.get("breadth"), "conclusion": c}
+            "breadth": b.get("breadth"), "conclusion": c, "book_mode": mode, "cash_mode": cash}
 
 
 # ── Next 48h ───────────────────────────────────────────────────────────────
@@ -2408,7 +2536,11 @@ def next48_section(inp: dict, regime: dict) -> dict:
         if nxt:
             c += f" Next: {nxt['event']} on {nxt['date']} ({nxt['days_away']} days)."
             lines.append(_if_then(nxt["event"], srr, flips))
-    return {"horizon": horizon.isoformat(), "events": within, "next_event": nxt, "if_then": lines,
+    info = [e for e in (inp.get("info_events") or []) if e.get("date") and e["date"] > session.isoformat()]
+    if info:
+        c += " Also due: " + "; ".join(f"{e['event']} {e['date']}, {e.get('time', '')}".rstrip(", ") for e in info) \
+             + " (information, not a blackout)."
+    return {"info_events": info, "horizon": horizon.isoformat(), "events": within, "next_event": nxt, "if_then": lines,
             "calendar_asof": inp.get("calendar_asof"), "conclusion": c}
 
 
@@ -2676,6 +2808,12 @@ def build(inp: dict) -> dict:
     al = alerts_section(inp)
     sg = signals_section(inp, mdl)
     dh = data_health(inp)
+    _fd = next((r for r in ((sg.get("scorecard") or {}).get("rates") or {}).get("4w") or []
+                if r.get("signal_type") == "flow_divergence"), None)
+    if fl.get("divergent") and _fd and (_fd.get("n") or 0) >= 20 and _f(_fd.get("avg_rel")) is not None:
+        fl["conclusion"] += (f" Price-versus-flow gaps have {'trailed' if _fd['avg_rel'] < 0 else 'beaten'} SPY so far: "
+                             f"{_fd['avg_rel']:+.2f}pp on average over 4 weeks ({_fd['n']} scores; payouts were not "
+                             "counted before 2026-12-28).")
     brief = {"session": inp["session"].isoformat(), "generated_et": mt.fmt_et(inp["now_et"]),
              "scoreboard": sb, "market_read": mr, "regime": rg, "cross_asset": xa, "rotation": ro, "flow": fl,
              "flow_map": fm, "breadth": br, "radar": rd, "model": mdl, "portfolio": pf, "swing": sw, "next48": nx, "alerts": al,
@@ -2761,7 +2899,7 @@ def headline(b: dict) -> list[str]:
         s2 += f" (session {rg['days_in_regime']}{' — needs a second close' if rg['days_in_regime'] == 1 else ''})"
     xa = b["cross_asset"]
     if xa.get("available"):
-        s2 += f"; cross-asset majority {xa.get('majority')}"
+        s2 += f"; cross-asset: {xa.get('summary') or xa.get('majority')}"
     near = (rg.get("flips") or [None])[0]
     if near:
         s2 += (f"; nearest flip is {near['label']} {near['delta']:+.2f}{near['unit']} to `{near['to']}`"
@@ -2774,10 +2912,11 @@ def headline(b: dict) -> list[str]:
     if pf.get("active"):
         auth += list(pf.get("authorized_today") or [])
     if sm:
-        s3 = (f"Model portfolio: `{sm.get('regime')}`"
+        _wd = {"OFF": "OFFENSE", "BAL": "BALANCED", "DEF": "DEFENSE", "OUT": "BALANCED (after a fast exit)"}
+        s3 = (f"Model portfolio: " + (f"in {_wd.get(sm['engine'], sm['engine'])}" if sm.get("engine") else f"`{sm.get('regime')}`")
               + (", CIRCUIT BREAKER ON" if sm.get("breaker") == "ON" else "")
               + f", drawdown {sm.get('drawdown_pct', 0):+.1f}%"
-              + (f", {len(sm.get('changes') or [])} weight change(s) today" if sm.get("changes") else ", no change today")
+              + (f", {len(sm.get('changes') or [])} weight change(s) today" if sm.get("changes") else ", no trade today")
               + ("; this session's closes not yet published (books next run)" if md_.get("pending") else "")
               + ".")
     else:
@@ -2788,7 +2927,9 @@ def headline(b: dict) -> list[str]:
     if _sw:
         s3 += f" From the {_sw['effective']} session the model book holds {_sw['book_txt']}."
     if sw.get("available") and sw.get("permitted"):
-        s3 += f" Swing: {len(sw['permitted'])} entry-permitted card{'s' if len(sw['permitted']) != 1 else ''}."
+        n_ = len(sw["permitted"])
+        s3 += (f" Swing: {n_} card{'s' if n_ != 1 else ''} pass{'' if n_ != 1 else 'es'} the entry rules"
+               + (", but the swing book is in cash: no trade." if sw.get("cash_mode") else "."))
     out = [s1, s2, s3]
     rd = b.get("radar") or {}
     if rd.get("available") and not rd.get("stale"):
@@ -2802,12 +2943,50 @@ def headline(b: dict) -> list[str]:
 
 def conclusions(b: dict) -> dict:
     rg, xa, ro, pf, br = b["regime"], b["cross_asset"], b["rotation"], b["portfolio"], b["breadth"]
-    base = f"Base case: `{rg.get('key')}` holds."
+    md_, fl, sw = b.get("model") or {}, b.get("flow") or {}, b.get("swing") or {}
+    sm, sx = md_.get("summary") or {}, md_.get("switch")
+    # N152: the action comes first
+    action = []
+    if sx and sx.get("provisional"):
+        action.append(f"Model book: no trade yet. The engine's switch to {sx['word']} is provisional until the credit funds post.")
+    elif sx:
+        action.append(f"Model book: {sx['from_word']} → {sx['word']}. The whole book trades at the {sx['effective']} session "
+                      f"(new holdings in section 8).")
+    elif sm.get("engine"):
+        er = md_.get("engine") or {}
+        if er.get("available") is False:
+            action.append("Model book: hold what it holds. The engine could not be read today, so yesterday's state stands.")
+        elif sm.get("engine_changed"):
+            action.append(f"Model book: the engine's switch traded today; hold the new book ({er.get('word') or sm['engine']}).")
+        else:
+            action.append(f"Model book: no trade. The engine stays in {er.get('word') or sm['engine']}.")
+    elif sm:
+        action.append(f"Model book: {len(sm.get('changes') or [])} weight change(s) vs the prior session." if sm.get("changes")
+                      else "Model book: no trade.")
+    else:
+        action.append("Model book: unavailable today, so no trade is authorized.")
+    if md_.get("pending"):
+        action.append("This session's closes were not published when this ran; the next run settles it.")
+    if sw.get("available"):
+        action.append("Swing book: stays in cash; no swing rule has passed its test." if sw.get("cash_mode") else
+                      f"Swing book: {len(sw.get('permitted') or [])} card(s) pass the entry rules (section 9).")
+    ew = md_.get("engine_watch") or {}
+    book_change = list(ew.get("lines") or [])
+    base = f"Regime label (context): `{rg.get('key')}`"
+    rp = rg.get("repression") or {}
+    if rp.get("score") is not None:
+        base += f", {rp['score']}/10" + (" and hollow, so low confidence" if rp.get("hollow") else "")
+    base += "."
     if xa.get("available"):
-        base += f" Cross-asset: {xa.get('majority')} majority" + (
-            f", dissent from {', '.join(xa.get('dissenters') or [])}." if xa.get("dissenters") else ", aligned.")
-    if ro.get("grounds", {}).get("long"):
-        base += f" Money is confirming only {', '.join(ro['grounds']['long'])}."
+        base += f" Cross-asset: {xa.get('summary') or xa.get('majority')}."
+    longs = (ro.get("grounds") or {}).get("long") or []
+    if longs:
+        net = {d["ticker"]: _f(d.get("net_flow_pct_aum")) for d in fl.get("confirmed") or []}
+        def tag(t):
+            x = net.get(t)
+            return f"{t} (fund flow " + ("not measured)" if x is None else f"flat, {x:+.2f}%)" if abs(x) < FLOW_FLAT_PCT
+                                         else f"{'in' if x > 0 else 'out'}, {x:+.2f}%)")
+        base += f" Sector price and buying pressure agree in {', '.join(tag(t) for t in longs)}."
     change = []
     top = list((rg.get("flips") or [])[:3])
     sr = next((f for f in (rg.get("flips") or []) if f["input"] == "short_real_rate"), None)
@@ -2822,16 +3001,21 @@ def conclusions(b: dict) -> dict:
         weekend += list(pf.get("weekend") or [])
     _cc = (rg.get("credit_cycle") or {}).get("state")
     if _cc == "RE_ENTRY":
-        weekend.append("HY spread peak CONFIRMED — run the quality-value screen; cyclical/deep value and "
-                       "small caps are eligible adds (still need Level 2 flow + Level 4 entry)")
+        weekend.append("HY spread peak CONFIRMED — run the quality-value screen"
+                       + (" for research; the engine sets the model book, so it adds nothing there" if ENGINE_LIVE else
+                          "; cyclical/deep value and small caps are eligible adds (still need Level 2 flow + Level 4 entry)"))
     elif _cc == "RE_ENTRY_PENDING":
         weekend.append("HY spread peak-and-turn on 1 close — confirm on the next close before any cyclical adds")
-    if rg.get("days_in_regime") == 2:
+    if rg.get("days_in_regime") == 2 and ENGINE_LIVE:
+        weekend.insert(0, f"Regime `{rg['key']}` confirmed on two closes — review the swing direction it sets; the model "
+                          "book does not move on it")
+    elif rg.get("days_in_regime") == 2:
         weekend.insert(0, f"Regime `{rg['key']}` confirmed on two closes — execute the gated rebalance plan in "
                           "section 3 (cuts, then hedges, then adds; blocked adds stay parked in SGOV)")
     if pf.get("active") and pf.get("stale"):
         weekend.insert(0, f"Update the position ledger (last touched {pf['ledger_age_days']} days ago)")
-    return {"base_case": base, "what_would_change": change, "weekend": weekend}
+    return {"action": action, "book_change": book_change, "base_case": base, "what_would_change": change,
+            "weekend": weekend}
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -2883,7 +3067,7 @@ def render_md(b: dict) -> str:
         if cc.get("peak") is not None:
             det = (f" (6-mo HY high {cc['peak']:.2f}% on {cc.get('peak_date')}, now {cc['current']:.2f}%, "
                    f"2-wk {cc['mom_2w']:+.2f}pp)" if cc.get("mom_2w") is not None else "")
-        L.append(f"- Credit cycle: **{cc['state']}**{det} — {cc.get('action', '')}")
+        L.append(f"- Credit cycle: **{cc.get('label') or cc['state']}**{det} — {cc.get('action', '')}")
     if rg.get("flips"):
         L += ["", "**Nearest flips** (classifier re-run with one input moved, all else held):", "",
               "| Input | Now | Flips at | Move needed | Typical days | Becomes |", "|---|---|---|---|---|---|"]
@@ -2893,7 +3077,7 @@ def render_md(b: dict) -> str:
     elif rg.get("flip_error"):
         L.append(f"- Nearest flip: {rg['flip_error']}")
     gt = rg.get("gates_today") or {}
-    if gt:
+    if gt and not rg.get("plan_note"):
         L += ["", "**Entry gate on today's adds** (every add must be above a rising 200-day and its 50-day; "
               "blocked adds park in SGOV, pullbacks go in at half):",
               "- " + " · ".join(f"{t} {g['state']}" for t, g in sorted(gt.items()))]
@@ -2906,6 +3090,8 @@ def render_md(b: dict) -> str:
                      f"{r['pending']:+.1f} | {r['gate']} | {r['trigger'] or '—'} |")
         L.append("_Model-portfolio weights. Cuts are never gated; an add executes only when its trend "
                  "confirms. The same gate applies to weight returning through the base allocation._")
+    if rg.get("plan_note"):
+        L += ["", f"_{rg['plan_note']}_"]
     if rg.get("plan_error"):
         L.append(f"- ⚠ Rebalance plan unavailable: {rg['plan_error']}")
     if rg.get("guards"):
@@ -2943,9 +3129,21 @@ def render_md(b: dict) -> str:
     fl = b["flow"]
     L += ["## 6 · Flow (Tier A integrity-passed only, + COT)"]
     if fl.get("confirmed"):
-        L += ["| ETF | Price 20d | Net flow % AUM | Verdict |", "|---|---|---|---|"]
+        _pc = fl.get("payouts_counted")
+        if not _pc:
+            L += ["⚠ *Price changes below do not count fund payouts (Money_Flow has not published the corrected fields), so a "
+                  "fund that just paid a distribution can look like it fell. Do not read the labels.*", ""]
+        L += [f"| ETF | {'Return 20d, payouts counted' if _pc else 'Price 20d'} | Net flow, % of assets | Through | Label |",
+              "|---|---|---|---|---|"]
         for d in fl["confirmed"]:
-            L.append(f"| {d['ticker']} | {_fmt(d.get('price_chg_pct'), 1, '%', True)} | {_fmt(d.get('net_flow_pct_aum'), 2, '%', True)} | {d.get('verdict')} |")
+            _po = _f(d.get("price_only_pct"))
+            _tr = _f(d.get("price_chg_pct"))
+            _x = f" (price alone {_po:+.1f}%)" if _pc and _po is not None and _tr is not None and abs(_tr - _po) >= 1 else ""
+            L.append(f"| {d['ticker']} | {_fmt(d.get('price_chg_pct'), 1, '%', True)}{_x} | "
+                     f"{_fmt(d.get('net_flow_pct_aum'), 2, '%', True)} | {d['price_to'][-5:] if isinstance(d.get('price_to'), str) and d['price_to'] else 'n/a'} | "
+                     f"{d.get('label') or d.get('verdict')}{' ⚠ ' + d['price_note'] if isinstance(d.get('price_note'), str) and d['price_note'] else ''} |")
+        if _pc:
+            L += ["", "_Through = the last session in the fund's return. State Street funds post a day later than the rest._"]
     if fl.get("unreliable"):
         L.append(f"\nExcluded as unreliable (source too new or artifact): {', '.join(fl['unreliable'])}")
     if fl.get("cot"):
@@ -3189,8 +3387,11 @@ def render_md(b: dict) -> str:
             L += ["", f"**Volatility target** (display only): {_vt['conclusion']}"]
         if md_.get("actions"):
             L += ["", "**Authorized today:**", *[f"- {x}" for x in md_["actions"]]]
-        L.append("_Model: regime targets → entry gate (blocked adds parked in SGOV) → circuit breaker "
-                 "(halve risk sleeves at −8% drawdown). Daily-rebalanced; 0.05% trading costs on weight changes from 2026-12-28; before taxes._")
+        _cost = "Daily-rebalanced; 0.05% trading costs on weight changes from 2026-12-28; before taxes._"
+        L.append(("_Model: the O11 engine picks Offense, Balanced or Defense from SPY, QQQ and credit trends; a switch "
+                  "trades the next session. No entry gate and no circuit breaker apply. " + _cost) if ENGINE_LIVE else
+                 ("_Model: regime targets → entry gate (blocked adds parked in SGOV) → circuit breaker "
+                  "(halve risk sleeves at −8% drawdown). " + _cost))
     pf = b["portfolio"]
     if pf.get("available"):
         L += ["", "**Your real positions vs the model** (ledger)"]
@@ -3219,7 +3420,7 @@ def render_md(b: dict) -> str:
                  f"watch (price and money disagree): {', '.join(s['ticker'] for s in hg.get('long_watch', []) + hg.get('short_watch', [])) or 'none'}")
         for c in sw.get("cards", []):
             L.append(f"- **{c['ticker']}** {c['setup']} {c['side']} {c['confluence']} · entry {c['entry']} · stop {c['stop']} "
-                     f"({c['stop_pct']}%) · {'ENTRY PERMITTED' if c['entry_permitted'] else 'not permitted — ' + str(c.get('entry_block_reason'))}")
+                     f"({c['stop_pct']}%) · {('passes the entry rules' + (' (paper only: swing book in cash)' if sw.get('cash_mode') else '')) if c['entry_permitted'] else 'not permitted — ' + str(c.get('entry_block_reason'))}")
         if sw.get("near_misses"):
             L += ["- Near-misses:", *[f"  - {w['ticker']}: {w['reason'][:170]}" for w in sw["near_misses"]]]
     L += ["", f"**Conclusion:** {sw['conclusion']}", ""]
@@ -3239,9 +3440,16 @@ def render_md(b: dict) -> str:
         L.append("")
 
     cc = b["conclusions"]
-    L += ["## 11 · Conclusions", f"- **{cc['base_case']}**"]
+    L += ["## 11 · Conclusions", *[f"- **{x}**" for x in cc.get("action") or []]]
+    if cc.get("book_change"):
+        L += ["- **What would change the model book** (dividend-adjusted closes, the engine's own basis):",
+              *[f"  - {x}" for x in cc["book_change"]]]
+    elif (b.get("model") or {}).get("engine_watch", {}).get("reason"):
+        L.append(f"- ⚠ Distance to the next engine switch unavailable: {b['model']['engine_watch']['reason']}")
+    L.append(f"- {cc['base_case']}")
     if cc["what_would_change"]:
-        L += ["- **What would change it:**", *[f"  - {x}" for x in cc["what_would_change"]]]
+        L += ["- **What would change the regime label** (context; moves no model weight):" if ENGINE_LIVE else
+              "- **What would change it:**", *[f"  - {x}" for x in cc["what_would_change"]]]
     L += ["- **Weekend review list:**", *([f"  - {x}" for x in cc["weekend"]] or ["  - nothing queued"])]
     L += ["", f"_Daily rule: {DAILY_RULE}_", ""]
 
@@ -3254,15 +3462,19 @@ def render_md(b: dict) -> str:
         if not rows_:
             continue
         L += ["", f"**{h} horizon** (signed return vs SPY; portfolio signals vs their benchmark weights)",
-              "| Signal | Logged | Scored | Hit rate | Avg | Median | Verdict |", "|---|---|---|---|---|---|---|"]
+              "| Signal | Logged | Scored | Separate windows | Hit rate | Avg | Median | Verdict |",
+              "|---|---|---|---|---|---|---|---|"]
         for r in rows_:
             _n = lambda v, sfx="pp": "—" if v is None or (isinstance(v, float) and math.isnan(v)) else f"{v:+.2f}{sfx}"
+            _nn = lambda v: v is None or (isinstance(v, float) and math.isnan(v))       # pandas turns None into NaN
             L.append(f"| {r['signal_type']} | {r['logged']} | {r['n']} | "
-                     f"{'—' if r.get('hit_rate') is None else str(r['hit_rate']) + '%'} | {_n(r.get('avg_rel'))} | "
+                     f"{'—' if _nn(r.get('windows')) else int(r['windows'])} | "
+                     f"{'—' if _nn(r.get('hit_rate')) else str(r['hit_rate']) + '%'} | {_n(r.get('avg_rel'))} | "
                      f"{_n(r.get('med_rel'))} | {r.get('verdict', '')} |")
     L.append("_Signals are logged when they fire (the daily log and swing cards were written at the time, so "
              "replaying them is not hindsight). Weekly portfolio snapshots overlap at 4w/12w — read early numbers "
-             "as direction, not proof._")
+             "as direction, not proof. Separate windows = scores whose forward periods do not overlap; a verdict needs 20. "
+             "Swing (confluence) scores mix ETFs with stock cards, and stock cards are paper only._")
     L += ["", "## 13 · Data health", "| Input | As of | Age | Status | Note |", "|---|---|---|---|---|"]
     for d in b["data_health"]:
         L.append(f"| {d['input']} | {d['asof'] or '—'} | {'' if d['age_days'] is None else str(d['age_days']) + 'd'} | "
@@ -3493,6 +3705,9 @@ def _selftest_body() -> dict:
             f.append(f"read_rates: +30 = real +28 must be a real-yield rise: {r_['verdict']}")
         if "20-day +30bp = real +28bp + breakeven +2bp" not in r_["evidence"][0]:
             f.append(f"read_rates evidence must show the split that adds up: {r_['evidence'][0]}")
+        if "not squeezing them so far" not in read_rates(sp(10, 7), None, 4.2)["verdict"] \
+                or "squeeze on long-duration" not in read_rates(sp(10, 7), None, -4.2)["verdict"]:
+            f.append("N160: rising real yields with growth leading value is not a squeeze on growth")
         r_ = read_rates(sp(30, 5), None, None)
         if r_["driver"] != "breakeven" or "inflation expectations" not in r_["verdict"]:
             f.append(f"read_rates: +30 = breakeven +25 must be an inflation rise: {r_['verdict']}")
@@ -3851,8 +4066,108 @@ def _selftest_body() -> dict:
             _note = str(_v.get("note", "")).replace("|", "\\|").replace("\n", " ")
             if _note and _note not in md:
                 f.append(f"cross-asset {_lane} note truncated or missing in the markdown ({len(_note)} chars)")
-        if not b["regime"].get("plans") or "Contingency" not in md or "Pending until" not in md:
-            f.append(f"regime section must carry the gated contingency plan: {b['regime'].get('plan_error')}")
+        # N151: with the engine live no regime rebalance is printed; the rollback switch brings the plans back
+        if b["regime"].get("plans") or "Contingency" in md or "moves no model weight" not in md \
+                or "Entry gate on today's adds" in md or "circuit breaker (halve" in md:
+            f.append("N151: the engine sets the book, so no regime rebalance plan, gate list or breaker note may print")
+        try:
+            globals()["ENGINE_LIVE"] = False
+            _rgx = regime_section(inp)
+        finally:
+            globals()["ENGINE_LIVE"] = True
+        if not _rgx.get("plans") or "Contingency" not in _rgx["plans"][-1]["title"] or _rgx.get("plan_note"):
+            f.append(f"rollback: with the engine off the contingency plan must return: {_rgx.get('plan_error')}")
+        if "gates_today" not in b["regime"] or not isinstance(b["regime"]["gates_today"], dict) or \
+                b["regime"]["gates_today"] != _rgx["gates_today"]:
+            f.append("intraday_watch reads gates_today from the brief: it must be saved unchanged")
+        # N152: the action leads section 11
+        _cc = b["conclusions"]
+        _s11 = md[md.index("## 11 ·"):md.index("## 12 ·")]
+        if not _cc["action"] or not _cc["action"][0].startswith("Model book:") or _s11.index("Model book:") > _s11.index("Regime label"):
+            f.append(f"N152: section 11 must lead with the model book's action: {_cc['action']}")
+        _swm = dict(b["model"], switch={"from": "DEF", "to": "BAL", "word": "BALANCED", "from_word": "DEFENSE", "provisional": False,
+                                        "asof": "2026-12-24", "effective": "2026-12-28", "book_txt": "VGT 17", "next_book": {}})
+        _c2 = conclusions(dict(b, model=_swm))["action"][0]
+        if "DEFENSE → BALANCED" not in _c2 or "2026-12-28" not in _c2:
+            f.append(f"N152: a switch must be the first conclusion: {_c2}")
+        _c3 = conclusions(dict(b, model=dict(_swm, switch=dict(_swm["switch"], provisional=True))))["action"][0]
+        if "no trade yet" not in _c3 or "provisional" not in _c3:
+            f.append(f"N152: a provisional switch must not read as a trade: {_c3}")
+        _c4 = conclusions(dict(b, model=dict(b["model"], switch=None, engine={"available": False},
+                                             summary=dict((b["model"].get("summary") or {}), engine="BAL"))))["action"][0]
+        if "could not be read" not in _c4:
+            f.append(f"N152: an unreadable engine must be said, not shown as no signal: {_c4}")
+        # N150 / N159: flow rows
+        _row = lambda tk, tr, fl_, v, **k: dict({"ticker": tk, "price_chg_pct": tr, "net_flow_pct_aum": fl_, "verdict": v,
+                                                 "price_to": "2026-12-24", "price_note": "", "price_only_pct": tr}, **k)
+        _rows = [_row("PDBC", 1.5, -2.26, "DISTRIBUTION (price up, money out)", price_only_pct=-37.7),
+                 _row("TLT", -2.5, 8.3, "ACCUMULATION (price down, money in)"), _row("EMB", -0.2, -9.1, "CONFIRMED DOWNTREND"),
+                 _row("IGV", 8.9, -0.04, "DISTRIBUTION (price up, money out)"), _row("XLI", 4.3, -1.14, "DISTRIBUTION (price up, money out)")]
+        _fs = flow_section(dict(inp, rotation=dict(inp.get("rotation") or {}, flow_divergences=_rows)))
+        _lab = {d["ticker"]: d["label"] for d in _fs["confirmed"]}
+        if "Largest outflows: EMB, PDBC, XLI" not in _fs["conclusion"]:
+            f.append(f"N159: outflows must start with the largest: {_fs['conclusion']}")
+        if not _lab["IGV"].startswith("FLAT") or _lab["PDBC"] != "DISTRIBUTION (return up, money out)" or not _fs["payouts_counted"]:
+            f.append(f"N150: flow labels: {_lab}")
+        _mdf = render_md(dict(b, flow=_fs))
+        if "+1.5% (price alone -37.7%)" not in _mdf or "payouts counted" not in _mdf:
+            f.append("N150: the flow table must show the return with payouts and the price-only figure when they differ")
+        _nan = [_row("XLK", 6.2, 1.8, "CONFIRMED UPTREND"),        # review 2: pandas publishes a missing date as NaN
+                _row("TLT", float("nan"), 8.3, "PRICE NOT VERIFIED — no checked close", price_to=float("nan"),
+                     price_note=float("nan"), price_only_pct=float("nan"))]
+        _mdn = render_md(dict(b, flow=flow_section(dict(inp, rotation=dict(inp.get("rotation") or {}, flow_divergences=_nan)))))
+        if "| TLT | n/a | +8.30% | n/a | PRICE NOT VERIFIED" not in _mdn:
+            f.append(f"a fund with no checked price must still show its flow: {[x for x in _mdn.splitlines() if x.startswith('| TLT')]}")
+        if gate_wait_text(["KMLM"], True) or "KMLM" not in gate_wait_text(["KMLM"], False):
+            f.append("N151: Balanced is held ungated, so no add may be said to wait on the gate")
+        _old = flow_section(dict(inp, rotation=dict(inp.get("rotation") or {}, flow_divergences=[
+            {k: v for k, v in r.items() if not k.startswith("price_t") and k != "price_note"} for r in _rows])))
+        if _old["payouts_counted"] or "do not count fund payouts" not in _old["conclusion"] or "TLT" in _old["conclusion"].split("⚠")[1] \
+                or "do not count fund payouts" not in render_md(dict(b, flow=_old)):
+            f.append(f"N150: rows from an older Money_Flow must be marked, and none named: {_old['conclusion']}")
+        # N157: swing cash mode
+        with __import__("tempfile").TemporaryDirectory() as _td:
+            (Path(_td) / "swing_engine").mkdir()
+            (Path(_td) / "swing_engine" / "latest.json").write_text(json.dumps({"mode": "cash"}))
+            _scd = {"date": inp["session"].isoformat(), "watch": [], "hunting_grounds": {}, "cards": [
+                {"ticker": "XLY", "setup": "M0 Rotation", "side": "long", "confluence": "3-of-3", "entry": 1, "stop": 1, "stop_pct": 1,
+                 "entry_permitted": True, "sector": "XLY"}]}
+            _sc = swing_section(dict(inp, swing=_scd, data_dir=_td))
+            _sn = swing_section(dict(inp, swing=_scd, data_dir=_td + "/none"))
+        if not _sc["cash_mode"] or "No trade: the swing book is in cash" not in _sc["conclusion"] \
+                or "paper only: swing book in cash" not in render_md(dict(b, swing=_sc)) \
+                or "swing book is in cash: no trade" not in " ".join(headline(dict(b, swing=_sc))):
+            f.append(f"N157: cards must say the swing book is in cash: {_sc['conclusion']}")
+        if _sn["cash_mode"] or "mode is not on file" not in _sn["conclusion"]:
+            f.append(f"N157: an unknown mode must be said: {_sn['conclusion']}")
+        _nm = next48_section(dict(inp, info_events=[{"event": "FOMC minutes", "date": "2099-01-01", "time": "2:00 PM ET"}]), b["regime"])
+        if "FOMC minutes 2099-01-01, 2:00 PM ET (information, not a blackout)" not in _nm["conclusion"] or _nm["events"]:
+            f.append(f"minutes are listed but are not a blackout: {_nm['conclusion']}")
+        if switch_effective({"asof": "2026-12-24"}, date(2026, 12, 28)) != "2026-12-28" \
+                or switch_effective({}, date(2026, 12, 24)) != "2026-12-28":
+            f.append("a switch trades the session after the close it switched on, even when tonight's closes are pending")
+        # engine_watch: the lines it prints must be the engine's own
+        import engine_layer as _elw
+        _ix = pd.bdate_range("2025-01-01", periods=320)
+        _up = pd.Series(np.linspace(100, 150, 320), index=_ix)
+        _bent = _up.copy(); _bent.iloc[-1] = float(_up.iloc[-200:].mean()) - 5
+        for _nmw, _spyw, _stw in (("trend up", _up, "BAL"), ("one close below", _bent, "BAL")):
+            _w = engine_watch({"SPY": _spyw, "QQQ": _up}, {"state": _stw})
+            _raw = _elw.ol.above_ma(_spyw, _elw.ol.MA).dropna()
+            _lv = _w["levels"]["spy200"]
+            if _lv["up"] != bool(_raw.iloc[-1]) or _lv["run"] != int((_raw[::-1] == _raw.iloc[-1]).cumprod().sum()) \
+                    or abs(_lv["line"] - float(_spyw.iloc[-200:].mean())) > 1e-9:
+                f.append(f"engine_watch ({_nmw}) must match the engine's own test: {_lv}")
+        if "All three price tests are met" not in engine_watch({"SPY": _up, "QQQ": _up}, {"state": "BAL"})["lines"][1] \
+                or "close 1 on that side" not in engine_watch({"SPY": _bent, "QQQ": _up}, {"state": "BAL"})["lines"][0]:
+            f.append("engine_watch: the text must state what is met and how many closes")
+        _wo = lambda **k: engine_watch({"SPY": _up, "QQQ": _up}, dict({"state": "OFF"}, **k))["lines"][1]
+        if "with credit confirming" not in _wo(credit_data=True, credit_sessions_behind=1) \
+                or "no confirmation is needed" not in _wo(credit_data=False) \
+                or "no confirmation is needed" not in _wo(credit_data=True, credit_sessions_behind=5):
+            f.append("engine_watch: with credit unreadable the 50-day exit runs without confirmation")
+        if engine_watch({"SPY": _up.iloc[:50], "QQQ": _up}, {"state": "BAL"})["available"]:
+            f.append("engine_watch: too little history must read unavailable")
         if "Credit cycle:" not in md or not (b["regime"].get("credit_cycle") or {}).get("state"):
             f.append("regime section must carry the credit-cycle (spread-peak re-entry) line")
 

@@ -1,6 +1,12 @@
 """
-cross_asset.py  (v1.1 — November 2026)
+cross_asset.py  (v1.2 — December 2026)
 ======================================
+v1.2 (2026-12-28, N153/N154/N155): wording only, no vote changes.
+  * Credit: says whether spreads are narrowing or widening, instead of "being
+    repriced" on the level alone.
+  * Rates: low breakevens rule out an inflation story; they do not prove term
+    premium. The 2-year against the 10-year is read when it is supplied.
+  * "Majority" only when more than half the live lanes agree.
 v1.1 (2026-11-07, fix_status N37/N38):
   * Credit lane: WATCH when HY OAS has widened by HY_MOM_20D_WATCH (+30bp) or
     more over 20 sessions, even below the 350bp line. On 2026-11-06 HY was
@@ -58,9 +64,8 @@ LANE_WEIGHT = {"credit": 1.00, "rates": 0.80, "vol": 0.55, "fx": 0.40}
 LANE_LEAD = {
     "credit": "Leads equity drawdowns by ~2-4 weeks. A lone credit dissent is "
               "the single most actionable divergence on this panel.",
-    "rates":  "Leads multiple compression. Distinguishes a term-premium "
-              "repricing from an inflation-expectations shock — check whether "
-              "breakevens are moving WITH real yields or against them.",
+    "rates":  "Rising real yields press on valuations before they show up in "
+              "credit or volatility.",
     "vol":    "Roughly coincident. Useful for sizing convexity, weak as a "
               "leading indicator.",
     "fx":     "Roughly coincident, and noisy. Matters mainly as a transmission "
@@ -70,6 +75,27 @@ LANE_LEAD = {
 
 
 HY_MOM_20D_WATCH = 0.30      # pp over 20 sessions: slower widening than the 2-week line, but sustained
+
+
+CREDIT_MOVE_PP = 0.05        # a spread change under 5bp is not a direction
+
+
+def credit_direction(mom_2w: Optional[float], mom_20d: Optional[float]) -> str:
+    """narrowing / widening / mixed / steady / unknown, from the 2-week and 20-session changes (pp)."""
+    m = [float(x) for x in (mom_2w, mom_20d) if x is not None and x == x]
+    if not m:
+        return "unknown"
+    up, dn = any(x >= CREDIT_MOVE_PP - 1e-9 for x in m), any(x <= -CREDIT_MOVE_PP + 1e-9 for x in m)
+    return "mixed" if up and dn else "widening" if up else "narrowing" if dn else "steady"
+
+
+CREDIT_DIRECTION_TEXT = {
+    "narrowing": "Spreads are narrowing: elevated, but easing.",
+    "widening": "Spreads are widening: stress is building.",
+    "mixed": "The 2-week and 20-session changes point opposite ways.",
+    "steady": "Spreads are holding steady.",
+    "unknown": "Direction unknown: no recent change supplied.",
+}
 
 
 def _vote(state: str, reading: str, note: str = "") -> dict:
@@ -92,8 +118,8 @@ def credit_lane(hy_oas: Optional[float],
                      + (" And widening fast." if widening else ""))
     if hy_oas > 3.5:
         return _vote(WATCH, f"{hy_oas:.2f}%",
-                     "Above the 350bp complacency line — risk is being repriced."
-                     + (" Widening." if widening else ""))
+                     "Above the 350bp line. "
+                     + CREDIT_DIRECTION_TEXT[credit_direction(hy_mom_2w, hy_mom_20d)])
     if widening:
         return _vote(WATCH, f"{hy_oas:.2f}%",
                      "Level is tight but the 2-week momentum is widening. "
@@ -115,13 +141,15 @@ def rates_lane(long_real: Optional[float],
                long_real_mom_3m: Optional[float],
                breakeven: Optional[float] = None,
                nom_30y: Optional[float] = None,
-               long_real_mom_20d: Optional[float] = None) -> dict:
+               long_real_mom_20d: Optional[float] = None,
+               nom_2y_mom_20d: Optional[float] = None,
+               nom_10y_mom_20d: Optional[float] = None) -> dict:
     """
     Stress in this lane means "the long end is repricing against risk assets".
 
-    The diagnostic that matters is the JOINT move: real yields up with
-    breakevens DOWN is a term-premium / fiscal-credibility event, not an
-    inflation event, and the two call for opposite hedges.
+    Real yields up with low breakevens is not an inflation story. Whether it is
+    the expected Fed path or term premium needs the short end as well: a 2-year
+    that rises as much as the 10-year points to the Fed path.
     """
     if long_real is None:
         return _vote(UNKNOWN, "n/a", "DFII10 unavailable.")
@@ -133,6 +161,8 @@ def rates_lane(long_real: Optional[float],
     rising = long_real_mom_3m > 0
     reading = f"{long_real:.2f}%" + (f" / 30y {nom_30y:.2f}%" if nom_30y else "")
     v = _rates_lane_core(long_real, long_real_mom_3m, breakeven, rising, reading)
+    if rising:
+        v["note"] += curve_read(nom_2y_mom_20d, nom_10y_mom_20d)
     horizons = f" [DFII10 3-month {long_real_mom_3m * 100:+.0f}bp"
     if long_real_mom_20d is not None:
         horizons += f", 20-session {long_real_mom_20d * 100:+.0f}bp"
@@ -143,6 +173,20 @@ def rates_lane(long_real: Optional[float],
     return v
 
 
+def curve_read(m2: Optional[float], m10: Optional[float]) -> str:
+    """What the 20-session moves of the 2-year and 10-year say about the cause (pp)."""
+    if m2 is None or m10 is None or m2 != m2 or m10 != m10:
+        return ""
+    t = f" Over 20 sessions the 2-year moved {m2 * 100:+.0f}bp and the 10-year {m10 * 100:+.0f}bp"
+    if m10 < 0.05 and m2 < 0.05:
+        return t + ": too small to name a cause."
+    if m2 - m10 >= 0.05:
+        return t + ": the short end led, which points to the expected Fed path more than term premium."
+    if m2 <= 0.5 * m10 and m10 - m2 >= 0.05:
+        return t + ": the long end led, which points to term premium more than the Fed path."
+    return t + ": both moved, so the cause is mixed."
+
+
 def _rates_lane_core(long_real, long_real_mom_3m, breakeven, rising, reading) -> dict:
 
     if rising and long_real > 2.0:
@@ -150,11 +194,11 @@ def _rates_lane_core(long_real, long_real_mom_3m, breakeven, rising, reading) ->
                 "headwind and growth-multiple compression.")
         if breakeven is not None:
             if breakeven < 2.35:
-                diag += (f" Breakevens {breakeven:.2f}% are LOW and not "
-                         f"confirming an inflation story — this is TERM PREMIUM "
-                         f"(supply / fiscal credibility), not inflation "
-                         f"expectations. TIPS over nominals; short duration "
-                         f"over long.")
+                diag += (f" Breakevens at {breakeven:.2f}% are low, so this is "
+                         f"not an inflation story: the rise is in real yields. "
+                         f"That can come from the expected Fed path or from term "
+                         f"premium; breakevens cannot tell the two apart. Rising "
+                         f"real yields hurt long TIPS as well as long nominal bonds.")
             else:
                 diag += (f" Breakevens {breakeven:.2f}% are also elevated — "
                          f"inflation compensation is contributing, so real "
@@ -222,21 +266,27 @@ def divergence(hy_oas=None, hy_mom_2w=None,
                long_real=None, long_real_mom_3m=None, breakeven=None,
                nom_30y=None, vix=None,
                dxy=None, dxy_20d_change_pct=None, dxy_52w_high=None,
-               hy_mom_20d=None, long_real_mom_20d=None) -> dict:
+               hy_mom_20d=None, long_real_mom_20d=None,
+               nom_2y_mom_20d=None, nom_10y_mom_20d=None) -> dict:
     """
     Build all four lanes and diagnose their agreement.
 
     Returns a dict with:
         lanes           {lane: vote}
-        agreement_pct   0-100, share of KNOWN lanes voting with the majority
-        majority        CALM | WATCH | STRESS | UNKNOWN
+        agreement_pct   0-100, share of KNOWN lanes voting with the leading state
+        majority        the leading state: CALM | WATCH | STRESS | UNKNOWN (kept under
+                        its old name; read has_majority before calling it one)
+        has_majority    True only when more than half the live lanes agree
+        tied            True when another state has as many votes
+        summary         "3 of 4 lanes read WATCH" / "2 WATCH, 1 STRESS, 1 CALM: no majority"
         dissenters      [lane names]
         flag            "" when aligned, otherwise the divergence warning
         headline        one-line summary for the UI
     """
     lanes = {
         "credit": credit_lane(hy_oas, hy_mom_2w, hy_mom_20d),
-        "rates": rates_lane(long_real, long_real_mom_3m, breakeven, nom_30y, long_real_mom_20d),
+        "rates": rates_lane(long_real, long_real_mom_3m, breakeven, nom_30y, long_real_mom_20d,
+                            nom_2y_mom_20d, nom_10y_mom_20d),
         "vol": vol_lane(vix),
         "fx": fx_lane(dxy, dxy_20d_change_pct, dxy_52w_high),
     }
@@ -245,7 +295,8 @@ def divergence(hy_oas=None, hy_mom_2w=None,
     out = {"lanes": lanes, "n_known": len(known), "n_dark": 4 - len(known)}
 
     if not known:
-        out.update(agreement_pct=None, majority=UNKNOWN, dissenters=[],
+        out.update(agreement_pct=None, majority=UNKNOWN, dissenters=[], has_majority=False, tied=False,
+                   summary="all lanes dark",
                    flag="All four lanes are dark. No cross-asset read is "
                         "possible; the regime call rests on a single input.",
                    headline="Cross-asset: no data")
@@ -258,8 +309,13 @@ def divergence(hy_oas=None, hy_mom_2w=None,
     agreement = 100.0 * counts[majority] / len(known)
     dissenters = [k for k, v in known.items() if v["state"] != majority]
 
+    top = counts[majority]
+    has_majority = 2 * top > len(known)
+    tally = ", ".join(f"{n} {st}" for st, n in sorted(counts.items(), key=lambda kv: -kv[1]))
+    summary = (f"{top} of {len(known)} lanes read {majority}" if has_majority else f"{tally}: no majority")
     out.update(agreement_pct=round(agreement, 1), majority=majority,
-               dissenters=dissenters)
+               dissenters=dissenters, has_majority=has_majority,
+               tied=sum(1 for n in counts.values() if n == top) > 1, summary=summary)
 
     if not dissenters:
         out["flag"] = ""
@@ -276,15 +332,16 @@ def divergence(hy_oas=None, hy_mom_2w=None,
     # legal on Python 3.12+, and the scheduled workflows ran 3.11 -- this
     # module failed to import in every automated log from at least 2026-08-30.
     dissent_str = ", ".join("%s (%s)" % (d, lanes[d]["state"]) for d in dissenters)
-    out["flag"] = (
-        f"DIVERGENCE ({severity}): {len(known) - len(dissenters)} of "
-        f"{len(known)} lanes read {majority}, but "
-        f"{dissent_str} "
-        f"disagree. Highest-weight dissenter is {worst.upper()}. "
-        f"{LANE_LEAD.get(worst, '')}"
-    )
-    out["headline"] = (f"Cross-asset SPLIT {agreement:.0f}%: majority "
-                       f"{majority}, {worst} dissenting")
+    if has_majority:
+        out["flag"] = (f"DIVERGENCE ({severity}): {summary}, but {dissent_str} "
+                       f"disagree{'s' if len(dissenters) == 1 else ''}. "
+                       f"Highest-weight dissenter is {worst.upper()}. {LANE_LEAD.get(worst, '')}")
+        out["headline"] = f"Cross-asset SPLIT: {summary}, {worst} dissenting"
+    else:
+        lane_str = ", ".join("%s (%s)" % (k, v["state"]) for k, v in known.items())
+        out["flag"] = (f"DIVERGENCE ({severity}): no majority: {lane_str}. "
+                       f"{LANE_LEAD.get(worst, '')}").strip()
+        out["headline"] = f"Cross-asset SPLIT: {summary}"
     out["dissent_severity"] = severity
     out["dissent_weight"] = weight
     return out
@@ -355,6 +412,32 @@ def selftest() -> dict:
         failures.append("a 20-session move under 5bp must not be called a reversal")
     if divergence(hy_oas=3.48, hy_mom_2w=0.22, hy_mom_20d=0.33)["lanes"]["credit"]["state"] != WATCH:
         failures.append("divergence() must pass the 20-session credit momentum through")
+    # v1.2: direction, cause and majority wording; the votes themselves must not change
+    c_ = credit_lane(3.55, -0.10, -0.22)
+    if c_["state"] != WATCH or "narrowing" not in c_["note"] or "repriced" in c_["note"]:
+        failures.append(f"3.55% and narrowing must read WATCH, easing: {c_}")
+    if "widening: stress is building" not in credit_lane(3.80, 0.40, 0.20)["note"]:
+        failures.append("3.80% and widening must say so")
+    if credit_direction(-0.10, 0.20) != "mixed" or credit_direction(0.02, -0.03) != "steady" \
+            or credit_direction(None, None) != "unknown":
+        failures.append("credit_direction: mixed / steady / unknown")
+    fed_ = rates_lane(2.86, 0.24, 2.17, 5.41, 0.07, 0.22, 0.10)
+    if fed_["state"] != STRESS or "Fed path more than term premium" not in fed_["note"] or "this is TERM PREMIUM" in fed_["note"]:
+        failures.append(f"2-year leading must point to the Fed path: {fed_}")
+    if "term premium more than the Fed path" not in rates_lane(2.86, 0.24, 2.17, 5.41, 0.07, 0.02, 0.20)["note"]:
+        failures.append("10-year leading must point to term premium")
+    if "cause is mixed" not in curve_read(0.10, 0.10) or "cause is mixed" not in curve_read(0.03, 0.06):
+        failures.append("near-equal moves must not name a leader")
+    if "Over 20 sessions the 2-year" in rates_lane(2.86, 0.24, 2.17, 5.41, 0.07)["note"]:
+        failures.append("without the 2-year no cause may be named")
+    t_ = divergence(hy_oas=3.55, hy_mom_2w=-0.10, hy_mom_20d=-0.22, long_real=2.86, long_real_mom_3m=0.24,
+                    breakeven=2.17, vix=14.8, dxy=125.9, dxy_20d_change_pct=1.9, dxy_52w_high=125.9)
+    if t_["has_majority"] or t_["majority"] != WATCH or t_["agreement_pct"] != 50.0 or "no majority" not in t_["headline"] \
+            or "majority WATCH" in t_["headline"] + t_["flag"]:
+        failures.append(f"2 of 4 is not a majority: {t_['headline']}")
+    m_ = divergence(hy_oas=3.55, long_real=2.86, long_real_mom_3m=-0.1, vix=22.0, dxy=125.9, dxy_52w_high=125.9)
+    if not m_["has_majority"] or "3 of 4 lanes read WATCH" not in m_["headline"]:
+        failures.append(f"3 of 4 is a majority: {m_['headline']}")
     return {"ok": not failures, "failures": failures,
             "headline": d["headline"], "flag": d["flag"],
             "agreement_pct": d["agreement_pct"],

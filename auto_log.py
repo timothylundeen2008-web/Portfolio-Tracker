@@ -566,8 +566,12 @@ def build_summary(row: dict, kind: str = "daily") -> str:
                          f"line.** This is the one signal authorizing a "
                          f"same-day de-risk under the daily action rule.")
         elif hy > 3.5:
-            notes.append(f"⚠ HY OAS {hy:.2f}% is above the 3.50% complacency "
-                         f"line — credit is repricing risk.")
+            try:
+                from market_context import _credit_words
+                _dir = _credit_words(row.get("hy_oas_mom_2w"), row.get("hy_oas_mom_20d"))
+            except Exception:
+                _dir = "elevated."
+            notes.append(f"⚠ HY OAS {hy:.2f}% is above the 3.50% line — {_dir}")
         else:
             notes.append(f"HY OAS {hy:.2f}% is below 3.50%. Read this as "
                          f"late-cycle risk COMPRESSION, not safety — it "
@@ -618,8 +622,13 @@ def build_summary(row: dict, kind: str = "daily") -> str:
     L.append("")
 
     if row.get("xasset_majority"):
-        L.append(f"- **Cross-asset:** majority {row['xasset_majority']}, "
-                 f"agreement {row.get('xasset_agreement_pct')}%"
+        _ag = row.get("xasset_agreement_pct")
+        try:
+            _maj = float(_ag) > 50
+        except (TypeError, ValueError):
+            _maj = False
+        L.append(f"- **Cross-asset:** " + (f"majority {row['xasset_majority']}, " if _maj else "no majority, ")
+                 + f"agreement {_ag}%"
                  + (f", dissenting: {row['xasset_dissenters']}"
                     if row.get("xasset_dissenters") else "")
                  + (f" · credit {row['xasset_credit']}" if row.get("xasset_credit") else ""))
