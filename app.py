@@ -1130,11 +1130,12 @@ if _SW:
 st.markdown("---")
 
 # ─── TABS ─────────────────────────────────────────────────────────────────────
-(tab_dec,tab_bb,tab_bc,tab1,tab2,tab3,tab4,tab5,tab6,tab7,tab8,tab9,tab_sug,tab_cand,tab_exp,
+(tab_dec,tab_bb,tab_bc,tab_bd,tab1,tab2,tab3,tab4,tab5,tab6,tab7,tab8,tab9,tab_sug,tab_cand,tab_exp,
  tab_swing, tab_13f, tab_logs) = st.tabs([
     "📍 Decision",
     "🎛️ Book B (yours)",
     "💵 Book C (income)",
+    "🚀 Book D (big upside)",
     "🏠 Overview",
     "📈 Holding vs Benchmark",
     "🗂️ Category Performance",
@@ -1175,6 +1176,14 @@ with tab_bc:
         income_panel.render(st)
     except Exception as _e:
         st.error(f"Book C could not load ({type(_e).__name__}: {_e}). The other tabs are unaffected.")
+
+# ─── BOOK D (2026-12-29): "Small Stake, Big Upside", paper only; read-only, nothing here trades or saves ───
+with tab_bd:
+    try:
+        import book_d_panel
+        book_d_panel.render(st)
+    except Exception as _e:
+        st.error(f"Book D could not load ({type(_e).__name__}: {_e}). The other tabs are unaffected.")
 
 # ════════════════════════════════════════════════════════════
 # TAB 1 — OVERVIEW
