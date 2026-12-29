@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-29T00:37:47+00:00",
+  "published_at": "2026-12-29T04:00:34+00:00",
   "notes": "published by publish_to_checklist.py; etf_flow coverage: 127d history, ready=True",
   "cot_schema_ok": true,
   "sectors": [
@@ -12,10 +12,10 @@
       "rs_momentum": 93.13818208615955,
       "spread": 4.176666666666667,
       "signal_score": 5.840587225996672,
-      "accumulation_score": 41.56,
+      "accumulation_score": 41.47,
       "event_score": 0.0,
       "stealth_label": "Stealth",
-      "cmf": 0.1418,
+      "cmf": 0.1413,
       "vol_ratio": 0.55
     },
     {
@@ -57,10 +57,10 @@
       "rs_momentum": 113.25953992539985,
       "spread": -1.8933333333333335,
       "signal_score": 13.956593059950816,
-      "accumulation_score": 26.18,
+      "accumulation_score": 26.11,
       "event_score": 0.0,
       "stealth_label": "Stealth",
-      "cmf": 0.0943,
+      "cmf": 0.0938,
       "vol_ratio": 0.56
     },
     {
@@ -72,10 +72,10 @@
       "rs_momentum": 99.72876730046056,
       "spread": -3.1533333333333333,
       "signal_score": 0.751899111898434,
-      "accumulation_score": 17.4,
+      "accumulation_score": 17.35,
       "event_score": 0.0,
       "stealth_label": "Weak / Mixed",
-      "cmf": -0.0144,
+      "cmf": -0.0147,
       "vol_ratio": 0.49
     },
     {
@@ -87,11 +87,11 @@
       "rs_momentum": 96.30799582311185,
       "spread": 0.5666666666666664,
       "signal_score": 5.8394243040830665,
-      "accumulation_score": -14.47,
+      "accumulation_score": -14.55,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.0543,
-      "vol_ratio": 0.59
+      "cmf": -0.0548,
+      "vol_ratio": 0.6
     },
     {
       "ticker": "XLB",
@@ -102,10 +102,10 @@
       "rs_momentum": 97.50781165317754,
       "spread": -2.3566666666666665,
       "signal_score": 1.4437093722586243,
-      "accumulation_score": -26.42,
+      "accumulation_score": -26.34,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.1041,
+      "cmf": -0.1036,
       "vol_ratio": 0.57
     },
     {
@@ -117,10 +117,10 @@
       "rs_momentum": 99.34004767072977,
       "spread": -5.486666666666666,
       "signal_score": 2.8592754247008796,
-      "accumulation_score": -31.57,
+      "accumulation_score": -31.61,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.1514,
+      "cmf": -0.1517,
       "vol_ratio": 0.52
     },
     {
@@ -132,10 +132,10 @@
       "rs_momentum": 111.74374083810912,
       "spread": -1.7866666666666666,
       "signal_score": 12.663604295573574,
-      "accumulation_score": -33.18,
+      "accumulation_score": -33.3,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.1281,
+      "cmf": -0.1287,
       "vol_ratio": 0.52
     },
     {
@@ -147,10 +147,10 @@
       "rs_momentum": 104.413162736549,
       "spread": -2.976666666666667,
       "signal_score": 9.945987886203726,
-      "accumulation_score": -34.38,
+      "accumulation_score": -34.4,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.1285,
+      "cmf": -0.1286,
       "vol_ratio": 0.54
     },
     {
@@ -162,10 +162,10 @@
       "rs_momentum": 88.74850001126472,
       "spread": 2.65,
       "signal_score": 7.936581083046356,
-      "accumulation_score": -43.95,
+      "accumulation_score": -44.01,
       "event_score": 0.0,
       "stealth_label": "None",
-      "cmf": -0.1835,
+      "cmf": -0.1838,
       "vol_ratio": 0.71
     }
   ],
@@ -185,7 +185,7 @@
     {
       "ticker": "HYG",
       "price_chg_pct": 0.65,
-      "net_flow_pct_aum": 13.53,
+      "net_flow_pct_aum": 14.71,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
       "measurable": true,
@@ -243,6 +243,18 @@
       "price_note": ""
     },
     {
+      "ticker": "SGOV",
+      "price_chg_pct": 0.32,
+      "net_flow_pct_aum": 6.71,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true,
+      "price_only_pct": -0.34,
+      "price_from": "2026-11-27",
+      "price_to": "2026-12-28",
+      "price_note": ""
+    },
+    {
       "ticker": "LQD",
       "price_chg_pct": -0.17,
       "net_flow_pct_aum": 6.01,
@@ -255,23 +267,11 @@
       "price_note": ""
     },
     {
-      "ticker": "SGOV",
-      "price_chg_pct": 0.32,
-      "net_flow_pct_aum": 5.87,
+      "ticker": "USFR",
+      "price_chg_pct": 0.29,
+      "net_flow_pct_aum": 5.34,
       "verdict": "CONFIRMED UPTREND",
       "divergence": false,
-      "measurable": true,
-      "price_only_pct": -0.34,
-      "price_from": "2026-11-27",
-      "price_to": "2026-12-28",
-      "price_note": ""
-    },
-    {
-      "ticker": "USFR",
-      "price_chg_pct": -0.06,
-      "net_flow_pct_aum": 5.34,
-      "verdict": "ACCUMULATION (price down, money in)",
-      "divergence": true,
       "measurable": true,
       "price_only_pct": -0.06,
       "price_from": "2026-11-27",
@@ -279,13 +279,13 @@
       "price_note": ""
     },
     {
-      "ticker": "PPH",
-      "price_chg_pct": -2.11,
-      "net_flow_pct_aum": 4.92,
+      "ticker": "INDA",
+      "price_chg_pct": -1.95,
+      "net_flow_pct_aum": 4.86,
       "verdict": "ACCUMULATION (price down, money in)",
       "divergence": true,
       "measurable": true,
-      "price_only_pct": -2.11,
+      "price_only_pct": -1.95,
       "price_from": "2026-11-27",
       "price_to": "2026-12-28",
       "price_note": ""
@@ -298,18 +298,6 @@
       "divergence": true,
       "measurable": true,
       "price_only_pct": -0.93,
-      "price_from": "2026-11-27",
-      "price_to": "2026-12-28",
-      "price_note": ""
-    },
-    {
-      "ticker": "INDA",
-      "price_chg_pct": -1.95,
-      "net_flow_pct_aum": 4.16,
-      "verdict": "ACCUMULATION (price down, money in)",
-      "divergence": true,
-      "measurable": true,
-      "price_only_pct": -1.95,
       "price_from": "2026-11-27",
       "price_to": "2026-12-28",
       "price_note": ""
@@ -363,18 +351,6 @@
       "price_note": ""
     },
     {
-      "ticker": "IBB",
-      "price_chg_pct": 0.56,
-      "net_flow_pct_aum": 3.35,
-      "verdict": "CONFIRMED UPTREND",
-      "divergence": false,
-      "measurable": true,
-      "price_only_pct": 0.49,
-      "price_from": "2026-11-27",
-      "price_to": "2026-12-28",
-      "price_note": ""
-    },
-    {
       "ticker": "EFA",
       "price_chg_pct": 0.32,
       "net_flow_pct_aum": 3.18,
@@ -382,6 +358,18 @@
       "divergence": false,
       "measurable": true,
       "price_only_pct": -0.31,
+      "price_from": "2026-11-27",
+      "price_to": "2026-12-28",
+      "price_note": ""
+    },
+    {
+      "ticker": "IBB",
+      "price_chg_pct": 0.56,
+      "net_flow_pct_aum": 3.06,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true,
+      "price_only_pct": 0.49,
       "price_from": "2026-11-27",
       "price_to": "2026-12-28",
       "price_note": ""
@@ -399,18 +387,6 @@
       "price_note": ""
     },
     {
-      "ticker": "IGV",
-      "price_chg_pct": 6.85,
-      "net_flow_pct_aum": 2.37,
-      "verdict": "CONFIRMED UPTREND",
-      "divergence": false,
-      "measurable": true,
-      "price_only_pct": 6.85,
-      "price_from": "2026-11-27",
-      "price_to": "2026-12-28",
-      "price_note": ""
-    },
-    {
       "ticker": "SOXX",
       "price_chg_pct": 6.53,
       "net_flow_pct_aum": 2.01,
@@ -418,6 +394,18 @@
       "divergence": false,
       "measurable": true,
       "price_only_pct": 6.37,
+      "price_from": "2026-11-27",
+      "price_to": "2026-12-28",
+      "price_note": ""
+    },
+    {
+      "ticker": "PPH",
+      "price_chg_pct": -2.1,
+      "net_flow_pct_aum": 1.54,
+      "verdict": "ACCUMULATION (price down, money in)",
+      "divergence": true,
+      "measurable": true,
+      "price_only_pct": -2.1,
       "price_from": "2026-11-27",
       "price_to": "2026-12-28",
       "price_note": ""
@@ -456,6 +444,18 @@
       "price_only_pct": -2.92,
       "price_from": "2026-11-25",
       "price_to": "2026-12-24",
+      "price_note": ""
+    },
+    {
+      "ticker": "IGV",
+      "price_chg_pct": 6.85,
+      "net_flow_pct_aum": 0.8,
+      "verdict": "CONFIRMED UPTREND",
+      "divergence": false,
+      "measurable": true,
+      "price_only_pct": 6.85,
+      "price_from": "2026-11-27",
+      "price_to": "2026-12-28",
       "price_note": ""
     },
     {
@@ -507,18 +507,6 @@
       "price_note": ""
     },
     {
-      "ticker": "QQQ",
-      "price_chg_pct": 4.43,
-      "net_flow_pct_aum": 0.42,
-      "verdict": "CONFIRMED UPTREND",
-      "divergence": false,
-      "measurable": true,
-      "price_only_pct": 4.25,
-      "price_from": "2026-11-27",
-      "price_to": "2026-12-28",
-      "price_note": ""
-    },
-    {
       "ticker": "SLV",
       "price_chg_pct": -4.26,
       "net_flow_pct_aum": 0.11,
@@ -557,11 +545,23 @@
     {
       "ticker": "AMLP",
       "price_chg_pct": 4.16,
-      "net_flow_pct_aum": -0.36,
+      "net_flow_pct_aum": -0.42,
       "verdict": "DISTRIBUTION (price up, money out)",
       "divergence": true,
       "measurable": true,
       "price_only_pct": 4.16,
+      "price_from": "2026-11-27",
+      "price_to": "2026-12-28",
+      "price_note": ""
+    },
+    {
+      "ticker": "IWO",
+      "price_chg_pct": 0.21,
+      "net_flow_pct_aum": -0.5,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true,
+      "price_only_pct": 0.03,
       "price_from": "2026-11-27",
       "price_to": "2026-12-28",
       "price_note": ""
@@ -579,18 +579,6 @@
       "price_note": ""
     },
     {
-      "ticker": "IWO",
-      "price_chg_pct": 0.21,
-      "net_flow_pct_aum": -0.63,
-      "verdict": "DISTRIBUTION (price up, money out)",
-      "divergence": true,
-      "measurable": true,
-      "price_only_pct": 0.03,
-      "price_from": "2026-11-27",
-      "price_to": "2026-12-28",
-      "price_note": ""
-    },
-    {
       "ticker": "XLU",
       "price_chg_pct": 1.05,
       "net_flow_pct_aum": -0.76,
@@ -603,6 +591,30 @@
       "price_note": ""
     },
     {
+      "ticker": "PAVE",
+      "price_chg_pct": 2.37,
+      "net_flow_pct_aum": -0.98,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true,
+      "price_only_pct": 2.37,
+      "price_from": "2026-11-27",
+      "price_to": "2026-12-28",
+      "price_note": ""
+    },
+    {
+      "ticker": "QQQ",
+      "price_chg_pct": 4.43,
+      "net_flow_pct_aum": -1.02,
+      "verdict": "DISTRIBUTION (price up, money out)",
+      "divergence": true,
+      "measurable": true,
+      "price_only_pct": 4.25,
+      "price_from": "2026-11-27",
+      "price_to": "2026-12-28",
+      "price_note": ""
+    },
+    {
       "ticker": "KRE",
       "price_chg_pct": -11.29,
       "net_flow_pct_aum": -1.05,
@@ -612,18 +624,6 @@
       "price_only_pct": -11.98,
       "price_from": "2026-11-25",
       "price_to": "2026-12-24",
-      "price_note": ""
-    },
-    {
-      "ticker": "IWM",
-      "price_chg_pct": -2.0,
-      "net_flow_pct_aum": -1.14,
-      "verdict": "CONFIRMED DOWNTREND",
-      "divergence": false,
-      "measurable": true,
-      "price_only_pct": -2.4,
-      "price_from": "2026-11-27",
-      "price_to": "2026-12-28",
       "price_note": ""
     },
     {
@@ -651,13 +651,13 @@
       "price_note": ""
     },
     {
-      "ticker": "PAVE",
-      "price_chg_pct": 2.37,
-      "net_flow_pct_aum": -1.78,
-      "verdict": "DISTRIBUTION (price up, money out)",
-      "divergence": true,
+      "ticker": "IWM",
+      "price_chg_pct": -2.0,
+      "net_flow_pct_aum": -1.75,
+      "verdict": "CONFIRMED DOWNTREND",
+      "divergence": false,
       "measurable": true,
-      "price_only_pct": 2.37,
+      "price_only_pct": -2.4,
       "price_from": "2026-11-27",
       "price_to": "2026-12-28",
       "price_note": ""
@@ -700,14 +700,14 @@
     },
     {
       "ticker": "KMLM",
-      "price_chg_pct": -3.36,
-      "net_flow_pct_aum": -3.66,
+      "price_chg_pct": -3.1,
+      "net_flow_pct_aum": -3.64,
       "verdict": "CONFIRMED DOWNTREND",
       "divergence": false,
       "measurable": true,
-      "price_only_pct": -3.36,
-      "price_from": "2026-11-25",
-      "price_to": "2026-12-24",
+      "price_only_pct": -3.1,
+      "price_from": "2026-11-27",
+      "price_to": "2026-12-28",
       "price_note": ""
     },
     {
@@ -1070,8 +1070,8 @@
       "etf": "XLI",
       "signal_quality": "CONCENTRATED",
       "pct_positive_cmf": 0.6,
-      "top3_return_share": 0.698,
-      "dispersion": 0.0441
+      "top3_return_share": 0.699,
+      "dispersion": 0.0444
     },
     {
       "etf": "XLY",
@@ -1084,8 +1084,8 @@
       "etf": "XLU",
       "signal_quality": "NARROW",
       "pct_positive_cmf": 0.4,
-      "top3_return_share": 0.165,
-      "dispersion": 0.0568
+      "top3_return_share": 0.167,
+      "dispersion": 0.0565
     },
     {
       "etf": "XLRE",
@@ -1112,8 +1112,8 @@
       "etf": "XLP",
       "signal_quality": "CONCENTRATED",
       "pct_positive_cmf": 0.1,
-      "top3_return_share": 0.59,
-      "dispersion": 0.0284
+      "top3_return_share": 0.572,
+      "dispersion": 0.0307
     }
   ],
   "constituents": {
