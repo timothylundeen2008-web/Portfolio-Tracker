@@ -53,6 +53,14 @@ HOW IT EMAILS
   same condition. Yesterday's issue is closed automatically. INFO-only runs
   never open an issue. Every run writes its full table to the Actions run page.
 
+v1.3 (2026-12-28):
+  N161  A price that did not arrive is said, never skipped in silence. Missing tickers get one retry, one at a
+        time. What is still missing is listed as NOT CHECKED, and a held fund with no price makes the drawdown a
+        partial figure, labelled so. It is emailed when SPY or every price is missing, and on a pre-close run.
+        A last bar from an earlier day counts as missing: it would read yesterday's move as today's.
+  N163  The near -10% drawdown warning is emailed once, then again only if it is a full point worse than the last
+        report, or if a close has been back above the line since. The 200-day texts say what the cross means.
+
 No commits, no secrets beyond the workflow's own token (issues: write).
 """
 from __future__ import annotations
@@ -87,6 +95,7 @@ IDX_DAY_PCT = 3.5                  # QQQ, IWM one-day move, either way
 MULTI = ((5, 5.0), (10, 8.0))      # (sessions, % either way) for SPY, QQQ, IWM
 THRUST_NOW, THRUST_BEFORE = 9, 3
 ENGINE_DD_WARN = -9.0              # engine mode: warn as the book nears the -10% alert
+DD_REPEAT_STEP = 1.0               # N163: a repeat drawdown email needs to be this many points worse
 VIX_LEVEL = 30.0
 VIX_JUMP_PCT = 25.0
 CREDIT_PROXY_PCT = -1.25
@@ -127,6 +136,15 @@ def load_model(book_file: Path = BOOK_FILE, brief_glob: str = BRIEF_GLOB) -> dic
     return out
 
 
+def load_dd_closes(book_file: Path = BOOK_FILE) -> list:
+    """[(date, drawdown %)] at each close in the model book; [] when it cannot be read."""
+    try:
+        b = pd.read_csv(book_file)
+        return [(str(d)[:10], float(x)) for d, x in zip(b["date"], b["drawdown_pct"]) if x == x]
+    except Exception:
+        return []
+
+
 def load_swing(m0t_file: Path = M0T_FILE, ledger: Path = SWING_LEDGER) -> dict:
     """v1.2 (N142): open swing positions (both books are paper): the M0-T paper record's open list (with
     its closing and disaster stops) and the swing engine book's last ledger row (no stops; cash skipped)."""
@@ -162,6 +180,45 @@ def _num(x) -> Optional[float]:
         return v if v == v and v > 0 else None
     except (TypeError, ValueError):
         return None
+
+
+def missing_today(expected, closes: dict, today) -> list:
+    """Expected tickers with no price bar for today (absent, empty, or a last bar from an earlier day)."""
+    d = pd.Timestamp(today).normalize()
+    return [t for t in expected if closes.get(t) is None or closes[t].empty
+            or pd.Timestamp(closes[t].index[-1]).normalize() != d]
+
+
+def fetch_with_retry(tickers: list, today, lows: Optional[dict] = None, fetch: Optional[Callable] = None,
+                     pause: float = 3.0) -> dict:
+    """N161: one retry for whatever is missing, one ticker at a time (yfinance's shared cache can lock when
+    many threads start at once). Never raises."""
+    import time as _t
+    fetch = fetch or fetch_daily
+    try:
+        out = fetch(tickers, lows)
+    except Exception as e:
+        print(f"price fetch failed: {e}")
+        out = {}
+    miss = missing_today(tickers, out, today)
+    if miss:
+        print(f"retrying {len(miss)} ticker(s) with no price for today: {', '.join(miss)}")
+        _t.sleep(pause)
+        deadline = _t.monotonic() + 120
+        for t in miss:
+            if _t.monotonic() > deadline:
+                print("retry stopped after 2 minutes")
+                break
+            try:
+                lo: dict = {}
+                got = fetch([t], lo)
+                if not missing_today([t], got, today):
+                    out[t] = got[t]
+                    if lows is not None and t in lo:
+                        lows[t] = lo[t]
+            except Exception as e:
+                print(f"{t}: retry failed: {e}")
+    return out
 
 
 def fetch_daily(tickers: list, lows: Optional[dict] = None) -> dict:
@@ -235,43 +292,63 @@ def _prev_session(today: pd.Timestamp):
 
 
 def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float,
-               swing: Optional[dict] = None, lows: Optional[dict] = None) -> dict:
+               swing: Optional[dict] = None, lows: Optional[dict] = None,
+               market_open: bool = False) -> dict:
     alerts = []
     notes = []
 
     def add(key, level, text):
         alerts.append({"key": key, "level": level, "text": text})
 
-    spy = closes.get("SPY")
-    if spy is None or spy.empty or pd.Timestamp(spy.index[-1]).normalize() != today:
-        notes.append("No live bar for today (market closed, holiday, or data delayed) — nothing checked.")
-        return {"alerts": [], "notes": notes, "live": False, "rows": []}
+    held = {k: float(v) for k, v in ((model.get("weights") or {}) if model.get("available") else {}).items()}
+    expected = list(dict.fromkeys(WATCH_EXTRA + [t for t, w in held.items() if w >= MIN_WEIGHT and t not in CASH]))
+    gone = missing_today(expected, closes, today)
     pre = now_hour >= _pre_close_hour(today)
+    if len(gone) == len(expected):
+        notes.append("No live bar for today (market closed, holiday, or data delayed) — nothing checked.")
+        if market_open:                                   # N161: the market is open, so this is a data failure
+            add("data:none", "WARN", "No live prices could be read while the market is open: NOTHING was checked on this "
+                                     "run. This is a data failure, not a quiet market.")
+        return {"alerts": alerts, "notes": notes, "live": market_open, "rows": [], "not_checked": gone, "pre_close": pre}
+    closes = {t: s for t, s in closes.items() if t not in missing_today([t], closes, today)}   # no stale bar is read as today
+    if gone:
+        txt = f"NOT CHECKED, no price today: {', '.join(gone)}. Checks that use {'it' if len(gone) == 1 else 'them'} did not run."
+        notes.append(f"⚠ **{txt}**")
+        if pre or "SPY" in gone:
+            add("data:partial:pre" if pre else "data:partial", "WARN", txt)
+    spy = closes.get("SPY")
     tail = ("If this holds to the 4:00 PM close" if pre else "Intraday; re-checked at the next run")
     rows = []
 
     # 1) circuit breaker, at live prices
     if model.get("available"):
-        w = {k: float(v) for k, v in model["weights"].items()}
+        w = held
         since = pd.Timestamp(model["date"])
-        r_book = 0.0
+        r_book, blind = 0.0, []
         for t, wt in w.items():
             r = _ret(closes.get(t), since)
+            if r is None and t not in CASH and wt > 0 and since < today:
+                blind.append(t)
             r_book += wt / 100.0 * (r or 0.0) / 100.0
+        partial = (f" PARTIAL: {', '.join(blind)} ({sum(w[t] for t in blind):.0f}% of the book) had no price."
+                   if blind else "")
         nav = model["nav"] * (1 + r_book)
         dd = (nav / max(model["peak"], nav) - 1) * 100
-        rows.append(("Model book", f"{r_book * 100:+.2f}% since {model['date']}", f"drawdown {dd:+.1f}%"))
+        rows.append(("Model book", f"{r_book * 100:+.2f}% since {model['date']}", f"drawdown {dd:+.1f}%{partial}"))
         if model.get("breaker") == "ENGINE":
             if dd <= ENGINE_DD_WARN:
-                add("dd_engine", "WARN", f"Model drawdown {dd:.1f}% at live prices (engine mode: no breaker; "
-                                         f"the engine's own rules decide; alerts at -10% and -15% on the close).")
+                # a partial figure is never the yardstick for later emails: own key, and worded so it is not read back
+                add("dd_engine_partial" if partial else "dd_engine", "WARN",
+                    f"{'Incomplete drawdown figure' if partial else 'Model drawdown'} {dd:.1f}% at live prices (engine mode: no breaker; "
+                                         f"the engine's own rules decide; alerts at -10% and -15% on the close).{partial}")
+                alerts[-1]["value"] = round(dd, 2)
         elif model.get("breaker") != "ON" and dd <= BREAKER_DD:
             add("breaker_trip", "ALERT",
                 f"Model drawdown {dd:.1f}% at live prices. {tail}, the circuit breaker TRIPS "
-                f"(risk sleeves halved, freed weight to SGOV; weekday-authorized).")
+                f"(risk sleeves halved, freed weight to SGOV; weekday-authorized).{partial}")
         elif model.get("breaker") != "ON" and dd <= WARN_DD:
             add("dd_warn", "WARN", f"Model drawdown {dd:.1f}% at live prices — past the {WARN_DD:.0f}% warning; "
-                                   f"the breaker trips at {BREAKER_DD:.0f}%.")
+                                   f"the breaker trips at {BREAKER_DD:.0f}%.{partial}")
         # 2) fast fall and 3) trend break, held sleeves
         for t, wt in sorted(w.items(), key=lambda kv: -kv[1]):
             s = closes.get(t)
@@ -297,7 +374,7 @@ def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float,
 
     # 4) market stress
     r_spy = _ret(spy)
-    rows.append(("SPY", f"{r_spy:+.2f}%" if r_spy is not None else "—", ""))
+    rows.append(("SPY", f"{r_spy:+.2f}%" if r_spy is not None else "NOT CHECKED", ""))
     if r_spy is not None and r_spy <= SPY_DROP_PCT:
         add("spy_drop", "ALERT", f"SPY {r_spy:+.1f}% today.")
     vix = closes.get("^VIX")
@@ -314,6 +391,9 @@ def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float,
             add("credit_proxy", "ALERT",
                 f"High yield (HYG) is lagging Treasuries (IEF) by {rel:.2f}% today — credit is widening "
                 f"intraday. The HY OAS print that drives credit_stress lands tomorrow.")
+
+    else:
+        rows.append(("HYG vs IEF", "NOT CHECKED", "intraday credit proxy: a price is missing"))
 
     # 6-7) one-day and multi-day moves in the main indexes
     for t in ("QQQ", "IWM"):
@@ -361,7 +441,7 @@ def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float,
         elif e["prior_run"] == 1:
             add(f"engine2:{t}:{e['today_side']}", "ALERT",
                 f"{t} is {e['today_side']} its 200-day again ({e['pct']:+.1f}%). {tail}, that is the 2nd close: "
-                f"the engine rule fires and trades next session ({role}).")
+                f"{engine_meaning(t, e['today_side'])}")
 
     # 10) v1.2 (N142): open swing positions (paper books)
     for e in (swing or {}).get("errors", []):
@@ -412,7 +492,17 @@ def run_checks(model: dict, closes: dict, today: pd.Timestamp, now_hour: float,
             add(f"trigger:{t}", "INFO",
                 f"{t} is above its entry-gate level ({float(lvl):,.2f}) — the held-back add releases only "
                 f"if it closes there.")
-    return {"alerts": alerts, "notes": notes, "live": True, "rows": rows, "pre_close": pre}
+    return {"alerts": alerts, "notes": notes, "live": True, "rows": rows, "pre_close": pre, "not_checked": gone}
+
+
+def engine_meaning(ticker: str, side: str) -> str:
+    """N163: what a 2nd close on `side` of the 200-day means for the O11 engine. True in every state."""
+    if ticker == "SPY":
+        return ("From Offense or Balanced, the engine moves to Defense and trades next session." if side == "below" else
+                "If the engine is in Defense, it leaves Defense and trades next session. Otherwise it can only help "
+                "complete the Offense test, which also needs QQQ above its 200-day and 50-day.")
+    return ("If the engine is in Offense, it leaves Offense and trades next session; otherwise nothing changes."
+            if side == "below" else "This is one of the tests for Offense; SPY's 200-day and QQQ's 50-day must agree too.")
 
 
 def engine_cross(s: Optional[pd.Series], n: int = 200) -> Optional[dict]:
@@ -447,6 +537,12 @@ class Issues:
                           params={"labels": LABEL, "state": "open", "per_page": 20}, timeout=30)
         return r.json() if r.status_code == 200 else []
 
+    def recent_watch_issues(self) -> list:
+        """Open and closed, newest first (N163: when was the drawdown last reported?)."""
+        r = self.http.get(f"{self.base}/issues", headers=self.h, timeout=30,
+                          params={"labels": LABEL, "state": "all", "sort": "created", "direction": "desc", "per_page": 100})
+        return r.json() if r.status_code == 200 else []
+
     def ensure_label(self):
         self.http.post(f"{self.base}/labels", headers=self.h, timeout=30,
                        json={"name": LABEL, "color": "d73a4a", "description": "Intraday watch alerts"})
@@ -463,9 +559,30 @@ class Issues:
 
 
 KEYS_RE = re.compile(r"<!-- watch-keys: (.*?) -->")
+DD_RE = re.compile(r"<!-- dd-reported: (-?\d+(?:\.\d+)?) -->")
+DD_TEXT_RE = re.compile(r"Model drawdown (-?\d+(?:\.\d+)?)%")       # issues from before v1.3
 
 
-def notify(result: dict, today: str, when: str, issues, owner: str) -> dict:
+def last_dd_report(items: list) -> Optional[dict]:
+    """The newest drawdown figure that was emailed: {"date", "value"}, or None."""
+    best = None
+    for i in items:
+        m = re.match(r"Intraday watch — (\d{4}-\d{2}-\d{2})$", i.get("title") or "")
+        v = DD_RE.search(i.get("body") or "") or DD_TEXT_RE.search(i.get("body") or "")
+        if m and v and (best is None or m.group(1) > best["date"]):
+            best = {"date": m.group(1), "value": float(v.group(1))}
+    return best
+
+
+def dd_needs_email(value: float, last: Optional[dict], closes: list) -> bool:
+    """N163: email a drawdown the first time, when it is DD_REPEAT_STEP worse than the last report, or when a
+    close since that report was back above the warning line. `closes` = [(date, drawdown_pct), ...]."""
+    if last is None or value <= last["value"] - DD_REPEAT_STEP + 1e-9:
+        return True
+    return any(str(d) >= last["date"] and dd > ENGINE_DD_WARN for d, dd in closes)
+
+
+def notify(result: dict, today: str, when: str, issues, owner: str, dd_closes: Optional[list] = None) -> dict:
     """Open/extend today's issue for NEW alert/warn keys only."""
     loud = [a for a in result["alerts"] if a["level"] in ("ALERT", "WARN")]
     title = f"Intraday watch — {today}"
@@ -474,29 +591,50 @@ def notify(result: dict, today: str, when: str, issues, owner: str) -> dict:
     for i in existing:                                   # close earlier days' issues
         if i is not today_issue and i.get("title", "").startswith("Intraday watch — "):
             issues.edit(i["number"], state="closed")
+    quiet, dd = [], next((a for a in loud if a["key"] in ("dd_engine", "dd_engine_partial") and a.get("value") is not None), None)
+    if dd is not None:
+        try:
+            last = last_dd_report(issues.recent_watch_issues())
+        except Exception as e:                           # cannot tell = send it
+            print(f"last drawdown report not read: {e}")
+            last = None
+        if not dd_needs_email(dd["value"], last, dd_closes or []):
+            loud = [a for a in loud if a is not dd]
+            quiet = [f"- Drawdown {dd['value']:.1f}%, already reported on {last['date']} at {last['value']:.1f}%."]
+            dd = None
     if not loud:
-        return {"action": "none", "reason": "no ALERT/WARN"}
+        return {"action": "none", "reason": "no new ALERT/WARN" if quiet else "no ALERT/WARN"}
     seen = set()
     if today_issue:
         m = KEYS_RE.search(today_issue.get("body") or "")
         seen = set(filter(None, (m.group(1).split(",") if m else [])))
-    new = [a for a in loud if a["key"] not in seen]
+    worse = False
+    if dd is not None and dd["key"] == "dd_engine" and "dd_engine" in seen:           # same day: only a full point worse is new
+        was = DD_RE.search(today_issue.get("body") or "") or DD_TEXT_RE.search(today_issue.get("body") or "")
+        worse = was is not None and dd["value"] <= float(was.group(1)) - DD_REPEAT_STEP + 1e-9
+    new = [a for a in loud if a["key"] not in seen or (worse and a is dd)]
     if not new:
         return {"action": "none", "reason": "already reported today"}
     lines = [f"- **{a['level']}** — {a['text']}" for a in new]
-    info = [f"- {a['text']}" for a in result["alerts"] if a["level"] == "INFO"]
+    info = [f"- {a['text']}" for a in result["alerts"] if a["level"] == "INFO"] + quiet
+    if result.get("not_checked") and not any(a["key"].startswith("data:") for a in new):
+        info.append(f"- Not checked on this run (no price): {', '.join(result['not_checked'])}")
     block = (f"**{when}** (alert-only — the model changes only on closes)\n\n" + "\n".join(lines)
              + (("\n\nAlso:\n" + "\n".join(info)) if info else ""))
     keys = sorted(seen | {a["key"] for a in new})
     marker = f"<!-- watch-keys: {','.join(keys)} -->"
+    dd_mark = f"<!-- dd-reported: {dd['value']} -->" if dd is not None and dd in new and dd["key"] == "dd_engine" else ""
     if today_issue:
         issues.comment(today_issue["number"], f"@{owner}\n\n{block}")
         body = KEYS_RE.sub(marker, today_issue.get("body") or "") if KEYS_RE.search(today_issue.get("body") or "") \
             else (today_issue.get("body") or "") + "\n" + marker
+        if dd_mark:
+            body = DD_RE.sub(dd_mark, body) if DD_RE.search(body) else body + "\n" + dd_mark
         issues.edit(today_issue["number"], body=body)
         return {"action": "comment", "new": [a["key"] for a in new]}
     issues.ensure_label()
-    issues.create(title, f"@{owner}\n\n{block}\n\nFull table: the Intraday Watch run page in Actions.\n\n{marker}")
+    issues.create(title, f"@{owner}\n\n{block}\n\nFull table: the Intraday Watch run page in Actions.\n\n{marker}"
+                  + (f"\n{dd_mark}" if dd_mark else ""))
     return {"action": "create", "new": [a["key"] for a in new]}
 
 
@@ -523,12 +661,10 @@ def main() -> int:
                      | set(WATCH_EXTRA) | set((model.get("gates") or {}).keys())
                      | {p["ticker"] for p in swing["positions"]})
     lows = {}
-    try:
-        closes = fetch_daily(tickers, lows)
-    except Exception as e:
-        closes = {}
-        print(f"price fetch failed: {e}")
-    result = run_checks(model, closes, today, now.hour + now.minute / 60, swing, lows)
+    c = mt.close_time(now.date())
+    market_open = mt.is_trading_day(now.date()) and 9 * 60 + 45 <= now.hour * 60 + now.minute < c.hour * 60 + c.minute
+    closes = fetch_with_retry(tickers, today, lows) if mt.is_trading_day(now.date()) else {}
+    result = run_checks(model, closes, today, now.hour + now.minute / 60, swing, lows, market_open)
     md = render(result, model, when)
     print(md)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -538,7 +674,7 @@ def main() -> int:
     owner = os.environ.get("GITHUB_REPOSITORY_OWNER") or (repo or "/").split("/")[0]
     if token and repo and result.get("live"):
         try:
-            print(notify(result, today.date().isoformat(), when, Issues(repo, token), owner))
+            print(notify(result, today.date().isoformat(), when, Issues(repo, token), owner, load_dd_closes()))
         except Exception as e:
             print(f"notify failed (alerts still on the run page): {e}")
     return 0
@@ -736,6 +872,99 @@ def selftest() -> dict:
     a3 = notify(r3, "2026-10-05", "14:45", fi, "me")
     if a3["action"] != "comment" or a3["new"] != ["fastfall:XLV"]:
         f.append(f"a NEW alert must comment once: {a3}")
+    # v1.3 (N161): missing prices
+    full = dict(calm, QQQ=series(0.001), IWM=series(0.001), **{t: series(0.001) for t in SECTORS})
+    full["XLV"] = calm["XLV"]
+    r = run_checks(model, full, today, 14.75)
+    if r["not_checked"] or any("NOT CHECKED" in n for n in r["notes"]) or any(a["key"].startswith("data:") for a in r["alerts"]):
+        f.append(f"N161: with every price present nothing is flagged: {r['not_checked']} {r['notes']}")
+    noief = {k: v for k, v in full.items() if k != "IEF"}
+    r = run_checks(model, noief, today, 13.0)
+    if r["not_checked"] != ["IEF"] or "IEF" not in render(r, model, "x") or ("HYG vs IEF", "NOT CHECKED") not in [x[:2] for x in r["rows"]]:
+        f.append(f"N161: a missing IEF must be said, and the credit check shown as not run: {r['notes']}")
+    if any(a["key"].startswith("data:") for a in r["alerts"]) or "data:partial:pre" not in {a["key"] for a in run_checks(model, noief, today, 14.75)["alerts"]}:
+        f.append("N161: one missing price is emailed on the pre-close run, not at midday")
+    old_ief = dict(full, IEF=full["IEF"].iloc[:-1] * 1.0)
+    r = run_checks(model, old_ief, today, 13.0)
+    if r["not_checked"] != ["IEF"] or ("HYG vs IEF", "NOT CHECKED") not in [x[:2] for x in r["rows"]]:
+        f.append("N161: a last bar from yesterday is a missing price, not today's move")
+    r = run_checks(eng, {k: v for k, v in dict(full, VGT=series(-0.08)).items() if k != "VGT"}, today, 11.0)
+    t_ = next((x for x in r["rows"] if x[0] == "Model book"), ("", "", ""))
+    d_ = next((a["text"] for a in r["alerts"] if a["key"] == "dd_engine_partial"), "")
+    if "PARTIAL: VGT (60% of the book)" not in t_[2] or "PARTIAL" not in d_ or DD_TEXT_RE.search(d_) or "SGOV" in t_[2]:
+        f.append(f"N161: a held fund with no price makes the drawdown partial, never a silent 0%: {t_} {d_}")
+    r = run_checks(model, {k: v for k, v in crash.items() if k != "SPY"}, today, 11.0)
+    if not r["live"] or not {"data:partial", "vix"} <= {a["key"] for a in r["alerts"]}:
+        f.append(f"N161: without SPY the other checks still run and the gap is emailed: {[a['key'] for a in r['alerts']]}")
+    r = run_checks(model, {}, today, 11.0, market_open=True)
+    if [a["key"] for a in r["alerts"]] != ["data:none"] or not r["live"] or run_checks(model, {}, today, 11.0)["live"]:
+        f.append("N161: no prices at all in an open market is a warning, not a quiet day")
+    calls = []
+    def flaky(tk, lo=None):
+        calls.append(list(tk))
+        if len(calls) == 1:
+            return {t: full[t] for t in tk if t not in ("IEF", "HYG")}
+        if tk == ["HYG"]:
+            raise RuntimeError("database is locked")
+        if lo is not None:
+            lo[tk[0]] = full[tk[0]]
+        return {tk[0]: full[tk[0]]}
+    lo_ = {}
+    import contextlib as _cl, io as _io
+    with _cl.redirect_stdout(_io.StringIO()):
+        got = fetch_with_retry(["SPY", "HYG", "IEF"], today, lo_, flaky, pause=0)
+    if calls != [["SPY", "HYG", "IEF"], ["HYG"], ["IEF"]] or "IEF" not in got or "HYG" in got or "IEF" not in lo_:
+        f.append(f"N161: one retry per missing ticker, one at a time; a second failure stays missing: {calls} {sorted(got)}")
+    # v1.3 (N163): the drawdown warning
+    class DDIssues(FakeIssues):
+        def __init__(self, *past):
+            super().__init__()
+            self.issues = [{"number": i, "title": f"Intraday watch — {d}", "body": b, "state": "closed"} for i, (d, b) in enumerate(past, 1)]
+            self.n = len(self.issues)
+        def recent_watch_issues(self):
+            return [dict(i) for i in self.issues]
+        def create(self, title, body):
+            super().create(title, body); self.last = body
+    ddr = lambda v, *extra: {"alerts": [{"key": "dd_engine", "level": "WARN", "text": f"Model drawdown {v:.1f}% at live prices", "value": v}, *extra]}
+    old_ = ("2026-10-01", "- **WARN** — Model drawdown -10.1% at live prices")       # an issue from before v1.3
+    below = [("2026-10-01", -10.0), ("2026-10-02", -9.9)]
+    say = lambda v, iss, cl=below, *x: notify(ddr(v, *x), "2026-10-05", "t", iss, "me", cl)["action"]
+    if say(-9.4, DDIssues()) != "create" or say(-10.3, DDIssues(old_)) != "none":
+        f.append("N163: the first drawdown warning is sent; an unchanged one the next day is not")
+    if say(-11.0, DDIssues(old_)) != "none" or say(-11.1, DDIssues(old_)) != "create":
+        f.append("N163: a full point worse than the last report is sent again")
+    if say(-9.5, DDIssues(old_), [("2026-10-01", -10.0), ("2026-10-02", -8.7)]) != "create":
+        f.append("N163: after a close back above the line, the next crossing is sent")
+    iss = DDIssues(old_)
+    a = say(-10.2, iss, below, {"key": "vix", "level": "ALERT", "text": "VIX 31"})
+    if a != "create" or "already reported on 2026-10-01 at -10.1%" not in iss.last or "dd-reported" in iss.last or "dd_engine" in iss.last:
+        f.append(f"N163: beside another alert the old drawdown is a note, not a new report: {iss.last}")
+    iss = DDIssues(old_, ("2026-10-02", "<!-- dd-reported: -11.2 -->"))
+    if last_dd_report(iss.recent_watch_issues()) != {"date": "2026-10-02", "value": -11.2} or say(-11.9, iss) != "none":
+        f.append("N163: the newest report is the one compared with")
+    iss = DDIssues()
+    b1, b2, b3, b4 = say(-9.4, iss), say(-9.9, iss), say(-10.4, iss), say(-10.6, iss)
+    if (b1, b2, b3, b4) != ("create", "none", "comment", "none") or "<!-- dd-reported: -10.4 -->" not in iss.issues[-1]["body"]:
+        f.append(f"N163: within a day, only a full point worse is new: {b1, b2, b3, b4} {iss.issues[-1]['body']}")
+    iss = DDIssues()
+    part_ = {"alerts": [{"key": "dd_engine_partial", "level": "WARN", "text": "Incomplete drawdown figure -10.8%", "value": -10.8}]}
+    p1 = notify(part_, "2026-10-05", "t", iss, "me", below)["action"]
+    if p1 != "create" or last_dd_report(iss.issues) is not None or say(-9.4, iss) != "comment" or last_dd_report(iss.issues)["value"] != -9.4:
+        f.append("N163: a partial drawdown is emailed but never becomes the yardstick")
+    iss = FakeIssues()
+    gap = lambda h: run_checks(model, {k: v for k, v in full.items() if k != "SPY"}, today, h)
+    if [notify(gap(h), "2026-10-05", "t", iss, "me")["action"] for h in (10.1, 11.1, 14.9)] != ["create", "none", "comment"]:
+        f.append("N161: a gap is emailed once in the day and once on the pre-close run")
+    class NoList(DDIssues):
+        def recent_watch_issues(self):
+            raise TimeoutError
+    with _cl.redirect_stdout(_io.StringIO()):
+        if say(-10.2, NoList(old_)) != "create":
+            f.append("N163: when the last report cannot be read, send")
+    if "leaves Defense" not in engine_meaning("SPY", "above") or "moves to Defense" not in engine_meaning("SPY", "below") \
+            or "Offense test" not in engine_meaning("SPY", "above") \
+            or "leaves Offense" not in engine_meaning("QQQ", "below") or "moves to" in engine_meaning("QQQ", "above"):
+        f.append("N163: the meaning of each 200-day cross")
     if notify(run_checks(model, calm, today, 11.0), "2026-10-06", "11:00", FakeIssues(), "me")["action"] != "none":
         f.append("a calm day must never open an issue")
     # N113 (2026-11-29, 23/5 trading): a daily bar for a session that has not opened is never read

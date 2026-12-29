@@ -32,6 +32,11 @@ named as such; a failure of the guard itself is written to the step summary as a
 v1.0.3 (2026-12-26): when Yahoo's 1-minute bars stop before the final five minutes (SPY and GLD on the 12-24 early
 close, issue #49), the 5-minute bars are tried; still missing = NOT CHECKED, as before.
 
+v1.1 (N162, 2026-12-28): its issues @mention the owner (chain_watchdog.GitHub), and older ones are re-checked on
+every pass. "Could not verify" closes when that session checks out, or when it is too old to re-check and the
+latest session is OK. A MISMATCH closes only when that session's own close checks out; a good later session
+never clears it.
+
 Run:  python close_guard.py              (Actions)
       python close_guard.py --selftest
 Research tooling, not personalized advice.
@@ -47,7 +52,7 @@ from typing import Callable, Optional
 
 import market_time as mt
 
-VERSION = "1.0.3"
+VERSION = "1.1"
 TICKERS = ("SPY", "QQQ", "GLD", "TLT")          # the engine's signals and the Defense sleeves
 TOL = 0.0025                                     # 0.25%
 
@@ -217,6 +222,54 @@ def session_to_check(now: datetime) -> date:
     return mt.last_trading_day(d - timedelta(days=1))
 
 
+MISMATCH_TITLE = "[CLOSE_GUARD] Daily close for "
+UNVERIFIED_TITLE = "[CLOSE_GUARD] Could not verify the 4 PM close for "
+RECHECK_DAYS = 5            # Yahoo's 1-minute bars reach back about this many calendar days
+MAX_RECHECKS = 3            # per pass
+
+
+def recheck(latest: dict, gh, now: datetime, fetch_daily: Callable, fetch_1m: Callable) -> list:
+    """Re-test the sessions of open close-guard issues and close what has cleared. Returns lines for the summary."""
+    import chain_watchdog as cw
+    out, n = [], 0
+    def once(fn):                                      # each ticker is read once per pass, however many sessions
+        got: dict = {}
+        def g(t):
+            if t not in got:
+                got[t] = fn(t)
+            return got[t]
+        return g
+    fd, f1, f5 = once(fetch_daily), once(fetch_1m), once(_fetch_5m)
+    s0 = date.fromisoformat(latest["session"])
+    for i in gh.list_issues() or []:
+        if i["state"] != "open":
+            continue
+        t = i["title"]
+        un = cw.title_session(t, UNVERIFIED_TITLE)
+        mis = cw.title_session(t.replace(" is not the 4 PM close", ""), MISMATCH_TITLE)
+        d = un or mis
+        if not d or date.fromisoformat(d) > s0:
+            continue
+        if d == latest["session"]:
+            ok = latest["ok"]
+        elif (s0 - date.fromisoformat(d)).days <= RECHECK_DAYS and n < MAX_RECHECKS:
+            n += 1
+            ok = check(date.fromisoformat(d), fd, f1, now=now, fetch_5m=f5)["ok"]
+        else:
+            ok = None
+        old = (s0 - date.fromisoformat(d)).days > RECHECK_DAYS
+        if ok is False and un and not gh.open_issue(
+                f"{MISMATCH_TITLE}{d} is not the 4 PM close",
+                f"Session {d} could not be checked at first. Re-checked: its daily close does not match the 4 PM price.")[0]:
+            continue                                   # the mismatch was not reported: keep this one open, try again
+        if ok is True or (un and ok is False) or (un and old and latest["ok"] is True):
+            if gh.close_issue(i):
+                why = ("its close now checks out" if ok is True else "replaced by a mismatch issue" if ok is False else
+                       "too old to re-check; the latest session is OK")
+                out.append(f"Closed #{i['number']} ({d}): {why}")
+    return out
+
+
 def main(now: Optional[datetime] = None, gh=None, fetch_daily: Callable = _fetch_daily,
          fetch_1m: Callable = _fetch_1m) -> int:
     """Never fails the job: any error is printed and the step still exits 0 (review M1)."""
@@ -234,12 +287,21 @@ def main(now: Optional[datetime] = None, gh=None, fetch_daily: Callable = _fetch
                 fh.write(md)
         gh = gh or cw.GitHub()
         if r["ok"] is False:
-            ok, msg = gh.open_issue(f"[CLOSE_GUARD] Daily close for {s} is not the 4 PM close", md)
+            ok, msg = gh.open_issue(f"{MISMATCH_TITLE}{s} is not the 4 PM close", md)
             print(f"issue: {ok} {msg}")
         elif (r["ok"] is None and cw.night_session(now) is not None
               and ESCALATE_FROM <= now.time() < cw.STOP):              # morning passes only (second review)
-            ok, msg = gh.open_issue(f"[CLOSE_GUARD] Could not verify the 4 PM close for {s}", md)   # review M4
+            ok, msg = gh.open_issue(f"{UNVERIFIED_TITLE}{s}", md)   # review M4
             print(f"issue: {ok} {msg}")
+        try:                                                    # v1.1: housekeeping, never the guard's own error
+            lines = recheck(r, gh, now, fetch_daily, fetch_1m)
+        except Exception as e:
+            lines = [f"Older close-guard issues were not re-checked ({type(e).__name__})"]
+        for x in lines:
+            print(x)
+        if summ and lines:
+            with open(summ, "a") as fh:
+                fh.write("\n" + "\n".join(lines) + "\n")
     except Exception as e:
         msg = f"close guard error (the guard did NOT run; this is not an OK): {type(e).__name__}: {e}"
         print(f"::error::{msg}")
@@ -426,6 +488,12 @@ def selftest() -> dict:
                 raise TimeoutError("gh timed out")
             self.issues.append(title)
             return True, "created"
+        board = ()
+        def list_issues(self):
+            return [dict(i) for i in self.board]
+        def close_issue(self, issue):
+            next(i for i in self.board if i["number"] == issue["number"])["state"] = "closed"
+            return True
     okd, badd = (lambda t: daily_df(500.1)), (lambda t: daily_df(503.0))
     blank = lambda t: daily_df(float("nan"))
     m1b = lambda t: bars_df(last_reg=500.0, post=[(19, 59, 503.0)])
@@ -452,6 +520,34 @@ def selftest() -> dict:
             g = FakeGH(); main(datetime(2026, 12, 8, 11, 0, tzinfo=ET), g, blank, m1b)
             if g.issues:
                 f.append("review M4: a daytime run outside the window does not escalate an unchecked session")
+            # v1.1 (N162): older issues are re-checked
+            def two(bad_day=None, blank_day=None):              # 12-04 and 12-07, one possibly wrong or blank
+                import pandas as pd
+                def dl(t):
+                    a_ = 503.0 if bad_day == "a" else float("nan") if blank_day == "a" else 500.1
+                    return pd.DataFrame({"Close": [a_, 500.1]}, index=pd.to_datetime(["2026-12-04", "2026-12-07"]))
+                return dl, lambda t: pd.concat([bars_df(date(2026, 12, 4)), bars_df()])
+            def left(titles, dl, m1):
+                g_ = FakeGH(); g_.board = [{"number": k, "title": t, "state": "open", "body": ""} for k, t in enumerate(titles, 1)]
+                main(datetime(2026, 12, 7, 19, 40, tzinfo=ET), g_, dl, m1)
+                return [i["number"] for i in g_.board if i["state"] == "open"], g_.issues
+            U_, M_ = UNVERIFIED_TITLE, lambda d_: f"{MISMATCH_TITLE}{d_} is not the 4 PM close"
+            if left([U_ + "2026-12-04", M_("2026-12-04"), "WATCHDOG: other 2026-12-04"], *two()) != ([3], []):
+                f.append("v1.1: a session that now checks out closes its own issues, and nothing else")
+            o_, n_ = left([U_ + "2026-12-04", M_("2026-12-04")], *two(bad_day="a"))
+            if o_ != [2] or n_ != [M_("2026-12-04")]:
+                f.append(f"v1.1: a re-check that finds a mismatch must say so and keep it open: {o_} {n_}")
+            g_ = FakeGH(); g_.board = [{"number": 1, "title": U_ + "2026-12-04", "state": "open", "body": ""}]
+            g_.open_issue = lambda t, b: (False, "502")
+            main(datetime(2026, 12, 7, 19, 40, tzinfo=ET), g_, *two(bad_day="a"))
+            if g_.board[0]["state"] != "open":
+                f.append("v1.1: when the mismatch issue cannot be opened, the old one stays open")
+            if left([U_ + "2026-12-04"], *two(blank_day="a"))[0] != [1]:
+                f.append("v1.1: still unverifiable and recent stays open")
+            if left([U_ + "2026-11-24", M_("2026-11-24")], *two())[0] != [2]:
+                f.append("v1.1: too old to re-check: 'could not verify' closes, a mismatch never does")
+            if left([U_ + "2026-11-24"], blank, m1b)[0] != [1]:
+                f.append("v1.1: an old issue stays open while the latest session is itself unchecked")
             rc = main(datetime(2026, 12, 7, 19, 40, tzinfo=ET), FakeGH(boom=True), badd, m1b)
             if rc != 0:
                 f.append("review M1: main returns 0 even when opening the issue fails")

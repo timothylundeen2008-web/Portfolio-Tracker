@@ -63,6 +63,11 @@ listing during the wait is polled again, never read as finished or missing; the 
 built before the daily log's last (re-)filing or on a log flagged stale (N137); the radar is done only when its
 latest.json was generated after the close; Alerts needs no Yahoo close; alerts that errored are not done.
 
+v1.5 (N162, 2026-12-28): the issues opened here and by close_guard @mention the owner, because GitHub only
+emails a mention (issues #24-#49 never reached the inbox). An issue closes itself once the problem has cleared;
+the same title is never opened twice. If the problem comes back after it cleared, the same issue is reopened.
+An issue closed by hand stays closed.
+
 Run:  python chain_watchdog.py              (Actions)
       python chain_watchdog.py --dry-run    (prints the plan, launches nothing)
       python chain_watchdog.py --selftest   (offline)
@@ -80,7 +85,7 @@ from typing import Callable, Optional
 
 import market_time as mt
 
-VERSION = "1.4"
+VERSION = "1.5"
 INTRADAY_WF = "intraday_watch.yml"          # v1.4 (N142): report-only coverage check
 _RUN_BAD = {"failure", "cancelled", "timed_out", "startup_failure"}
 OWNER = "timothylundeen2008-web"
@@ -89,6 +94,9 @@ START = time(19, 30)            # on the session's own day: every job's own cron
 STOP = time(8, 45)              # the next morning; the jobs' gates stop accepting the session at 09:00
 ESCALATE_FROM = time(7, 30)     # morning passes escalate anything still missing
 MAX_DISPATCH = 2
+CLEARED = "<!-- cleared-by-watchdog -->"
+CHAIN_TITLE = "WATCHDOG: nightly chain incomplete for session "
+INTRADAY_TITLE = "WATCHDOG: intraday watch did not run in market hours on "
 FOLLOW_BUDGET_S = 40 * 60       # v1.3: one pass may follow the chain this long (workflow timeout 55 min)
 FOLLOW_ROUNDS = 25              # review M4: a round ends as soon as ANY launched run finishes
 POLL_S = 30
@@ -320,19 +328,71 @@ class GitHub:
         r = _gh(args, _token_for(repo_key))
         return r.returncode == 0, (r.stderr or r.stdout).strip()[:200]
 
-    def open_issue(self, title: str, body: str) -> tuple:
-        lst = _gh(["issue", "list", "-R", REPOS["PT"], "--state", "open", "--search", f'"{title}" in:title',
-                   "--json", "title"], _token_for("PT"))
+    def list_issues(self) -> Optional[list]:
+        """Every watchdog / close-guard issue, open and closed, newest first. None = could not list."""
         try:
-            if lst.returncode == 0 and any(i.get("title") == title for i in json.loads(lst.stdout)):
-                return True, "already open"
+            r = _gh(["api", f"repos/{REPOS['PT']}/issues?labels=watchdog&state=all&per_page=100"], _token_for("PT"))
+            if r.returncode != 0:
+                return None
+            return [{"number": i["number"], "title": i.get("title") or "", "state": i.get("state"),
+                     "body": i.get("body") or ""} for i in json.loads(r.stdout) if "pull_request" not in i]
         except Exception:
-            pass
+            return None
+
+    def _patch(self, number: int, **fields) -> bool:
+        args = ["api", "-X", "PATCH", f"repos/{REPOS['PT']}/issues/{number}"]
+        for k, v in fields.items():
+            args += ["-f", f"{k}={v}"]
+        return _gh(args, _token_for("PT")).returncode == 0
+
+    def close_issue(self, issue: dict) -> bool:
+        """Close as cleared. The marker tells a later pass that the watchdog closed it, not Matt."""
+        body = issue["body"] if CLEARED in issue["body"] else issue["body"] + f"\n{CLEARED}"
+        return self._patch(issue["number"], state="closed", body=body)
+
+    def open_issue(self, title: str, body: str) -> tuple:
+        """One issue per title, ever. Cannot list = open it anyway: a repeat is better than silence."""
+        same = [i for i in (self.list_issues() or []) if i["title"] == title]
+        if any(i["state"] == "open" for i in same):
+            return True, "already open"
+        body = f"@{OWNER}\n\n{body}\n\n_This issue closes itself when the problem clears._"
+        if same:
+            if CLEARED not in same[0]["body"]:
+                return True, "already reported; closed by hand, so not reopened"
+            try:                                   # comment first: it is what emails, so a failure is retried next pass
+                ok = _gh(["api", "-X", "POST", f"repos/{REPOS['PT']}/issues/{same[0]['number']}/comments",
+                          "-f", f"body=@{OWNER} this problem is back. Details are at the top of this issue."],
+                         _token_for("PT")).returncode == 0 and self._patch(same[0]["number"], state="open", body=body)
+            except Exception:
+                ok = False
+            return ok, "came back: reopened" if ok else "reopen FAILED"
         for lab in ("watchdog", "alert"):          # create if missing; never recolour an existing label
             _gh(["label", "create", lab, "-R", REPOS["PT"], "--color", "B60205"], _token_for("PT"))
         r = _gh(["issue", "create", "-R", REPOS["PT"], "--title", title, "--body", body,
                  "--label", "watchdog", "--label", "alert"], _token_for("PT"))
         return r.returncode == 0, (r.stderr or r.stdout).strip()[:200]
+
+
+def title_session(title: str, prefix: str) -> Optional[str]:
+    """The session date at the end of an issue title that starts with `prefix`, else None."""
+    d = title[len(prefix):].strip() if title.startswith(prefix) else ""
+    try:
+        return date.fromisoformat(d).isoformat()
+    except ValueError:
+        return None
+
+
+def clear_issues(gh, prefix: str, through: str, dry: bool = False) -> list:
+    """Close the open `prefix` issues for sessions up to `through`. Never raises; returns the numbers closed."""
+    done = []
+    try:
+        for i in gh.list_issues() or []:
+            d = title_session(i["title"], prefix)
+            if i["state"] == "open" and d and d <= through and (dry or gh.close_issue(i)):
+                done.append(i["number"])
+    except Exception as e:
+        print(f"could not close cleared issues ({type(e).__name__}); the next pass tries again")
+    return done
 
 
 # ── the pass ────────────────────────────────────────────────────────────────
@@ -448,7 +508,7 @@ def escalate(p: dict, now: datetime, gh, dry: bool = False) -> dict:
     late = mt.to_et(now).time() >= ESCALATE_FROM and mt.to_et(now).time() < STOP
     stuck = [r for r in missing if r["action"].startswith("give up") or "FAILED" in r.get("result", "")]
     if missing and (stuck or late):
-        title = f"WATCHDOG: nightly chain incomplete for session {p['session']}"
+        title = f"{CHAIN_TITLE}{p['session']}"
         body = "\n".join([f"Session **{p['session']}**, pass at {p['now_et']} ET.", "",
                           "| Job | Repo | Action |", "|---|---|---|"]
                          + [f"| {r['label']} | {r['repo']} | {r['action']} {r.get('result', '')} |" for r in missing]
@@ -456,6 +516,10 @@ def escalate(p: dict, now: datetime, gh, dry: bool = False) -> dict:
                                 "where the job offers a 'session' box (checklist logs, swing brief). After that the "
                                 "session cannot be captured cleanly: the next session's prices are trading."])
         p["issue"] = "dry run" if dry else gh.open_issue(title, body)
+    elif not missing:                        # v1.5: this session is complete, so older gaps are history too
+        n = clear_issues(gh, CHAIN_TITLE, p["session"], dry)
+        if n:
+            p["cleared"] = n
     return p
 
 
@@ -574,8 +638,11 @@ def intraday_report(session: Optional[str], gh, dry: bool = False) -> dict:
         cov = {"state": "unknown", "n": None, "error": type(e).__name__}
     if cov["state"] == "ok":
         cov["md"] = f"Intraday watch: {cov['n']} run(s) in market hours on {session} ✓"
+        n = clear_issues(gh, INTRADAY_TITLE, session, dry)      # v1.5: it is running again
+        if n:
+            cov["md"] += f" (closed: {', '.join('#%s' % x for x in n)})"
     elif cov["state"] == "missed":
-        title = f"WATCHDOG: intraday watch did not run in market hours on {session}"
+        title = f"{INTRADAY_TITLE}{session}"
         body = (f"No Intraday Watch run started between 9:30 AM and the close on **{session}**, so no fast-fall, "
                 f"stop or market-stress alert could arrive while it was actionable.\n\nCheck the cron-job.org "
                 f"job that starts it (\"Github Intraday Watch\", 5 10-15 * * 1-5, America/New_York) and its "
@@ -600,6 +667,8 @@ def render(p: dict) -> str:
         L.append(f"| {r['label']} | {r['repo']} | {'✓' if r['done'] else '✗'} | {r['action']} {r.get('result', '')} |")
     if p.get("issue"):
         L += ["", f"Issue: {p['issue']}"]
+    if p.get("cleared"):
+        L += ["", f"Closed as cleared: {', '.join('#%s' % x for x in p['cleared'])}"]
     if p.get("follow"):
         L += ["", f"Follow-through: {p['follow']}"]
     return "\n".join(L) + "\n"
@@ -619,6 +688,16 @@ def render_rounds(rounds: list) -> str:
 class FakeGH:
     def __init__(self, runs=None, tokens=("PT",)):
         self._runs, self.tokens, self.launched, self.issues = runs or {}, set(tokens), [], []
+        self.board = []                                # v1.5: issues on file
+
+    def list_issues(self):
+        return [dict(i) for i in self.board]
+
+    def close_issue(self, issue):
+        for i in self.board:
+            if i["number"] == issue["number"]:
+                i["state"] = "closed"
+        return True
 
     def runs(self, repo, wf):
         return self._runs.get((repo, wf), [])          # a key mapped to None = the listing failed
@@ -1156,6 +1235,8 @@ def selftest() -> dict:
             return self._r if (repo, wf) == ("PT", INTRADAY_WF) else []
         def open_issue(self, title, body):
             self.issues.append(title); return True, "opened"
+        def list_issues(self):
+            return []
     _s = date(2026, 12, 10)                                 # EST: 9:30 = 14:30Z, close 16:00 = 21:00Z
     _run = lambda ts, c="success": {"createdAt": ts, "conclusion": c, "status": "completed"}
     if intraday_coverage(_s, _IW([_run("2026-12-10T15:05:00Z")]))["state"] != "ok":
@@ -1187,6 +1268,77 @@ def selftest() -> dict:
         f.append("v1.4: a covered session opens no issue")
     if intraday_report(None, _IW([]))["state"] != "none":
         f.append("v1.4: outside the window there is nothing to report")
+    # v1.5 (N162): mention, one issue per title, close when cleared, reopen only what the watchdog closed
+    class _Api:
+        """A small GitHub: enough of `gh` for list / create / patch."""
+        def __init__(self, items=(), can_list=True):
+            self.items, self.can_list, self.mail = [dict(i) for i in items], can_list, 0
+        def __call__(self, args, token=None):
+            if args[0] == "api" and "-X" not in args:
+                if self.can_list == "timeout":
+                    raise subprocess.TimeoutExpired("gh", 60)
+                return _R(0 if self.can_list else 1, json.dumps(self.items))
+            if args[0] == "api" and args[2] == "POST":
+                self.mail += f"@{OWNER}" in args[-1]
+            elif args[0] == "api":
+                it = next(i for i in self.items if i["number"] == int(args[3].rsplit("/", 1)[1]))
+                it.update(x.split("=", 1) for x in args[5::2])
+            if args[:2] == ["issue", "create"]:
+                g_ = lambda k: args[args.index(k) + 1]
+                self.items.insert(0, {"number": len(self.items) + 1, "title": g_("--title"), "body": g_("--body"), "state": "open"})
+                self.mail += 1
+            return _R(0, "ok")
+    try:
+        T_ = CHAIN_TITLE + "2026-12-22"
+        _gh = api = _Api()
+        if not GitHub().open_issue(T_, "b")[0] or not api.items[0]["body"].startswith(f"@{OWNER}\n"):
+            f.append("v1.5: an issue must @mention the owner, or GitHub sends no email")
+        if GitHub().open_issue(T_, "b") != (True, "already open") or api.mail != 1:
+            f.append("v1.5: the same problem must not open a second issue")
+        if clear_issues(GitHub(), CHAIN_TITLE, "2026-12-21") or clear_issues(GitHub(), CHAIN_TITLE, "2026-12-23") != [1] \
+                or api.items[0]["state"] != "closed" or f"@{OWNER}" not in api.items[0]["body"]:
+            f.append(f"v1.5: a cleared session closes its issue, an earlier one does not: {api.items}")
+        if "reopened" not in GitHub().open_issue(T_, "again")[1] or api.items[0]["state"] != "open" or CLEARED in api.items[0]["body"]:
+            f.append("v1.5: a problem that comes back reopens its issue")
+        if api.mail != 2:
+            f.append("v1.5: a reopened issue is emailed too")
+        api.items[0].update(state="closed", body=CLEARED)
+        for slow_ in (True, False):
+            def _down(args, token=None):
+                if "POST" in args and slow_:
+                    raise subprocess.TimeoutExpired("gh", 60)
+                return _R(1, "") if "POST" in args else api(args, token)
+            _gh = _down
+            if GitHub().open_issue(T_, "b")[0] or api.items[0]["state"] != "closed":
+                f.append("v1.5: if the 'it is back' comment fails, the issue stays closed so the next pass tries again")
+        _gh = api
+        api.items[0].update(body="x")
+        api.items[0]["state"] = "closed"
+        if "closed by hand" not in GitHub().open_issue(T_, "b")[1] or api.mail != 2 or api.items[0]["state"] != "closed":
+            f.append("v1.5: an issue Matt closed stays closed")
+        for bad_ in (False, "timeout"):
+            _gh = api = _Api(can_list=bad_)
+            if not GitHub().open_issue(T_, "b")[0] or api.mail != 1 or clear_issues(GitHub(), CHAIN_TITLE, "2026-12-30"):
+                f.append("v1.5: when issues cannot be listed, open anyway and close nothing")
+    finally:
+        _gh = _real_gh
+    if title_session("[CLOSE_GUARD] x 2026-12-22", CHAIN_TITLE) or title_session(CHAIN_TITLE + "soon", CHAIN_TITLE):
+        f.append("v1.5: only this kind of issue, with a date, is matched")
+    _bd = lambda: [{"number": 42, "title": CHAIN_TITLE + "2026-12-22", "state": "open", "body": ""},
+                   {"number": 24, "title": INTRADAY_TITLE + "2026-12-10", "state": "open", "body": ""}]
+    _jobs = lambda d: [{"key": "a", "label": "A", "repo": "PT", "done": d, "action": "wait"}]
+    for d_, want_ in ((True, "closed"), (False, "open")):
+        g5 = FakeGH(); g5.board = _bd()
+        p5 = escalate({"session": "2026-12-28", "now_et": "x", "jobs": _jobs(d_)}, datetime(2026, 12, 29, 0, 40, tzinfo=timezone.utc), g5)
+        if g5.board[0]["state"] != want_ or g5.board[1]["state"] != "open" or bool(p5.get("cleared")) != d_:
+            f.append(f"v1.5: a complete chain ({d_}) closes chain issues only: {g5.board}")
+    g5 = FakeGH({("PT", INTRADAY_WF): [_run("2026-12-28T15:05:00Z")]}); g5.board = _bd()
+    if "#24" not in intraday_report("2026-12-28", g5)["md"] or g5.board[0]["state"] != "open":
+        f.append("v1.5: the watch running again closes the missed-watch issue only")
+    g5.board = _bd()
+    intraday_report("2026-12-28", g5, dry=True)
+    if g5.board[1]["state"] != "open":
+        f.append("v1.5: a dry run closes nothing")
     return {"ok": not f, "failures": f, "version": VERSION}
 
 

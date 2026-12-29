@@ -220,8 +220,8 @@ def pulse(closes: pd.DataFrame, m: pd.DataFrame) -> dict:
                           f"{t} closed {e['today_side']} its 200-day ({e['pct']:+.1f}%): close #1 of 2 ({role} rule)."))
         elif e["prior_run"] == 1:
             found.append((f"engine2:{t}:{e['today_side']}", "ALERT",
-                          f"{t} closed {e['today_side']} its 200-day for the 2nd day ({e['pct']:+.1f}%): the O11 "
-                          f"{role} rule fires; the model trades next session."))
+                          f"{t} closed {e['today_side']} its 200-day for the 2nd day ({e['pct']:+.1f}%). "
+                          f"{iw.engine_meaning(t, e['today_side'])}"))
     mv = m.dropna(subset=["z_1d"])
     up = mv.sort_values("z_1d", ascending=False).head(TOP_MOVERS)
     dn = mv.sort_values("z_1d").head(TOP_MOVERS)
@@ -652,6 +652,13 @@ def selftest() -> dict:
     slide["SPY"] = v
     p = pulse(slide, metrics(slide))
     keys = {k for k, _, _ in p["found"]}
+    _dn = next((x for k, _, x in p["found"] if k == "engine2:SPY:below"), "")
+    w2 = closes.copy(); v2 = w2["SPY"].to_numpy().copy(); ma2 = pd.Series(v2).rolling(200).mean().to_numpy()
+    v2[-3], v2[-2], v2[-1] = ma2[-3] * 0.98, ma2[-2] * 1.03, ma2[-1] * 1.03
+    w2["SPY"] = v2
+    _up = next((x for k, _, x in pulse(w2, metrics(w2))["found"] if k == "engine2:SPY:above"), "")
+    if "moves to Defense" not in _dn or "leaves Defense" not in _up or "Defense rule fires" in _up + _dn:
+        f.append(f"N163: above the 200-day is the way OUT of Defense: {_up} | {_dn}")
     if "engine2:SPY:below" not in keys:
         f.append(f"2nd close below SPY's 200-day must alert: {keys}")
     drop = closes.copy()
