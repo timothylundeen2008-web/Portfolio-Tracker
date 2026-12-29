@@ -1,4 +1,4 @@
-"""book_d.py  (v1.0 — 2026-12-29)
+"""book_d.py  (v1.1 — 2026-12-29)
 ─────────────────────────────────
 BOOK D — "SMALL STAKE, BIG UPSIDE", PAPER ONLY. Separate from Books A, B, C and the swing book; nothing here writes to
 them, the brief, alerts or orders. Rules and bars: claude/book_d_lab_2026-12-29.md (fixed before any run).
@@ -9,6 +9,9 @@ a clear step-up in sales or earnings while the price holds its gain.
   D0  starter only (control)
   D1  press on proof with shares
   D2  press on proof with a long-dated call where one whole contract fits, otherwise shares
+  DP  press early, at the first close 1.5R up, with shares          (v1.1, claude/book_d_lab2_2026-12-29.md)
+  E1  press early with calls where one contract fits, otherwise shares
+book_d_wide.py runs the same record on all US stocks, in its own folder.
 
 simulate() is the whole book; book_d_lab.py runs the same function on history. The paper record is kept forward only: each
 session is booked once and saved in state.json; the next night continues from there and never recomputes the past. Dividends
@@ -37,7 +40,7 @@ import pandas as pd
 import lever_lab as ll
 import lm1_lab as lm
 
-VERSION = "v1.0"
+VERSION = "v1.1"
 RECORD_START = "2026-12-31"                        # first decisions; first possible trade is the next session
 FETCH_START = "2025-03-01"                         # a year of strength ranks and a rising 200-day before the start
 START = 10_000.0
@@ -47,11 +50,12 @@ STOP_ATR, DISASTER_ATR, RS_MIN, RS_EXIT, TICK = 2.0, 1.0, 80.0, 50.0, 0.01
 PROOF_R, PRICE_R, PRESS_ATR, POS_CAP_PCT = 1.0, 1.5, 3.0, 30.0
 SALES_MIN, SALES_STEP, EPS_MIN, PROOF_AGE = 0.10, 0.05, 0.25, 60
 CALL_DAYS, CALL_MIN_DAYS, CALL_PCT, CALL_TOTAL_PCT, CALL_SPREAD = 365, 90, 5.0, 15.0, 0.04
+CALL_MA = 100
 CALL_OTM = (0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30)
 COST, SLIP = 5.0 / 1e4, 10.0 / 1e4
 LIFE_USD, LIFE_PCT, LIVES, FLOOR_KEEP, REST = 2_500.0, 25.0, 4, 0.65, 20
-LINES = {"D0": {"press": None}, "D1": {"press": "proof"}, "D2": {"press": "proof", "calls": True}}
-WORDS = {"D0": "Starter only (control)", "D1": "Press with shares", "D2": "Press with shares and calls"}
+LINES = {"D0": {"press": None}, "D1": {"press": "proof"}, "D2": {"press": "proof", "calls": True}, "DP": {"press": "price"}, "E1": {"press": "price", "calls": True}}
+WORDS = {"D0": "Starter only", "D1": "Press on proof, shares", "D2": "Press on proof, calls", "DP": "Press early, shares", "E1": "Press early, calls"}
 OUT_DIR, LOG_DIR = Path("data/book_d"), Path("logs/book_d")
 MIN_COVER = 0.90
 GAP = 5                         # a stock without a price for this many sessions is sold at its last price
@@ -125,8 +129,9 @@ def split_adjust(sub: pd.DataFrame) -> Optional[tuple]:
     return out[~out.index.duplicated(keep="last")].sort_index().astype(float), sp[sp > 0]
 
 
-def fetch_prices(syms: list, start: str, download: Optional[Callable] = None, batch: int = 100) -> tuple:
-    """-> ({ticker: bars}, {ticker: splits}). Whatever a batch missed is asked for once more, one at a time."""
+def fetch_prices(syms: list, start: str, download: Optional[Callable] = None, batch: int = 100, singles: int = 10 ** 6, must: tuple = ()) -> tuple:
+    """-> ({ticker: bars}, {ticker: splits}). Whatever a batch missed is asked for once more, one at a time (at most `singles`,
+    those in `must` first)."""
     if download is None:
         import yfinance as yf
         download = lambda t: yf.download(t, start=start, auto_adjust=False, actions=True, progress=False, group_by="ticker", threads=True)
@@ -152,7 +157,7 @@ def fetch_prices(syms: list, start: str, download: Optional[Callable] = None, ba
                 take(df, t)
         except Exception as e:
             print(f"[book_d] a price batch failed ({type(e).__name__})")
-    for t in [t for t in syms if t not in bars]:
+    for t in sorted([t for t in syms if t not in bars], key=lambda t: t not in must)[:singles]:
         try:
             take(download([t]), t)
         except Exception as e:
@@ -196,7 +201,7 @@ class Calls:
     def price(self, S: float, K: float, days: float, iv: float) -> float:
         return ll.bs_call(S, K, max(days, 0) / 365.0, self.rate, iv)
 
-    def pick(self, j: int, k: int, S: float, budget: float) -> Optional[dict]:
+    def pick(self, j: int, k: int, S: float, budget: float, spread: float = CALL_SPREAD) -> Optional[dict]:
         """The call to buy at price S on day k, with the volatility known the night before."""
         iv, tf = self.iv(j, k - 1), float(self.P["tf"][k, j])
         if not (np.isfinite(iv) and iv > 0 and np.isfinite(tf) and tf > 0):
@@ -204,7 +209,7 @@ class Calls:
         unit = 100.0 * tf                                         # one contract, in panel shares
         for o in CALL_OTM if self.whole else (0.10,):
             K = S * (1 + o)
-            ask = self.price(S, K, CALL_DAYS, iv) * (1 + CALL_SPREAD)
+            ask = self.price(S, K, CALL_DAYS, iv) * (1 + spread)
             n = budget / (ask * unit) if ask > 0 else 0.0
             n = math.floor(n + 1e-9) if self.whole else n
             if n > 0 and ask > 0.05 / tf:
@@ -219,7 +224,8 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
     Order of a day: (1) open: last night's exits, presses, then starter orders; (2) intraday: disaster stops;
     (3) close: exits, presses, the floor; (4) tonight's orders. state: what an earlier call returned after session k0 - 1."""
     O, H, L, C, Cf, atr, hh, rs, ma, tf = (P[x] for x in ("O", "H", "L", "C", "C_ff", "atr", "hh", "rs", "sma50", "tf"))
-    ma100 = pd.DataFrame(Cf).rolling(100).mean().to_numpy()
+    cost, spread, price_r, call_ma = cfg.get("cost", COST), cfg.get("call_spread", CALL_SPREAD), cfg.get("price_r", PRICE_R), cfg.get("call_ma", CALL_MA)
+    ma_call = pd.DataFrame(Cf).rolling(call_ma).mean().to_numpy()
     cal, secs, tick, last_k = P["cal"], P["sector"], P["tick"], P["last_k"]
     nd = len(cal)
     seen = pd.DataFrame(np.where(np.isfinite(C), np.arange(nd)[:, None], np.nan)).ffill().to_numpy()      # last session with a price
@@ -248,7 +254,7 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
     def call_mark(j, k, S=None, open_=False):
         c = opt[j]
         days, iv = (c["expiry"] - cal[k]).days, calls.iv(j, k - 1 if open_ else k)
-        return c["units"] * calls.price(Cf[k, j] if S is None else S, c["K"], days, iv if np.isfinite(iv) and iv > 0 else c["iv"]) * (1 - CALL_SPREAD)
+        return c["units"] * calls.price(Cf[k, j] if S is None else S, c["K"], days, iv if np.isfinite(iv) and iv > 0 else c["iv"]) * (1 - spread)
 
     def whole(x, j, k):
         """Panel shares equal to a whole number of shares as traded that day."""
@@ -265,13 +271,13 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
     def sell_shares(j, k, px, reason, stop_fill=False):
         nonlocal cash
         p = pos.pop(j)
-        v = p["sh"] * px * (1 - COST - (SLIP if stop_fill else 0.0))
+        v = p["sh"] * px * (1 - cost - (SLIP if stop_fill else 0.0))
         cash += v
         t = p["trade"]
         t["got"] += v
         t.update(exit_date=cal[k], exit=px * tf[k, j], reason=reason, bars=k - int(cal.searchsorted(t["entry_date"])))
         if t["pressed"] == "shares":
-            t["press_pnl"] = p["add_sh"] * (px * (1 - COST - (SLIP if stop_fill else 0.0)) - p["add_px"] * (1 + COST))
+            t["press_pnl"] = p["add_sh"] * (px * (1 - cost - (SLIP if stop_fill else 0.0)) - p["add_px"] * (1 + cost))
         finish(t)
 
     def sell_call(j, k, v, reason):
@@ -296,7 +302,7 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
         if use_calls and j not in opt:
             held = sum(call_mark(i, k, open_=True) for i in opt)
             budget = min(eq_prev * CALL_PCT / 100, eq_prev * CALL_TOTAL_PCT / 100 - held, cash)
-            c = calls.pick(j, k, o, budget) if budget > 0 else None
+            c = calls.pick(j, k, o, budget, spread) if budget > 0 else None
             if c:
                 cash -= c["cost"]
                 opt[j] = {**c, "trade": t}
@@ -306,11 +312,11 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
                 presses.append({"ticker": tick[j], "date": cal[k], "kind": "calls"})
                 return
         room = p["sh"] * (new_stop - p["entry"]) + p["sh"] * p["rps"]          # profit locked by the stop + the first risk
-        n = whole(min(room / (o - new_stop), eq_prev * POS_CAP_PCT / 100 / o - p["sh"], cash / (o * (1 + COST))), j, k)
+        n = whole(min(room / (o - new_stop), eq_prev * POS_CAP_PCT / 100 / o - p["sh"], cash / (o * (1 + cost))), j, k)
         if n <= 0:
             return
-        cash -= n * o * (1 + COST)
-        t["paid"] += n * o * (1 + COST)
+        cash -= n * o * (1 + cost)
+        t["paid"] += n * o * (1 + cost)
         p["sh"] += n
         p["add_sh"], p["add_px"] = n, o
         t.update(pressed="shares", add_shares=n / tf[k, j], press_risk=n * (o - new_stop))
@@ -344,12 +350,12 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
             stop = fill - STOP_ATR * a
             if stop <= 0 or a <= 0 or (fill - stop) / fill * 100 > MAX_STOP_PCT:
                 continue
-            sh = whole(min(eq_prev * STARTER_PCT / 100 / fill, eq_prev * RISK_PCT / 100 / (fill - stop), cash / (fill * (1 + COST))), j, k)
+            sh = whole(min(eq_prev * STARTER_PCT / 100 / fill, eq_prev * RISK_PCT / 100 / (fill - stop), cash / (fill * (1 + cost))), j, k)
             if sh <= 0:
                 continue
-            cash -= sh * fill * (1 + COST)
+            cash -= sh * fill * (1 + cost)
             t_ = {"ticker": tick[j], "sector": secs[j], "entry_date": cal[k], "entry": fill * tf[k, j], "stop0": stop * tf[k, j], "shares0": sh / tf[k, j],
-                  "risk0": sh * (fill - stop), "paid": sh * fill * (1 + COST), "got": 0.0, "pressed": "", "press_pnl": 0.0,
+                  "risk0": sh * (fill - stop), "paid": sh * fill * (1 + cost), "got": 0.0, "pressed": "", "press_pnl": 0.0,
                   "press_risk": 0.0, "open": True, "reason": "", "bars": 0}
             trades.append(t_)
             pos[j] = {"entry": fill, "stop": stop, "rps": fill - stop, "atr": a, "sh": sh, "done": False, "trade": t_,
@@ -382,7 +388,7 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
                 now["exit"][t] = "trend ended"
             elif mode and not p["done"]:
                 if mode == "price":
-                    if c >= p["entry"] + PRICE_R * p["rps"]:
+                    if c >= p["entry"] + price_r * p["rps"]:
                         now["press"][t] = "price"
                 elif c >= p["entry"] + PROOF_R * p["rps"]:
                     lo_ = cal[max(k - PROOF_AGE + 1, 0)]
@@ -390,8 +396,8 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
                     if hit:
                         now["press"][t] = f"{hit[-1][2]} (quarter to {hit[-1][1].date()}, filed {hit[-1][0].date()})"
         for j, c in opt.items():
-            if Cf[k, j] < ma100[k, j]:
-                now["call_exit"][tick[j]] = "below the 100-day average"
+            if Cf[k, j] < ma_call[k, j]:
+                now["call_exit"][tick[j]] = f"below the {call_ma}-day average"
             elif (c["expiry"] - cal[k]).days <= CALL_MIN_DAYS:
                 now["call_exit"][tick[j]] = "90 days to expiry"
         if life["restart"] and not life["rest_left"] and not life["closed"]:      # the rest is over: a new life starts here
@@ -441,7 +447,7 @@ def simulate(P: dict, cfg: dict, proofs: dict, calls: Optional[Calls] = None, k0
             h.update(shares=round(p["sh"], 4), stop=p["stop"], disaster_stop=p["stop"] - DISASTER_ATR * p["atr"])
         if c:
             h.update(call={"strike": c["K"], "strike_traded": c["strike_traded"], "expiry": str(c["expiry"].date()), "contracts": c["n"],
-                           "model_value": call_mark(j, k), "model_mid": call_mark(j, k) / (1 - CALL_SPREAD) / c["units"], "cost": c["cost"]})
+                           "model_value": call_mark(j, k), "model_mid": call_mark(j, k) / (1 - spread) / c["units"], "cost": c["cost"]})
         holdings.append(h)
     keep = lambda d: {x: v for x, v in d.items() if x != "trade"}
     num = {id(t): i for i, t in enumerate(trades)}
@@ -512,17 +518,18 @@ def call_quote(t: str, strike: float, expiry: str) -> Optional[dict]:
 
 def main(expected: Optional[date] = None, out_dir: Path = OUT_DIR, log_dir: Path = LOG_DIR, fetch: Optional[Callable] = None,
          universe: Optional[Callable] = None, vix_fetch: Optional[Callable] = None, filings: Optional[Callable] = None,
-         quote: Callable = call_quote, record_start: str = RECORD_START) -> int:
+         quote: Callable = call_quote, record_start: str = RECORD_START, lines_cfg: dict = LINES, words: dict = WORDS,
+         regroup: Optional[Callable] = None, title: str = "Book D: Small Stake, Big Upside") -> int:
     import engine_shadow as es
     expected = expected or es.expected_session()
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
         state, prev = _json(out_dir / "state.json"), {}
         booked = state["asof"] if state else None
-        if state and (set(state["lines"]) != set(LINES) or state["nav"][-1]["date"] != booked):
+        if state and (set(state["lines"]) != set(lines_cfg) or state["nav"][-1]["date"] != booked):
             raise ValueError("incomplete")
     except Exception as e:
-        print(f"[book_d] the saved record is unreadable ({type(e).__name__}): restore data/book_d/state.json from its GitHub history. Nothing written.")
+        print(f"[book_d] the saved record is unreadable ({type(e).__name__}): restore {out_dir}/state.json from its GitHub history. Nothing written.")
         return 1
     try:
         prev = _json(out_dir / "status.json")
@@ -545,7 +552,7 @@ def main(expected: Optional[date] = None, out_dir: Path = OUT_DIR, log_dir: Path
         if prev.get("start") != record_start or prev.get("error"):
             S = {"version": VERSION, "error": None, "asof": None, "start": record_start, "started": False, "generated_at": stamp}
             _put(out_dir / "status.json", S)
-            _write_md(log_dir, S)
+            _write_md(log_dir, S, title)
         print(f"[book_d] {VERSION}: waiting; the record starts at the {record_start} close")
         return 0
     mine = sorted({t for v in (state.get("lines") or {}).values() for t in (*v["pos"], *v["opt"])})
@@ -553,8 +560,8 @@ def main(expected: Optional[date] = None, out_dir: Path = OUT_DIR, log_dir: Path
     try:
         uni = (universe or _universe)()
         sector_of = {u["ticker"]: u["sector"] for u in uni}
-        extra = [t for t in {*mine, *asked} if t not in sector_of]
-        sectors = {**{t: (state.get("sectors") or {}).get(t, f"OTHER:{t}") for t in extra}, **sector_of}
+        kept = state.get("sectors") or {}                         # a held stock keeps the group it was bought under
+        sectors = {**sector_of, **{t: kept.get(t) or sector_of.get(t) or f"OTHER:{t}" for t in {*mine, *asked}}}
         bars, splits = (fetch or _fetch)(sorted(sectors) + ["SPY"])
         vix = (vix_fetch or _vix)()
     except Exception as e:
@@ -609,10 +616,18 @@ def main(expected: Optional[date] = None, out_dir: Path = OUT_DIR, log_dir: Path
     k0 = int(P["cal"].searchsorted(since)) + 1 if booked else int(P["cal"].searchsorted(pd.Timestamp(record_start)))
     if P["cal"][-1] != e_ or k0 >= len(P["cal"]) or k0 < 1:
         return fail(f"the price calendar does not reach {expected}")
+    if regroup:                                                   # industry groups for the stocks that could be ordered
+        try:
+            sectors.update({t: g for t, g in regroup(P, k0).items() if t not in mine or sectors.get(t, "").startswith(("OTHER:", "UNREAD"))})
+            P["sector"] = [sectors.get(t) or f"OTHER:{t}" for t in P["tick"]]
+        except Exception as e:
+            warn.append(f"Industry groups could not be read ({type(e).__name__}): the limit of {SECTOR_MAX} per industry was not checked for new stocks")
     calls, was = Calls(P, vix), state.get("lines") or {}
-    go = lambda pf: {ln: simulate(P, c, pf, calls, k0, was.get(ln)) for ln, c in LINES.items()}
+    go = lambda pf: {ln: simulate(P, c, pf, calls, k0, was.get(ln)) for ln, c in lines_cfg.items()}
+    proof_lines = [ln for ln, c in lines_cfg.items() if c.get("press") == "proof"]
     try:
-        need = sorted({*mine} | {t["ticker"] for r in go({}).values() for t in r["trades"] if t["open"] or t["exit_date"] >= P["cal"][k0]})
+        first = go({})
+        need = sorted({t["ticker"] for ln in proof_lines for t in first[ln]["trades"] if t["open"] or t["exit_date"] >= P["cal"][k0]})
         proofs, bad = {}, []
         if need:
             try:
@@ -622,7 +637,7 @@ def main(expected: Optional[date] = None, out_dir: Path = OUT_DIR, log_dir: Path
                 print(f"[book_d] SEC filings unavailable ({type(e).__name__})")
         if bad:
             warn.append(f"SEC filings could not be read for {', '.join(bad)}: a press may come a day or more late")
-        res = go(proofs)
+        res = go(proofs) if proofs else first
     except Exception as e:
         return fail(f"the book could not be worked out ({type(e).__name__}: {e})")
     rows = list(state.get("nav") or [])
@@ -632,19 +647,20 @@ def main(expected: Optional[date] = None, out_dir: Path = OUT_DIR, log_dir: Path
         rows.append({"date": str(d.date()), **{ln: round(float(r["equity"].iloc[i]), 2) for ln, r in res.items()}, "SPY": round(spy_v * float(spy["Close"].iloc[k0 + i]) / base, 2)})
     if not all(np.isfinite(v) for r in rows for x, v in r.items() if x != "date"):
         return fail("a value could not be worked out")
-    for h in res["D2"]["holdings"]:
-        if h.get("call"):
-            try:
-                h["call"]["quote"] = quote(h["ticker"], h["call"]["strike_traded"], h["call"]["expiry"])
-            except Exception as e:
-                print(f"[book_d] {h['ticker']}: no option quote ({type(e).__name__})")
-    checks = (state.get("quotes") or []) + [{"date": expected.isoformat(), "ticker": h["ticker"], "model": round(h["call"]["model_mid"], 3), **h["call"]["quote"]}
-                                            for h in res["D2"]["holdings"] if (h.get("call") or {}).get("quote")]
+    checks = list(state.get("quotes") or [])
+    for ln, r in res.items():
+        for h in r["holdings"]:
+            if h.get("call"):
+                try:
+                    h["call"]["quote"] = quote(h["ticker"], h["call"]["strike_traded"], h["call"]["expiry"])
+                    checks.append({"date": expected.isoformat(), "line": ln, "ticker": h["ticker"], "model": round(h["call"]["model_mid"], 3), **h["call"]["quote"]})
+                except Exception as e:
+                    print(f"[book_d] {h['ticker']}: no option quote ({type(e).__name__})")
     nav = pd.DataFrame(rows).set_index("date")
     lines = {}
     for ln, r in res.items():
         eq, done = nav[ln], [t for t in r["trades"] if not t["open"]]
-        lines[ln] = {"word": WORDS[ln], "equity": float(eq.iloc[-1]), "return_pct": round((eq.iloc[-1] / START - 1) * 100, 2),
+        lines[ln] = {"word": words[ln], "equity": float(eq.iloc[-1]), "return_pct": round((eq.iloc[-1] / START - 1) * 100, 2),
                      "worst_fall_pct": round(float((eq / eq.cummax() - 1).min()) * 100, 2), "invested_pct": round(float(r["exposure"].iloc[-1]) * 100, 1),
                      "cash": round(r["cash"], 2), "closed": len(done), "wins": sum(t["r"] > 0 for t in done), "avg_r": round(float(np.mean([t["r"] for t in done])), 2) if done else None,
                      "presses": len(r["presses"]), "lives_lost": r["life"]["n"], "floor": round(r["life"]["floor"], 2), "resting": r["life"]["resting"],
@@ -657,7 +673,7 @@ def main(expected: Optional[date] = None, out_dir: Path = OUT_DIR, log_dir: Path
     nav.to_csv(out_dir / "nav.csv", index_label="date")
     pd.concat([pd.DataFrame(r["state"]["trades"]).assign(line=ln) for ln, r in res.items()]).to_csv(out_dir / "trades.csv", index=False)
     _put(out_dir / "status.json", S)
-    _write_md(log_dir, S)
+    _write_md(log_dir, S, title)
     print(f"[book_d] {VERSION} booked {len(P['cal']) - k0} session(s) to {expected}: " + ", ".join(f"{ln} ${v['equity']:,.0f}" for ln, v in lines.items()))
     return 0
 
@@ -701,8 +717,8 @@ def _filings(tickers: list, splits: dict) -> tuple:
     return fetch_filings(tickers, splits, ep.SEC(os.environ.get("SEC_CONTACT_EMAIL", "").strip()))
 
 
-def _write_md(log_dir: Path, S: dict) -> None:
-    L = ["# Book D: Small Stake, Big Upside (paper only)", ""]
+def _write_md(log_dir: Path, S: dict, title: str) -> None:
+    L = [f"# {title} (paper only)", ""]
     if not S.get("started"):
         L.append(f"Waiting. The record starts at the {S['start']} close with $10,000 on paper.")
     else:
@@ -822,6 +838,11 @@ def selftest() -> dict:
     ck(tw["pressed"] and tw["press_date"] == PS["cal"][int(np.argmax(slow >= 102.51)) + 1], f"proof waits until the price is 1R up: {tw.get('press_date')}")
     tp = simulate(P, {"press": "price"}, {})["trades"][0]
     ck(tp["pressed"] and tp["press_date"] == d[int(np.argmax(up >= 100.51 + 3.0)) + 1], "price control: first close 1.5R up")
+    ck(simulate(P, {"press": "price", "price_r": 3.0}, {})["trades"][0]["press_date"] > tp["press_date"], "the early-press setting is used")
+    dear = simulate(P, {"press": None, "cost": 0.001}, {})["trades"][0]
+    ck(near(dear["paid"], 9 * 100.51 * 1.001), "a line's own cost is used")
+    dr = simulate(P, {"press": "price", "cost": 0.02}, {})
+    ck(near(dr["equity"].iloc[-1], 10000 + sum(x["pnl"] for x in dr["trades"]), 1e-4), "a line's own cost leaves the cash too")
     ck(simulate(P, {"press": "proof", "press_atr": 2.0}, pr)["trades"][0]["add_shares"] >= t["add_shares"], "the press stop setting is used")
     ck(all(simulate(_panel(n, big, lead={x: lead1 for x in big}), LINES[ln], {x: pr["A"] for x in big})["cash"] >= -1e-6 for ln in ("D0", "D1")), "never borrows")
     # ── calls ──
@@ -851,6 +872,17 @@ def selftest() -> dict:
         tx = rx["trades"][0]
         ck(tx["exit_date"] < tx["call_exit_date"] and tx["call_reason"] == "below the 100-day average" and not tx["open"], f"the call outlives the shares and is sold under its own rule: {tx.get('call_reason')}")
         ck(near(tx["r"] * tx["risk0"], tx["got"] - tx["paid"]) and near(rx["equity"].iloc[-1], 10000 + sum(x["got"] - x["paid"] for x in rx["trades"] if not x["open"]) + sum(x["pnl"] for x in rx["trades"] if x["open"]), 1e-4), "money in equals money out plus profit")
+        s8 = simulate(PC, {**LINES["D2"], "call_spread": 0.08, "call_ma": 50}, {"A": [(d[70], d[20], "x")]}, Calls(PC, vix))["trades"][0]
+        ck(near(s8["call_cost"] / s8["contracts"], t["call_cost"] / t["contracts"] / 1.04 * 1.08, 0.5) if s8["strike_traded"] == t["strike_traded"] else s8["call_cost"] > 0, "a line's own call spread is used")
+        cm = simulate(PX, {**LINES["D2"], "call_ma": 50}, {"A": [(d[70], d[20], "x")]}, Calls(PX, vix))["trades"][0]
+        few = {**PX, **{x: PX[x].copy() for x in ("C", "C_ff")}}   # a dip that ends above the 100-day average and below the 5-day one
+        for x in ("C", "C_ff"):
+            few[x][k_ + 1:k_ + 5, 0] = PC["C"][k_, 0] * 0.99
+        fa, fb = (simulate(few, {**LINES["D2"], "call_ma": m_}, {"A": [(d[70], d[20], "x")]}, Calls(few, vix))["trades"][0] for m_ in (5, 100))
+        ck(fa["call_exit_date"] < fb["call_exit_date"], f"a shorter average sells the call sooner: {fa['call_exit_date']} {fb['call_exit_date']}")
+        ck(cm["call_exit_date"] <= tx["call_exit_date"] and cm["call_reason"] == "below the 50-day average", "a line's own call exit average is used")
+        ep = simulate(PC, {**LINES["E1"], "price_r": 4.5}, {}, Calls(PC, vix))["trades"][0]
+        ck(ep["pressed"] == "calls" and ep["proof"] == "price", f"early press with a call: {ep['pressed']}")
         PC2 = {**PC, "tf": np.full_like(PC["C"], 2.0)}
         half = simulate(PC2, LINES["D2"], {"A": [(d[70], d[20], "x")]}, Calls(PC2, vix))["trades"][0]
         ck(half["pressed"] == "calls" and near(half["call_cost"], half["contracts"] * 200 * ll.bs_call(PC["O"][k_, 0], half["strike_traded"] / 2, 1.0, 0.04, iv) * 1.04, 0.5) and half["contracts"] <= t["contracts"], f"a contract covers 100 shares at the price really traded (split since): {half.get('contracts')}")
@@ -874,8 +906,10 @@ def selftest() -> dict:
             r_ = simulate(Q, LINES[ln], pfx, Calls(Q, vix), k0=m - 1, state=st_)
             st_ = json.loads(json.dumps(r_["state"], default=_plain))
             eqs += list(r_["equity"])
+        ends_ = {**(ends_ if ln != "D0" else {}), ln: st_}
         ck(np.allclose(eqs, z["equity"], atol=1e-4), f"{ln}: night by night, with a split and a dividend, equals one run: {np.abs(np.array(eqs) - z['equity'].to_numpy()).max():.4f}")
     if r3["holdings"] and r3["holdings"][0].get("call"):
+        st_ = ends_["D2"]
         ck(st_["opt"]["A"]["n"] == 2 * r3["state"]["opt"]["A"]["n"] and near(st_["opt"]["A"]["strike_traded"], r3["state"]["opt"]["A"]["strike_traded"] / 2, 0.01), "a 2:1 split doubles the contracts and halves the strike shown")
     # a held stock that stops trading is sold at its last price
     PG = {**PC, **{x: PC[x].copy() for x in ("O", "H", "L", "C")}}
@@ -928,6 +962,10 @@ def selftest() -> dict:
     PT = {**P, "tf": np.full_like(P["C"], 4.0)}
     ck(np.isfinite(q9[1.0]["rs"][-1, 0]) and np.isnan(q9[0.5]["rs"][-1, 0]), "a stock under $10 is not in the strength ranking either")
     ck(near(simulate(PT, LINES["D0"], {})["trades"][0]["entry"], (100.5 + 0.0025) * 4), "one cent above the high, as traded")
+    got.clear()
+    dl0 = lambda t: (got.append(list(t)), None)[1]
+    fetch_prices(["AA", "BB", "CC", "DD"], "2025-01-01", dl0, singles=2, must=("DD",))
+    ck(got[1:] == [["DD"], ["AA"]], f"only so many single requests, held stocks first: {got}")
     # ── paper runner ──
     rng = np.random.default_rng(5)
     idx = pd.bdate_range("2025-03-03", "2027-02-26")
@@ -982,6 +1020,14 @@ def selftest() -> dict:
             go(x, "plain")
         ck(np.allclose(rd("plain").to_numpy(), last.to_numpy(), atol=0.05) and len(adj2) == 2, f"a split and a dividend rescale do not change the book's value: {np.abs(rd('plain').to_numpy() - last.to_numpy()).max():.3f}")
         adj.update(adj2)
+        # its own lines and industry groups (as book_d_wide uses them)
+        two = {"W0": {"press": None}, "WE": {"press": "price", "calls": True}}
+        for x in days[:12]:
+            rc = go(x, "wide", lines_cfg=two, words={"W0": "a", "WE": "b"}, filings=lambda *a: 1 / 0, regroup=lambda P_, k_: {t: "SIC1" for t in P_["tick"]})
+        wst = _json(Path(tdir) / "wide/state.json")
+        ck(rc == 0 and set(wst["lines"]) == {"W0", "WE"} and 0 < len(wst["lines"]["W0"]["pos"]) <= SECTOR_MAX and not _json(Path(tdir) / "wide/status.json")["warnings"], f"three to an industry; no filings are asked for without a proof line: {len(wst['lines']['W0']['pos'])}")
+        ck(go(days[12], "wide", lines_cfg=two, words={"W0": "a", "WE": "b"}, regroup=lambda P_, k_: 1 / 0) == 0 and "Industry" in _json(Path(tdir) / "wide/status.json")["warnings"][0], "unread industry groups are said")
+        ck(go(days[13], "wide") == 1, "another set of lines cannot continue this record")
         # missed nights are caught up in order
         for x in days[:10] + days[13:]:
             go(x, "gap")

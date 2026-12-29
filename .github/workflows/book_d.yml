@@ -1,6 +1,7 @@
 name: Book D
 
-# Paper record of Book D, "Small Stake, Big Upside" (book_d.py). Separate from every other book.
+# Paper records of Book D, "Small Stake, Big Upside": S&P 500 stocks (book_d.py), then all US stocks (book_d_wide.py).
+# Separate from every other book. The second record never holds up or changes the first.
 # Runs after each Consolidated Daily Brief and by hand. Running it again for the same session changes nothing.
 # Needs the SEC_CONTACT_EMAIL secret (company filings).
 
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   book:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     permissions:
       contents: write
     steps:
@@ -61,8 +62,63 @@ jobs:
             if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub. "; exit 1; fi
           fi
           if [ -f logs/book_d/latest.md ]; then cat logs/book_d/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
-      - name: Report a failure
-        if: always() && steps.book.outcome == 'success' && steps.book.outputs.rc != '0'
+      - name: All US stocks - selftest and book
+        id: wide
+        timeout-minutes: 35
+        if: always() && steps.book.outcome == 'success'
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: |
-          echo "::error::Book D was not booked this run. The last good record is kept. See the Book the session step."
+          set +e
+          python book_d_wide.py --selftest && python book_d_wide.py
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: Save all US stocks
+        if: always() && steps.wide.outcome == 'success'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for p in data/book_d_wide logs/book_d_wide; do if [ -e "$p" ]; then git add "$p"; fi; done
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "book D, all US stocks: $(date -u +%Y-%m-%dT%H:%MZ)"
+            ok=0
+            for i in 1 2 3 4; do
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub. "; exit 1; fi
+          fi
+          if [ -f logs/book_d_wide/latest.md ]; then cat logs/book_d_wide/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: All US stocks - the weekly list
+        id: list
+        timeout-minutes: 15
+        if: always() && steps.wide.outcome == 'success'
+        run: |
+          set +e
+          python book_d_wide.py --list
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: Save the weekly list
+        if: always() && steps.wide.outcome == 'success'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for p in data/book_d_wide/universe.csv data/book_d_wide/industry.json; do if [ -e "$p" ]; then git add "$p"; fi; done
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "book D, list of US stocks: $(date -u +%Y-%m-%dT%H:%MZ)"
+            ok=0
+            for i in 1 2 3 4; do
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            if [ "$ok" != 1 ]; then echo "::error::The results could not be saved to GitHub. "; exit 1; fi
+          fi
+      - name: Report a failure
+        if: always() && steps.book.outcome == 'success' && (steps.book.outputs.rc != '0' || steps.wide.outputs.rc != '0' || steps.list.outputs.rc != '0')
+        run: |
+          echo "::error::Not booked this run: ${{ steps.book.outputs.rc != '0' && 'S&P 500 record. ' || '' }}${{ steps.wide.outputs.rc != '0' && 'All US stocks record. ' || '' }}${{ steps.wide.outputs.rc == '0' && steps.list.outputs.rc != '0' && 'Only the weekly list of US stocks. ' || '' }} The last good record is kept. See the step's log."
           exit 1
