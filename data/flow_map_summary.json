@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-30T00:37:28+00:00",
+  "published_at": "2026-12-30T02:14:58+00:00",
   "window": 20,
   "data_through": "2026-12-29",
   "coverage": {
@@ -9,9 +9,9 @@
   "asset_classes": [
     {
       "asset_class": "US equity",
-      "flow_usd": 181836830.06366664,
+      "flow_usd": 113807827.68329556,
       "aum": 2048006210112.2908,
-      "pct_aum": 0.00887872454516125,
+      "pct_aum": 0.005557005985692571,
       "measured": 36,
       "total": 39,
       "missing": [
@@ -86,8 +86,8 @@
     {
       "asset_class": "Alternatives",
       "flow_usd": -17494499.77874756,
-      "aum": 480281065.6159897,
-      "pct_aum": -3.6425545438294136,
+      "aum": 481936072.1293144,
+      "pct_aum": -3.630045724000794,
       "measured": 1,
       "total": 1,
       "missing": [],
@@ -100,8 +100,8 @@
       "group": "Tech & growth",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": -4757829101.73919,
-      "pct_aum": -0.6940535120950753,
+      "flow_usd": -4825858104.119561,
+      "pct_aum": -0.7039773170525003,
       "measured": 7,
       "total": 8,
       "tickers": "QQQ, SMH, SKYY, IGV, HACK, SOXX, XLK"
@@ -141,7 +141,7 @@
       "asset_class": "Alternatives",
       "risk": "neutral",
       "flow_usd": -17494499.77874756,
-      "pct_aum": -3.6425545438294136,
+      "pct_aum": -3.630045724000794,
       "measured": 1,
       "total": 1,
       "tickers": "KMLM"
@@ -288,24 +288,24 @@
     }
   ],
   "risk_split": {
-    "risk-on": -3661155447.2729545,
+    "risk-on": -3729184449.6533256,
     "risk-off": 17761780403.70454,
     "neutral": 2242283202.510483
   },
   "verdict": {
     "kind": "stocks_flat",
-    "verdict": "Borderline \u2014 no material net move in stocks: stocks +$1.25B (+0.06% of measured assets); Treasuries + cash +$11.32B (+5.45%). The stock reading is 0.19 points from the +0.25% line, under one typical day (0.55): not a signal",
+    "verdict": "Borderline \u2014 no material net move in stocks: stocks +$1.19B (+0.05% of measured assets); Treasuries + cash +$11.32B (+5.45%). The stock reading is 0.20 points from the +0.25% line, under one typical day (0.55): not a signal",
     "evidence": [
-      "US equity: +$182M (+0.01%, flat) \u2014 36 of 39 funds; not measured: IAI, PBJ, VGT",
+      "US equity: +$114M (+0.01%, flat) \u2014 36 of 39 funds; not measured: IAI, PBJ, VGT",
       "International equity: +$1.07B (+0.98%, in) \u2014 4 of 5 funds; not measured: EEM",
       "Treasuries: +$4.19B (+6.59%, in) \u2014 2 of 2 funds",
       "Credit: +$2.64B (+4.11%, in) \u2014 3 of 3 funds",
       "Cash-like: +$7.13B (+4.94%, in) \u2014 2 of 2 funds",
       "Gold & commodities: +$1.15B (+0.79%, in) \u2014 3 of 6 funds; not measured: DBA, RING, USO",
-      "Alternatives: \u2212$17M (-3.64%, out) \u2014 1 of 1 funds",
-      "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +0.98% (in) \u2014 DISAGREES",
-      "Stock reading, last 5 sessions: 12-22 +1.06%, 12-23 +0.76%, 12-24 +0.52%, 12-28 +0.12%, 12-29 +0.06%; typical day 0.55 points; 0.3 typical days from the line",
-      "Within stocks: out of Tech & growth (\u2212$4.76B), Financials (\u2212$2.90B); into Defensives (+$5.31B), Broad US market (+$2.00B), International (+$1.07B)",
+      "Alternatives: \u2212$17M (-3.63%, out) \u2014 1 of 1 funds",
+      "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +0.97% (in) \u2014 DISAGREES",
+      "Stock reading, last 5 sessions: 12-22 +1.06%, 12-23 +0.76%, 12-24 +0.52%, 12-28 +0.12%, 12-29 +0.05%; typical day 0.55 points; 0.4 typical days from the line",
+      "Within stocks: out of Tech & growth (\u2212$4.83B), Financials (\u2212$2.90B); into Defensives (+$5.31B), Broad US market (+$2.00B), International (+$1.07B)",
       "\u2020 QQQ is among the largest moves and is a hedging vehicle: share counts also move with short selling and market-maker hedging, not only investor money"
     ],
     "rule": "Net 20-session ETF creations minus redemptions, from trusted share counts only (integrity test passed and at least 80% of sessions measured). A bucket counts as in or out when its net flow is at least 0.25% of its measured assets. Stocks = US + international equity; safety = Treasuries + cash-like; a class with under 50% of its funds measured is shown but left out of the verdict. A reading within 1 typical day of the \u00b10.25% line is borderline (a typical day = one standard deviation of the reading's daily change over the last 20 sessions, each recomputed as of that day). ETF data shows where money left and where it arrived, not which dollar went where.",
@@ -317,26 +317,26 @@
     "steps": [
       "Model portfolio: treat Level 2 as unconfirmed. Keep the book the O11 engine sets; make no add or cut justified by market-wide flow (flow never overrides the engine).",
       "Swing book: market-wide flow cannot serve as the Tier A confirmation leg today. Score each candidate's Tier A leg on its own fund's creations.",
-      "Resolves when the stock reading closes above +0.80% (firm in: about +$16.07B more net creations) or below -0.80% (firm out: about \u2212$18.58B); today +0.06%. With a typical day (0.55) wider than half the gap between the lines, no reading counts as a firm 'no move'.",
+      "Resolves when the stock reading closes above +0.80% (firm in: about +$16.14B more net creations) or below -0.80% (firm out: about \u2212$18.51B); today +0.05%. With a typical day (0.55) wider than half the gap between the lines, no reading counts as a firm 'no move'.",
       "Re-check after the next poll (4 sessions at borderline so far). Log the day's reading; do not act on it.",
-      "Lower confidence: without the hedging vehicles the stock reading is +0.98% (in), against +0.06% (flat) with them. Their share counts also move with short selling.",
+      "Lower confidence: without the hedging vehicles the stock reading is +0.97% (in), against +0.05% (flat) with them. Their share counts also move with short selling.",
       "Readmission would change the reading: not measured in stocks or safety: EEM, IAI, PBJ, VGT."
     ],
     "record": {
       "date": "2026-12-29",
-      "published_at": "2026-12-30T00:37:28+00:00",
+      "published_at": "2026-12-30T02:14:58+00:00",
       "measured": 51,
       "total": 58,
-      "stocks_pct": 0.05809364697582888,
-      "stocks_all_pct": 0.05809364697582888,
-      "stocks_ex_hedge_pct": 0.9773449558665471,
+      "stocks_pct": 0.054940617032030625,
+      "stocks_all_pct": 0.054940617032030625,
+      "stocks_ex_hedge_pct": 0.9683989946865276,
       "safety_pct": 5.447145574804215,
-      "stocks_flow_usd": 1253414309.0446875,
+      "stocks_flow_usd": 1185385306.6643164,
       "safety_flow_usd": 11317650363.92212,
-      "typical_day": 0.55295333117948,
+      "typical_day": 0.5529510448538277,
       "line": 0.25,
-      "distance_pts": 0.1919063530241711,
-      "margin_days": 0.3470570520206909,
+      "distance_pts": 0.19505938296796937,
+      "margin_days": 0.35276067345081735,
       "kind": "stocks_flat",
       "borderline": true,
       "state": "borderline",
@@ -468,7 +468,7 @@
       },
       {
         "date": "2026-12-29",
-        "stocks": 0.05809364697582888,
+        "stocks": 0.054940617032030625,
         "safety": 5.447145574804215,
         "kind": "stocks_flat"
       }
