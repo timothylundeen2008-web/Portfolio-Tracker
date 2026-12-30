@@ -1,19 +1,19 @@
 {
  "version": "1.2.1",
- "asof": "2026-12-28",
+ "asof": "2026-12-29",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -1.42,
- "dd_from_high_pct": -1.42,
+ "month_pct": -1.43,
+ "dd_from_high_pct": -1.43,
  "max_dd_pct": -1.56,
- "exposure_avg_pct": 14.6,
- "equity": 9857.51,
- "cash": 9391.61,
- "ret_pct": -1.42,
- "spy_ret_pct": 0.74,
+ "exposure_avg_pct": 14.1,
+ "equity": 9857.37,
+ "cash": 9393.21,
+ "ret_pct": -1.43,
+ "spy_ret_pct": 0.43,
  "open": [
   {
    "ticker": "XBI",
@@ -26,10 +26,10 @@
    "stop0": 150.29,
    "stop": 156.37,
    "disaster_stop": 152.85,
-   "close": 155.3,
-   "open_R": -0.31,
-   "value": 465.9,
-   "exit_next_open": null
+   "close": 154.72,
+   "open_R": -0.39,
+   "value": 464.16,
+   "exit_next_open": "closing-basis stop"
   }
  ],
  "closed": [
@@ -79,13 +79,15 @@
    "pnl": -82.05
   }
  ],
- "exits_next_open": {},
+ "exits_next_open": {
+  "XBI": "closing-basis stop"
+ },
  "orders": [
   {
    "ticker": "XLY",
-   "signal_date": "2026-12-28",
-   "buy_stop": 118.66,
-   "stop": 115.16,
+   "signal_date": "2026-12-29",
+   "buy_stop": 118.8,
+   "stop": 115.34,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLY",
@@ -100,9 +102,9 @@
   },
   {
    "ticker": "XLC",
-   "signal_date": "2026-12-28",
-   "buy_stop": 117.45,
-   "stop": 113.28,
+   "signal_date": "2026-12-29",
+   "buy_stop": 116.76,
+   "stop": 112.74,
    "conf": 3,
    "size_mult": 1.0,
    "sector": "XLC",
@@ -114,6 +116,23 @@
    "shares": 0,
    "status": "no order",
    "why": "an earlier M0 trade on this fund is still running in the backtest (one per fund)"
+  },
+  {
+   "ticker": "XLU",
+   "signal_date": "2026-12-29",
+   "buy_stop": 43.64,
+   "stop": 42.47,
+   "conf": 2,
+   "size_mult": 0.5,
+   "sector": "XLU",
+   "quad": "Improving",
+   "mkt_ok": true,
+   "asset": "etf",
+   "running": false,
+   "risk_pct": 0.25,
+   "shares": 21,
+   "status": "ORDER",
+   "why": "buy-stop 43.64, stop 42.47, 21 sh \u2248 $916, risk \u2248 $25 \u00b7 size may change if a sell at the open changes the 3-loss streak"
   }
  ],
  "limit_block": null,
@@ -235,6 +254,10 @@
   {
    "date": "2026-12-28",
    "equity": 9857.51
+  },
+  {
+   "date": "2026-12-29",
+   "equity": 9857.37
   }
  ],
  "closed_stats": {
