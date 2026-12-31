@@ -19,10 +19,10 @@ Alert-only. The O11 engine and the swing desk act only on their own rules. Resea
 | Up | Move | σ | Down | Move | σ |
 |---|---|---|---|---|---|
 | CIBR Cybersecurity | +3.0% | +1.1 | DBMF Managed futures | -5.1% | -9.4 |
-| FXY Japanese yen | +0.3% | +1.0 | DTCR Data centers | -8.3% | -5.3 |
-| FXI China large caps | +0.8% | +0.8 | ARGT Argentina | -2.5% | -2.2 |
-| SHY 1–3y Treasuries | +0.0% | +0.6 | XLRE Real estate | -1.3% | -1.8 |
-| CPER Copper | +0.8% | +0.5 | XRT Retail | -2.0% | -1.7 |
+| FXY Japanese yen | +0.3% | +1.0 | ARGT Argentina | -2.5% | -2.2 |
+| FXI China large caps | +0.8% | +0.8 | XLRE Real estate | -1.3% | -1.8 |
+| SHY 1–3y Treasuries | +0.0% | +0.6 | XRT Retail | -2.0% | -1.7 |
+| CPER Copper | +0.8% | +0.5 | KRE Regional banks | -1.8% | -1.7 |
 
 ## Scan (Mon/Wed/Fri)
 
