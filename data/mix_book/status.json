@@ -1,10 +1,12 @@
 {
   "version": "v1.0.1",
   "error": null,
-  "warnings": [],
-  "last_bar": "2026-12-29",
+  "warnings": [
+    "credit fund prices end 2026-12-29: tonight's O11 read can still change"
+  ],
+  "last_bar": "2026-12-30",
   "record_start": "2026-12-23",
-  "generated_at": "2026-12-30T09:19:39+00:00",
+  "generated_at": "2026-12-31T00:41:57+00:00",
   "credit_asof": "2026-12-29",
   "parts": {
     "O11": {
@@ -67,7 +69,7 @@
   "book_b": {
     "engaged": true,
     "since": "2026-12-23",
-    "value": 100059.8,
+    "value": 100069.77,
     "dd_pct": 0.0,
     "mix": "OFF",
     "countdown": false,
@@ -102,19 +104,19 @@
       "traded": "2026-12-23",
       "from": "OFF",
       "to": "OFF",
-      "book_b_pct": 0.06,
-      "old_mix_pct": 0.06
+      "book_b_pct": 0.07,
+      "old_mix_pct": 0.07
     }
   },
   "since_start": {
-    "O11": -0.58,
-    "CORE": -0.27,
-    "GROW": -0.39,
-    "STEADY": -0.43,
-    "OFF": 0.06,
-    "SPY": 0.25,
-    "60/40": 0.09,
-    "BOOK_A": -0.58,
-    "BOOK_B": 0.06
+    "O11": -1.48,
+    "CORE": -1.31,
+    "GROW": -1.72,
+    "STEADY": -1.57,
+    "OFF": 0.07,
+    "SPY": -0.66,
+    "60/40": -0.46,
+    "BOOK_A": -1.48,
+    "BOOK_B": 0.07
   }
 }
