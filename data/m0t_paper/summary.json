@@ -1,35 +1,35 @@
 {
  "version": "1.2.1",
- "asof": "2026-12-29",
+ "asof": "2026-12-30",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -1.43,
- "dd_from_high_pct": -1.43,
+ "month_pct": -1.54,
+ "dd_from_high_pct": -1.54,
  "max_dd_pct": -1.56,
- "exposure_avg_pct": 14.1,
- "equity": 9857.37,
- "cash": 9393.21,
- "ret_pct": -1.43,
- "spy_ret_pct": 0.43,
+ "exposure_avg_pct": 13.6,
+ "equity": 9846.33,
+ "cash": 8943.33,
+ "ret_pct": -1.54,
+ "spy_ret_pct": -0.48,
  "open": [
   {
-   "ticker": "XBI",
-   "sector": "XLV",
-   "signal_date": "2026-12-23",
-   "entry_date": "2026-12-24",
-   "entry": 157.48,
-   "shares": 3,
+   "ticker": "XLU",
+   "sector": "XLU",
+   "signal_date": "2026-12-29",
+   "entry_date": "2026-12-30",
+   "entry": 43.64,
+   "shares": 21,
    "conf": 2,
-   "stop0": 150.29,
-   "stop": 156.37,
-   "disaster_stop": 152.85,
-   "close": 154.72,
-   "open_R": -0.39,
-   "value": 464.16,
-   "exit_next_open": "closing-basis stop"
+   "stop0": 42.47,
+   "stop": 42.47,
+   "disaster_stop": 41.89,
+   "close": 43.0,
+   "open_R": -0.55,
+   "value": 903.0,
+   "exit_next_open": null
   }
  ],
  "closed": [
@@ -77,62 +77,75 @@
    "exit": 156.0,
    "r": -0.882,
    "pnl": -82.05
+  },
+  {
+   "ticker": "XBI",
+   "sector": "XLV",
+   "signal_date": "2026-12-23",
+   "entry_date": "2026-12-24",
+   "entry": 157.48,
+   "shares": 3,
+   "conf": 2,
+   "stop0": 150.29,
+   "exit_date": "2026-12-30",
+   "exit_reason": "closing-basis stop",
+   "exit": 155.12,
+   "r": -0.349,
+   "pnl": -7.36
   }
  ],
- "exits_next_open": {
-  "XBI": "closing-basis stop"
- },
+ "exits_next_open": {},
  "orders": [
   {
-   "ticker": "XLY",
-   "signal_date": "2026-12-29",
-   "buy_stop": 118.81,
-   "stop": 115.35,
-   "conf": 3,
-   "size_mult": 1.0,
-   "sector": "XLY",
-   "quad": "Improving",
-   "mkt_ok": true,
-   "asset": "etf",
-   "running": true,
-   "risk_pct": 0.5,
-   "shares": 0,
-   "status": "no order",
-   "why": "an earlier M0 trade on this fund is still running in the backtest (one per fund)"
-  },
-  {
-   "ticker": "XLC",
-   "signal_date": "2026-12-29",
-   "buy_stop": 116.76,
-   "stop": 112.73,
-   "conf": 3,
-   "size_mult": 1.0,
-   "sector": "XLC",
-   "quad": "Improving",
-   "mkt_ok": true,
-   "asset": "etf",
-   "running": true,
-   "risk_pct": 0.5,
-   "shares": 0,
-   "status": "no order",
-   "why": "an earlier M0 trade on this fund is still running in the backtest (one per fund)"
-  },
-  {
    "ticker": "XLU",
-   "signal_date": "2026-12-29",
-   "buy_stop": 43.64,
+   "signal_date": "2026-12-30",
+   "buy_stop": 43.65,
    "stop": 42.47,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLU",
    "quad": "Improving",
-   "mkt_ok": true,
+   "mkt_ok": false,
    "asset": "etf",
-   "running": false,
+   "running": true,
    "risk_pct": 0.25,
-   "shares": 21,
-   "status": "ORDER",
-   "why": "buy-stop 43.64, stop 42.47, 21 sh \u2248 $916, risk \u2248 $25 \u00b7 size may change if a sell at the open changes the 3-loss streak"
+   "shares": 0,
+   "status": "no order",
+   "why": "SPY below its 200-day: no new entries"
+  },
+  {
+   "ticker": "XLY",
+   "signal_date": "2026-12-30",
+   "buy_stop": 118.76,
+   "stop": 115.37,
+   "conf": 2,
+   "size_mult": 0.5,
+   "sector": "XLY",
+   "quad": "Improving",
+   "mkt_ok": false,
+   "asset": "etf",
+   "running": true,
+   "risk_pct": 0.25,
+   "shares": 0,
+   "status": "no order",
+   "why": "SPY below its 200-day: no new entries"
+  },
+  {
+   "ticker": "XLC",
+   "signal_date": "2026-12-30",
+   "buy_stop": 115.88,
+   "stop": 111.86,
+   "conf": 2,
+   "size_mult": 0.5,
+   "sector": "XLC",
+   "quad": "Improving",
+   "mkt_ok": false,
+   "asset": "etf",
+   "running": true,
+   "risk_pct": 0.25,
+   "shares": 0,
+   "status": "no order",
+   "why": "SPY below its 200-day: no new entries"
   }
  ],
  "limit_block": null,
@@ -173,6 +186,12 @@
    "XLF",
    "nofill",
    15
+  ],
+  [
+   "2026-12-29",
+   "XLU",
+   "fill",
+   21
   ]
  ],
  "unseen_trades": [],
@@ -258,18 +277,22 @@
   {
    "date": "2026-12-29",
    "equity": 9857.37
+  },
+  {
+   "date": "2026-12-30",
+   "equity": 9846.33
   }
  ],
  "closed_stats": {
-  "n": 3,
+  "n": 4,
   "win_rate": 0.0,
   "avg_win_R": 0.0,
-  "avg_loss_R": -0.69,
-  "expectancy_R": -0.694,
+  "avg_loss_R": -0.61,
+  "expectancy_R": -0.608,
   "profit_factor": 0.0,
   "worst_R": -0.88,
-  "best_R": -0.45,
-  "max_consec_losses": 3
+  "best_R": -0.35,
+  "max_consec_losses": 4
  },
  "expected": {
   "expectancy_R": 0.44,
