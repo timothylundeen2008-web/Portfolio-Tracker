@@ -1,22 +1,24 @@
 {
- "asof": "2026-12-30",
- "scan": true,
- "generated_at": "2026-12-31T02:44:06+00:00",
+ "asof": "2026-12-31",
+ "scan": false,
+ "generated_at": "2027-01-01T00:36:58+00:00",
  "pulse": [
   {
-   "key": "engine1:SPY:below",
-   "level": "WARN",
-   "text": "SPY closed below its 200-day (-0.6%): close #1 of 2 (Defense rule)."
+   "key": "engine2:SPY:below",
+   "level": "ALERT",
+   "text": "SPY closed below its 200-day for the 2nd day (-1.5%). From Offense or Balanced, the engine moves to Defense and trades next session."
   }
  ],
  "leaders": [
+  "BKLN",
   "CIBR",
   "IBB",
-  "IGV",
+  "INDA",
   "IWD",
   "RSP",
   "SKYY",
   "USMV",
+  "USO",
   "UUP",
   "XBI",
   "XLE",
@@ -24,11 +26,6 @@
   "XLRE",
   "XLV"
  ],
- "flags": [
-  {
-   "ticker": "IGV",
-   "kind": "new_leader"
-  }
- ],
+ "flags": [],
  "notes": []
 }
