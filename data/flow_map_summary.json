@@ -1,21 +1,20 @@
 {
-  "published_at": "2027-01-01T00:37:49+00:00",
+  "published_at": "2027-01-01T02:07:50+00:00",
   "window": 20,
   "data_through": "2026-12-31",
   "coverage": {
-    "measured": 51,
+    "measured": 52,
     "total": 58
   },
   "asset_classes": [
     {
       "asset_class": "US equity",
-      "flow_usd": 9461047346.322237,
-      "aum": 2072955749840.655,
-      "pct_aum": 0.4564037291702678,
-      "measured": 37,
+      "flow_usd": 9512811996.378696,
+      "aum": 2073184100377.0012,
+      "pct_aum": 0.4588503256729022,
+      "measured": 38,
       "total": 39,
       "missing": [
-        "PBJ",
         "VGT"
       ],
       "direction": "in",
@@ -240,8 +239,8 @@
       "group": "Tech & growth",
       "asset_class": "US equity",
       "risk": "risk-on",
-      "flow_usd": 3628071624.5209227,
-      "pct_aum": 0.5214938215218095,
+      "flow_usd": 3676619974.642993,
+      "pct_aum": 0.5283623585342299,
       "measured": 7,
       "total": 8,
       "tickers": "SOXX, SMH, SKYY, IGV, HACK, XLK, QQQ"
@@ -260,11 +259,11 @@
       "group": "Defensives",
       "asset_class": "US equity",
       "risk": "risk-off",
-      "flow_usd": 4520728029.2070675,
-      "pct_aum": 2.107228055546861,
-      "measured": 6,
+      "flow_usd": 4523944329.141455,
+      "pct_aum": 2.107903271465227,
+      "measured": 7,
       "total": 7,
-      "tickers": "XLP, XLU, PPH, XLV, IHI, SCHD"
+      "tickers": "XLP, PBJ, XLU, PPH, XLV, IHI, SCHD"
     },
     {
       "group": "Broad US market",
@@ -288,15 +287,15 @@
     }
   ],
   "risk_split": {
-    "risk-on": 4546311413.178705,
-    "risk-off": 16370645269.159155,
+    "risk-on": 4594859763.300776,
+    "risk-off": 16373861569.093542,
     "neutral": 2577016888.740616
   },
   "verdict": {
     "kind": "new_money",
-    "verdict": "Borderline \u2014 new money, not a move out of stocks: stocks +$8.81B (+0.42% of measured assets); Treasuries + cash +$11.48B (+5.57%). The stock reading is 0.17 points from the +0.25% line, under one typical day (0.56): not a signal",
+    "verdict": "Borderline \u2014 new money, not a move out of stocks: stocks +$8.87B (+0.42% of measured assets); Treasuries + cash +$11.48B (+5.57%). The stock reading is 0.17 points from the +0.25% line, under one typical day (0.56): not a signal",
     "evidence": [
-      "US equity: +$9.46B (+0.46%, in) \u2014 37 of 39 funds; not measured: PBJ, VGT",
+      "US equity: +$9.51B (+0.46%, in) \u2014 38 of 39 funds; not measured: VGT",
       "International equity: \u2212$647M (-1.87%, out) \u2014 3 of 5 funds; not measured: EEM, EFA",
       "Treasuries: +$4.35B (+7.00%, in) \u2014 2 of 2 funds",
       "Credit: +$2.83B (+4.44%, in) \u2014 3 of 3 funds",
@@ -305,7 +304,7 @@
       "Alternatives: \u2212$7M (-1.48%, out) \u2014 1 of 1 funds",
       "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +0.22% (flat) \u2014 DISAGREES",
       "Stock reading, last 5 sessions: 12-24 +0.52%, 12-28 +0.12%, 12-29 +0.00%, 12-30 +0.52%, 12-31 +0.42%; typical day 0.56 points; 0.3 typical days from the line",
-      "Within stocks: out of Financials (\u2212$2.38B), Small & mid caps (\u2212$1.37B); into Broad US market (+$5.47B), Defensives (+$4.52B), Tech & growth (+$3.63B)",
+      "Within stocks: out of Financials (\u2212$2.38B), Small & mid caps (\u2212$1.37B); into Broad US market (+$5.47B), Defensives (+$4.52B), Tech & growth (+$3.68B)",
       "\u2020 QQQ, SPY are among the largest moves and are hedging vehicles: share counts also move with short selling and market-maker hedging, not only investor money"
     ],
     "rule": "Net 20-session ETF creations minus redemptions, from trusted share counts only (integrity test passed and at least 80% of sessions measured). A bucket counts as in or out when its net flow is at least 0.25% of its measured assets. Stocks = US + international equity; safety = Treasuries + cash-like; a class with under 50% of its funds measured is shown but left out of the verdict. A reading within 1 typical day of the \u00b10.25% line is borderline (a typical day = one standard deviation of the reading's daily change over the last 20 sessions, each recomputed as of that day). ETF data shows where money left and where it arrived, not which dollar went where.",
@@ -317,26 +316,26 @@
     "steps": [
       "Model portfolio: treat Level 2 as unconfirmed. Keep the book the O11 engine sets; make no add or cut justified by market-wide flow (flow never overrides the engine).",
       "Swing book: market-wide flow cannot serve as the Tier A confirmation leg today. Score each candidate's Tier A leg on its own fund's creations.",
-      "Resolves when the stock reading closes above +0.81% (firm in: about +$8.29B more net creations) or below -0.81% (firm out: about \u2212$25.92B); today +0.42%. With a typical day (0.56) wider than half the gap between the lines, no reading counts as a firm 'no move'.",
+      "Resolves when the stock reading closes above +0.81% (firm in: about +$8.24B more net creations) or below -0.81% (firm out: about \u2212$25.97B); today +0.42%. With a typical day (0.56) wider than half the gap between the lines, no reading counts as a firm 'no move'.",
       "Re-check after the next poll (6 sessions at borderline so far). Log the day's reading; do not act on it.",
       "Lower confidence: without the hedging vehicles the stock reading is +0.22% (flat), against +0.42% (in) with them. Their share counts also move with short selling.",
-      "Readmission would change the reading: not measured in stocks or safety: EEM, EFA, PBJ, VGT."
+      "Readmission would change the reading: not measured in stocks or safety: EEM, EFA, VGT."
     ],
     "record": {
       "date": "2026-12-31",
-      "published_at": "2027-01-01T00:37:49+00:00",
-      "measured": 51,
+      "published_at": "2027-01-01T02:07:50+00:00",
+      "measured": 52,
       "total": 58,
-      "stocks_pct": 0.4181936846846835,
-      "stocks_all_pct": 0.4181936846846835,
-      "stocks_ex_hedge_pct": 0.21545804682123604,
+      "stocks_pct": 0.42060416829098546,
+      "stocks_all_pct": 0.42060416829098546,
+      "stocks_ex_hedge_pct": 0.22278771293428806,
       "safety_pct": 5.5708714244441175,
-      "stocks_flow_usd": 8813996817.79593,
+      "stocks_flow_usd": 8865761467.85239,
       "safety_flow_usd": 11478624759.674072,
-      "typical_day": 0.5615612435924311,
+      "typical_day": 0.5615466559120926,
       "line": 0.25,
-      "distance_pts": 0.1681936846846835,
-      "margin_days": 0.29951084873434536,
+      "distance_pts": 0.17060416829098546,
+      "margin_days": 0.30381120873007694,
       "kind": "new_money",
       "borderline": true,
       "state": "borderline",
@@ -468,7 +467,7 @@
       },
       {
         "date": "2026-12-31",
-        "stocks": 0.4181936846846835,
+        "stocks": 0.42060416829098546,
         "safety": 5.5708714244441175,
         "kind": "new_money"
       }
@@ -478,7 +477,6 @@
     "DBA": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 31 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
     "EEM": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 8 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
     "EFA": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 5 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
-    "PBJ": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 11 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
     "RING": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 8 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
     "USO": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 31 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
     "VGT": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 17 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again"
