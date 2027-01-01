@@ -2,8 +2,14 @@
 
 Separate from Book A and Book B. $100,000 on paper, no real money.
 
-- The record starts at the 2026-12-31 close. It will hold VGIT 50%, SCHP 50%.
+- Holds: VGIT 50%, SCHP 50%
 
-Income funds eligible (as of 2026-12-30): none of 12.
+| Line | Growing (nothing withdrawn) | Paying: value | Paid so far | Monthly check | Check as % of book | Worst fall |
+|---|---|---|---|---|---|---|
+| Safe bonds (held) | $100,000 | $100,000 | $0 | $333.33 | 4.0% | 0.0% |
+| 40% S&P 500 (watch-only) | $100,000 | $100,000 | $0 | $333.33 | 4.0% | 0.0% |
+| 40% O11 (watch-only) | $100,000 | $100,000 | $0 | $333.33 | 4.0% | 0.0% |
+
+Income funds eligible (as of 2026-12-31): none of 12.
 
 *Research, not personalized advice.*
