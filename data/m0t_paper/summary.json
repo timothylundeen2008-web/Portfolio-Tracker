@@ -1,19 +1,19 @@
 {
  "version": "1.2.1",
- "asof": "2026-12-30",
+ "asof": "2026-12-31",
  "paper_start": "2026-12-01",
  "mode": "paper",
  "start_equity": 10000.0,
  "sizing": "1% / 0.5% (3-of-3 / 2-of-3), 0.5% x confluence after 3 straight losses",
  "gaps": [],
- "month_pct": -1.54,
- "dd_from_high_pct": -1.54,
- "max_dd_pct": -1.56,
- "exposure_avg_pct": 13.6,
- "equity": 9846.33,
- "cash": 8943.33,
- "ret_pct": -1.54,
- "spy_ret_pct": -0.48,
+ "month_pct": -1.6,
+ "dd_from_high_pct": -1.6,
+ "max_dd_pct": -1.6,
+ "exposure_avg_pct": 13.4,
+ "equity": 9839.88,
+ "cash": 8944.86,
+ "ret_pct": -1.6,
+ "spy_ret_pct": -1.33,
  "open": [
   {
    "ticker": "XLU",
@@ -26,9 +26,9 @@
    "stop0": 42.47,
    "stop": 42.47,
    "disaster_stop": 41.89,
-   "close": 43.0,
-   "open_R": -0.55,
-   "value": 903.0,
+   "close": 42.62,
+   "open_R": -0.87,
+   "value": 895.02,
    "exit_next_open": null
   }
  ],
@@ -98,9 +98,9 @@
  "orders": [
   {
    "ticker": "XLU",
-   "signal_date": "2026-12-30",
-   "buy_stop": 43.65,
-   "stop": 42.48,
+   "signal_date": "2026-12-31",
+   "buy_stop": 42.97,
+   "stop": 41.85,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLU",
@@ -115,9 +115,9 @@
   },
   {
    "ticker": "XLY",
-   "signal_date": "2026-12-30",
-   "buy_stop": 118.77,
-   "stop": 115.38,
+   "signal_date": "2026-12-31",
+   "buy_stop": 117.51,
+   "stop": 114.23,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLY",
@@ -132,9 +132,9 @@
   },
   {
    "ticker": "XLC",
-   "signal_date": "2026-12-30",
-   "buy_stop": 115.88,
-   "stop": 111.86,
+   "signal_date": "2026-12-31",
+   "buy_stop": 114.27,
+   "stop": 110.43,
    "conf": 2,
    "size_mult": 0.5,
    "sector": "XLC",
@@ -281,6 +281,10 @@
   {
    "date": "2026-12-30",
    "equity": 9846.33
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 9839.88
   }
  ],
  "closed_stats": {
