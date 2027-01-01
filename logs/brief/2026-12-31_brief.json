@@ -1,0 +1,5987 @@
+{
+ "session": "2026-12-31",
+ "generated_et": "Dec 31, 2026 07:39 PM EST",
+ "scoreboard": {
+  "rows": [
+   {
+    "name": "Short real rate (EFFR \u2212 CPI YoY)",
+    "value": 0.46,
+    "unit": "%",
+    "kind": "rate",
+    "d1": 0.0,
+    "d5": 0.0,
+    "d20": 0.31000000000000005,
+    "d1_txt": "+0bp",
+    "d5_txt": "+0bp",
+    "d20_txt": "+31bp",
+    "pctile_1y": null,
+    "z1d": 0.0,
+    "asof": "live (EFFR \u2212 latest CPI)",
+    "source": "classifier + daily log"
+   },
+   {
+    "name": "10Y real yield (DFII10)",
+    "value": 2.9,
+    "unit": "%",
+    "kind": "rate",
+    "d1": 0.009999999999999787,
+    "d5": 0.040000000000000036,
+    "d20": 0.020000000000000018,
+    "d1_txt": "+1bp",
+    "d5_txt": "+4bp",
+    "d20_txt": "+2bp",
+    "pctile_1y": 96.0,
+    "z1d": 0.3,
+    "asof": "2026-12-30",
+    "source": "FRED DFII10"
+   },
+   {
+    "name": "10Y Treasury",
+    "value": 5.06,
+    "unit": "%",
+    "kind": "rate",
+    "d1": -0.010000000000000675,
+    "d5": 0.040000000000000036,
+    "d20": 0.0,
+    "d1_txt": "-1bp",
+    "d5_txt": "+4bp",
+    "d20_txt": "+0bp",
+    "pctile_1y": 89.0,
+    "z1d": -0.2,
+    "asof": "2026-12-30",
+    "source": "FRED DGS10"
+   },
+   {
+    "name": "2Y Treasury",
+    "value": 4.83,
+    "unit": "%",
+    "kind": "rate",
+    "d1": -0.019999999999999574,
+    "d5": -0.019999999999999574,
+    "d20": -0.009999999999999787,
+    "d1_txt": "-2bp",
+    "d5_txt": "-2bp",
+    "d20_txt": "-1bp",
+    "pctile_1y": 93.0,
+    "z1d": -0.4,
+    "asof": "2026-12-30",
+    "source": "FRED DGS2"
+   },
+   {
+    "name": "10Y breakeven",
+    "value": 2.2,
+    "unit": "%",
+    "kind": "rate",
+    "d1": 0.040000000000000036,
+    "d5": 0.03000000000000025,
+    "d20": 0.040000000000000036,
+    "d1_txt": "+4bp",
+    "d5_txt": "+3bp",
+    "d20_txt": "+4bp",
+    "pctile_1y": 14.0,
+    "z1d": 1.9,
+    "asof": "2026-12-31",
+    "source": "FRED T10YIE"
+   },
+   {
+    "name": "HY OAS",
+    "value": 3.56,
+    "unit": "%",
+    "kind": "rate",
+    "d1": 0.050000000000000266,
+    "d5": -0.020000000000000018,
+    "d20": 0.050000000000000266,
+    "d1_txt": "+5bp",
+    "d5_txt": "-2bp",
+    "d20_txt": "+5bp",
+    "pctile_1y": 92.0,
+    "z1d": 0.8,
+    "asof": "2026-12-30",
+    "source": "FRED BAMLH0A0HYM2"
+   },
+   {
+    "name": "IG OAS",
+    "value": 0.96,
+    "unit": "%",
+    "kind": "rate",
+    "d1": 0.0,
+    "d5": -0.010000000000000009,
+    "d20": 0.010000000000000009,
+    "d1_txt": "+0bp",
+    "d5_txt": "-1bp",
+    "d20_txt": "+1bp",
+    "pctile_1y": 94.0,
+    "z1d": 0.0,
+    "asof": "2026-12-30",
+    "source": "FRED BAMLC0A0CM"
+   },
+   {
+    "name": "Broad dollar (DTWEXBGS)",
+    "value": 125.3748,
+    "unit": "",
+    "kind": "index",
+    "d1": -0.2652173843870287,
+    "d5": -0.32405169562673697,
+    "d20": 1.02446830626719,
+    "d1_txt": "-0.3%",
+    "d5_txt": "-0.3%",
+    "d20_txt": "+1.0%",
+    "pctile_1y": 97.0,
+    "z1d": -1.0,
+    "asof": "2026-12-24",
+    "source": "FRED DTWEXBGS"
+   },
+   {
+    "name": "VIX",
+    "value": 17.690000534057617,
+    "unit": "",
+    "kind": "level",
+    "d1": 5.172416968237914,
+    "d5": 12.818880957000122,
+    "d20": -2.8555709277451102,
+    "d1_txt": "+5.2%",
+    "d5_txt": "+12.8%",
+    "d20_txt": "-2.9%",
+    "pctile_1y": 51.0,
+    "z1d": 0.5,
+    "asof": "2026-12-31",
+    "source": "FRED VIXCLS"
+   },
+   {
+    "name": "WTI crude",
+    "value": 76.36000061035156,
+    "unit": "$",
+    "kind": "index",
+    "d1": -3.256049265029193,
+    "d5": -9.461697977278627,
+    "d20": -11.630601349186975,
+    "d1_txt": "-3.3%",
+    "d5_txt": "-9.5%",
+    "d20_txt": "-11.6%",
+    "pctile_1y": 25.0,
+    "z1d": -0.9,
+    "asof": "2026-12-30",
+    "source": "WTI (NYMEX front-month settle)"
+   },
+   {
+    "name": "Market-implied path: 2Y \u2212 fed funds",
+    "value": 0.6900000000000004,
+    "unit": "%",
+    "kind": "rate",
+    "d1": -0.019999999999999574,
+    "d5": -0.019999999999999574,
+    "d20": -0.25999999999999934,
+    "d1_txt": "-2bp",
+    "d5_txt": "-2bp",
+    "d20_txt": "-26bp",
+    "pctile_1y": 71.0,
+    "z1d": -0.3,
+    "asof": "2026-12-30",
+    "source": "FRED DGS2 \u2212 DFF",
+    "note": "\u2248 +2.8 \u00d7 25bp moves priced over ~2 years; includes term premium, so read the direction, not the exact count"
+   },
+   {
+    "name": "Market-implied path: 3M bill \u2212 fed funds",
+    "value": 0.1800000000000006,
+    "unit": "%",
+    "kind": "rate",
+    "d1": -0.009999999999999787,
+    "d5": -0.019999999999999574,
+    "d20": -0.14999999999999902,
+    "d1_txt": "-1bp",
+    "d5_txt": "-2bp",
+    "d20_txt": "-15bp",
+    "pctile_1y": 83.0,
+    "z1d": -0.3,
+    "asof": "2026-12-30",
+    "source": "FRED DTB3 \u2212 DFF",
+    "note": "\u2248 +0.7 \u00d7 25bp moves priced over ~3 months; includes term premium, so read the direction, not the exact count"
+   },
+   {
+    "name": "S&P 500 (SPY)",
+    "value": 723.4099731445312,
+    "unit": "$",
+    "kind": "index",
+    "d1": -0.8497707448512748,
+    "d5": -1.5018285033779888,
+    "d20": -1.7718503750535741,
+    "d1_txt": "-0.8%",
+    "d5_txt": "-1.5%",
+    "d20_txt": "-1.8%",
+    "pctile_1y": 40.0,
+    "z1d": -0.9,
+    "asof": "2026-12-31",
+    "source": "yfinance"
+   },
+   {
+    "name": "Nasdaq 100 (QQQ)",
+    "value": 662.52001953125,
+    "unit": "$",
+    "kind": "index",
+    "d1": -1.061778190899132,
+    "d5": -2.1764152647187895,
+    "d20": -0.38780444539394665,
+    "d1_txt": "-1.1%",
+    "d5_txt": "-2.2%",
+    "d20_txt": "-0.4%",
+    "pctile_1y": 42.0,
+    "z1d": -0.7,
+    "asof": "2026-12-31",
+    "source": "yfinance"
+   },
+   {
+    "name": "Gold (GLD)",
+    "value": 326.8800048828125,
+    "unit": "$",
+    "kind": "index",
+    "d1": 1.4430666722354601,
+    "d5": -1.337114095084857,
+    "d20": -2.5431557455543152,
+    "d1_txt": "+1.4%",
+    "d5_txt": "-1.3%",
+    "d20_txt": "-2.5%",
+    "pctile_1y": 2.0,
+    "z1d": 0.8,
+    "asof": "2026-12-31",
+    "source": "yfinance"
+   },
+   {
+    "name": "Long Treasuries (TLT)",
+    "value": 77.79000091552734,
+    "unit": "$",
+    "kind": "index",
+    "d1": -1.7430810727987023,
+    "d5": -2.6286124548314804,
+    "d20": -2.122819597916148,
+    "d1_txt": "-1.7%",
+    "d5_txt": "-2.6%",
+    "d20_txt": "-2.1%",
+    "pctile_1y": 5.0,
+    "z1d": -2.8,
+    "asof": "2026-12-31",
+    "source": "yfinance"
+   },
+   {
+    "name": "Equal/cap weight (RSP/SPY)",
+    "value": 0.29488120877979546,
+    "unit": "",
+    "kind": "index",
+    "d1": -0.1075914473402384,
+    "d5": 0.2372295396444457,
+    "d20": -0.7440313307755408,
+    "d1_txt": "-0.1%",
+    "d5_txt": "+0.2%",
+    "d20_txt": "-0.7%",
+    "pctile_1y": 86.0,
+    "z1d": -0.2,
+    "asof": "2026-12-31",
+    "source": "yfinance"
+   }
+  ],
+  "movers": [
+   {
+    "name": "Long Treasuries (TLT)",
+    "value": 77.79000091552734,
+    "unit": "$",
+    "kind": "index",
+    "d1": -1.7430810727987023,
+    "d5": -2.6286124548314804,
+    "d20": -2.122819597916148,
+    "d1_txt": "-1.7%",
+    "d5_txt": "-2.6%",
+    "d20_txt": "-2.1%",
+    "pctile_1y": 5.0,
+    "z1d": -2.8,
+    "asof": "2026-12-31",
+    "source": "yfinance"
+   },
+   {
+    "name": "10Y breakeven",
+    "value": 2.2,
+    "unit": "%",
+    "kind": "rate",
+    "d1": 0.040000000000000036,
+    "d5": 0.03000000000000025,
+    "d20": 0.040000000000000036,
+    "d1_txt": "+4bp",
+    "d5_txt": "+3bp",
+    "d20_txt": "+4bp",
+    "pctile_1y": 14.0,
+    "z1d": 1.9,
+    "asof": "2026-12-31",
+    "source": "FRED T10YIE"
+   }
+  ],
+  "extremes": [
+   {
+    "name": "10Y real yield (DFII10)",
+    "value": 2.9,
+    "unit": "%",
+    "kind": "rate",
+    "d1": 0.009999999999999787,
+    "d5": 0.040000000000000036,
+    "d20": 0.020000000000000018,
+    "d1_txt": "+1bp",
+    "d5_txt": "+4bp",
+    "d20_txt": "+2bp",
+    "pctile_1y": 96.0,
+    "z1d": 0.3,
+    "asof": "2026-12-30",
+    "source": "FRED DFII10"
+   },
+   {
+    "name": "Broad dollar (DTWEXBGS)",
+    "value": 125.3748,
+    "unit": "",
+    "kind": "index",
+    "d1": -0.2652173843870287,
+    "d5": -0.32405169562673697,
+    "d20": 1.02446830626719,
+    "d1_txt": "-0.3%",
+    "d5_txt": "-0.3%",
+    "d20_txt": "+1.0%",
+    "pctile_1y": 97.0,
+    "z1d": -1.0,
+    "asof": "2026-12-24",
+    "source": "FRED DTWEXBGS"
+   },
+   {
+    "name": "Gold (GLD)",
+    "value": 326.8800048828125,
+    "unit": "$",
+    "kind": "index",
+    "d1": 1.4430666722354601,
+    "d5": -1.337114095084857,
+    "d20": -2.5431557455543152,
+    "d1_txt": "+1.4%",
+    "d5_txt": "-1.3%",
+    "d20_txt": "-2.5%",
+    "pctile_1y": 2.0,
+    "z1d": 0.8,
+    "asof": "2026-12-31",
+    "source": "yfinance"
+   },
+   {
+    "name": "Long Treasuries (TLT)",
+    "value": 77.79000091552734,
+    "unit": "$",
+    "kind": "index",
+    "d1": -1.7430810727987023,
+    "d5": -2.6286124548314804,
+    "d20": -2.122819597916148,
+    "d1_txt": "-1.7%",
+    "d5_txt": "-2.6%",
+    "d20_txt": "-2.1%",
+    "pctile_1y": 5.0,
+    "z1d": -2.8,
+    "asof": "2026-12-31",
+    "source": "yfinance"
+   }
+  ],
+  "conclusion": "Unusual moves today: Long Treasuries (TLT) -1.7% (-2.8\u03c3); 10Y breakeven +4bp (+1.9\u03c3). Everything else moved inside its normal daily range. At a 1-year extreme: 10Y real yield (DFII10) (96th pctile), Broad dollar (DTWEXBGS) (97th pctile), Gold (GLD) (2th pctile), Long Treasuries (TLT) (5th pctile)."
+ },
+ "market_read": {
+  "items": [
+   {
+    "topic": "What moved long yields",
+    "verdict": "Long yields little changed over 20 days (+0bp)",
+    "evidence": [
+     "10Y 5.06% (FRED, 2026-12-30): 20-day +0bp = real +2bp + breakeven -2bp",
+     "Last FRED session: -1bp = real +1bp + breakeven -2bp"
+    ],
+    "rule": "Breakeven = 10Y nominal \u2212 10Y real (DFII10) on the same date, so the parts add up exactly. A part drives the 20-day move when it supplies at least two-thirds of it; a 20-day move under 5bp is noise. (Section 4's rates lane uses 3-month momentum, so the two can point different ways over different horizons.)",
+    "changes_if": "A 20-day move of 5bp or more in either direction.",
+    "driver": null
+   },
+   {
+    "topic": "Concentrated or broad",
+    "verdict": "Broad sell-off: the average stock fell with the index and most names are below their 50-day",
+    "evidence": [
+     "SPY -0.8% \u00b7 equal-weight RSP -1.0% \u00b7 Nasdaq-100 QQQ -1.1% (2026-12-31)",
+     "43% of the 109-name proxy universe above its 50-day",
+     "Equal vs cap weight over 20 days -0.7% (no clear trend)"
+    ],
+    "rule": "A down day is megacap-led when equal-weight (RSP) beats cap-weight (SPY) by 0.5pp or more, and broad when most names are below their 50-day. Index days under \u00b10.5% are quiet.",
+    "changes_if": "Equal-weight holding up by 0.5pp or more would narrow it to the megacaps.",
+    "kind": "broad_selloff"
+   },
+   {
+    "topic": "De-risking or rotation",
+    "verdict": "No cross-asset risk event: the index moved less than \u00b11.0% (-0.8%)",
+    "evidence": [
+     "SPY -0.8% \u00b7 gold (GLD) +1.4% \u00b7 long Treasuries (TLT) -1.7% \u00b7 VIX 17.7 (+0.9) (2026-12-31)",
+     "HY OAS 3.56% (+5bp) (FRED print dated 2026-12-30, one session behind prices)"
+    ],
+    "rule": "A risk day is an index move of \u00b11.0% or more. De-risking = stocks AND gold both down 1.0%+ with long Treasuries up; flight to quality = stocks down, Treasuries up, gold holding; stocks and Treasuries down together = a rates or inflation scare.",
+    "changes_if": "An index move of \u00b11.0% or more.",
+    "kind": "none"
+   },
+   {
+    "topic": "Distance to stress",
+    "verdict": "WATCH in credit: spreads are elevated, with no clear direction",
+    "evidence": [
+     "Credit: HY OAS 3.56% (FRED, 2026-12-30) \u2014 WATCH; 2-week change -35bp (WATCH above +50bp); 20-session change +5bp (WATCH at +30bp)",
+     "Vol: VIX 17.7 \u2014 CALM; WATCH at 21 is 3.3 points away (about 2 typical days)",
+     "Regime: nearest flip is HY OAS 3.56 \u2192 3.49pp \u2192 `transition_ambiguous` (about 1 typical day)"
+    ],
+    "rule": "Lines are the cross-asset lanes' own thresholds: credit WATCH above 3.50% HY OAS or a 2-week widening above +50bp or a 20-session widening of +30bp or more, STRESS above 5.00%; vol WATCH at VIX 21, STRESS at 30. A typical day is one standard deviation of that series' daily change over the past year; within 3 typical days counts as close.",
+    "changes_if": "The lane falling back inside its CALM range, or credit crossing its STRESS line.",
+    "states": {
+     "credit": "WATCH",
+     "vol": "CALM"
+    }
+   }
+  ],
+  "dates_note": "Prices as of 2026-12-31; FRED rates and credit as of 2026-12-30 (FRED runs one session behind prices).",
+  "price_asof": "2026-12-31",
+  "fred_asof": "2026-12-30"
+ },
+ "regime": {
+  "available": true,
+  "conclusion": "`neutral` \u2014 Neutral / Transition. 9 consecutive sessions under this regime. Nearest flip: HY OAS 3.56pp \u2192 3.49pp (-0.07pp, ~1 typical days) would make it `transition_ambiguous`.",
+  "key": "neutral",
+  "label": "Neutral / Transition",
+  "drivers": [
+   "Signals mixed / transitioning"
+  ],
+  "transition_reason": null,
+  "source": "live (FRED)",
+  "data_failure": false,
+  "held_from": null,
+  "days_in_regime": 9,
+  "previous_regime": "credit_stress",
+  "confirm": "9 consecutive sessions under this regime.",
+  "short_real": 0.46,
+  "band_state": "POSITIVE",
+  "band_sessions": 14,
+  "flips": [
+   {
+    "input": "hy_oas",
+    "label": "HY OAS",
+    "unit": "pp",
+    "now": 3.56,
+    "delta": -0.07,
+    "at": 3.49,
+    "to": "transition_ambiguous",
+    "typical_days": 1.1
+   },
+   {
+    "input": "hy_oas_mom_2w",
+    "label": "HY OAS 2-week change",
+    "unit": "pp",
+    "now": -0.3500000000000001,
+    "delta": 0.61,
+    "at": 0.26,
+    "to": "credit_stress",
+    "typical_days": 7.4
+   },
+   {
+    "input": "short_real_rate",
+    "label": "Short real rate",
+    "unit": "pp",
+    "now": 0.46,
+    "delta": -0.21,
+    "at": 0.25,
+    "to": "transition_ambiguous",
+    "typical_days": null,
+    "note": "\u22480.8 \u00d7 a 25bp policy move, or the CPI equivalent"
+   }
+  ],
+  "flip_error": null,
+  "guards": [
+   "cape: 38.33 (live, as of 2026-12-31) \u2014 multpl unavailable; Shiller's monthly CAPE used",
+   "top20 concentration pct: 47.65 (live, as of 2026-12-31) \u2014 top 20 SPY weights summed",
+   "fed bs expanding: False (live, as of 2026-12-30) \u2014 flat / neutral: 4-wk avg +3.2B/wk, 13-wk avg +0.6B/wk",
+   "deficit gt 5pct gdp: True (\u26a0 STALE manual, as of 2026-08-13, 140d old)"
+  ],
+  "guard_warnings": [
+   "deficit gt 5pct gdp = True is STALE \u2014 manual value from 2026-08-13 (140d old)."
+  ],
+  "repression": {
+   "score": 2,
+   "band": "Tightening cycle",
+   "hollow": true
+  },
+  "plans": [],
+  "gates_today": {},
+  "plan_note": "A change of regime label moves no model weight: the O11 engine sets the book and Balanced is a fixed mix. The label sets the swing book's direction only.",
+  "credit_cycle": {
+   "state": "PEAK_FORMING",
+   "peak": 3.91,
+   "peak_date": "2026-12-15",
+   "peak_age": 10,
+   "trough": 2.6,
+   "current": 3.56,
+   "retrace_needed": 0.5,
+   "off_peak": 0.35,
+   "mom_2w": -0.35,
+   "action": "Off the high but the turn is not confirmed. Watch; no cyclical adds. Off the 3.91% high by 0.35pp of 0.50pp needed; 2-week change -0.35pp."
+  },
+  "bridge_key": "neutral",
+  "bridge_agrees": true
+ },
+ "cross_asset": {
+  "available": true,
+  "lanes": {
+   "credit": {
+    "state": "WATCH",
+    "reading": "3.56%",
+    "note": "Above the 350bp line. The 2-week and 20-session changes point opposite ways."
+   },
+   "rates": {
+    "state": "CALM",
+    "reading": "2.90% / 30y 5.47%",
+    "note": "Long real yields high but no longer rising. The repricing may be done; confirm with auction demand before adding duration. [DFII10 3-month +0bp, 20-session +2bp]"
+   },
+   "vol": {
+    "state": "CALM",
+    "reading": "17.7",
+    "note": "Derivatives are not pricing acute stress. If equities are falling anyway, that combination favours the positioning-unwind reading over the macro-break reading \u2014 and it makes convexity comparatively cheap."
+   },
+   "fx": {
+    "state": "WATCH",
+    "reading": "125.4",
+    "note": "Dollar firm and near its 52-week high. Hedged international exposure is preferable to unhedged here, and it is a standing headwind to gold."
+   }
+  },
+  "n_known": 4,
+  "n_dark": 0,
+  "agreement_pct": 50.0,
+  "majority": "WATCH",
+  "dissenters": [
+   "rates",
+   "vol"
+  ],
+  "has_majority": false,
+  "tied": true,
+  "summary": "2 WATCH, 2 CALM: no majority",
+  "flag": "DIVERGENCE (MODERATE): no majority: credit (WATCH), rates (CALM), vol (CALM), fx (WATCH). Rising real yields press on valuations before they show up in credit or volatility.",
+  "headline": "Cross-asset SPLIT: 2 WATCH, 2 CALM: no majority",
+  "dissent_severity": "MODERATE",
+  "dissent_weight": 0.8,
+  "fits_regime": null,
+  "conclusion": "Cross-asset SPLIT: 2 WATCH, 2 CALM: no majority. DIVERGENCE (MODERATE): no majority: credit (WATCH), rates (CALM), vol (CALM), fx (WATCH). Rising real yields press on valuations before they show up in credit or volatility."
+ },
+ "rotation": {
+  "available": true,
+  "published_at": "2027-01-01T00:38:07+00:00",
+  "sectors": [
+   {
+    "ticker": "XLV",
+    "sector": "Healthcare",
+    "quadrant": "Leading",
+    "direction": "Strengthening",
+    "accumulation": -28.33,
+    "stealth": false,
+    "prior_quadrant": "Leading",
+    "agree": false
+   },
+   {
+    "ticker": "XLC",
+    "sector": "Communication Services",
+    "quadrant": "Improving",
+    "direction": "Bottoming",
+    "accumulation": 13.89,
+    "stealth": false,
+    "prior_quadrant": "Improving",
+    "agree": true
+   },
+   {
+    "ticker": "XLY",
+    "sector": "Consumer Cyclical",
+    "quadrant": "Improving",
+    "direction": "Bottoming",
+    "accumulation": 7.42,
+    "stealth": false,
+    "prior_quadrant": "Improving",
+    "agree": true
+   },
+   {
+    "ticker": "XLU",
+    "sector": "Utilities",
+    "quadrant": "Improving",
+    "direction": "Weakening",
+    "accumulation": -2.57,
+    "stealth": false,
+    "prior_quadrant": "Improving",
+    "agree": false
+   },
+   {
+    "ticker": "XLF",
+    "sector": "Financial",
+    "quadrant": "Improving",
+    "direction": "Bottoming",
+    "accumulation": -30.15,
+    "stealth": false,
+    "prior_quadrant": "Improving",
+    "agree": false
+   },
+   {
+    "ticker": "XLK",
+    "sector": "Technology",
+    "quadrant": "Weakening",
+    "direction": "Topping",
+    "accumulation": 35.88,
+    "stealth": true,
+    "prior_quadrant": "Weakening",
+    "agree": false
+   },
+   {
+    "ticker": "XLE",
+    "sector": "Energy",
+    "quadrant": "Weakening",
+    "direction": "Strengthening",
+    "accumulation": -25.36,
+    "stealth": false,
+    "prior_quadrant": "Weakening",
+    "agree": true
+   },
+   {
+    "ticker": "XLP",
+    "sector": "Consumer Defensive",
+    "quadrant": "Weakening",
+    "direction": "Weakening",
+    "accumulation": -27.92,
+    "stealth": false,
+    "prior_quadrant": "Leading",
+    "agree": true
+   },
+   {
+    "ticker": "XLRE",
+    "sector": "Real Estate",
+    "quadrant": "Weakening",
+    "direction": "Weakening",
+    "accumulation": -30.16,
+    "stealth": false,
+    "prior_quadrant": "Weakening",
+    "agree": true
+   },
+   {
+    "ticker": "XLI",
+    "sector": "Industrials",
+    "quadrant": "Lagging",
+    "direction": "Topping",
+    "accumulation": 26.41,
+    "stealth": true,
+    "prior_quadrant": "Lagging",
+    "agree": false
+   },
+   {
+    "ticker": "XLB",
+    "sector": "Basic Materials",
+    "quadrant": "Lagging",
+    "direction": "Topping",
+    "accumulation": -38.51,
+    "stealth": false,
+    "prior_quadrant": "Lagging",
+    "agree": true
+   }
+  ],
+  "changes": [
+   "XLP Leading \u2192 Weakening"
+  ],
+  "ccw": [],
+  "has_prior": true,
+  "compass": [
+   {
+    "name": "Growth vs value",
+    "r20": 0.6,
+    "r60": -12.7,
+    "arrow": "\u2192",
+    "read": "no clear trend"
+   },
+   {
+    "name": "Small vs large",
+    "r20": -4.1,
+    "r60": -0.4,
+    "arrow": "\u2193",
+    "read": "large caps leading (narrowing)"
+   },
+   {
+    "name": "Equal vs cap weight",
+    "r20": -0.7,
+    "r60": 8.3,
+    "arrow": "\u2192",
+    "read": "no clear trend"
+   },
+   {
+    "name": "Cyclicals vs defensives",
+    "r20": -0.6,
+    "r60": -5.7,
+    "arrow": "\u2192",
+    "read": "no clear trend"
+   },
+   {
+    "name": "Intl developed vs US",
+    "r20": -0.4,
+    "r60": 2.7,
+    "arrow": "\u2192",
+    "read": "no clear trend"
+   },
+   {
+    "name": "Emerging vs US",
+    "r20": -2.9,
+    "r60": -10.0,
+    "arrow": "\u2193",
+    "read": "US over EM"
+   },
+   {
+    "name": "Stocks vs long bonds",
+    "r20": 0.4,
+    "r60": -8.6,
+    "arrow": "\u2192",
+    "read": "no clear trend"
+   },
+   {
+    "name": "Gold vs stocks",
+    "r20": -0.8,
+    "r60": -8.2,
+    "arrow": "\u2192",
+    "read": "no clear trend"
+   },
+   {
+    "name": "Credit risk appetite (HY vs IG)",
+    "r20": 0.4,
+    "r60": -1.3,
+    "arrow": "\u2192",
+    "read": "no clear trend"
+   },
+   {
+    "name": "Semis vs software",
+    "r20": -9.0,
+    "r60": -27.4,
+    "arrow": "\u2193",
+    "read": "software leading tech"
+   },
+   {
+    "name": "Dollar (UUP)",
+    "r20": 0.5,
+    "r60": 4.2,
+    "arrow": "\u2192",
+    "read": "no clear trend"
+   }
+  ],
+  "grounds": {
+   "long": [
+    "XLC",
+    "XLY"
+   ],
+   "price_only": [
+    "XLV",
+    "XLU",
+    "XLF"
+   ],
+   "short": [
+    "XLE",
+    "XLP",
+    "XLRE",
+    "XLB"
+   ]
+  },
+  "conclusion": "Confirmed leadership in XLC, XLY (price and money agree). XLV, XLU, XLF are rotating in on price with negative accumulation \u2014 a bounce without sponsorship, not a rotation."
+ },
+ "flow": {
+  "available": true,
+  "confirmed": [
+   {
+    "ticker": "IAI",
+    "price_chg_pct": -4.09,
+    "net_flow_pct_aum": 17.58,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -4.35,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "IHI",
+    "price_chg_pct": -0.02,
+    "net_flow_pct_aum": 17.37,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -0.28,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "HACK",
+    "price_chg_pct": 30.67,
+    "net_flow_pct_aum": 14.9,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": 30.67,
+    "price_from": "2026-11-27",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED UPTREND"
+   },
+   {
+    "ticker": "XHB",
+    "price_chg_pct": -8.14,
+    "net_flow_pct_aum": 13.82,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -8.33,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "HYG",
+    "price_chg_pct": -0.43,
+    "net_flow_pct_aum": 12.57,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -0.98,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "XTN",
+    "price_chg_pct": -4.62,
+    "net_flow_pct_aum": 11.67,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -4.76,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "KBE",
+    "price_chg_pct": -10.61,
+    "net_flow_pct_aum": 10.19,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -11.25,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "TLT",
+    "price_chg_pct": -2.12,
+    "net_flow_pct_aum": 9.3,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -2.52,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "LQD",
+    "price_chg_pct": -0.86,
+    "net_flow_pct_aum": 6.75,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -1.3,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "PPH",
+    "price_chg_pct": -3.53,
+    "net_flow_pct_aum": 5.21,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -3.91,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "SGOV",
+    "price_chg_pct": 0.37,
+    "net_flow_pct_aum": 4.96,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": 0.04,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED UPTREND"
+   },
+   {
+    "ticker": "USFR",
+    "price_chg_pct": 0.29,
+    "net_flow_pct_aum": 4.91,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -0.06,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED UPTREND"
+   },
+   {
+    "ticker": "INDA",
+    "price_chg_pct": -3.24,
+    "net_flow_pct_aum": 4.78,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -3.24,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "XLRE",
+    "price_chg_pct": 2.62,
+    "net_flow_pct_aum": 4.16,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": 1.63,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED UPTREND"
+   },
+   {
+    "ticker": "SCHD",
+    "price_chg_pct": -0.97,
+    "net_flow_pct_aum": 3.43,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -1.75,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "XLB",
+    "price_chg_pct": -4.09,
+    "net_flow_pct_aum": 2.65,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -4.87,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "IBB",
+    "price_chg_pct": -4.0,
+    "net_flow_pct_aum": 2.5,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -4.06,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "XLC",
+    "price_chg_pct": 3.63,
+    "net_flow_pct_aum": 2.39,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": 3.3,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED UPTREND"
+   },
+   {
+    "ticker": "IGV",
+    "price_chg_pct": 4.3,
+    "net_flow_pct_aum": 2.04,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": 4.3,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED UPTREND"
+   },
+   {
+    "ticker": "KRE",
+    "price_chg_pct": -12.05,
+    "net_flow_pct_aum": 1.73,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -12.73,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "QQQ",
+    "price_chg_pct": -0.39,
+    "net_flow_pct_aum": 1.22,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -0.56,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "XLK",
+    "price_chg_pct": 0.01,
+    "net_flow_pct_aum": 1.02,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -0.14,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED UPTREND"
+   },
+   {
+    "ticker": "MDY",
+    "price_chg_pct": -3.8,
+    "net_flow_pct_aum": 0.82,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -4.15,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "SPY",
+    "price_chg_pct": -0.88,
+    "net_flow_pct_aum": 0.7,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -1.2,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "SLV",
+    "price_chg_pct": -5.52,
+    "net_flow_pct_aum": 0.39,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -5.52,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "XBI",
+    "price_chg_pct": -4.71,
+    "net_flow_pct_aum": 0.36,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -4.71,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "ACCUMULATION (return down, money in)"
+   },
+   {
+    "ticker": "GLD",
+    "price_chg_pct": -2.99,
+    "net_flow_pct_aum": 0.24,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -2.99,
+    "price_from": "2026-11-30",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "FLAT (under 0.25% of assets)"
+   },
+   {
+    "ticker": "XLV",
+    "price_chg_pct": 0.38,
+    "net_flow_pct_aum": 0.17,
+    "verdict": "CONFIRMED UPTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -0.02,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "FLAT (under 0.25% of assets)"
+   },
+   {
+    "ticker": "XLU",
+    "price_chg_pct": -1.15,
+    "net_flow_pct_aum": 0.1,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -1.95,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "FLAT (under 0.25% of assets)"
+   },
+   {
+    "ticker": "PDBC",
+    "price_chg_pct": -3.61,
+    "net_flow_pct_aum": 0.07,
+    "verdict": "ACCUMULATION (price down, money in)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -40.39,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "FLAT (under 0.25% of assets)"
+   },
+   {
+    "ticker": "XLY",
+    "price_chg_pct": -2.75,
+    "net_flow_pct_aum": -0.03,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -2.97,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "FLAT (under 0.25% of assets)"
+   },
+   {
+    "ticker": "PAVE",
+    "price_chg_pct": -3.7,
+    "net_flow_pct_aum": -0.07,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -4.42,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "FLAT (under 0.25% of assets)"
+   },
+   {
+    "ticker": "AMLP",
+    "price_chg_pct": 0.75,
+    "net_flow_pct_aum": -0.35,
+    "verdict": "DISTRIBUTION (price up, money out)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": 0.75,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "DISTRIBUTION (return up, money out)"
+   },
+   {
+    "ticker": "IWO",
+    "price_chg_pct": -5.0,
+    "net_flow_pct_aum": -0.48,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -5.17,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "TIP",
+    "price_chg_pct": -0.58,
+    "net_flow_pct_aum": -0.82,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -0.58,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "ITA",
+    "price_chg_pct": 1.13,
+    "net_flow_pct_aum": -0.86,
+    "verdict": "DISTRIBUTION (price up, money out)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": 0.99,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "DISTRIBUTION (return up, money out)"
+   },
+   {
+    "ticker": "XLE",
+    "price_chg_pct": 0.0,
+    "net_flow_pct_aum": -0.89,
+    "verdict": "DISTRIBUTION (price up, money out)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": -0.65,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "DISTRIBUTION (return up, money out)"
+   },
+   {
+    "ticker": "SKYY",
+    "price_chg_pct": 7.75,
+    "net_flow_pct_aum": -1.02,
+    "verdict": "DISTRIBUTION (price up, money out)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": 7.75,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "DISTRIBUTION (return up, money out)"
+   },
+   {
+    "ticker": "KMLM",
+    "price_chg_pct": -5.03,
+    "net_flow_pct_aum": -1.48,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -5.03,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "XLI",
+    "price_chg_pct": -0.85,
+    "net_flow_pct_aum": -1.78,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -1.18,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "IWM",
+    "price_chg_pct": -5.76,
+    "net_flow_pct_aum": -1.96,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -6.15,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "EWJ",
+    "price_chg_pct": -1.54,
+    "net_flow_pct_aum": -2.76,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -1.94,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "OIH",
+    "price_chg_pct": -3.71,
+    "net_flow_pct_aum": -2.98,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -5.54,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "SMH",
+    "price_chg_pct": -5.06,
+    "net_flow_pct_aum": -2.99,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -5.35,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "XLP",
+    "price_chg_pct": -1.63,
+    "net_flow_pct_aum": -3.13,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -2.62,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "XLF",
+    "price_chg_pct": -1.98,
+    "net_flow_pct_aum": -5.26,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -2.36,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "SOXX",
+    "price_chg_pct": -3.74,
+    "net_flow_pct_aum": -5.49,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -3.89,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "FXI",
+    "price_chg_pct": 1.97,
+    "net_flow_pct_aum": -9.76,
+    "verdict": "DISTRIBUTION (price up, money out)",
+    "divergence": true,
+    "measurable": true,
+    "price_only_pct": 0.06,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "DISTRIBUTION (return up, money out)"
+   },
+   {
+    "ticker": "EMB",
+    "price_chg_pct": -0.9,
+    "net_flow_pct_aum": -11.91,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -1.4,
+    "price_from": "2026-12-02",
+    "price_to": "2026-12-31",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "XOP",
+    "price_chg_pct": -5.32,
+    "net_flow_pct_aum": -17.13,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -5.88,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   },
+   {
+    "ticker": "XRT",
+    "price_chg_pct": -5.38,
+    "net_flow_pct_aum": -35.64,
+    "verdict": "CONFIRMED DOWNTREND",
+    "divergence": false,
+    "measurable": true,
+    "price_only_pct": -5.8,
+    "price_from": "2026-12-01",
+    "price_to": "2026-12-30",
+    "price_note": "",
+    "label": "CONFIRMED DOWNTREND"
+   }
+  ],
+  "unreliable": [
+   "DBA",
+   "EEM",
+   "EFA",
+   "PBJ",
+   "RING",
+   "USO",
+   "VGT"
+  ],
+  "cot": [
+   {
+    "contract": "SP500",
+    "sleeve": "VGT / QQQ / SMH",
+    "report_date": "2026-12-28",
+    "age_days": 4.0,
+    "stale": false,
+    "flag": "asset_mgr crowded LONG (94th pctile) \u00b7 lev_fund crowded SHORT (4th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 94 vs lev_fund 4)"
+   },
+   {
+    "contract": "UST10Y",
+    "sleeve": "TLT",
+    "report_date": "2026-12-28",
+    "age_days": 4.0,
+    "stale": false,
+    "flag": "asset_mgr crowded LONG (99th pctile) \u00b7 lev_fund crowded SHORT (7th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 99 vs lev_fund 7)"
+   },
+   {
+    "contract": "UST30Y",
+    "sleeve": "TLT",
+    "report_date": "2026-12-28",
+    "age_days": 4.0,
+    "stale": false,
+    "flag": "asset_mgr crowded SHORT (0th pctile) \u00b7 lev_fund crowded LONG (98th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 0 vs lev_fund 98)"
+   },
+   {
+    "contract": "UST2Y",
+    "sleeve": "USFR / SGOV",
+    "report_date": "2026-12-28",
+    "age_days": 4.0,
+    "stale": false,
+    "flag": "lev_fund crowded LONG (92th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 24 vs lev_fund 92)"
+   },
+   {
+    "contract": "DXY",
+    "sleeve": "Daily Step 4 dollar check",
+    "report_date": "2026-12-28",
+    "age_days": 4.0,
+    "stale": false,
+    "flag": "neutral"
+   },
+   {
+    "contract": "GOLD",
+    "sleeve": "GLD / SLV / RING",
+    "report_date": "2026-12-28",
+    "age_days": 4.0,
+    "stale": false,
+    "flag": "neutral"
+   },
+   {
+    "contract": "SILVER",
+    "sleeve": "SLV",
+    "report_date": "2026-12-28",
+    "age_days": 4.0,
+    "stale": false,
+    "flag": "noncomm crowded SHORT (1th pctile) \u00b7 comm crowded LONG (99th pctile) \u00b7 COHORT DIVERGENCE (noncomm 1 vs comm 99)"
+   },
+   {
+    "contract": "WTI",
+    "sleeve": "XLE / XOP / PDBC",
+    "report_date": "2026-12-28",
+    "age_days": 4.0,
+    "stale": false,
+    "flag": "noncomm crowded SHORT (0th pctile) \u00b7 comm crowded LONG (100th pctile) \u00b7 COHORT DIVERGENCE (noncomm 0 vs comm 100)"
+   }
+  ],
+  "conclusion": "51 of 58 ETFs pass the integrity test (20-session window). Largest inflows (>1% of assets): IAI, IHI, HACK, XHB, HYG, XTN. Largest outflows: XRT, XOP, EMB, FXI, SOXX, XLF. Return down / money in: IAI, IHI, XHB, HYG, XTN, KBE and others \u2014 context, not a signal. Crowded COT positioning: SP500 (asset_mgr crowded LONG (94th pctile) \u00b7 lev_fund crowded SHORT (4th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 94 vs lev_fund 4)); UST10Y (asset_mgr crowded LONG (99th pctile) \u00b7 lev_fund crowded SHORT (7th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 99 vs lev_fund 7)); UST30Y (asset_mgr crowded SHORT (0th pctile) \u00b7 lev_fund crowded LONG (98th pctile) \u00b7 COHORT DIVERGENCE (asset_mgr 0 vs lev_fund 98)). Price-versus-flow gaps have trailed SPY so far: -1.21pp on average over 4 weeks (113 scores; payouts were not counted before 2026-12-28).",
+  "payouts_counted": true,
+  "unchecked": [],
+  "divergent": [
+   "IAI",
+   "IHI",
+   "XHB",
+   "HYG",
+   "XTN",
+   "KBE",
+   "TLT",
+   "LQD",
+   "PPH",
+   "INDA",
+   "SCHD",
+   "XLB",
+   "IBB",
+   "KRE",
+   "QQQ",
+   "MDY",
+   "SPY",
+   "SLV",
+   "XBI"
+  ]
+ },
+ "flow_map": {
+  "available": true,
+  "stale": false,
+  "age_hours": 0.0,
+  "published_at": "2027-01-01T00:37:49+00:00",
+  "data_through": "2026-12-31",
+  "window": 20,
+  "measured": 51,
+  "total": 58,
+  "rows": [
+   {
+    "asset_class": "US equity",
+    "flow_usd": 9461047346.322237,
+    "pct_aum": 0.4564037291702678,
+    "direction": "in",
+    "measured": 37,
+    "total": 39,
+    "missing": [
+     "PBJ",
+     "VGT"
+    ],
+    "thin": false
+   },
+   {
+    "asset_class": "International equity",
+    "flow_usd": -647050528.5263062,
+    "pct_aum": -1.865810122459877,
+    "direction": "out",
+    "measured": 3,
+    "total": 5,
+    "missing": [
+     "EEM",
+     "EFA"
+    ],
+    "thin": false
+   },
+   {
+    "asset_class": "Treasuries",
+    "flow_usd": 4352562963.104248,
+    "pct_aum": 7.004750089495163,
+    "direction": "in",
+    "measured": 2,
+    "total": 2,
+    "missing": [],
+    "thin": false
+   },
+   {
+    "asset_class": "Credit",
+    "flow_usd": 2832492017.3645005,
+    "pct_aum": 4.441446166746181,
+    "direction": "in",
+    "measured": 3,
+    "total": 3,
+    "missing": [],
+    "thin": false
+   },
+   {
+    "asset_class": "Cash-like",
+    "flow_usd": 7126061796.569824,
+    "pct_aum": 4.951752391315075,
+    "direction": "in",
+    "measured": 2,
+    "total": 2,
+    "missing": [],
+    "thin": false
+   },
+   {
+    "asset_class": "Gold & commodities",
+    "flow_usd": 375980476.2363434,
+    "pct_aum": 0.250817395969568,
+    "direction": "in",
+    "measured": 3,
+    "total": 6,
+    "missing": [
+     "DBA",
+     "RING",
+     "USO"
+    ],
+    "thin": false
+   },
+   {
+    "asset_class": "Alternatives",
+    "flow_usd": -7120499.9923706055,
+    "pct_aum": -1.4829183244037683,
+    "direction": "out",
+    "measured": 1,
+    "total": 1,
+    "missing": [],
+    "thin": false
+   }
+  ],
+  "kind": "new_money",
+  "verdict": "Borderline \u2014 new money, not a move out of stocks: stocks +$8.81B (+0.42% of measured assets); Treasuries + cash +$11.48B (+5.57%). The stock reading is 0.17 points from the +0.25% line, under one typical day (0.56): not a signal",
+  "evidence": [
+   "US equity: +$9.46B (+0.46%, in) \u2014 37 of 39 funds; not measured: PBJ, VGT",
+   "International equity: \u2212$647M (-1.87%, out) \u2014 3 of 5 funds; not measured: EEM, EFA",
+   "Treasuries: +$4.35B (+7.00%, in) \u2014 2 of 2 funds",
+   "Credit: +$2.83B (+4.44%, in) \u2014 3 of 3 funds",
+   "Cash-like: +$7.13B (+4.95%, in) \u2014 2 of 2 funds",
+   "Gold & commodities: +$376M (+0.25%, in) \u2014 3 of 6 funds; not measured: DBA, RING, USO",
+   "Alternatives: \u2212$7M (-1.48%, out) \u2014 1 of 1 funds",
+   "Sensitivity: stocks without the hedging vehicles (HYG, IWM, KBE, KRE, QQQ, SMH, SPY, XBI, XHB, XOP, XRT) +0.22% (flat) \u2014 DISAGREES",
+   "Stock reading, last 5 sessions: 12-24 +0.52%, 12-28 +0.12%, 12-29 +0.00%, 12-30 +0.52%, 12-31 +0.42%; typical day 0.56 points; 0.3 typical days from the line",
+   "Within stocks: out of Financials (\u2212$2.38B), Small & mid caps (\u2212$1.37B); into Broad US market (+$5.47B), Defensives (+$4.52B), Tech & growth (+$3.63B)",
+   "\u2020 QQQ, SPY are among the largest moves and are hedging vehicles: share counts also move with short selling and market-maker hedging, not only investor money"
+  ],
+  "rule": "Net 20-session ETF creations minus redemptions, from trusted share counts only (integrity test passed and at least 80% of sessions measured). A bucket counts as in or out when its net flow is at least 0.25% of its measured assets. Stocks = US + international equity; safety = Treasuries + cash-like; a class with under 50% of its funds measured is shown but left out of the verdict. A reading within 1 typical day of the \u00b10.25% line is borderline (a typical day = one standard deviation of the reading's daily change over the last 20 sessions, each recomputed as of that day). ETF data shows where money left and where it arrived, not which dollar went where.",
+  "changes_if": "The stock reading moving more than one typical day (0.56 points) past the +0.25% line.",
+  "excluded": {
+   "DBA": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 31 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+   "EEM": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 8 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+   "EFA": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 5 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+   "PBJ": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 11 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+   "RING": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 8 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+   "USO": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 31 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again",
+   "VGT": "not verified \u2014 thirdparty_stockanalysis: shares unchanged for the last 17 sessions (issuer feeds never went more than 4) \u2014 treated as frozen until the count moves again"
+  },
+  "state": "borderline",
+  "borderline": true,
+  "sessions_in_state": 6,
+  "steps": [
+   "Model portfolio: treat Level 2 as unconfirmed. Keep the book the O11 engine sets; make no add or cut justified by market-wide flow (flow never overrides the engine).",
+   "Swing book: market-wide flow cannot serve as the Tier A confirmation leg today. Score each candidate's Tier A leg on its own fund's creations.",
+   "Resolves when the stock reading closes above +0.81% (firm in: about +$8.29B more net creations) or below -0.81% (firm out: about \u2212$25.92B); today +0.42%. With a typical day (0.56) wider than half the gap between the lines, no reading counts as a firm 'no move'.",
+   "Re-check after the next poll (6 sessions at borderline so far). Log the day's reading; do not act on it.",
+   "Lower confidence: without the hedging vehicles the stock reading is +0.22% (flat), against +0.42% (in) with them. Their share counts also move with short selling.",
+   "Readmission would change the reading: not measured in stocks or safety: EEM, EFA, PBJ, VGT."
+  ],
+  "regime_check": "Borderline flow neither confirms nor contradicts `neutral`."
+ },
+ "breadth": {
+  "pct_above_50": 43.1,
+  "pct_above_200": 63.3,
+  "n": 109,
+  "new_highs": 0,
+  "new_lows": 0,
+  "universe": "109-name large-cap proxy (sector-ETF top holdings; not the full index)",
+  "market_state": {
+   "available": true,
+   "session": "2026-12-31",
+   "indexes": {
+    "spx": {
+     "name": "S&P 500",
+     "etf": "SPY",
+     "eqw": "RSP",
+     "index": {
+      "available": true,
+      "label": "Bull",
+      "from_high_pct": -6.84,
+      "high_date": "2026-10-06",
+      "above_200": false,
+      "vs_200_pct": -1.48,
+      "ma200_rising": true,
+      "ma200_slope_20d_pct": 0.66,
+      "asof": "2026-12-31"
+     },
+     "members": {
+      "members": 501,
+      "priced": 501,
+      "counted": 501,
+      "cover": 1.0,
+      "short_history": [],
+      "stale": [],
+      "stale_n": 0,
+      "available": true,
+      "pct_correction": 64.7,
+      "pct_bear": 36.9,
+      "pct_above_200": 52.4,
+      "pct_above_50": 37.3,
+      "median_from_high": -14.2,
+      "membership": {
+       "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+       "asof": "2026-12-31",
+       "live": true
+      }
+     },
+     "weight": {
+      "available": true,
+      "1m": {
+       "cap": -1.8,
+       "equal": -2.04,
+       "gap": 0.25
+      },
+      "3m": {
+       "cap": -5.0,
+       "equal": 2.45,
+       "gap": -7.45
+      },
+      "12m": {
+       "cap": 6.47,
+       "equal": 12.15,
+       "gap": -5.68
+      },
+      "label": "Broad"
+     },
+     "summary": "Index: bull (-6.8% from its high, below a rising 200-day) \u00b7 Members: majority in correction (37% down 20%+, 65% down 10%+) \u00b7 Broad (equal-weight leading) (-7.5 pts over 3 months)"
+    },
+    "ndx": {
+     "name": "Nasdaq-100",
+     "etf": "QQQ",
+     "eqw": "QQEW",
+     "index": {
+      "available": true,
+      "label": "Correction",
+      "from_high_pct": -12.64,
+      "high_date": "2026-10-06",
+      "above_200": false,
+      "vs_200_pct": -3.72,
+      "ma200_rising": true,
+      "ma200_slope_20d_pct": 0.82,
+      "asof": "2026-12-31"
+     },
+     "members": {
+      "members": 101,
+      "priced": 101,
+      "counted": 100,
+      "cover": 1.0,
+      "short_history": [
+       "ANT"
+      ],
+      "stale": [],
+      "stale_n": 0,
+      "available": true,
+      "pct_correction": 67.0,
+      "pct_bear": 48.0,
+      "pct_above_200": 52.0,
+      "pct_above_50": 39.0,
+      "median_from_high": -18.8,
+      "membership": {
+       "source": "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
+       "asof": "2026-12-31",
+       "live": true
+      }
+     },
+     "weight": {
+      "available": true,
+      "1m": {
+       "cap": -0.95,
+       "equal": 0.18,
+       "gap": -1.13
+      },
+      "3m": {
+       "cap": -10.56,
+       "equal": -9.94,
+       "gap": -0.62
+      },
+      "12m": {
+       "cap": 7.51,
+       "equal": 2.56,
+       "gap": 4.95
+      },
+      "label": "Even"
+     },
+     "summary": "Index: correction (-12.6% from its high, below a rising 200-day) \u00b7 Members: majority in correction (48% down 20%+, 67% down 10%+) \u00b7 Cap and equal weight even (-0.6 pts over 3 months)"
+    }
+   },
+   "warning": null
+  },
+  "spy_20d": -1.7718503750535741,
+  "rsp_20d": -2.5026985839042393,
+  "trend": {
+   "available": true,
+   "points": {
+    "today": {
+     "date": "2026-12-31",
+     "p50": 43.1,
+     "p200": 63.3,
+     "hl": 0.0
+    },
+    "5d": {
+     "date": "2026-12-23",
+     "p50": 52.3,
+     "p200": 67.0,
+     "hl": 5.0
+    },
+    "20d": {
+     "date": "2026-12-02",
+     "p50": 67.0,
+     "p200": 67.0,
+     "hl": 8.0
+    },
+    "60d": {
+     "date": "2026-10-07",
+     "p50": 34.9,
+     "p200": 49.5,
+     "hl": -2.0
+    }
+   },
+   "d20": -23.9,
+   "spy20": -1.7718503750535741,
+   "trend": "deteriorating",
+   "verdict": "Breadth deteriorating with the index: 43% above the 50-day, -24 points over 20 sessions (SPY -1.8%)",
+   "rule": "Share of the 109-name constituent proxy closing above its 50-day average, each session from closes up to that session. A change of 10 points or more over 20 sessions (about 11 names) is a trend; a falling trend under a rising SPY is narrowing. Proxy, not the full S&P 500.",
+   "n": 109,
+   "series": [
+    {
+     "date": "2026-10-07",
+     "p50": 34.9
+    },
+    {
+     "date": "2026-10-08",
+     "p50": 34.9
+    },
+    {
+     "date": "2026-10-09",
+     "p50": 42.2
+    },
+    {
+     "date": "2026-10-12",
+     "p50": 44.0
+    },
+    {
+     "date": "2026-10-13",
+     "p50": 44.0
+    },
+    {
+     "date": "2026-10-14",
+     "p50": 44.0
+    },
+    {
+     "date": "2026-10-15",
+     "p50": 45.0
+    },
+    {
+     "date": "2026-10-16",
+     "p50": 46.8
+    },
+    {
+     "date": "2026-10-19",
+     "p50": 43.1
+    },
+    {
+     "date": "2026-10-20",
+     "p50": 54.1
+    },
+    {
+     "date": "2026-10-21",
+     "p50": 57.8
+    },
+    {
+     "date": "2026-10-22",
+     "p50": 62.4
+    },
+    {
+     "date": "2026-10-23",
+     "p50": 58.7
+    },
+    {
+     "date": "2026-10-26",
+     "p50": 63.3
+    },
+    {
+     "date": "2026-10-27",
+     "p50": 60.6
+    },
+    {
+     "date": "2026-10-28",
+     "p50": 63.3
+    },
+    {
+     "date": "2026-10-29",
+     "p50": 67.9
+    },
+    {
+     "date": "2026-10-30",
+     "p50": 66.1
+    },
+    {
+     "date": "2026-11-02",
+     "p50": 67.0
+    },
+    {
+     "date": "2026-11-03",
+     "p50": 67.0
+    },
+    {
+     "date": "2026-11-04",
+     "p50": 71.6
+    },
+    {
+     "date": "2026-11-05",
+     "p50": 60.6
+    },
+    {
+     "date": "2026-11-06",
+     "p50": 60.6
+    },
+    {
+     "date": "2026-11-09",
+     "p50": 67.9
+    },
+    {
+     "date": "2026-11-10",
+     "p50": 69.7
+    },
+    {
+     "date": "2026-11-11",
+     "p50": 73.4
+    },
+    {
+     "date": "2026-11-12",
+     "p50": 74.3
+    },
+    {
+     "date": "2026-11-13",
+     "p50": 73.4
+    },
+    {
+     "date": "2026-11-16",
+     "p50": 65.1
+    },
+    {
+     "date": "2026-11-17",
+     "p50": 58.7
+    },
+    {
+     "date": "2026-11-18",
+     "p50": 57.8
+    },
+    {
+     "date": "2026-11-19",
+     "p50": 54.1
+    },
+    {
+     "date": "2026-11-20",
+     "p50": 46.8
+    },
+    {
+     "date": "2026-11-23",
+     "p50": 53.2
+    },
+    {
+     "date": "2026-11-24",
+     "p50": 55.0
+    },
+    {
+     "date": "2026-11-25",
+     "p50": 56.9
+    },
+    {
+     "date": "2026-11-27",
+     "p50": 60.6
+    },
+    {
+     "date": "2026-11-30",
+     "p50": 61.5
+    },
+    {
+     "date": "2026-12-01",
+     "p50": 60.6
+    },
+    {
+     "date": "2026-12-02",
+     "p50": 67.0
+    },
+    {
+     "date": "2026-12-03",
+     "p50": 62.4
+    },
+    {
+     "date": "2026-12-04",
+     "p50": 65.1
+    },
+    {
+     "date": "2026-12-07",
+     "p50": 61.5
+    },
+    {
+     "date": "2026-12-08",
+     "p50": 63.3
+    },
+    {
+     "date": "2026-12-09",
+     "p50": 62.4
+    },
+    {
+     "date": "2026-12-10",
+     "p50": 45.9
+    },
+    {
+     "date": "2026-12-11",
+     "p50": 42.2
+    },
+    {
+     "date": "2026-12-14",
+     "p50": 38.5
+    },
+    {
+     "date": "2026-12-15",
+     "p50": 25.7
+    },
+    {
+     "date": "2026-12-16",
+     "p50": 26.6
+    },
+    {
+     "date": "2026-12-17",
+     "p50": 36.7
+    },
+    {
+     "date": "2026-12-18",
+     "p50": 46.8
+    },
+    {
+     "date": "2026-12-21",
+     "p50": 41.3
+    },
+    {
+     "date": "2026-12-22",
+     "p50": 48.6
+    },
+    {
+     "date": "2026-12-23",
+     "p50": 52.3
+    },
+    {
+     "date": "2026-12-24",
+     "p50": 56.9
+    },
+    {
+     "date": "2026-12-28",
+     "p50": 55.0
+    },
+    {
+     "date": "2026-12-29",
+     "p50": 56.0
+    },
+    {
+     "date": "2026-12-30",
+     "p50": 48.6
+    },
+    {
+     "date": "2026-12-31",
+     "p50": 43.1
+    }
+   ]
+  },
+  "top10": {
+   "available": true,
+   "rows": [
+    {
+     "ticker": "NVDA",
+     "weight": 5.2143,
+     "r1": -1.3316690493987537,
+     "r5": -4.2326479358101405,
+     "r20": -11.119163578602375,
+     "c1": -0.0697763521530574,
+     "c5": -0.22699633711328082,
+     "c20": -0.640760842619227
+    },
+    {
+     "ticker": "AVGO",
+     "weight": 2.9752,
+     "r1": -1.7374066639928576,
+     "r5": -3.2027994466288234,
+     "r20": 13.86873122650043,
+     "c1": -0.05215826652448413,
+     "c5": -0.09696416930169752,
+     "c20": 0.35594621448999375
+    },
+    {
+     "ticker": "AAPL",
+     "weight": 7.8216,
+     "r1": -0.7794647709947422,
+     "r5": -1.4893573029814644,
+     "r20": -3.880901883750598,
+     "c1": -0.06092341662663406,
+     "c5": -0.11647682326918127,
+     "c20": -0.31020910536016516
+    },
+    {
+     "ticker": "MSFT",
+     "weight": 5.4335,
+     "r1": -1.0515645169395071,
+     "r5": -0.6301457922100462,
+     "r20": -4.035340294940914,
+     "c1": -0.05725328176950197,
+     "c5": -0.03393862379445899,
+     "c20": -0.2244318404786232
+    },
+    {
+     "ticker": "META",
+     "weight": 2.4722,
+     "r1": -0.2921195070068938,
+     "r5": -3.7098363379774013,
+     "r20": 8.876294066350376,
+     "c1": -0.007181388127273095,
+     "c5": -0.0938176599753895,
+     "c20": 0.19797844872175338
+    },
+    {
+     "ticker": "TSLA",
+     "weight": 1.7308,
+     "r1": 0.6321880671500191,
+     "r5": -1.0227904399939036,
+     "r20": -8.149039403175385,
+     "c1": 0.010780775133126141,
+     "c5": -0.01761677912407611,
+     "c20": -0.1508361937591054
+    },
+    {
+     "ticker": "AMZN",
+     "weight": 4.2346,
+     "r1": -0.6695141806713822,
+     "r5": -1.1784516673204126,
+     "r20": 2.876514557037013,
+     "c1": -0.028299798048737584,
+     "c5": -0.049739416095258185,
+     "c20": 0.1163050816351013
+    },
+    {
+     "ticker": "GOOGL",
+     "weight": 2.6291,
+     "r1": -0.2836333372068678,
+     "r5": -2.822891662180904,
+     "r20": -3.484900926978518,
+     "c1": -0.007414667097219854,
+     "c5": -0.07522557443473275,
+     "c20": -0.09324772466467803
+    },
+    {
+     "ticker": "GOOG",
+     "weight": 2.1146,
+     "r1": -0.25504577581667576,
+     "r5": -2.739056856118649,
+     "r20": -3.6718841557978,
+     "c1": -0.005361041266101379,
+     "c5": -0.058656881087385045,
+     "c20": -0.07917719217320172
+    },
+    {
+     "ticker": "BRK-B",
+     "weight": 1.7304,
+     "r1": -0.7355884222283726,
+     "r5": 0.2716044723250821,
+     "r20": 1.9185338168303145,
+     "c1": -0.012713980520479166,
+     "c5": 0.004616720974831665,
+     "c20": 0.031996226377787464
+    }
+   ],
+   "windows": {
+    "1": {
+     "spy": -0.8497707448512748,
+     "top_contrib": -0.29030141700036244,
+     "top_w0": 36.337656215690004,
+     "rest": -0.8788073052201972,
+     "share": 0.3416232186849059,
+     "ratio": 0.9401355350414665
+    },
+    "5": {
+     "spy": -1.5018285033779888,
+     "top_contrib": -0.7648155432206286,
+     "top_w0": 36.57510626704701,
+     "rest": -1.1620247457733432,
+     "share": 0.5092562443051032,
+     "ratio": 1.3923575247788864
+    },
+    "20": {
+     "spy": -1.7718503750535741,
+     "top_contrib": -0.7964369278303646,
+     "top_w0": 36.508557689924764,
+     "rest": -1.5362912098603003,
+     "share": 0.44949446016641403,
+     "ratio": 1.2312030072074325
+    }
+   },
+   "holdings_n": 10,
+   "missing": [],
+   "cover": 1.0,
+   "weight_now": 36.36,
+   "asof": "2026-12-31",
+   "kind": "in_line",
+   "verdict": "The top 10 moved in line with their weight: over 20 days SPY -1.77%, of which the top 10 (36.5% of the index) supplied -0.80 points (45% of the move, 1.2x their weight); the other names returned -1.54%",
+   "rule": "Weights: State Street's daily SPY holdings file. Start-of-window weights are backed out for a buy-and-hold window (w0 = w_now x (1+R_SPY)/(1+r)); contribution = w0 x r. The top 10 carry the move when their share of SPY's 20-day return is at least 1.5x their weight; they lag when it is 0.67x or less. SPY moves under 0.5% are not split.",
+   "changes_if": "The top 10's share of the 20-day move crossing 1.5x or 0.67x their weight."
+  },
+  "conclusion": "**S&P 500** \u2014 Index: bull (-6.8% from its high, below a rising 200-day) \u00b7 Members: majority in correction (37% down 20%+, 65% down 10%+) \u00b7 Broad (equal-weight leading) (-7.5 pts over 3 months). **Nasdaq-100** \u2014 Index: correction (-12.6% from its high, below a rising 200-day) \u00b7 Members: majority in correction (48% down 20%+, 67% down 10%+) \u00b7 Cap and equal weight even (-0.6 pts over 3 months). Display only: the model book follows the O11 engine, not this reading."
+ },
+ "radar": {
+  "available": true,
+  "version": "1.1.2",
+  "asof": "2026-12-31",
+  "stale": false,
+  "scan_date": "2026-12-30",
+  "pulse": [
+   {
+    "key": "engine2:SPY:below",
+    "level": "ALERT",
+    "text": "SPY closed below its 200-day for the 2nd day (-1.5%). From Offense or Balanced, the engine moves to Defense and trades next session."
+   }
+  ],
+  "leaders": [
+   {
+    "ticker": "CIBR",
+    "name": "Cybersecurity",
+    "area": "Themes",
+    "rs": 41.73,
+    "vs_200d": 34.95,
+    "from_high": -1.23,
+    "ret_5d": 3.86
+   },
+   {
+    "ticker": "USO",
+    "name": "Crude oil",
+    "area": "Commodities",
+    "rs": 39.36,
+    "vs_200d": 0.68,
+    "from_high": -19.63,
+    "ret_5d": -0.89
+   },
+   {
+    "ticker": "XLE",
+    "name": "Energy",
+    "area": "US sectors",
+    "rs": 21.41,
+    "vs_200d": 5.01,
+    "from_high": -9.8,
+    "ret_5d": 1.95
+   },
+   {
+    "ticker": "IBB",
+    "name": "Biotech",
+    "area": "US industries",
+    "rs": 15.39,
+    "vs_200d": 11.91,
+    "from_high": -4.83,
+    "ret_5d": -1.95
+   },
+   {
+    "ticker": "SKYY",
+    "name": "Cloud computing",
+    "area": "Themes",
+    "rs": 14.0,
+    "vs_200d": 12.5,
+    "from_high": -7.19,
+    "ret_5d": 0.53
+   },
+   {
+    "ticker": "XLV",
+    "name": "Health care",
+    "area": "US sectors",
+    "rs": 12.42,
+    "vs_200d": 10.16,
+    "from_high": -4.89,
+    "ret_5d": -0.06
+   },
+   {
+    "ticker": "XLP",
+    "name": "Consumer staples",
+    "area": "US sectors",
+    "rs": 10.75,
+    "vs_200d": 4.59,
+    "from_high": -4.22,
+    "ret_5d": -0.55
+   },
+   {
+    "ticker": "IWD",
+    "name": "Large value",
+    "area": "US broad",
+    "rs": 8.93,
+    "vs_200d": 3.54,
+    "from_high": -4.49,
+    "ret_5d": -0.72
+   },
+   {
+    "ticker": "UUP",
+    "name": "US dollar",
+    "area": "Currencies & alts",
+    "rs": 7.49,
+    "vs_200d": 5.8,
+    "from_high": -1.25,
+    "ret_5d": 1.24
+   },
+   {
+    "ticker": "XLRE",
+    "name": "Real estate",
+    "area": "US sectors",
+    "rs": 6.63,
+    "vs_200d": 1.86,
+    "from_high": -3.29,
+    "ret_5d": -2.11
+   },
+   {
+    "ticker": "USMV",
+    "name": "Min volatility",
+    "area": "US broad",
+    "rs": 6.53,
+    "vs_200d": 4.56,
+    "from_high": -1.9,
+    "ret_5d": -0.23
+   },
+   {
+    "ticker": "XBI",
+    "name": "Biotech (equal weight)",
+    "area": "US industries",
+    "rs": 6.34,
+    "vs_200d": 2.89,
+    "from_high": -10.35,
+    "ret_5d": -3.27
+   }
+  ],
+  "flags": [
+   {
+    "ticker": "IGV",
+    "name": "Software",
+    "kind": "new_leader"
+   }
+  ],
+  "movers_up": [
+   {
+    "ticker": "CPER",
+    "name": "Copper",
+    "ret_1d": 10.11,
+    "z_1d": 6.87
+   },
+   {
+    "ticker": "COPX",
+    "name": "Copper miners",
+    "ret_1d": 7.29,
+    "z_1d": 3.47
+   },
+   {
+    "ticker": "DBC",
+    "name": "Broad commodities",
+    "ret_1d": 2.47,
+    "z_1d": 2.33
+   }
+  ],
+  "movers_down": [
+   {
+    "ticker": "LQD",
+    "name": "Investment-grade credit",
+    "ret_1d": -1.07,
+    "z_1d": -5.79
+   },
+   {
+    "ticker": "EMB",
+    "name": "EM bonds",
+    "ret_1d": -0.85,
+    "z_1d": -4.37
+   },
+   {
+    "ticker": "SHY",
+    "name": "1\u20133y Treasuries",
+    "ret_1d": -0.28,
+    "z_1d": -4.01
+   }
+  ],
+  "areas": [
+   {
+    "area": "Commodities",
+    "funds": 11,
+    "uptrend": 1,
+    "median_rs": -15.12
+   },
+   {
+    "area": "Currencies & alts",
+    "funds": 7,
+    "uptrend": 1,
+    "median_rs": -2.58
+   },
+   {
+    "area": "International",
+    "funds": 17,
+    "uptrend": 1,
+    "median_rs": -1.84
+   },
+   {
+    "area": "Rates & credit",
+    "funds": 8,
+    "uptrend": 2,
+    "median_rs": -1.31
+   },
+   {
+    "area": "Themes",
+    "funds": 13,
+    "uptrend": 2,
+    "median_rs": -9.75
+   },
+   {
+    "area": "US broad",
+    "funds": 9,
+    "uptrend": 3,
+    "median_rs": -0.86
+   },
+   {
+    "area": "US industries",
+    "funds": 18,
+    "uptrend": 5,
+    "median_rs": -0.68
+   },
+   {
+    "area": "US sectors",
+    "funds": 11,
+    "uptrend": 6,
+    "median_rs": 2.31
+   }
+  ],
+  "scoreboard": [],
+  "notes": [],
+  "conclusion": "Radar (as of the 2026-12-31 close): 15 of 94 funds lead (uptrend and top fifth vs SPY) \u2014 strongest CIBR, USO, XLE, IBB, SKYY. Last scan 2026-12-30: new leaders IGV; no breakdowns. 1 close alert(s): SPY closed below its 200-day for the 2nd day (-1.5%). From Offense or Balanced, the engine moves to Defense and trades next session. Alert-only: no book acts on it.",
+  "n_leaders": 15,
+  "n_ranked": 94
+ },
+ "model": {
+  "available": true,
+  "conclusion": "\u26a0 ENGINE SWITCH at the 2026-12-31 close: BALANCED \u2192 DEFENSE. From the 2027-01-04 session the model book holds SGOV 60 / GLD 20 / TLT 20 \u2014 the whole book, replacing today's sleeves. Engine O11: the book holds BALANCED (the fixed C3 book; regime `neutral` shown as context). Today's book (the sleeve table) is OUTGOING. Model book $90,503 on $100,000 (-11.3% from peak; 20d -2.8%). \u26a0 Drawdown past -5% \u2014 the engine's \u22128% Offense stop and trend rules are the control. No trade today; the switch trades next session. Since 2026-08-12: model -9.50% vs SPY -5.81% and 60/40 -3.87%. \u26a0 AI / growth tech carries 56% of book risk \u2265 40% (PROPOSED limit). \u26a0 Credit funds' last NAV is 2026-12-30, behind the 2026-12-31 close: the last ratio is carried (the lab's rule); today's state does not depend on it. Regime `neutral` (context only, not held; for reference its book is VGT 20 / SCHD 13 / GLD 12 / TLT 10 / SLV 5 / RING 5 / XLE 5 / SGOV 5 / SMH 4 / QQQ 4 / XLV 4 / KMLM 4 / PDBC 3 / XLU 3 / USFR 3).",
+  "regime_book": {
+   "VGT": 20.0,
+   "SMH": 4.0,
+   "QQQ": 4.0,
+   "GLD": 12.0,
+   "SLV": 5.0,
+   "RING": 5.0,
+   "XLE": 5.0,
+   "PDBC": 3.0,
+   "SCHD": 13.0,
+   "XLV": 4.0,
+   "XLU": 3.0,
+   "SGOV": 5.0,
+   "USFR": 3.0,
+   "TLT": 10.0,
+   "KMLM": 4.0
+  },
+  "balanced_fixed": true,
+  "engine": {
+   "available": true,
+   "engine": "O11",
+   "version": "v1.2",
+   "state": "DEF",
+   "word": "DEFENSE",
+   "asof": "2026-12-31",
+   "previous": "BAL",
+   "switched": true,
+   "since": "2026-12-31",
+   "credit_data": true,
+   "credit_asof": "2026-12-30",
+   "credit_stale": true,
+   "conclusion": "Engine O11 SWITCHED BALANCED \u2192 DEFENSE at the 2026-12-31 close: the model book moves at the next session. Credit funds' last NAV is 2026-12-30, behind the 2026-12-31 close: the last ratio is carried (the lab's rule); today's state does not depend on it.",
+   "credit_provisional": false,
+   "credit_sessions_behind": 1,
+   "credit_booked_provisional": false,
+   "credit_note": "Credit funds' last NAV is 2026-12-30, behind the 2026-12-31 close: the last ratio is carried (the lab's rule); today's state does not depend on it."
+  },
+  "engine_watch": {
+   "available": true,
+   "levels": {
+    "spy200": {
+     "ticker": "SPY",
+     "days": 200,
+     "close": 723.4099731445312,
+     "line": 734.2945852661132,
+     "pct": -1.4823222641138445,
+     "up": false,
+     "run": 2
+    },
+    "qqq200": {
+     "ticker": "QQQ",
+     "days": 200,
+     "close": 662.52001953125,
+     "line": 688.1445883178711,
+     "pct": -3.723718709938395,
+     "up": false,
+     "run": 33
+    },
+    "qqq50": {
+     "ticker": "QQQ",
+     "days": 50,
+     "close": 662.52001953125,
+     "line": 668.0992199707031,
+     "pct": -0.8350856089455849,
+     "up": false,
+     "run": 1
+    }
+   },
+   "lines": [
+    "To BALANCED: two closes in a row with SPY above its 200-day. Now SPY is 1.5% below its 200-day average (734.29), close 2 on that side.",
+    "To OFFENSE: SPY and QQQ above their 200-day and QQQ above its 50-day, two closes each. Still missing: SPY is 1.5% below its 200-day average (734.29), close 2 on that side; QQQ is 3.7% below its 200-day average (688.14), close 33 on that side; QQQ is 0.8% below its 50-day average (668.10), close 1 on that side."
+   ],
+   "state": "DEF"
+  },
+  "pending": false,
+  "benchmarks": {
+   "since": "2026-08-12",
+   "model_pct": -9.5,
+   "spy_pct": -5.81,
+   "sixty_forty_pct": -3.87,
+   "through": "2026-12-31"
+  },
+  "spy_returns": {
+   "ret_1m": -1.8,
+   "ret_3m": -5.0,
+   "ret_12_1": 8.42
+  },
+  "switch": {
+   "from": "BAL",
+   "to": "DEF",
+   "word": "DEFENSE",
+   "provisional": false,
+   "from_word": "BALANCED",
+   "asof": "2026-12-31",
+   "effective": "2027-01-04",
+   "next_book": {
+    "SGOV": 60.0,
+    "GLD": 20.0,
+    "TLT": 20.0
+   },
+   "book_txt": "SGOV 60 / GLD 20 / TLT 20"
+  },
+  "restated": {
+   "rows": [],
+   "sleeves": [],
+   "max_pts": 0.0,
+   "first": null,
+   "had_marks": true
+  },
+  "suspect_days": [],
+  "attribution": {
+   "available": true,
+   "windows": {
+    "5 sessions": {
+     "by_ticker": {
+      "VGT": -0.417,
+      "TLT": -0.221,
+      "GLD": -0.201,
+      "DBMF": -0.195,
+      "SCHD": -0.165,
+      "SMH": -0.139,
+      "RING": -0.078,
+      "QQQ": -0.072,
+      "XLU": -0.07,
+      "XLV": -0.047,
+      "SCHP": -0.038,
+      "USFR": 0.001,
+      "PDBC": 0.01,
+      "SGOV": 0.027,
+      "XLE": 0.036,
+      "SLV": 0.038,
+      "KMLM": 0.07
+     },
+     "by_bucket": {
+      "AI / growth tech": -0.629,
+      "Dividend & defensive equity": -0.281,
+      "Precious metals": -0.241,
+      "Duration": -0.221,
+      "Trend (managed futures)": -0.126,
+      "Other": -0.038,
+      "Cash": 0.028,
+      "Energy & commodities": 0.045
+     },
+     "sum_pts": -1.463,
+     "nav_pct": -1.496,
+     "steps": 5,
+     "from": "2026-12-24",
+     "to": "2026-12-31"
+    },
+    "20 sessions": {
+     "by_ticker": {
+      "VGT": -0.871,
+      "GLD": -0.68,
+      "SMH": -0.352,
+      "DBMF": -0.267,
+      "TLT": -0.207,
+      "SCHD": -0.176,
+      "QQQ": -0.146,
+      "XLU": -0.123,
+      "KMLM": -0.068,
+      "PDBC": -0.047,
+      "XLE": -0.041,
+      "SCHP": -0.026,
+      "XLV": -0.012,
+      "USFR": 0.002,
+      "RING": 0.037,
+      "SLV": 0.087,
+      "SGOV": 0.133
+     },
+     "by_bucket": {
+      "AI / growth tech": -1.369,
+      "Precious metals": -0.556,
+      "Trend (managed futures)": -0.335,
+      "Dividend & defensive equity": -0.31,
+      "Duration": -0.207,
+      "Energy & commodities": -0.088,
+      "Other": -0.026,
+      "Cash": 0.135
+     },
+     "sum_pts": -2.757,
+     "nav_pct": -2.777,
+     "steps": 20,
+     "from": "2026-12-03",
+     "to": "2026-12-31"
+    },
+    "since inception": {
+     "by_ticker": {
+      "VGT": -2.883,
+      "GLD": -2.465,
+      "SLV": -1.561,
+      "SMH": -0.991,
+      "RING": -0.836,
+      "TLT": -0.445,
+      "QQQ": -0.427,
+      "DBMF": -0.356,
+      "XLU": -0.25,
+      "PDBC": -0.09,
+      "XLE": -0.061,
+      "SCHP": -0.026,
+      "SCHD": 0.018,
+      "KMLM": 0.026,
+      "USFR": 0.076,
+      "SGOV": 0.293,
+      "XLV": 0.324
+     },
+     "by_bucket": {
+      "Precious metals": -4.861,
+      "AI / growth tech": -4.301,
+      "Duration": -0.445,
+      "Trend (managed futures)": -0.329,
+      "Energy & commodities": -0.151,
+      "Other": -0.026,
+      "Dividend & defensive equity": 0.092,
+      "Cash": 0.37
+     },
+     "sum_pts": -9.652,
+     "nav_pct": -9.497,
+     "steps": 98,
+     "from": "2026-08-13",
+     "to": "2026-12-31"
+    }
+   },
+   "conclusion": "Last 20 sessions: book -2.78%. Biggest drag AI / growth tech -1.37 pts; biggest support Cash +0.14 pts."
+  },
+  "ai_exposure": {
+   "available": true,
+   "rows": [
+    {
+     "ticker": "VGT",
+     "weight": 17.0,
+     "b_mkt": 1.1,
+     "b_ai": 0.38,
+     "ai_pct": 6.39
+    },
+    {
+     "ticker": "SCHD",
+     "weight": 14.0,
+     "b_mkt": 0.83,
+     "b_ai": -0.28,
+     "ai_pct": -3.87
+    },
+    {
+     "ticker": "GLD",
+     "weight": 10.0,
+     "b_mkt": 0.57,
+     "b_ai": -0.0,
+     "ai_pct": -0.02
+    },
+    {
+     "ticker": "TLT",
+     "weight": 7.0,
+     "b_mkt": -0.03,
+     "b_ai": -0.07,
+     "ai_pct": -0.5
+    },
+    {
+     "ticker": "KMLM",
+     "weight": 7.0,
+     "b_mkt": -0.33,
+     "b_ai": 0.23,
+     "ai_pct": 1.59
+    },
+    {
+     "ticker": "XLE",
+     "weight": 5.0,
+     "b_mkt": 0.39,
+     "b_ai": -0.1,
+     "ai_pct": -0.48
+    },
+    {
+     "ticker": "XLV",
+     "weight": 5.0,
+     "b_mkt": 0.94,
+     "b_ai": -0.37,
+     "ai_pct": -1.84
+    },
+    {
+     "ticker": "DBMF",
+     "weight": 5.0,
+     "b_mkt": -0.01,
+     "b_ai": 0.12,
+     "ai_pct": 0.6
+    },
+    {
+     "ticker": "SCHP",
+     "weight": 5.0,
+     "b_mkt": -0.04,
+     "b_ai": -0.02,
+     "ai_pct": -0.08
+    },
+    {
+     "ticker": "SLV",
+     "weight": 4.0,
+     "b_mkt": 1.04,
+     "b_ai": 0.14,
+     "ai_pct": 0.57
+    },
+    {
+     "ticker": "RING",
+     "weight": 4.0,
+     "b_mkt": 1.54,
+     "b_ai": -0.16,
+     "ai_pct": -0.64
+    },
+    {
+     "ticker": "SMH",
+     "weight": 3.0,
+     "b_mkt": 1.0,
+     "b_ai": 1.0,
+     "ai_pct": 3.0
+    },
+    {
+     "ticker": "QQQ",
+     "weight": 3.0,
+     "b_mkt": 1.05,
+     "b_ai": 0.25,
+     "ai_pct": 0.75
+    },
+    {
+     "ticker": "PDBC",
+     "weight": 3.0,
+     "b_mkt": -0.12,
+     "b_ai": 0.1,
+     "ai_pct": 0.29
+    },
+    {
+     "ticker": "XLU",
+     "weight": 3.0,
+     "b_mkt": 0.54,
+     "b_ai": -0.17,
+     "ai_pct": -0.5
+    },
+    {
+     "ticker": "SGOV",
+     "weight": 3.0,
+     "b_mkt": 0.0,
+     "b_ai": 0.0,
+     "ai_pct": 0.0
+    },
+    {
+     "ticker": "USFR",
+     "weight": 2.0,
+     "b_mkt": 0.0,
+     "b_ai": 0.0,
+     "ai_pct": 0.0
+    }
+   ],
+   "lookback": 60,
+   "flag_exposure_pct": 12.0,
+   "flag_risk_share_pct": 40.0,
+   "status": "PROPOSED limits",
+   "ai_exposure_pct": 5.22,
+   "market_beta_pct": 57.6,
+   "ai_risk_share_pct": 2.6,
+   "direct_growth_pct": 23.0,
+   "covered_pct": 100.0,
+   "asof": "2026-12-31",
+   "flags": [],
+   "conclusion": "The book carries 5.2% of an SMH-over-SPY position (direct AI/growth sleeves 23%); the AI factor is 3% of the book's daily variance over 60 sessions; market beta 0.58. Within the PROPOSED limits."
+  },
+  "vol_target": {
+   "available": true,
+   "target_pct": 9.0,
+   "lookback": 20,
+   "applied": false,
+   "realized_pct": 6.84,
+   "scale": 1.0,
+   "freed_to_sgov_pct": 0.0,
+   "scaled_weights": {
+    "VGT": 17.0,
+    "SMH": 3.0,
+    "QQQ": 3.0,
+    "GLD": 10.0,
+    "SLV": 4.0,
+    "RING": 4.0,
+    "XLE": 5.0,
+    "PDBC": 3.0,
+    "SCHD": 14.0,
+    "XLV": 5.0,
+    "XLU": 3.0,
+    "SGOV": 3.0,
+    "USFR": 2.0,
+    "TLT": 7.0,
+    "KMLM": 7.0,
+    "DBMF": 5.0,
+    "SCHP": 5.0
+   },
+   "conclusion": "Book volatility over 20 sessions 6.8% vs a 9% target: a volatility target would make no change (scale 1.00). Display only \u2014 not applied until the hedge lab tests it (V4)."
+  },
+  "risk_by_group": {
+   "available": true,
+   "lookback": 60,
+   "flag_pct": 40.0,
+   "status": "PROPOSED limit",
+   "groups": [
+    {
+     "group": "AI / growth tech",
+     "weight_pct": 23.0,
+     "risk_pct": 56.4,
+     "vol_pct": 43.4,
+     "corr_rest": 0.55,
+     "tickers": [
+      "VGT",
+      "SMH",
+      "QQQ"
+     ]
+    },
+    {
+     "group": "Precious metals",
+     "weight_pct": 18.0,
+     "risk_pct": 29.9,
+     "vol_pct": 36.3,
+     "corr_rest": 0.43,
+     "tickers": [
+      "GLD",
+      "RING",
+      "SLV"
+     ]
+    },
+    {
+     "group": "Dividend & defensive equity",
+     "weight_pct": 22.0,
+     "risk_pct": 10.6,
+     "vol_pct": 15.4,
+     "corr_rest": 0.31,
+     "tickers": [
+      "SCHD",
+      "XLV",
+      "XLU"
+     ]
+    },
+    {
+     "group": "Energy & commodities",
+     "weight_pct": 8.0,
+     "risk_pct": 2.8,
+     "vol_pct": 22.2,
+     "corr_rest": 0.15,
+     "tickers": [
+      "XLE",
+      "PDBC"
+     ]
+    },
+    {
+     "group": "Trend (managed futures)",
+     "weight_pct": 12.0,
+     "risk_pct": 2.0,
+     "vol_pct": 14.9,
+     "corr_rest": 0.07,
+     "tickers": [
+      "DBMF",
+      "KMLM"
+     ]
+    },
+    {
+     "group": "Cash",
+     "weight_pct": 5.0,
+     "risk_pct": -0.0,
+     "vol_pct": 0.2,
+     "corr_rest": -0.16,
+     "tickers": [
+      "SGOV",
+      "USFR"
+     ]
+    },
+    {
+     "group": "Other",
+     "weight_pct": 5.0,
+     "risk_pct": -0.4,
+     "vol_pct": 4.2,
+     "corr_rest": -0.32,
+     "tickers": [
+      "SCHP"
+     ]
+    },
+    {
+     "group": "Duration",
+     "weight_pct": 7.0,
+     "risk_pct": -1.3,
+     "vol_pct": 11.6,
+     "corr_rest": -0.31,
+     "tickers": [
+      "TLT"
+     ]
+    }
+   ],
+   "tickers": [
+    {
+     "ticker": "VGT",
+     "weight_pct": 17.0,
+     "risk_pct": 39.6
+    },
+    {
+     "ticker": "GLD",
+     "weight_pct": 10.0,
+     "risk_pct": 11.2
+    },
+    {
+     "ticker": "SMH",
+     "weight_pct": 3.0,
+     "risk_pct": 11.0
+    },
+    {
+     "ticker": "RING",
+     "weight_pct": 4.0,
+     "risk_pct": 9.4
+    },
+    {
+     "ticker": "SLV",
+     "weight_pct": 4.0,
+     "risk_pct": 9.3
+    },
+    {
+     "ticker": "SCHD",
+     "weight_pct": 14.0,
+     "risk_pct": 7.4
+    },
+    {
+     "ticker": "QQQ",
+     "weight_pct": 3.0,
+     "risk_pct": 5.8
+    },
+    {
+     "ticker": "XLV",
+     "weight_pct": 5.0,
+     "risk_pct": 2.1
+    },
+    {
+     "ticker": "XLE",
+     "weight_pct": 5.0,
+     "risk_pct": 2.1
+    },
+    {
+     "ticker": "DBMF",
+     "weight_pct": 5.0,
+     "risk_pct": 1.3
+    },
+    {
+     "ticker": "XLU",
+     "weight_pct": 3.0,
+     "risk_pct": 1.1
+    },
+    {
+     "ticker": "PDBC",
+     "weight_pct": 3.0,
+     "risk_pct": 0.8
+    },
+    {
+     "ticker": "KMLM",
+     "weight_pct": 7.0,
+     "risk_pct": 0.7
+    },
+    {
+     "ticker": "SGOV",
+     "weight_pct": 3.0,
+     "risk_pct": -0.0
+    },
+    {
+     "ticker": "USFR",
+     "weight_pct": 2.0,
+     "risk_pct": -0.0
+    },
+    {
+     "ticker": "SCHP",
+     "weight_pct": 5.0,
+     "risk_pct": -0.4
+    },
+    {
+     "ticker": "TLT",
+     "weight_pct": 7.0,
+     "risk_pct": -1.3
+    }
+   ],
+   "flags": [
+    "AI / growth tech carries 56% of book risk \u2265 40% (PROPOSED limit)"
+   ],
+   "book_vol_pct": 16.0,
+   "missing": [],
+   "asof": "2026-12-31",
+   "conclusion": "AI / growth tech is 23% of the book's weight and 56% of its risk over 60 sessions (book volatility 16.0%). \u26a0 AI / growth tech carries 56% of book risk \u2265 40% (PROPOSED limit). Negative = the group offset book risk."
+  },
+  "summary": {
+   "available": true,
+   "date": "2026-12-31",
+   "regime": "neutral",
+   "weights": {
+    "VGT": 17.0,
+    "SMH": 3.0,
+    "QQQ": 3.0,
+    "GLD": 10.0,
+    "SLV": 4.0,
+    "RING": 4.0,
+    "XLE": 5.0,
+    "PDBC": 3.0,
+    "SCHD": 14.0,
+    "XLV": 5.0,
+    "XLU": 3.0,
+    "SGOV": 3.0,
+    "USFR": 2.0,
+    "TLT": 7.0,
+    "KMLM": 7.0,
+    "DBMF": 5.0,
+    "SCHP": 5.0
+   },
+   "nav": 90.5028,
+   "peak": 101.9895,
+   "drawdown_pct": -11.26,
+   "breaker": "ENGINE",
+   "breaker_changed": false,
+   "release_count": 0,
+   "warn": true,
+   "ret_5d": -1.5,
+   "ret_20d": -2.78,
+   "sessions": 99,
+   "since_inception_pct": -9.5,
+   "since": "2026-08-12",
+   "reconstructed_sessions": 36,
+   "changes": [],
+   "engine": "BAL",
+   "engine_previous": "BAL",
+   "engine_changed": false,
+   "capital_usd": 100000.0,
+   "value_usd": 90503.0,
+   "peak_usd": 101990.0
+  },
+  "rows": [
+   {
+    "ticker": "VGT",
+    "weight": 17.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -1.93,
+    "ret_3m": -16.43,
+    "ret_12_1": 14.18,
+    "vs_spy_3m": -11.43
+   },
+   {
+    "ticker": "SCHD",
+    "weight": 14.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "CONFIRMED UPTREND",
+    "ret_1m": -1.52,
+    "ret_3m": 6.53,
+    "ret_12_1": 31.01,
+    "vs_spy_3m": 11.53
+   },
+   {
+    "ticker": "GLD",
+    "weight": 10.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -1.13,
+    "ret_3m": -14.6,
+    "ret_12_1": -17.11,
+    "vs_spy_3m": -9.6
+   },
+   {
+    "ticker": "TLT",
+    "weight": 7.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -2.22,
+    "ret_3m": 1.34,
+    "ret_12_1": -5.14,
+    "vs_spy_3m": 6.34
+   },
+   {
+    "ticker": "KMLM",
+    "weight": 7.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "NEAR RISING MA",
+    "ret_1m": -4.18,
+    "ret_3m": -8.86,
+    "ret_12_1": 14.13,
+    "vs_spy_3m": -3.86
+   },
+   {
+    "ticker": "XLE",
+    "weight": 5.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "CONFIRMED UPTREND",
+    "ret_1m": 0.11,
+    "ret_3m": 0.73,
+    "ret_12_1": 43.11,
+    "vs_spy_3m": 5.73
+   },
+   {
+    "ticker": "XLV",
+    "weight": 5.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "CONFIRMED UPTREND",
+    "ret_1m": -0.22,
+    "ret_3m": 8.53,
+    "ret_12_1": 17.57,
+    "vs_spy_3m": 13.53
+   },
+   {
+    "ticker": "DBMF",
+    "weight": 5.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "NEAR RISING MA",
+    "ret_1m": -4.45,
+    "ret_3m": -6.45,
+    "ret_12_1": 15.84,
+    "vs_spy_3m": -1.45
+   },
+   {
+    "ticker": "SCHP",
+    "weight": 5.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -0.51,
+    "ret_3m": 0.42,
+    "ret_12_1": -1.03,
+    "vs_spy_3m": 5.42
+   },
+   {
+    "ticker": "SLV",
+    "weight": 4.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -2.54,
+    "ret_3m": -30.88,
+    "ret_12_1": -43.43,
+    "vs_spy_3m": -25.88
+   },
+   {
+    "ticker": "RING",
+    "weight": 4.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -1.88,
+    "ret_3m": -12.4,
+    "ret_12_1": -8.72,
+    "vs_spy_3m": -7.4
+   },
+   {
+    "ticker": "SMH",
+    "weight": 3.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -7.45,
+    "ret_3m": -30.02,
+    "ret_12_1": 28.58,
+    "vs_spy_3m": -25.02
+   },
+   {
+    "ticker": "QQQ",
+    "weight": 3.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -0.95,
+    "ret_3m": -10.56,
+    "ret_12_1": 8.53,
+    "vs_spy_3m": -5.56
+   },
+   {
+    "ticker": "PDBC",
+    "weight": 3.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -3.0,
+    "ret_3m": -11.58,
+    "ret_12_1": 32.86,
+    "vs_spy_3m": -6.58
+   },
+   {
+    "ticker": "XLU",
+    "weight": 3.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "DOWNTREND",
+    "ret_1m": -2.1,
+    "ret_3m": 8.29,
+    "ret_12_1": 4.3,
+    "vs_spy_3m": 13.29
+   },
+   {
+    "ticker": "SGOV",
+    "weight": 3.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "cash",
+    "ret_1m": 0.39,
+    "ret_3m": 1.04,
+    "ret_12_1": 3.4,
+    "vs_spy_3m": 6.04
+   },
+   {
+    "ticker": "USFR",
+    "weight": 2.0,
+    "change": 0.0,
+    "gate": null,
+    "gate_trigger": null,
+    "hold_trend": "cash",
+    "ret_1m": 0.31,
+    "ret_3m": 1.0,
+    "ret_12_1": 3.66,
+    "vs_spy_3m": 6.0
+   }
+  ],
+  "actions": [
+   "ENGINE SWITCH at the 2026-12-31 close \u2192 DEFENSE \u2014 from the 2027-01-04 session the model book holds SGOV 60 / GLD 20 / TLT 20, replacing the whole book (weekday-authorized, like a stop)"
+  ],
+  "weekend": [],
+  "path": "data/model_book.csv",
+  "regime_held": false
+ },
+ "portfolio": {
+  "available": false,
+  "active": false,
+  "ledger_age_days": 158,
+  "conclusion": "Ledger last touched 158 days ago \u2014 not tracking real positions, so it is not used. The model portfolio (section 8) is what you SHOULD hold."
+ },
+ "swing": {
+  "available": true,
+  "date": "2026-12-31",
+  "file": "2026-12-31_brief.json",
+  "same_session": true,
+  "regime": "neutral",
+  "grounds": {
+   "long": [
+    {
+     "ticker": "XLC",
+     "quadrant": "Improving",
+     "direction": "Bottoming",
+     "stealth": null,
+     "feeds": "M0 rotation reclaim / M2 breakout (early phase)"
+    },
+    {
+     "ticker": "XLY",
+     "quadrant": "Improving",
+     "direction": "Bottoming",
+     "stealth": "Stealth",
+     "feeds": "M0 rotation reclaim / M2 breakout (early phase)"
+    },
+    {
+     "ticker": "XLU",
+     "quadrant": "Improving",
+     "direction": "Weakening",
+     "stealth": null,
+     "feeds": "M0 rotation reclaim / M2 breakout (early phase)"
+    }
+   ],
+   "short": [
+    {
+     "ticker": "XLB",
+     "quadrant": "Lagging",
+     "direction": "Topping"
+    },
+    {
+     "ticker": "XLE",
+     "quadrant": "Weakening",
+     "direction": "Strengthening"
+    },
+    {
+     "ticker": "XLRE",
+     "quadrant": "Weakening",
+     "direction": "Weakening"
+    }
+   ],
+   "long_watch": [
+    {
+     "ticker": "XLF",
+     "quadrant": "Improving",
+     "accumulation": -34.38,
+     "why": "price rotating in, money not (accumulation -34.38)"
+    },
+    {
+     "ticker": "XLP",
+     "quadrant": "Leading",
+     "accumulation": -34.91,
+     "why": "price rotating in, money not (accumulation -34.91)"
+    },
+    {
+     "ticker": "XLV",
+     "quadrant": "Leading",
+     "accumulation": -35.0,
+     "why": "price rotating in, money not (accumulation -35)"
+    }
+   ],
+   "short_watch": [
+    {
+     "ticker": "XLI",
+     "quadrant": "Lagging",
+     "accumulation": 38.39,
+     "why": "price rotating out, money not leaving (accumulation 38.39)"
+    },
+    {
+     "ticker": "XLK",
+     "quadrant": "Weakening",
+     "accumulation": 39.49,
+     "why": "price rotating out, money not leaving (accumulation 39.49)"
+    }
+   ],
+   "watchlist": [],
+   "candidates": [
+    "AAPL",
+    "ABBV",
+    "ABT",
+    "ADP",
+    "AEP",
+    "AMAT",
+    "AMD",
+    "AMGN",
+    "AMT",
+    "AMZN",
+    "ANET",
+    "APD",
+    "AVGO",
+    "AXP",
+    "BA",
+    "BAC",
+    "BDX",
+    "BIIB",
+    "BKNG",
+    "BRK-B",
+    "CAH",
+    "CAT",
+    "CBRE",
+    "CCI",
+    "CDW",
+    "CEG",
+    "CL",
+    "CMCSA",
+    "CMG",
+    "COP",
+    "COST",
+    "CPAY",
+    "CRL",
+    "CSCO",
+    "CVX",
+    "D",
+    "DE",
+    "DGX",
+    "DIS",
+    "DLR",
+    "DOW",
+    "DRI",
+    "DUK",
+    "ECL",
+    "EOG",
+    "EQIX",
+    "ETN",
+    "EXC",
+    "FCX",
+    "GE",
+    "GEN",
+    "GOOGL",
+    "GS",
+    "HD",
+    "HON",
+    "ISRG",
+    "JNJ",
+    "JPM",
+    "KMI",
+    "KO",
+    "LH",
+    "LIN",
+    "LLY",
+    "LMT",
+    "LNG",
+    "LOW",
+    "LRCX",
+    "MA",
+    "MCD",
+    "MCK",
+    "MDLZ",
+    "META",
+    "MO",
+    "MPC",
+    "MRK",
+    "MRNA",
+    "MS",
+    "MSFT",
+    "MSI",
+    "MU",
+    "NEE",
+    "NEM",
+    "NFLX",
+    "NKE",
+    "NUE",
+    "NVDA",
+    "O",
+    "OKE",
+    "OKTA",
+    "PANW",
+    "PCG",
+    "PEP",
+    "PFE",
+    "PG",
+    "PLD",
+    "PLTR",
+    "PM",
+    "PPG",
+    "PSA",
+    "PSX",
+    "REGN",
+    "ROIV",
+    "RTX",
+    "SBUX",
+    "SHW",
+    "SLB",
+    "SN",
+    "SO",
+    "SPG",
+    "SPGI",
+    "SRE",
+    "T",
+    "TGT",
+    "TJX",
+    "TMO",
+    "TMUS",
+    "TSLA",
+    "TTWO",
+    "UNH",
+    "UNP",
+    "UPS",
+    "V",
+    "VMC",
+    "VRSN",
+    "VZ",
+    "WELL",
+    "WFC",
+    "WMB",
+    "WMT",
+    "XEL",
+    "XLB",
+    "XLC",
+    "XLE",
+    "XLF",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLRE",
+    "XLU",
+    "XLV",
+    "XLY",
+    "XOM"
+   ]
+  },
+  "cards": [
+   {
+    "ticker": "T",
+    "sector": "XLC",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 24.27,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "3-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": true,
+     "missing": []
+    },
+    "entry": 24.3,
+    "stop": 23.68,
+    "stop_pct": 2.55,
+    "risk_per_share": 0.62,
+    "risk_pct": 1.0,
+    "shares": 123,
+    "notional": 2988.9,
+    "notional_pct": 29.9,
+    "heat_after": 0.76,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 25.54,
+     "4R": 26.78,
+     "8R": 29.26
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 23.68 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 23.59 (close +2.9% vs SMA, rising); vol 0.60x vs tier 1.5x; CMF +0.20; ATR stop 1.5x = 23.68 (2.6%)",
+    "adr_pct": 2.1,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 24.3,
+     "limit": 24.4,
+     "shares": 123,
+     "closing_stop": 23.68,
+     "closing_stop_rule": "if a session CLOSES at or below 23.68, sell at the next open",
+     "disaster_stop": 23.27,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 0.4136
+    },
+    "disaster_stop": 23.27,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "AMZN",
+    "sector": "XLY",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 270.02,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "3-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": true,
+     "missing": []
+    },
+    "entry": 271.97,
+    "stop": 263.93,
+    "stop_pct": 2.96,
+    "risk_per_share": 8.04,
+    "risk_pct": 1.0,
+    "shares": 11,
+    "notional": 2991.67,
+    "notional_pct": 29.9,
+    "heat_after": 0.88,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 288.05,
+     "4R": 304.13,
+     "8R": 336.29
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 263.93 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 257.71 (close +4.8% vs SMA, rising); vol 0.70x vs tier 1.25x; CMF +0.14; ATR stop 1.5x = 263.93 (3.0%)",
+    "adr_pct": 2.07,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 271.97,
+     "limit": 273.31,
+     "shares": 11,
+     "closing_stop": 263.93,
+     "closing_stop_rule": "if a session CLOSES at or below 263.93, sell at the next open",
+     "disaster_stop": 258.57,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 5.3593
+    },
+    "disaster_stop": 258.57,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "XEL",
+    "sector": "XLU",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 78.56,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 79.88,
+    "stop": 78.13,
+    "stop_pct": 2.19,
+    "risk_per_share": 1.75,
+    "risk_pct": 0.5,
+    "shares": 28,
+    "notional": 2236.64,
+    "notional_pct": 22.4,
+    "heat_after": 0.49,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 83.38,
+     "4R": 86.88,
+     "8R": 93.88
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 78.13 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 76.45 (close +2.8% vs SMA, rising); vol 0.72x vs tier 1.5x; CMF -0.16; ATR stop 1.5x = 78.13 (2.2%)",
+    "adr_pct": 1.52,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 79.88,
+     "limit": 80.17,
+     "shares": 28,
+     "closing_stop": 78.13,
+     "closing_stop_rule": "if a session CLOSES at or below 78.13, sell at the next open",
+     "disaster_stop": 76.96,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 1.1659
+    },
+    "disaster_stop": 76.96,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "NEE",
+    "sector": "XLU",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 82.25,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 83.03,
+    "stop": 81.2,
+    "stop_pct": 2.2,
+    "risk_per_share": 1.83,
+    "risk_pct": 0.5,
+    "shares": 27,
+    "notional": 2241.81,
+    "notional_pct": 22.4,
+    "heat_after": 0.49,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 86.69,
+     "4R": 90.35,
+     "8R": 97.67
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 81.20 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 81.91 (close +0.4% vs SMA, flat); vol 0.78x vs tier 1.5x; CMF -0.10; ATR stop 1.5x = 81.20 (2.2%)",
+    "adr_pct": 1.58,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 83.03,
+     "limit": 83.33,
+     "shares": 27,
+     "closing_stop": 81.2,
+     "closing_stop_rule": "if a session CLOSES at or below 81.20, sell at the next open",
+     "disaster_stop": 79.98,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 1.2175
+    },
+    "disaster_stop": 79.98,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "D",
+    "sector": "XLU",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 65.65,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 66.25,
+    "stop": 64.78,
+    "stop_pct": 2.22,
+    "risk_per_share": 1.47,
+    "risk_pct": 0.5,
+    "shares": 34,
+    "notional": 2252.5,
+    "notional_pct": 22.5,
+    "heat_after": 0.5,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 69.19,
+     "4R": 72.13,
+     "8R": 78.01
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 64.78 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 64.90 (close +1.2% vs SMA, flat); vol 0.57x vs tier 1.5x; CMF -0.15; ATR stop 1.5x = 64.78 (2.2%)",
+    "adr_pct": 1.56,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 66.25,
+     "limit": 66.49,
+     "shares": 34,
+     "closing_stop": 64.78,
+     "closing_stop_rule": "if a session CLOSES at or below 64.78, sell at the next open",
+     "disaster_stop": 63.8,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 0.9775
+    },
+    "disaster_stop": 63.8,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "XLU",
+    "sector": "XLU",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 42.62,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 42.97,
+    "stop": 41.85,
+    "stop_pct": 2.61,
+    "risk_per_share": 1.12,
+    "risk_pct": 0.5,
+    "shares": 44,
+    "notional": 1890.68,
+    "notional_pct": 18.9,
+    "heat_after": 0.49,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 45.21,
+     "4R": 47.45,
+     "8R": 51.93
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 41.85 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 42.21 (close +1.0% vs SMA, flat); vol 0.68x vs tier 1.5x; CMF -0.13; ATR stop 2.0x = 41.85 (2.6%)",
+    "adr_pct": 1.28,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": true,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 42.97,
+     "limit": 43.11,
+     "shares": 44,
+     "closing_stop": 41.85,
+     "closing_stop_rule": "if a session CLOSES at or below 41.85, sell at the next open",
+     "disaster_stop": 41.29,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 0.5609
+    },
+    "disaster_stop": 41.29,
+    "entry_permitted": false,
+    "entry_block_reason": "market filter: SPY 723.41 below its 200-day 734.29 \u2014 no new swing entries",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "XLY",
+    "sector": "XLY",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 116.83,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 117.51,
+    "stop": 114.23,
+    "stop_pct": 2.79,
+    "risk_per_share": 3.28,
+    "risk_pct": 0.5,
+    "shares": 15,
+    "notional": 1762.65,
+    "notional_pct": 17.6,
+    "heat_after": 0.49,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 124.07,
+     "4R": 130.63,
+     "8R": 143.75
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 114.23 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 115.28 (close +1.3% vs SMA, rising); vol 0.76x vs tier 1.5x; CMF -0.04; ATR stop 2.0x = 114.23 (2.8%)",
+    "adr_pct": 1.36,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": true,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 117.51,
+     "limit": 117.92,
+     "shares": 15,
+     "closing_stop": 114.23,
+     "closing_stop_rule": "if a session CLOSES at or below 114.23, sell at the next open",
+     "disaster_stop": 112.59,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 1.6396
+    },
+    "disaster_stop": 112.59,
+    "entry_permitted": false,
+    "entry_block_reason": "market filter: SPY 723.41 below its 200-day 734.29 \u2014 no new swing entries",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "SBUX",
+    "sector": "XLY",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 105.71,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 107.05,
+    "stop": 103.95,
+    "stop_pct": 2.9,
+    "risk_per_share": 3.1,
+    "risk_pct": 0.5,
+    "shares": 16,
+    "notional": 1712.8,
+    "notional_pct": 17.1,
+    "heat_after": 0.5,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 113.25,
+     "4R": 119.45,
+     "8R": 131.85
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 103.95 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 102.56 (close +3.1% vs SMA, rising); vol 0.69x vs tier 1.5x; CMF -0.12; ATR stop 1.5x = 103.95 (2.9%)",
+    "adr_pct": 2.04,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 107.05,
+     "limit": 107.57,
+     "shares": 16,
+     "closing_stop": 103.95,
+     "closing_stop_rule": "if a session CLOSES at or below 103.95, sell at the next open",
+     "disaster_stop": 101.89,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 2.0643
+    },
+    "disaster_stop": 101.89,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "XLC",
+    "sector": "XLC",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 113.92,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 114.27,
+    "stop": 110.43,
+    "stop_pct": 3.36,
+    "risk_per_share": 3.84,
+    "risk_pct": 0.5,
+    "shares": 13,
+    "notional": 1485.51,
+    "notional_pct": 14.9,
+    "heat_after": 0.5,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 121.95,
+     "4R": 129.63,
+     "8R": 144.99
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 110.43 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 109.59 (close +3.9% vs SMA, rising); vol 0.76x vs tier 1.5x; CMF +0.00; ATR stop 2.0x = 110.43 (3.4%)",
+    "adr_pct": 1.58,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": true,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 114.27,
+     "limit": 114.75,
+     "shares": 13,
+     "closing_stop": 110.43,
+     "closing_stop_rule": "if a session CLOSES at or below 110.43, sell at the next open",
+     "disaster_stop": 108.51,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 1.9187
+    },
+    "disaster_stop": 108.51,
+    "entry_permitted": false,
+    "entry_block_reason": "market filter: SPY 723.41 below its 200-day 734.29 \u2014 no new swing entries",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "TMUS",
+    "sector": "XLC",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 168.82,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 169.25,
+    "stop": 163.28,
+    "stop_pct": 3.53,
+    "risk_per_share": 5.97,
+    "risk_pct": 0.5,
+    "shares": 8,
+    "notional": 1354.0,
+    "notional_pct": 13.5,
+    "heat_after": 0.48,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 181.19,
+     "4R": 193.13,
+     "8R": 217.01
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 163.28 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 166.66 (close +1.3% vs SMA, flat); vol 0.39x vs tier 1.5x; CMF -0.04; ATR stop 1.5x = 163.28 (3.5%)",
+    "adr_pct": 2.56,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 169.25,
+     "limit": 170.24,
+     "shares": 8,
+     "closing_stop": 163.28,
+     "closing_stop_rule": "if a session CLOSES at or below 163.28, sell at the next open",
+     "disaster_stop": 159.3,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 3.9782
+    },
+    "disaster_stop": 159.3,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "META",
+    "sector": "XLC",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 703.13,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 705.0,
+    "stop": 673.84,
+    "stop_pct": 4.42,
+    "risk_per_share": 31.16,
+    "risk_pct": 0.5,
+    "shares": 1,
+    "notional": 705.0,
+    "notional_pct": 7.0,
+    "heat_after": 0.31,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 767.32,
+     "4R": 829.64,
+     "8R": 954.28
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 673.84 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 653.77 (close +7.5% vs SMA, rising); vol 1.05x vs tier 1.25x; CMF -0.07; ATR stop 1.5x = 673.84 (4.4%)",
+    "adr_pct": 2.82,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 705.0,
+     "limit": 710.19,
+     "shares": 1,
+     "closing_stop": 673.84,
+     "closing_stop_rule": "if a session CLOSES at or below 673.84, sell at the next open",
+     "disaster_stop": 653.06,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 20.7757
+    },
+    "disaster_stop": 653.06,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   },
+   {
+    "ticker": "TSLA",
+    "sector": "XLY",
+    "sector_quadrant": "Improving",
+    "from_watchlist": false,
+    "close": 389.99,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "legs": {
+     "rotation": true,
+     "structure": true,
+     "volume": false,
+     "missing": [
+      "volume"
+     ]
+    },
+    "entry": 393.19,
+    "stop": 374.26,
+    "stop_pct": 4.81,
+    "risk_per_share": 18.93,
+    "risk_pct": 0.5,
+    "shares": 2,
+    "notional": 786.38,
+    "notional_pct": 7.9,
+    "heat_after": 0.38,
+    "blocked_by_heat": false,
+    "targets": {
+     "2R": 431.05,
+     "4R": 468.91,
+     "8R": 544.63
+    },
+    "trail": "100 SMA (20-week)",
+    "trail_why": "Rotation swing: the thesis IS the 20-week reclaim, so a close back below a falling 20-week SMA ends it; the exit engine tightens below a rising one.",
+    "trail_stats": null,
+    "instrument": "stock/ETF (no options, no margin \u2014 risk_policy \u00a76)",
+    "invalidated_when": "close below 374.26 (structural), OR regime flips hostile, OR sector rotates to Weakening/Lagging",
+    "why": "reclaim of 20-wk SMA 372.93 (close +4.6% vs SMA, rising); vol 0.77x vs tier 1.25x; CMF +0.04; ATR stop 1.5x = 374.26 (4.8%)",
+    "adr_pct": 3.38,
+    "event_risk": "clear",
+    "live": true,
+    "evidence": "PASS: +0.127R/trade, PF 1.63 / 1.51 (2005-15 / 2016-26); 3-of-3 trades +0.21R",
+    "is_etf": false,
+    "ticket": {
+     "entry_order": "BUY STOP LIMIT, GTC (cancel if not filled next session)",
+     "trigger": 393.19,
+     "limit": 396.34,
+     "shares": 2,
+     "closing_stop": 374.26,
+     "closing_stop_rule": "if a session CLOSES at or below 374.26, sell at the next open",
+     "disaster_stop": 361.64,
+     "disaster_order": "SELL STOP (market), GTC \u2014 placed right after the fill",
+     "atr14": 12.6175
+    },
+    "disaster_stop": 361.64,
+    "entry_permitted": false,
+    "entry_block_reason": "stock card \u2014 paper only: the M0 pass is proven on ETFs; stock results carry survivorship bias (config live_stock_cards=false)",
+    "why_note": null,
+    "what_would_make_this_wrong": null,
+    "instrument_note": null,
+    "teaching_question": null,
+    "pending_confirmation": true
+   }
+  ],
+  "permitted": [],
+  "near_misses": [
+   {
+    "ticker": "AAPL",
+    "sector": "XLK",
+    "sector_quadrant": "Weakening",
+    "from_watchlist": false,
+    "close": 337.33,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "3-of-3",
+    "ground": "short_watch",
+    "reason": "M0 Rotation long (3-of-3) demoted \u2014 long card from a short hunting ground (XLK Weakening, accumulation 39.49) \u2014 the setup fights the sector rotation; watch only"
+   },
+   {
+    "ticker": "ABT",
+    "sector": "XLV",
+    "sector_quadrant": "Leading",
+    "from_watchlist": false,
+    "close": 110.01,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "ground": "long_watch",
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -35); watch until accumulation turns positive"
+   },
+   {
+    "ticker": "CVX",
+    "sector": "XLE",
+    "sector_quadrant": "Weakening",
+    "from_watchlist": false,
+    "close": 215.87,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "ground": "short",
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLE Weakening, accumulation -33.17) \u2014 the setup fights the sector rotation; watch only"
+   },
+   {
+    "ticker": "ISRG",
+    "sector": "XLV",
+    "sector_quadrant": "Leading",
+    "from_watchlist": false,
+    "close": 430.44,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "3-of-3",
+    "ground": "long_watch",
+    "reason": "M0 Rotation long (3-of-3) demoted \u2014 flow does not confirm the ground: XLV Leading \u2014 price rotating in, money not (accumulation -35); watch until accumulation turns positive"
+   },
+   {
+    "ticker": "KMI",
+    "sector": "XLE",
+    "sector_quadrant": "Weakening",
+    "from_watchlist": false,
+    "close": 33.37,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "ground": "short",
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLE Weakening, accumulation -33.17) \u2014 the setup fights the sector rotation; watch only"
+   },
+   {
+    "ticker": "NUE",
+    "sector": "XLB",
+    "sector_quadrant": "Lagging",
+    "from_watchlist": false,
+    "close": 273.97,
+    "leader_rank": 19,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "ground": "short",
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLB Lagging, accumulation -34.07) \u2014 the setup fights the sector rotation; watch only"
+   },
+   {
+    "ticker": "OKE",
+    "sector": "XLE",
+    "sector_quadrant": "Weakening",
+    "from_watchlist": false,
+    "close": 92.98,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "ground": "short",
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 long card from a short hunting ground (XLE Weakening, accumulation -33.17) \u2014 the setup fights the sector rotation; watch only"
+   },
+   {
+    "ticker": "PEP",
+    "sector": "XLP",
+    "sector_quadrant": "Leading",
+    "from_watchlist": false,
+    "close": 139.26,
+    "leader_rank": null,
+    "tested_universe": true,
+    "setup": "M0 Rotation",
+    "side": "long",
+    "confluence": "2-of-3",
+    "ground": "long_watch",
+    "reason": "M0 Rotation long (2-of-3) demoted \u2014 flow does not confirm the ground: XLP Leading \u2014 price rotating in, money not (accumulation -34.91); watch until accumulation turns positive"
+   }
+  ],
+  "refusals": [],
+  "breadth": {
+   "pct_above_200": 63.3,
+   "n": 109,
+   "source": "109-name large-cap proxy (sector-ETF top holdings; not the full index)",
+   "size_cut": false,
+   "read": "tailwind"
+  },
+  "conclusion": "0 cards pass the entry rules; 8 near-misses building on watch. No trade: the swing book is in cash (SGOV) because no swing rule has passed its test yet. Cards are paper only.",
+  "book_mode": "cash",
+  "cash_mode": true
+ },
+ "next48": {
+  "info_events": [],
+  "horizon": "2027-01-05",
+  "events": [],
+  "next_event": {
+   "event": "NFP",
+   "date": "2027-01-08",
+   "days_away": 8,
+   "affects": "Rates-sensitive sleeves and growth",
+   "blackout": false
+  },
+  "if_then": [
+   "Payrolls \u2014 strong: yields up. Weak: yields down. Weak payrolls WITH HY widening opens the growth-scare path \u2014 watch the HY 2-week change."
+  ],
+  "calendar_asof": "2026-11-01",
+  "conclusion": "No scheduled binary event in the next two sessions \u2014 the event block is clear. Next: NFP on 2027-01-08 (8 days)."
+ },
+ "alerts": [
+  {
+   "rule": "hy_oas_watch",
+   "sessions": 18,
+   "repeat": true
+  },
+  {
+   "rule": "dfii10_level",
+   "sessions": 47,
+   "repeat": true
+  },
+  {
+   "rule": "short_real_band",
+   "sessions": 14,
+   "repeat": true
+  },
+  {
+   "rule": "sector_dispersion",
+   "sessions": 1,
+   "repeat": false
+  }
+ ],
+ "signals": {
+  "available": true,
+  "new": [
+   {
+    "signal_id": "2026-08-14_regime_weekly_PORT",
+    "date": "2026-08-14",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-08-19_gold_gate_pass_GLD",
+    "date": "2026-08-19",
+    "signal_type": "gold_gate_pass",
+    "subject": "GLD",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "gate FAIL -> PASS",
+    "notes": "",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-08-21_regime_weekly_PORT",
+    "date": "2026-08-21",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-08-28_regime_weekly_PORT",
+    "date": "2026-08-28",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-08-28_gold_gate_fail_GLD",
+    "date": "2026-08-28",
+    "signal_type": "gold_gate_fail",
+    "subject": "GLD",
+    "direction": "short",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "gate PASS -> FAIL",
+    "notes": "",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-09-04_regime_weekly_PORT",
+    "date": "2026-09-04",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-09-09_regime_transition_PORT",
+    "date": "2026-09-09",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "transition_ambiguous -> term_premium_repricing (confirmed)",
+    "notes": "{\"weights\": {\"VGT\": 16.0, \"SMH\": 3.0, \"QQQ\": 2.0, \"GLD\": 12.0, \"SLV\": 5.0, \"RING\": 5.0, \"XLE\": 6.0, \"PDBC\": 5.0, \"SCHD\": 13.0, \"XLV\": 4.0, \"XLU\": 3.0, \"SGOV\": 11.0, \"USFR\": 5.0, \"TLT\": 4.0, \"KMLM\": 6.0}, \"bench_weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench\": \"transition_ambiguous\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-09-11_regime_weekly_PORT",
+    "date": "2026-09-11",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 4.5, \"XLU\": 3.0, \"SGOV\": 8.5, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-09-14_regime_transition_PORT",
+    "date": "2026-09-14",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "term_premium_repricing -> transition_ambiguous (confirmed)",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 16.0, \"SMH\": 3.0, \"QQQ\": 2.0, \"GLD\": 12.0, \"SLV\": 5.0, \"RING\": 5.0, \"XLE\": 6.0, \"PDBC\": 5.0, \"SCHD\": 13.0, \"XLV\": 4.0, \"XLU\": 3.0, \"SGOV\": 11.0, \"USFR\": 5.0, \"TLT\": 4.0, \"KMLM\": 6.0}, \"bench\": \"term_premium_repricing\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-09-18_regime_weekly_PORT",
+    "date": "2026-09-18",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 13.5, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.5, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-09-25_regime_weekly_PORT",
+    "date": "2026-09-25",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 13.5, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.5, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-09-29_regime_transition_PORT",
+    "date": "2026-09-29",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "transition_ambiguous -> restrictive_tightening (confirmed)",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 2.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 5.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.5, \"XLV\": 5.0, \"XLU\": 1.0, \"SGOV\": 12.5, \"USFR\": 8.0, \"TLT\": 2.0, \"KMLM\": 8.0}, \"bench_weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 13.5, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.5, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench\": \"transition_ambiguous\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-10-02_regime_weekly_PORT",
+    "date": "2026-10-02",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=restrictive_tightening",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 2.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 5.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.5, \"XLV\": 4.5, \"XLU\": 1.0, \"SGOV\": 13.0, \"USFR\": 8.0, \"TLT\": 2.0, \"KMLM\": 8.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-10-09_regime_weekly_PORT",
+    "date": "2026-10-09",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=restrictive_tightening",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 2.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 5.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.5, \"XLV\": 5.0, \"XLU\": 1.0, \"SGOV\": 12.5, \"USFR\": 8.0, \"TLT\": 2.0, \"KMLM\": 8.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-10-15_regime_transition_PORT",
+    "date": "2026-10-15",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "restrictive_tightening -> transition_ambiguous (confirmed)",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 2.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 5.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.5, \"XLV\": 5.0, \"XLU\": 1.0, \"SGOV\": 12.5, \"USFR\": 8.0, \"TLT\": 2.0, \"KMLM\": 8.0}, \"bench\": \"restrictive_tightening\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-10-16_regime_weekly_PORT",
+    "date": "2026-10-16",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-10-23_regime_weekly_PORT",
+    "date": "2026-10-23",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-10-30_regime_weekly_PORT",
+    "date": "2026-10-30",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 8.0, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 7.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-11-06_regime_weekly_PORT",
+    "date": "2026-11-06",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 9.5, \"USFR\": 7.0, \"TLT\": 7.0, \"KMLM\": 5.5}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-11-13_regime_weekly_PORT",
+    "date": "2026-11-13",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 9.5, \"USFR\": 2.0, \"TLT\": 7.0, \"KMLM\": 5.5, \"DBMF\": 5.0, \"SCHP\": 0.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-11-20_regime_weekly_PORT",
+    "date": "2026-11-20",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 13.5, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 14.0, \"USFR\": 2.0, \"TLT\": 7.0, \"KMLM\": 4.0, \"DBMF\": 2.5, \"SCHP\": 0.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-11-25_regime_transition_PORT",
+    "date": "2026-11-25",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "transition_ambiguous -> credit_stress (confirmed)",
+    "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 13.5, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 14.0, \"USFR\": 2.0, \"TLT\": 7.0, \"KMLM\": 4.0, \"DBMF\": 2.5, \"SCHP\": 0.0}, \"bench\": \"transition_ambiguous\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-11-27_regime_weekly_PORT",
+    "date": "2026-11-27",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=credit_stress",
+    "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-03_regime_transition_PORT",
+    "date": "2026-12-03",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "credit_stress -> transition_ambiguous (confirmed)",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 3.0, \"USFR\": 2.0, \"TLT\": 7.0, \"KMLM\": 7.0, \"DBMF\": 5.0, \"SCHP\": 5.0}, \"bench_weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench\": \"credit_stress\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-04_regime_weekly_PORT",
+    "date": "2026-12-04",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=transition_ambiguous",
+    "notes": "{\"weights\": {\"VGT\": 17.0, \"SMH\": 3.0, \"QQQ\": 3.0, \"GLD\": 10.0, \"SLV\": 4.0, \"RING\": 4.0, \"XLE\": 5.0, \"PDBC\": 3.0, \"SCHD\": 14.0, \"XLV\": 5.0, \"XLU\": 3.0, \"SGOV\": 3.0, \"USFR\": 2.0, \"TLT\": 7.0, \"KMLM\": 7.0, \"DBMF\": 5.0, \"SCHP\": 5.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-11_regime_weekly_PORT",
+    "date": "2026-12-11",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=neutral",
+    "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-14_regime_transition_PORT",
+    "date": "2026-12-14",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "transition_ambiguous -> neutral (confirmed)",
+    "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench\": \"transition_ambiguous\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-16_regime_transition_PORT",
+    "date": "2026-12-16",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "neutral -> credit_stress (confirmed)",
+    "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench\": \"neutral\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-18_regime_weekly_PORT",
+    "date": "2026-12-18",
+    "signal_type": "regime_weekly",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "regime=neutral",
+    "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"VGT\": 20, \"SMH\": 4, \"QQQ\": 4, \"GLD\": 12, \"SLV\": 5, \"RING\": 5, \"XLE\": 5, \"PDBC\": 3, \"SCHD\": 13, \"XLV\": 4, \"XLU\": 3, \"SGOV\": 5, \"USFR\": 3, \"TLT\": 10, \"KMLM\": 4}, \"bench\": \"BASE\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-18_kmlm_reduce_KMLM",
+    "date": "2026-12-18",
+    "signal_type": "kmlm_reduce",
+    "subject": "KMLM",
+    "direction": "short",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "HOLD KMLM -> REDUCE KMLM",
+    "notes": "",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-12-21_regime_transition_PORT",
+    "date": "2026-12-21",
+    "signal_type": "regime_transition",
+    "subject": "PORT",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "credit_stress -> neutral (confirmed)",
+    "notes": "{\"weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench_weights\": {\"SGOV\": 60.0, \"GLD\": 20.0, \"TLT\": 20.0}, \"bench\": \"credit_stress\"}",
+    "source": "daily_log"
+   },
+   {
+    "signal_id": "2026-09-13_confluence_3of3_AMZN",
+    "date": "2026-09-13",
+    "signal_type": "confluence_3of3",
+    "subject": "AMZN",
+    "direction": "long",
+    "price_at_signal": 256.78,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-09-13_confluence_2of3_XLC",
+    "date": "2026-09-13",
+    "signal_type": "confluence_2of3",
+    "subject": "XLC",
+    "direction": "long",
+    "price_at_signal": 112.6,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-09-13_confluence_2of3_CSCO",
+    "date": "2026-09-13",
+    "signal_type": "confluence_2of3",
+    "subject": "CSCO",
+    "direction": "long",
+    "price_at_signal": 112.13,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-09-26_confluence_3of3_XLK",
+    "date": "2026-09-26",
+    "signal_type": "confluence_3of3",
+    "subject": "XLK",
+    "direction": "long",
+    "price_at_signal": 196.27,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=restrictive_tightening",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-09-26_confluence_2of3_NVDA",
+    "date": "2026-09-26",
+    "signal_type": "confluence_2of3",
+    "subject": "NVDA",
+    "direction": "long",
+    "price_at_signal": 225.07,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=restrictive_tightening",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-02_confluence_2of3_TMO",
+    "date": "2026-10-02",
+    "signal_type": "confluence_2of3",
+    "subject": "TMO",
+    "direction": "short",
+    "price_at_signal": 652.51,
+    "benchmark_at_signal": null,
+    "context": "M2b Failed-BO Short \u00b7 regime=restrictive_tightening",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-06_confluence_3of3_CSCO",
+    "date": "2026-10-06",
+    "signal_type": "confluence_3of3",
+    "subject": "CSCO",
+    "direction": "long",
+    "price_at_signal": 117.94,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=restrictive_tightening",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-07_confluence_2of3_ECL",
+    "date": "2026-10-07",
+    "signal_type": "confluence_2of3",
+    "subject": "ECL",
+    "direction": "short",
+    "price_at_signal": 278.1,
+    "benchmark_at_signal": null,
+    "context": "M2b Failed-BO Short \u00b7 regime=restrictive_tightening",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-08_confluence_2of3_ETN",
+    "date": "2026-10-08",
+    "signal_type": "confluence_2of3",
+    "subject": "ETN",
+    "direction": "short",
+    "price_at_signal": 424.51,
+    "benchmark_at_signal": null,
+    "context": "M2b Failed-BO Short \u00b7 regime=restrictive_tightening",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-13_confluence_3of3_ABT",
+    "date": "2026-10-13",
+    "signal_type": "confluence_3of3",
+    "subject": "ABT",
+    "direction": "long",
+    "price_at_signal": 101.82,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=restrictive_tightening",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-14_confluence_2of3_WMB",
+    "date": "2026-10-14",
+    "signal_type": "confluence_2of3",
+    "subject": "WMB",
+    "direction": "short",
+    "price_at_signal": 72.8,
+    "benchmark_at_signal": null,
+    "context": "M2b Failed-BO Short \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-15_confluence_3of3_XLF",
+    "date": "2026-10-15",
+    "signal_type": "confluence_3of3",
+    "subject": "XLF",
+    "direction": "long",
+    "price_at_signal": 55.27,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-15_confluence_3of3_PG",
+    "date": "2026-10-15",
+    "signal_type": "confluence_3of3",
+    "subject": "PG",
+    "direction": "long",
+    "price_at_signal": 157.08,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-15_confluence_3of3_XLP",
+    "date": "2026-10-15",
+    "signal_type": "confluence_3of3",
+    "subject": "XLP",
+    "direction": "long",
+    "price_at_signal": 86.68,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-15_confluence_3of3_MO",
+    "date": "2026-10-15",
+    "signal_type": "confluence_3of3",
+    "subject": "MO",
+    "direction": "long",
+    "price_at_signal": 73.84,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-19_confluence_2of3_BRK-B",
+    "date": "2026-10-19",
+    "signal_type": "confluence_2of3",
+    "subject": "BRK-B",
+    "direction": "long",
+    "price_at_signal": 532.02,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-19_confluence_2of3_XLF",
+    "date": "2026-10-19",
+    "signal_type": "confluence_2of3",
+    "subject": "XLF",
+    "direction": "long",
+    "price_at_signal": 55.52,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-20_confluence_3of3_AMZN",
+    "date": "2026-10-20",
+    "signal_type": "confluence_3of3",
+    "subject": "AMZN",
+    "direction": "long",
+    "price_at_signal": 262.45,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-20_confluence_2of3_XLV",
+    "date": "2026-10-20",
+    "signal_type": "confluence_2of3",
+    "subject": "XLV",
+    "direction": "long",
+    "price_at_signal": 175.65,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-21_confluence_3of3_XLY",
+    "date": "2026-10-21",
+    "signal_type": "confluence_3of3",
+    "subject": "XLY",
+    "direction": "long",
+    "price_at_signal": 115.5,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-21_confluence_3of3_XLV",
+    "date": "2026-10-21",
+    "signal_type": "confluence_3of3",
+    "subject": "XLV",
+    "direction": "long",
+    "price_at_signal": 179.82,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-21_confluence_3of3_UNH",
+    "date": "2026-10-21",
+    "signal_type": "confluence_3of3",
+    "subject": "UNH",
+    "direction": "long",
+    "price_at_signal": 419.26,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-22_confluence_3of3_ISRG",
+    "date": "2026-10-22",
+    "signal_type": "confluence_3of3",
+    "subject": "ISRG",
+    "direction": "long",
+    "price_at_signal": 428.12,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-23_confluence_3of3_SPGI",
+    "date": "2026-10-23",
+    "signal_type": "confluence_3of3",
+    "subject": "SPGI",
+    "direction": "long",
+    "price_at_signal": 453.1,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-23_confluence_3of3_JNJ",
+    "date": "2026-10-23",
+    "signal_type": "confluence_3of3",
+    "subject": "JNJ",
+    "direction": "long",
+    "price_at_signal": 267.61,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-29_confluence_3of3_XLU",
+    "date": "2026-10-29",
+    "signal_type": "confluence_3of3",
+    "subject": "XLU",
+    "direction": "long",
+    "price_at_signal": 43.14,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-30_confluence_3of3_DUK",
+    "date": "2026-10-30",
+    "signal_type": "confluence_3of3",
+    "subject": "DUK",
+    "direction": "long",
+    "price_at_signal": 127.39,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-30_confluence_3of3_SPG",
+    "date": "2026-10-30",
+    "signal_type": "confluence_3of3",
+    "subject": "SPG",
+    "direction": "long",
+    "price_at_signal": 217.75,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-30_confluence_3of3_XLF",
+    "date": "2026-10-30",
+    "signal_type": "confluence_3of3",
+    "subject": "XLF",
+    "direction": "long",
+    "price_at_signal": 56.51,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-10-30_confluence_3of3_XEL",
+    "date": "2026-10-30",
+    "signal_type": "confluence_3of3",
+    "subject": "XEL",
+    "direction": "long",
+    "price_at_signal": 79.82,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-06_confluence_3of3_SO",
+    "date": "2026-11-06",
+    "signal_type": "confluence_3of3",
+    "subject": "SO",
+    "direction": "long",
+    "price_at_signal": 92.34,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-06_confluence_3of3_EXC",
+    "date": "2026-11-06",
+    "signal_type": "confluence_3of3",
+    "subject": "EXC",
+    "direction": "long",
+    "price_at_signal": 45.62,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-13_confluence_3of3_XLU",
+    "date": "2026-11-13",
+    "signal_type": "confluence_3of3",
+    "subject": "XLU",
+    "direction": "long",
+    "price_at_signal": 44.04,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-13_confluence_3of3_XLRE",
+    "date": "2026-11-13",
+    "signal_type": "confluence_3of3",
+    "subject": "XLRE",
+    "direction": "long",
+    "price_at_signal": 44.37,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-16_confluence_3of3_SPG",
+    "date": "2026-11-16",
+    "signal_type": "confluence_3of3",
+    "subject": "SPG",
+    "direction": "long",
+    "price_at_signal": 232.78,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-17_confluence_2of3_XLU",
+    "date": "2026-11-17",
+    "signal_type": "confluence_2of3",
+    "subject": "XLU",
+    "direction": "long",
+    "price_at_signal": 43.42,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-17_confluence_2of3_XLY",
+    "date": "2026-11-17",
+    "signal_type": "confluence_2of3",
+    "subject": "XLY",
+    "direction": "long",
+    "price_at_signal": 117.1,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=transition_ambiguous",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-30_confluence_3of3_XLU",
+    "date": "2026-11-30",
+    "signal_type": "confluence_3of3",
+    "subject": "XLU",
+    "direction": "long",
+    "price_at_signal": 43.56,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=credit_stress",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-11-30_confluence_2of3_XLRE",
+    "date": "2026-11-30",
+    "signal_type": "confluence_2of3",
+    "subject": "XLRE",
+    "direction": "long",
+    "price_at_signal": 43.69,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=credit_stress",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-12-23_confluence_3of3_XLY",
+    "date": "2026-12-23",
+    "signal_type": "confluence_3of3",
+    "subject": "XLY",
+    "direction": "long",
+    "price_at_signal": 118.39,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=neutral",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-12-23_confluence_3of3_XLC",
+    "date": "2026-12-23",
+    "signal_type": "confluence_3of3",
+    "subject": "XLC",
+    "direction": "long",
+    "price_at_signal": 116.62,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=neutral",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-12-29_confluence_2of3_XLU",
+    "date": "2026-12-29",
+    "signal_type": "confluence_2of3",
+    "subject": "XLU",
+    "direction": "long",
+    "price_at_signal": 43.59,
+    "benchmark_at_signal": null,
+    "context": "M0 Rotation \u00b7 regime=neutral",
+    "notes": "",
+    "source": "swing_cards"
+   },
+   {
+    "signal_id": "2026-12-31_flow_divergence_IAI",
+    "date": "2026-12-31",
+    "signal_type": "flow_divergence",
+    "subject": "IAI",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "ACCUMULATION (price down, money in) \u00b7 flow 17.58% AUM",
+    "notes": "",
+    "source": "rotation"
+   },
+   {
+    "signal_id": "2026-12-31_flow_divergence_HYG",
+    "date": "2026-12-31",
+    "signal_type": "flow_divergence",
+    "subject": "HYG",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "ACCUMULATION (price down, money in) \u00b7 flow 12.57% AUM",
+    "notes": "",
+    "source": "rotation"
+   }
+  ],
+  "scorecard": {
+   "coverage": {
+    "signals": 295,
+    "by_type": {
+     "confluence_2of3": 14,
+     "confluence_3of3": 28,
+     "flow_divergence": 197,
+     "flow_into_stocks": 1,
+     "flow_out_of_stocks": 1,
+     "gold_gate_fail": 1,
+     "gold_gate_pass": 1,
+     "kmlm_reduce": 1,
+     "regime_transition": 10,
+     "regime_weekly": 19,
+     "stealth_flag": 22
+    },
+    "types_ready": [
+     "confluence_3of3",
+     "flow_divergence",
+     "stealth_flag"
+    ],
+    "weeks_of_history": 20.0,
+    "since": "2026-08-14",
+    "ready": true,
+    "message": "3 signal type(s) have 20+ observations. Overlapping horizons are correlated \u2014 treat early readings as directional."
+   },
+   "rates": {
+    "1w": [
+     {
+      "signal_type": "flow_divergence",
+      "logged": 197,
+      "n": 186,
+      "hit_rate": 40.3,
+      "avg_rel": -0.54,
+      "med_rel": -0.5,
+      "windows": 8,
+      "verdict": "NEGATIVE SO FAR \u2014 186 scores, but only 8 separate 1w windows; do not act on it"
+     },
+     {
+      "signal_type": "confluence_3of3",
+      "logged": 28,
+      "n": 28,
+      "hit_rate": 71.4,
+      "avg_rel": 1.97,
+      "med_rel": 2.3,
+      "windows": 10,
+      "verdict": "POSITIVE SO FAR, NOT PROVEN \u2014 28 scores, but only 10 separate 1w windows"
+     },
+     {
+      "signal_type": "stealth_flag",
+      "logged": 22,
+      "n": 21,
+      "hit_rate": 57.1,
+      "avg_rel": 0.97,
+      "med_rel": 0.21,
+      "windows": 6,
+      "verdict": "NOISE \u2014 no demonstrated edge; keep logging or drop"
+     },
+     {
+      "signal_type": "regime_weekly",
+      "logged": 19,
+      "n": 19,
+      "hit_rate": NaN,
+      "avg_rel": -0.09,
+      "med_rel": 0.01,
+      "windows": 19,
+      "verdict": "INSUFFICIENT \u2014 19/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "confluence_2of3",
+      "logged": 14,
+      "n": 13,
+      "hit_rate": NaN,
+      "avg_rel": 1.07,
+      "med_rel": 1.82,
+      "windows": 6,
+      "verdict": "INSUFFICIENT \u2014 13/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "regime_transition",
+      "logged": 10,
+      "n": 10,
+      "hit_rate": NaN,
+      "avg_rel": -0.58,
+      "med_rel": 0.0,
+      "windows": 7,
+      "verdict": "INSUFFICIENT \u2014 10/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "flow_into_stocks",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": NaN,
+      "avg_rel": -1.77,
+      "med_rel": -1.77,
+      "windows": 1,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "flow_out_of_stocks",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": NaN,
+      "avg_rel": -5.76,
+      "med_rel": -5.76,
+      "windows": 1,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "gold_gate_fail",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": NaN,
+      "avg_rel": 0.63,
+      "med_rel": 0.63,
+      "windows": 1,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "gold_gate_pass",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": NaN,
+      "avg_rel": 2.19,
+      "med_rel": 2.19,
+      "windows": 1,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "kmlm_reduce",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": NaN,
+      "avg_rel": 6.41,
+      "med_rel": 6.41,
+      "windows": 1,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     }
+    ],
+    "4w": [
+     {
+      "signal_type": "flow_divergence",
+      "logged": 197,
+      "n": 113,
+      "hit_rate": 38.1,
+      "avg_rel": -1.21,
+      "med_rel": -1.02,
+      "windows": 2.0,
+      "verdict": "NEGATIVE SO FAR \u2014 113 scores, but only 2 separate 4w windows; do not act on it"
+     },
+     {
+      "signal_type": "confluence_3of3",
+      "logged": 28,
+      "n": 26,
+      "hit_rate": 76.9,
+      "avg_rel": 3.76,
+      "med_rel": 5.51,
+      "windows": 3.0,
+      "verdict": "POSITIVE SO FAR, NOT PROVEN \u2014 26 scores, but only 3 separate 4w windows"
+     },
+     {
+      "signal_type": "stealth_flag",
+      "logged": 22,
+      "n": 17,
+      "hit_rate": NaN,
+      "avg_rel": 2.18,
+      "med_rel": 2.86,
+      "windows": 2.0,
+      "verdict": "INSUFFICIENT \u2014 17/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "regime_weekly",
+      "logged": 19,
+      "n": 16,
+      "hit_rate": NaN,
+      "avg_rel": 0.34,
+      "med_rel": 0.41,
+      "windows": 4.0,
+      "verdict": "INSUFFICIENT \u2014 16/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "confluence_2of3",
+      "logged": 14,
+      "n": 13,
+      "hit_rate": NaN,
+      "avg_rel": 1.5,
+      "med_rel": 2.45,
+      "windows": 3.0,
+      "verdict": "INSUFFICIENT \u2014 13/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "regime_transition",
+      "logged": 10,
+      "n": 6,
+      "hit_rate": NaN,
+      "avg_rel": -0.46,
+      "med_rel": -0.32,
+      "windows": 3.0,
+      "verdict": "INSUFFICIENT \u2014 6/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "flow_into_stocks",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": NaN,
+      "avg_rel": -4.02,
+      "med_rel": -4.02,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "gold_gate_fail",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": NaN,
+      "avg_rel": 5.94,
+      "med_rel": 5.94,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "gold_gate_pass",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": NaN,
+      "avg_rel": -2.35,
+      "med_rel": -2.35,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "flow_out_of_stocks",
+      "logged": 1,
+      "n": 0,
+      "hit_rate": NaN,
+      "avg_rel": NaN,
+      "med_rel": NaN,
+      "windows": NaN,
+      "verdict": "WAITING \u2014 1 logged, none past the 4w horizon yet"
+     },
+     {
+      "signal_type": "kmlm_reduce",
+      "logged": 1,
+      "n": 0,
+      "hit_rate": NaN,
+      "avg_rel": NaN,
+      "med_rel": NaN,
+      "windows": NaN,
+      "verdict": "WAITING \u2014 1 logged, none past the 4w horizon yet"
+     }
+    ],
+    "12w": [
+     {
+      "signal_type": "regime_weekly",
+      "logged": 19,
+      "n": 7,
+      "hit_rate": null,
+      "avg_rel": 1.55,
+      "med_rel": 1.58,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 7/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "regime_transition",
+      "logged": 10,
+      "n": 4,
+      "hit_rate": null,
+      "avg_rel": -0.19,
+      "med_rel": -0.38,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 4/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "confluence_2of3",
+      "logged": 14,
+      "n": 3,
+      "hit_rate": null,
+      "avg_rel": -5.51,
+      "med_rel": 3.84,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 3/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "confluence_3of3",
+      "logged": 28,
+      "n": 2,
+      "hit_rate": null,
+      "avg_rel": -2.01,
+      "med_rel": -2.01,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 2/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "gold_gate_fail",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": null,
+      "avg_rel": 13.12,
+      "med_rel": 13.12,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "gold_gate_pass",
+      "logged": 1,
+      "n": 1,
+      "hit_rate": null,
+      "avg_rel": -10.3,
+      "med_rel": -10.3,
+      "windows": 1.0,
+      "verdict": "INSUFFICIENT \u2014 1/20 scored, no rate reported"
+     },
+     {
+      "signal_type": "flow_divergence",
+      "logged": 197,
+      "n": 0,
+      "hit_rate": null,
+      "avg_rel": NaN,
+      "med_rel": NaN,
+      "windows": NaN,
+      "verdict": "WAITING \u2014 197 logged, none past the 12w horizon yet"
+     },
+     {
+      "signal_type": "stealth_flag",
+      "logged": 22,
+      "n": 0,
+      "hit_rate": null,
+      "avg_rel": NaN,
+      "med_rel": NaN,
+      "windows": NaN,
+      "verdict": "WAITING \u2014 22 logged, none past the 12w horizon yet"
+     },
+     {
+      "signal_type": "flow_into_stocks",
+      "logged": 1,
+      "n": 0,
+      "hit_rate": null,
+      "avg_rel": NaN,
+      "med_rel": NaN,
+      "windows": NaN,
+      "verdict": "WAITING \u2014 1 logged, none past the 12w horizon yet"
+     },
+     {
+      "signal_type": "flow_out_of_stocks",
+      "logged": 1,
+      "n": 0,
+      "hit_rate": null,
+      "avg_rel": NaN,
+      "med_rel": NaN,
+      "windows": NaN,
+      "verdict": "WAITING \u2014 1 logged, none past the 12w horizon yet"
+     },
+     {
+      "signal_type": "kmlm_reduce",
+      "logged": 1,
+      "n": 0,
+      "hit_rate": null,
+      "avg_rel": NaN,
+      "med_rel": NaN,
+      "windows": NaN,
+      "verdict": "WAITING \u2014 1 logged, none past the 12w horizon yet"
+     }
+    ]
+   }
+  },
+  "conclusion": "295 signals on record since 2026-08-14; 2 new this run (flow_divergence). 4-week scores so far: flow_divergence n=113 avg -1.21pp; confluence_3of3 n=26 avg +3.76pp; stealth_flag n=17 avg +2.18pp; regime_weekly n=16 avg +0.34pp; confluence_2of3 n=13 avg +1.50pp. Hit rates appear only at 20+ scored signals.",
+  "new_today": [
+   {
+    "signal_id": "2026-12-31_flow_divergence_IAI",
+    "date": "2026-12-31",
+    "signal_type": "flow_divergence",
+    "subject": "IAI",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "ACCUMULATION (price down, money in) \u00b7 flow 17.58% AUM",
+    "notes": "",
+    "source": "rotation"
+   },
+   {
+    "signal_id": "2026-12-31_flow_divergence_HYG",
+    "date": "2026-12-31",
+    "signal_type": "flow_divergence",
+    "subject": "HYG",
+    "direction": "long",
+    "price_at_signal": null,
+    "benchmark_at_signal": null,
+    "context": "ACCUMULATION (price down, money in) \u00b7 flow 12.57% AUM",
+    "notes": "",
+    "source": "rotation"
+   }
+  ],
+  "recorded": 2
+ },
+ "data_health": [
+  {
+   "input": "FRED DFII10",
+   "asof": "2026-12-30",
+   "age_days": 1,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "FRED DGS10",
+   "asof": "2026-12-30",
+   "age_days": 1,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "FRED DGS2",
+   "asof": "2026-12-30",
+   "age_days": 1,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "FRED T10YIE",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "FRED BAMLH0A0HYM2",
+   "asof": "2026-12-30",
+   "age_days": 1,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "FRED BAMLC0A0CM",
+   "asof": "2026-12-30",
+   "age_days": 1,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "FRED DTWEXBGS",
+   "asof": "2026-12-24",
+   "age_days": 7,
+   "status": "OK",
+   "note": "weekly release (Mondays) \u2014 a week's lag is normal"
+  },
+  {
+   "input": "FRED VIXCLS",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": "FRED + yfinance ^VIX after 2026-12-30"
+  },
+  {
+   "input": "WTI (NYMEX front-month settle)",
+   "asof": "2026-12-30",
+   "age_days": 1,
+   "status": "OK",
+   "note": "one series of front-month settles: Yahoo CL=F daily for completed sessions, latest 0 rebuilt from 1-min bars (VWAP 14:28\u201314:30 ET); FRED spot minus settle on 2026-12-29: +1.97 (market spread, not an error); front-month expiry 2026-12-21 (Jan 2027 contract) inside the 20-day window \u2014 changes spanning it include the roll; no settlement-window bars today, so the latest session is not shown yet"
+  },
+  {
+   "input": "Opportunity Radar (market_radar.py)",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": "alert-only; runs ~5:20 PM ET weekdays \u2014 stale means the evening run failed or has not run"
+  },
+  {
+   "input": "Regime assessment",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "Money Flow bridge",
+   "asof": "2027-01-01",
+   "age_days": -1,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "SPY holdings (top 10)",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": "10 largest weights, State Street daily file"
+  },
+  {
+   "input": "Flow map summary",
+   "asof": "2027-01-01",
+   "age_days": -1,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "Markets bridge",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "Swing brief",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "Position ledger",
+   "asof": "2026-07-26",
+   "age_days": 158,
+   "status": "UNUSED",
+   "note": "not tracking real positions \u2014 the model portfolio (section 8) is the reference"
+  },
+  {
+   "input": "Daily log row",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "COT (freshest)",
+   "asof": "2026-12-28",
+   "age_days": 3,
+   "status": "OK",
+   "note": ""
+  },
+  {
+   "input": "macro_flags",
+   "asof": null,
+   "age_days": null,
+   "status": "WARN",
+   "note": "deficit gt 5pct gdp = True is STALE \u2014 manual value from 2026-08-13 (140d old)."
+  },
+  {
+   "input": "Prices (yfinance)",
+   "asof": "2026-12-31",
+   "age_days": 0,
+   "status": "OK",
+   "note": "SPY calendar; 145/145 tickers have that bar"
+  },
+  {
+   "input": "Event calendar",
+   "asof": "2026-11-01",
+   "age_days": null,
+   "status": "OK",
+   "note": "all typed schedules run through at least 2027-12-03; elections computed"
+  }
+ ],
+ "errors": [],
+ "targets": {
+  "VGT": 20.0,
+  "SMH": 4.0,
+  "QQQ": 4.0,
+  "GLD": 12.0,
+  "SLV": 5.0,
+  "RING": 5.0,
+  "XLE": 5.0,
+  "PDBC": 3.0,
+  "SCHD": 13.0,
+  "XLV": 4.0,
+  "XLU": 3.0,
+  "SGOV": 5.0,
+  "USFR": 3.0,
+  "TLT": 10.0,
+  "KMLM": 4.0
+ },
+ "headline": [
+  "\ud83d\udd14 **Risk alerts:** ALERT Model book -11.3% from peak \u2014 alert; ALERT Engine O11 \u2192 DEFENSE (from BAL). Pushed to the phone by tonight's Alerts run (GitHub issues).",
+  "Biggest moves: Long Treasuries (TLT) -1.7% to 77.79 (-2.8\u03c3, 5th pctile); 10Y breakeven +4bp to 2.20% (+1.9\u03c3, 14th pctile).",
+  "Regime `neutral` (session 9); cross-asset: 2 WATCH, 2 CALM: no majority; nearest flip is HY OAS -0.07pp to `transition_ambiguous` (~1 typical days).",
+  "Model portfolio: in BALANCED, drawdown -11.3%, no trade today. Authorized today: ENGINE SWITCH at the 2026-12-31 close \u2192 DEFENSE. From the 2027-01-04 session the model book holds SGOV 60 / GLD 20 / TLT 20."
+ ],
+ "risk_alerts": {
+  "available": true,
+  "items": [
+   {
+    "key": "LT_DD_10",
+    "severity": "alert",
+    "state": "active",
+    "title": "Model book -11.3% from peak \u2014 alert"
+   },
+   {
+    "key": "LT_ENGINE",
+    "severity": "alert",
+    "state": "active",
+    "title": "Engine O11 \u2192 DEFENSE (from BAL)"
+   }
+  ],
+  "live": 2,
+  "line": "\ud83d\udd14 **Risk alerts:** ALERT Model book -11.3% from peak \u2014 alert; ALERT Engine O11 \u2192 DEFENSE (from BAL). Pushed to the phone by tonight's Alerts run (GitHub issues).",
+  "conclusion": "\ud83d\udd14 **Risk alerts:** ALERT Model book -11.3% from peak \u2014 alert; ALERT Engine O11 \u2192 DEFENSE (from BAL). Pushed to the phone by tonight's Alerts run (GitHub issues)."
+ },
+ "conclusions": {
+  "action": [
+   "Model book: BALANCED \u2192 DEFENSE. The whole book trades at the 2027-01-04 session (new holdings in section 8).",
+   "Swing book: stays in cash; no swing rule has passed its test."
+  ],
+  "book_change": [
+   "To BALANCED: two closes in a row with SPY above its 200-day. Now SPY is 1.5% below its 200-day average (734.29), close 2 on that side.",
+   "To OFFENSE: SPY and QQQ above their 200-day and QQQ above its 50-day, two closes each. Still missing: SPY is 1.5% below its 200-day average (734.29), close 2 on that side; QQQ is 3.7% below its 200-day average (688.14), close 33 on that side; QQQ is 0.8% below its 50-day average (668.10), close 1 on that side."
+  ],
+  "base_case": "Regime label (context): `neutral`, 2/10 and hollow, so low confidence. Cross-asset: 2 WATCH, 2 CALM: no majority. Sector price and buying pressure agree in XLC (fund flow in, +2.39%), XLY (fund flow flat, -0.03%).",
+  "what_would_change": [
+   "HY OAS 3.56pp \u2192 3.49pp flips to `transition_ambiguous` (~1 typical days)",
+   "HY OAS 2-week change -0.35pp \u2192 0.26pp flips to `credit_stress` (~7 typical days)",
+   "Short real rate 0.46pp \u2192 0.25pp flips to `transition_ambiguous` \u2014 \u22480.8 \u00d7 a 25bp policy move, or the CPI equivalent"
+  ],
+  "weekend": []
+ }
+}
