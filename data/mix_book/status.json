@@ -1,56 +1,44 @@
 {
   "version": "v1.0.1",
   "error": null,
-  "warnings": [],
-  "last_bar": "2026-12-30",
+  "warnings": [
+    "credit fund prices end 2026-12-30: tonight's O11 read can still change"
+  ],
+  "last_bar": "2026-12-31",
   "record_start": "2026-12-23",
-  "generated_at": "2026-12-31T09:24:21+00:00",
+  "generated_at": "2027-01-01T00:41:58+00:00",
   "credit_asof": "2026-12-30",
   "parts": {
     "O11": {
-      "state": "BAL",
-      "word": "BALANCED",
+      "state": "DEF",
+      "word": "DEFENSE",
       "book_next": {
-        "VGT": 17.0,
-        "SMH": 3.0,
-        "QQQ": 3.0,
-        "GLD": 10.0,
-        "SLV": 4.0,
-        "RING": 4.0,
-        "XLE": 5.0,
-        "PDBC": 3.0,
-        "SCHD": 14.0,
-        "XLV": 5.0,
-        "XLU": 3.0,
-        "SGOV": 3.0,
-        "USFR": 2.0,
-        "TLT": 7.0,
-        "KMLM": 7.0,
-        "DBMF": 5.0,
-        "SCHP": 5.0
+        "SGOV": 60.0,
+        "GLD": 20.0,
+        "TLT": 20.0
       }
     },
     "ROT": {
-      "ranked": "2026-11-30",
+      "ranked": "2026-12-31",
       "book_next": {
+        "PDBC": 33.333333333333336,
         "UUP": 33.333333333333336,
-        "DBMF": 33.333333333333336,
-        "PDBC": 33.333333333333336
+        "SGOV": 33.333333333333336
       },
       "scores": {
-        "UUP": 6.38,
-        "DBMF": 4.49,
-        "PDBC": 3.08,
-        "SGOV": 1.73,
-        "IEF": -0.71,
-        "SPY": -0.71,
-        "EFA": -0.78,
-        "IWM": -0.86,
-        "SCHP": -1.15,
-        "TLT": -2.04,
-        "EEM": -4.38,
-        "QQQ": -4.91,
-        "GLD": -15.27
+        "PDBC": 5.82,
+        "UUP": 5.58,
+        "SGOV": 1.79,
+        "DBMF": 0.39,
+        "SPY": -0.66,
+        "EFA": -0.94,
+        "SCHP": -1.06,
+        "IEF": -1.32,
+        "QQQ": -2.69,
+        "TLT": -3.73,
+        "IWM": -4.46,
+        "EEM": -6.95,
+        "GLD": -11.83
       }
     },
     "STK": {
@@ -67,7 +55,7 @@
   "book_b": {
     "engaged": true,
     "since": "2026-12-23",
-    "value": 100069.77,
+    "value": 100129.57,
     "dd_pct": 0.0,
     "mix": "OFF",
     "countdown": false,
@@ -102,19 +90,19 @@
       "traded": "2026-12-23",
       "from": "OFF",
       "to": "OFF",
-      "book_b_pct": 0.07,
-      "old_mix_pct": 0.07
+      "book_b_pct": 0.13,
+      "old_mix_pct": 0.13
     }
   },
   "since_start": {
-    "O11": -1.48,
-    "CORE": -1.31,
-    "GROW": -1.72,
-    "STEADY": -1.57,
-    "OFF": 0.07,
-    "SPY": -0.66,
-    "60/40": -0.46,
-    "BOOK_A": -1.48,
-    "BOOK_B": 0.07
+    "O11": -1.5,
+    "CORE": -1.1,
+    "GROW": -1.41,
+    "STEADY": -1.08,
+    "OFF": 0.13,
+    "SPY": -1.5,
+    "60/40": -1.29,
+    "BOOK_A": -1.5,
+    "BOOK_B": 0.13
   }
 }
